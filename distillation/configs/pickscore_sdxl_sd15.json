@@ -8,7 +8,7 @@
   "gradient_steps": 8,
   "teacher_samples": 8,
   "anchors_per_source": 4,
-  "rank": 32,
+  "rank": 64,
   "student_batch": 4,
   "teacher_batch": 8,
   "epsilon": 0.05,

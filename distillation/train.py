@@ -1,6 +1,7 @@
 """Selective OT distillation with memory-bounded feature-gradient replay."""
 import hashlib
 import json
+import time
 from pathlib import Path
 
 import torch
@@ -79,12 +80,19 @@ def train(cfg, prompts, resume=None):
     })
     # Small frozen text-conditioning cache; detach and keep it on CPU.
     conditioning_bank = [student.conditioning(p).cpu() for p in prompts]
+    with torch.no_grad():
+        text_bank = [features.encode_text([p]).cpu() for p in prompts]
 
     for step in range(start, cfg.updates):
+        started = time.monotonic()
+        torch.cuda.reset_peak_memory_stats()
         optimizer.zero_grad(set_to_none=True)
         totals = {"loss": 0.0, "transport": 0.0, "preservation": 0.0}
+        diagnostics = {k: 0.0 for k in ("student_pickscore", "original_pickscore", "teacher_pickscore", "pickscore_gain", "projected_drift_squared")}
+        prompt_ids = []
         for micro in range(cfg.accumulation_steps):
             prompt_id = int(torch.randint(len(prompts), (1,), generator=rng))
+            prompt_ids.append(prompt_id)
             conditioning = conditioning_bank[prompt_id].to("cuda")
             seeds = [sample_seed(cfg.seed, f"training-{step}-{micro}", prompt_id, j)
                      for j in range(cfg.student_batch)]
@@ -107,6 +115,16 @@ def train(cfg, prompts, resume=None):
                                   torch.tensor([prompt_id], device="cuda"))
             reg = preservation(x, x0, geometry["U"])
             loss = alignment + cfg.preservation_weight * reg
+            with torch.no_grad():
+                text = text_bank[prompt_id].to('cuda')
+                score = features.score(x, text).mean()
+                original_score = features.score(x0, text).mean()
+                values = {'student_pickscore': score, 'original_pickscore': original_score,
+                          'teacher_pickscore': features.score(target, text).mean(),
+                          'pickscore_gain': score - original_score,
+                          'projected_drift_squared': ((x - x0) @ geometry['U']).square().sum(-1).mean()}
+                for key, value in values.items():
+                    diagnostics[key] += float(value) / cfg.accumulation_steps
             if not torch.isfinite(loss):
                 raise FloatingPointError("Non-finite loss; inspect geometry scale and precision")
             # Differentiate the full multi-image OT objective BEFORE replaying
@@ -133,7 +151,10 @@ def train(cfg, prompts, resume=None):
         grad_norm = torch.nn.utils.clip_grad_norm_(params, cfg.max_grad_norm, error_if_nonfinite=True)
         scaler.step(optimizer)
         scaler.update()
-        row = {"step": step + 1, **totals, "grad_norm": float(grad_norm),
+        torch.cuda.synchronize()
+        row = {"step": step + 1, **totals, **diagnostics, "prompt_ids": prompt_ids,
+               "learning_rate": optimizer.param_groups[0]['lr'],
+               "step_seconds": time.monotonic() - started, "grad_norm": float(grad_norm),
                "peak_cuda_gib": torch.cuda.max_memory_allocated() / 2**30}
         with (root / "train.jsonl").open("a") as stream:
             stream.write(json.dumps(row) + "\n")

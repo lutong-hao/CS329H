@@ -31,7 +31,10 @@ class Config:
     student_guidance: float = 7.5
     teacher_samples: int = 8
     anchors_per_source: int = 4
-    rank: int = 32
+    rank: int = 64
+    teacher_source: str = "generated"
+    comparison_manifest_sha256: str = ""
+    comparison_gradient: str = "scalar_score"
     student_batch: int = 4
     teacher_batch: int = 8
     epsilon: float = 0.05
@@ -60,6 +63,10 @@ class Config:
             raise ValueError("Use at least two images per prompt for distribution matching")
         if cfg.precision not in {"fp16", "bf16", "fp32"}:
             raise ValueError("precision must be fp16, bf16, or fp32")
+        if cfg.teacher_source not in {"generated", "cached_comparisons"}:
+            raise ValueError("Unknown teacher_source")
+        if cfg.comparison_gradient != "scalar_score":
+            raise ValueError("This pipeline uses scalar-score gradients at both comparison images")
         if any(r < 64 or r % 8 for r in (cfg.teacher_resolution, cfg.student_resolution)):
             raise ValueError("Resolutions must be multiples of 8 and at least 64")
         if min(cfg.teacher_guidance, cfg.student_guidance) <= 1:
@@ -95,8 +102,10 @@ def protocol(cfg, prompts):
             "student_steps", "teacher_guidance", "student_guidance", "teacher_samples",
             "anchors_per_source", "rank")
     keys += ("teacher_variant", "student_variant")
+    keys += ("teacher_source", "comparison_manifest_sha256", "comparison_gradient")
     return {"version": 1, "features": "pickscore-pooled-before-projection",
             "preprocess": "torch-bicubic-antialias-center-crop-float32-v1",
+            "teacher_sampling_settings_applicable": cfg.teacher_source == "generated",
             "sampler": "DDIM-eta0", "prompts": prompts,
             **{k: getattr(cfg, k) for k in keys}}
 

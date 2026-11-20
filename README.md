@@ -1,187 +1,179 @@
-# CS329H: PickScore geometry and selective diffusion distillation
+# CS329H: comparison-based PickScore distillation
 
-Estimate the reward-sensitive directions of PickScore, compare the energy
-captured by 64 and 128 directions, and distill SDXL into SD1.5 using a selective
-optimal-transport objective. SD1.5 receives gradients through **only the final
-eight denoising steps**. The trainable parameters are UNet LoRA adapters.
+Run one command to **load cached image comparisons → build a 64-direction
+PickScore space → train SD1.5 → evaluate and save statistics**.
 
-Two spectrum workflows are provided:
+The default uses existing SDXL-family images from Pick-a-Pic. **It does not load
+SDXL weights or generate fresh SDXL images.** It generates SD1.5 images during
+training and evaluation. Gradients flow through only the final **eight denoising
+steps**, updating UNet LoRA adapters; the base model and PickScore stay frozen.
 
-- **Cached dataset images:** compute PickScore gradients directly from existing
-  SDXL-family images. No diffusion model or image generation is needed.
-- **Generated anchors:** sample an equal mixture of SDXL and original SD1.5
-  images for each prompt, matching the population used by the distillation code.
+## Run on a GPU
 
-## Setup
+Use a Python 3.10+ environment with a working CUDA PyTorch 2.7+ installation and
+its matching torchvision build. A 24 GB NVIDIA GPU is the intended target for
+the default 256px SD1.5 configuration; the new complete workflow still needs
+an end-to-end GPU validation on your hardware.
 
-Use Python 3.10+ and a CUDA GPU for model execution. Install a CUDA-compatible
-PyTorch/torchvision pair for your machine, then install the remaining dependencies:
+From this repository:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
+bash run_gpu.sh
 ```
 
-Run all commands from the repository root. Model weights are downloaded from
-Hugging Face on first use. Set `HF_HOME` to choose a cache directory. CPU analysis
-of saved gradients does not require a GPU. Images, weights, and run outputs are
-not included in this repository.
+Or open **[Run_GPU.ipynb](Run_GPU.ipynb)** in a GPU notebook environment and choose
+**Run All**. The launcher installs Python dependencies and executes every stage.
+It automatically downloads and caches eligible comparison images and the two
+required model checkpoints. Dataset/model files are not bundled in Git.
 
-## What is E[ggᵀ] here?
+If dependencies are already installed:
 
-Let `f(x)` be PickScore's **1,280-dimensional post-layernorm CLS image embedding**,
-before its learned visual projection and L2 normalization. With normalized text
-embedding `t(c)`, the frozen reward head is
-
-```text
-r(f,c) = exp(logit_scale) · <normalize(W f), t(c)>
-g      = ∂r(f,c) / ∂f
-H      = (1/N) Σ_i g_i g_iᵀ
+```bash
+python -m distillation.experiment
 ```
 
-This is the uncentered second moment of raw scalar-score gradients. Gradients are
-not normalized, centered, whitened, or taken with respect to model parameters.
-PickScore runs in float32; second moments and eigendecompositions use float64.
-The in-sample energy at rank `k` is `sum(eigenvalues[:k]) / trace(H)`.
+The defaults are 512 training comparisons, 128 held-out comparisons, two images
+per comparison, rank 64, 100 optimizer updates, and two generated evaluation
+samples per held-out prompt. These are pilot settings, not a converged training
+recipe. The launcher chooses bf16 when supported and fp16 otherwise.
 
-For a less optimistic comparison, fit `U_k` using fit prompts and report
-`sum(||U_kᵀ g||²) / sum(||g||²)` on disjoint held-out prompts. The reports include
-95% prompt-bootstrap intervals and the paired gain from 64 to 128 directions.
-These intervals condition on the fitted basis; they do not include uncertainty
-from estimating that basis.
+Change the run size without editing Python:
 
-## Spectrum from cached SDXL-family images
+```bash
+bash run_gpu.sh --updates 500 --train-pairs 1024 --eval-pairs 128 \
+  --output output/comparison64-long
+```
 
-The selector accepts the project's Pick-a-Pic pair manifest format:
+Re-run the **same arguments** with `--resume` to reuse completed stages and resume
+from the most recent training checkpoint. Changed settings require a new output
+directory. Partial updates after the last checkpoint are archived before replay.
+An interrupted evaluation is rerun with the same fixed seeds.
+
+## Which models and data?
+
+| Role | Default | What runs |
+| --- | --- | --- |
+| Frozen reward / image embedding | `yuvalkirstain/PickScore_v1` | Encodes cached and generated images; provides scalar reward gradients |
+| Image/text preprocessing | `laion/CLIP-ViT-H-14-laion2B-s32B-b79K` processor | Preprocessing metadata and tokenizer; not a third model checkpoint |
+| Student | `stable-diffusion-v1-5/stable-diffusion-v1-5` | Original and LoRA-adapted SD1.5 with identical sampling settings |
+| Teacher targets | Cached Pick-a-Pic comparisons with **both** generator labels starting `stable-diffusion-xl` | Two cached image features per prompt; no SDXL execution |
+
+The dataset source is the project's [Pick-a-Pic v2 mirror](https://huggingface.co/datasets/liuhuohuo2/pick-a-pic-v2),
+revision `f602d48e244a68f04e9bcb6ca2a9ed5bcb578576`. Dataset streaming loads a seeded
+subset without materializing the full dataset. Selection stops at the requested
+counts, or fails if `--max-rows` (100,000 by default) is exhausted. Labels, model
+versions, image hashes, and the selection protocol are recorded.
+
+The cached images include older SDXL/beta versions. **This is distillation from
+a dataset of SDXL-family images, not specifically SDXL 1.0.** The distribution
+is also restricted to binary, non-tie comparisons where both images qualify.
+The seeded streaming subset is not a uniform sample of every dataset prompt.
+
+Already have the project's cached pair manifest and JPEGs? Avoid dataset downloads:
+
+```bash
+bash run_gpu.sh --manifest data/manifest.jsonl --images data/images
+```
+
+The local manifest format is one JSON object per line:
 
 ```json
-{"prompt":"A red bicycle beside a brick wall","images":["image_hash_a","image_hash_b"],"generators":["stable-diffusion-xl-v2-2","another-model"]}
+{"prompt":"A red bicycle beside a brick wall","images":["hash_a","hash_b"],"generators":["stable-diffusion-xl-v2-2","stable-diffusion-xl-beta-v2-2-2"],"label":1,"uids":["uid_a","uid_b"]}
 ```
 
-Images must already exist as `<image_hash>.jpg` in your image directory. Select
-2,048 distinct prompts, with one image per prompt and a 75%/25% fit/held-out split:
+`label=1` means the first image won; `label=0` means the second image won. Images
+are `<hash>.jpg` under `--images` (explicit filenames are also accepted). Selection
+uses one comparison per normalized prompt, rejects duplicate UIDs and decoded
+images, and keeps prompts/images disjoint between training and evaluation.
 
-```bash
-python -m distillation.cached_spectrum select \
-  --manifest data/manifest.jsonl \
-  --output data/sdxl-anchors.jsonl \
-  --count 2048
+## What space is constructed from the comparisons?
 
-python -m distillation.cached_spectrum extract \
-  --manifest data/sdxl-anchors.jsonl \
-  --images data/images \
-  --output output/cached-sdxl-spectrum \
-  --batch 8
+For each image in each training comparison, take the gradient of **its scalar
+PickScore** with respect to the 1,280-dimensional post-layernorm CLS embedding
+`f`, before learned projection and normalization:
 
-python -m distillation.cached_spectrum analyze \
-  --output output/cached-sdxl-spectrum
-
-python -m distillation.plot_spectrum \
-  --output output/cached-sdxl-spectrum
+```text
+r(f,c) = exp(logit_scale) · <normalize(W f), normalized_text(c)>
+g      = ∂r(f,c) / ∂f
+H      = mean(g gᵀ) over both images of each training comparison
+U      = the leading 64 eigenvectors of H
 ```
 
-Selection uses the `stable-diffusion-xl` generator-label prefix, deduplicates
-normalized prompts and image hashes, and does not select by preference label.
-Use `--generator-prefix` to restrict the label. To use another dataset directly,
-provide JSONL rows with `prompt`, `image` (relative to `--images`), a unique integer
-`prompt_id`, `split` (`fit` or `heldout`), and optionally `generator`.
+The gradients are raw and uncentered. PickScore uses float32; H and its
+eigendecomposition use float64. Cached and generated images share the same
+differentiable tensor preprocessing. If numerical rank is below 64, the run
+fails rather than silently reducing the dimension.
 
-Outputs include `gradients.npy`, `H_all.npy`, `H_fit.npy`, `U_fit_128.npy`,
-`spectrum-report.json`, model/processor revisions, selection provenance, and
-`spectrum.png`/`spectrum.pdf`. Extraction requires a fresh output directory;
-analysis refuses incomplete extraction. Reduce `--batch` if GPU memory is tight.
+**Preference labels do not weight these gradients.** They are retained to
+report frozen PickScore's agreement with human comparisons. This follows the
+scalar-score-gradient definition; it is not a winner-versus-loser loss gradient.
+Both cached images are equally weighted teacher targets, including the loser.
 
-**Interpretation:** older SDXL/beta labels in Pick-a-Pic do not establish that
-images came from the SDXL 1.0 checkpoint. This workflow estimates a dataset-based
-teacher-only spectrum. It is not the balanced SDXL 1.0/original-SD1.5 geometry,
-and its output is not directly accepted as a distillation training bank.
+Only training comparisons fit U. Held-out comparisons measure captured gradient
+energy in that fixed space. The report compares 64 and 128 directions when the
+fit matrix supports both, with 95% prompt-bootstrap intervals. Training itself
+always uses 64. The LoRA adapter rank is a separate parameter (8 by default).
 
-## Small distillation check
+## What happens immediately after geometry?
 
-```bash
-python -m distillation.run all --config distillation/configs/smoke.json
+The launcher writes a training-compatible `geometry.pt` and starts the optimizer
+without another command. For each training prompt:
 
-python -m distillation.sample \
-  --checkpoint output/distillation/smoke/checkpoint-000002 \
-  --prompt "A red bicycle beside a brick wall" \
-  --output output/distillation/smoke/preview
-```
+1. Generate adapted and original SD1.5 samples with matched noise and conditioning.
+2. Match adapted features to the two cached teacher features using debiased
+   Sinkhorn divergence. The cost is `(z-z')ᵀ H_c (z-z') / 64`, where `z=Uᵀf` and
+   `H_c` is the projected gradient second moment for that comparison.
+3. Penalize feature changes outside U relative to the original student.
+4. Differentiate the whole multi-image objective in feature space, then replay
+   individual student samples through the final eight denoising steps to
+   accumulate LoRA gradients. The optimizer steps after all replay contributions.
 
-The smoke configuration uses two prompts, two images per source per prompt,
-10 DDIM steps, SDXL at 512px, SD1.5 at 256px, rank 4, and two optimizer updates.
-It checks the pipeline at low cost; eight anchors cannot establish whether
-64 or 128 directions are adequate.
+This uses **teacher-only cached-comparison geometry**, rather than the earlier
+balanced generated-teacher/original-student anchor population. H_c has at most
+rank two with two cached images; it is a local metric inside the global 64D space.
 
-## Distillation run
+The default student uses 10 deterministic DDIM steps, 256px images, and CFG 7.5.
+Edit `distillation/configs/comparison64.json` for resolution, sampling, optimizer,
+regularization, or checkpoint settings. The launcher fixes subspace rank to 64
+and gradient steps to 8. It pins model revisions and saves the resolved config.
 
-Edit `distillation/configs/pickscore_sdxl_sd15.json` and provide your prompt file
-(one prompt per line, or JSONL rows containing `prompt`). The included prompts
-are examples, not an evaluation dataset. Use immutable model revision hashes
-in the configuration when reproducing a run.
+## Statistics and outputs
 
-```bash
-python -m distillation.run all \
-  --config distillation/configs/pickscore_sdxl_sd15.json
-```
+Everything is written under `output/comparison64/` by default:
 
-The stages can also run independently through `distillation.run`:
-`cache-teacher`, `cache-original`, `geometry`, and `train`.
+| Artifact | Contents |
+| --- | --- |
+| `summary.md`, `summary.json` | Run outcome, geometry, training totals, held-out metrics and intervals |
+| `metrics.png`, `metrics.pdf` | Cumulative energy, objective curves, training reward gains |
+| `geometry-report.json` | Eigenvalues, numerical rank, trace, energy captured, 64/128 comparison, human-label agreement |
+| `geometry.pt`, `comparison-features.pt` | H, U, per-prompt H_c/square roots, raw gradients, features and scores |
+| `train.jsonl`, `training.csv` | Loss, OT term, preservation term, reward scores/gain, projected drift, gradient norm, learning rate, prompt IDs, seconds/update and peak CUDA allocation |
+| `evaluation.jsonl`, `evaluation-report.json` | Matched-seed original/adapted scores, reward win fraction, target OT change, projected/complement drift, pixel MSE, and paired prompt-bootstrap intervals |
+| `checkpoint-*` | Diffusers LoRA weights and resumable optimizer/RNG/config state |
+| `preview/` | Original/adapted samples for four held-out prompts |
+| `data/`, `resolved-config.json`, `environment.json` | Image/manifest hashes, generator labels, selection provenance, model revisions, software and hardware |
+| `status.json`, `stages.jsonl`, `*.log` | Completion/failure, stage timing, logs and errors |
 
-1. Cache SDXL targets and original-SD1.5 anchors under the recorded protocol.
-2. Estimate `H` on equal teacher/student anchor counts per prompt and extract
-   its leading `rank` eigenvectors `U`.
-3. Estimate each prompt's projected second moment `H_c`. Match the adapted
-   student and teacher distributions with debiased Sinkhorn divergence, using
-   ground cost `(z-z')ᵀ H_c (z-z') / rank` for `z = Uᵀ f(x)`.
-4. Penalize changes outside `U` relative to the original student with identical
-   noise, scheduler, and conditioning.
-5. Differentiate the complete multi-image objective in feature space, then
-   replay each student sample separately to accumulate LoRA gradients. Detach
-   at the boundary before the final eight denoising steps. PickScore and base
-   diffusion weights remain frozen.
+Held-out prompts are excluded from both geometry fitting and optimizer updates.
+Original and adapted evaluation samples use identical initial noise. Confidence
+intervals resample prompts and condition on this fitted basis/trained adapter.
+PickScore win fraction is an automatic reward metric, not human preference or an
+independent quality evaluation. No FID or human-evaluation claim is made.
 
-`geometry.pt` stores raw gradients, `H`, `U`, per-prompt projected matrices and
-their square roots, features, scores, and protocol hashes. Training saves
-`train.jsonl`, resumable optimizer state, and standard Diffusers LoRA weights.
-Caches with mismatched protocols are rejected. Resume with:
+## Other entry points
 
-```bash
-python -m distillation.run train \
-  --config distillation/configs/pickscore_sdxl_sd15.json \
-  --resume output/distillation/pickscore/checkpoint-000100
-```
+The earlier workflows remain available:
 
-Only the total update count and checkpoint interval may change on resume.
+- `python -m distillation.cached_spectrum ...`: standalone single-image dataset spectrum analysis.
+- `python -m distillation.spectrum ...`: generated teacher/student spectrum study.
+- `python -m distillation.run all --config distillation/configs/pickscore_sdxl_sd15.json`:
+  explicitly generates fresh SDXL 1.0 targets and original-student anchors, then
+  builds balanced geometry and trains. This is separate from the default cached-comparison launcher.
+- `python -m distillation.run all --config distillation/configs/smoke.json`:
+  the earlier two-update wiring check (rank 4 because it has only eight anchors).
+- `python -m distillation.sample --checkpoint PATH --prompt "Your prompt"`:
+  load an exported adapter and generate an original/adapted preview.
 
-## Spectrum from generated teacher/student anchors
-
-For the exact sampling distribution, set `prompts` in
-`distillation/configs/spectrum.json` to a larger prompt file (for example, 256
-distinct prompts). The supplied example prompt file is too small for a reliable
-64-versus-128 comparison. This command only builds geometry; it does not train:
-
-```bash
-python -m distillation.spectrum run \
-  --config distillation/configs/spectrum.json --minutes 45
-python -m distillation.spectrum analyze --output output/distillation/spectrum
-python -m distillation.plot_spectrum --output output/distillation/spectrum
-```
-
-The runner pins model revisions, saves completed 32-prompt batches, and keeps
-all images for a prompt in one split. It stops within the configured workload
-budget and labels partial results. Reports separate teacher, original-student,
-and balanced held-out energy and include fit-set-size sensitivity checks.
-
-## Status and limits
-
-The core two-update distillation pipeline previously passed a small GPU check:
-saved gradients reconstructed `H`, gradients reached LoRA parameters, adapter
-weights changed, and the exported adapter loaded for image generation. The new
-cached-image workflow and larger studies still need an end-to-end GPU run.
-The full-resolution training configuration has not been validated by the small
-check. A spectrum measures local reward sensitivity in these coordinates; it
-does not establish preference accuracy or final distillation quality.
-
-The implementation is self-contained under `distillation/`; `transport.py`
-retains the project's existing selective Sinkhorn cost and preservation loss.
+The earlier small GPU test verified the core distillation path. CPU checks cover
+comparison selection, held-out separation, rank-64 geometry, and statistics.
+The newly connected full workflow has not yet been validated end to end on a GPU.
