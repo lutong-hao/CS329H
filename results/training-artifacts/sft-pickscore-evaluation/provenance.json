@@ -27,7 +27,7 @@
     "scoring": "exp(logit_scale) * cosine(projected_image_embedding, projected_text_embedding); no pair softmax",
     "sources": {
       "original": {
-        "directory": "/Users/lthao/Desktop/CS329H/project/runs/pilot/student_validation",
+        "directory": "input:project/runs/pilot/student_validation",
         "metadata_sha256": "df936272dafe47bac5364e83750af1c6a4287ed07b48d3c37e65340063777bbe",
         "run": {
           "completed_samples": 200,
@@ -104,7 +104,7 @@
           "schema_version": 1,
           "selected_prompts": 50,
           "source_manifest": {
-            "path": "/soalnas/share/data/lhao/cs329h/data/prompts/pilot/validation.jsonl",
+            "path": "/CLUSTER_STORAGE/cs329h/data/prompts/pilot/validation.jsonl",
             "sha256": "30ddd3d7df602c7ead1acc8d338f5596824260e34eb859749df64b2717a77399"
           },
           "split": "validation",
@@ -115,7 +115,7 @@
         "run_sha256": "c6b40b17d9eba57775e4c775caab9e28ee3bbde58ac99c017689a1ddc948cc0e"
       },
       "sft": {
-        "directory": "/Users/lthao/Desktop/CS329H/project/runs/pilot/sft_validation",
+        "directory": "input:project/runs/pilot/sft_validation",
         "metadata_sha256": "d3b72b834e37491c8920fe360ba86896683a8afc6a08e039552149fff2f90a55",
         "run": {
           "completed_samples": 200,
@@ -140,7 +140,7 @@
               "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
               "resolved_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
             },
-            "path": "/soalnas/share/data/lhao/cs329h/runs/pilot/sft",
+            "path": "/CLUSTER_STORAGE/cs329h/runs/pilot/sft",
             "sha256": "c886cd32820c6db1792f742f5965b7a7ac24ec6624b9310d0dad5b94c4550610",
             "training_run_sha256": "2be58b0fe6c3debc0e5183fa8057f515c045f0b88c18c7c3f8c0bbe7b644c082",
             "weight_name": "pytorch_lora_weights.safetensors"
@@ -201,7 +201,7 @@
           "schema_version": 1,
           "selected_prompts": 50,
           "source_manifest": {
-            "path": "/soalnas/share/data/lhao/cs329h/data/prompts/pilot/validation.jsonl",
+            "path": "/CLUSTER_STORAGE/cs329h/data/prompts/pilot/validation.jsonl",
             "sha256": "30ddd3d7df602c7ead1acc8d338f5596824260e34eb859749df64b2717a77399"
           },
           "split": "validation",

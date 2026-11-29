@@ -2,11 +2,11 @@
   "status": "verified",
   "inputs": {
     "pair-scores.jsonl": {
-      "path": "/Users/lthao/Desktop/CS329H/project/runs/pilot/sft-pickscore-evaluation/pair-scores.jsonl",
+      "path": "input:project/runs/pilot/sft-pickscore-evaluation/pair-scores.jsonl",
       "sha256": "0df728c35191fbef65b4282b1285c5969f898eec866540d2d2ee884ffe8da8bc"
     },
     "report.json": {
-      "path": "/Users/lthao/Desktop/CS329H/project/runs/pilot/sft-pickscore-evaluation/report.json",
+      "path": "input:project/runs/pilot/sft-pickscore-evaluation/report.json",
       "sha256": "08538827947088b3a180e46e1aad24d779e01b7abf549e9ae1c302f0184e7943"
     }
   },

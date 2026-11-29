@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "output": "/soalnas/share/data/lhao/cs329h-pickscore/output/generated-pilot",
+  "output": "/CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot",
   "config_source": "train-config.json",
   "rolling_window_updates": 10,
   "updates": {

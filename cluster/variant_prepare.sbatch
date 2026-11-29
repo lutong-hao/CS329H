@@ -2,8 +2,6 @@
 # Copy/validate frozen inputs on a CPU node before the new GPU experiment.
 # Usage: sbatch cluster/variant_prepare.sbatch [SOURCE_RUN NEW_RUN [PRESERVATION_WEIGHT [UPDATES]]]
 #SBATCH --job-name=pickscore-variant-prepare
-#SBATCH --account=soal
-#SBATCH --partition=soal
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=2

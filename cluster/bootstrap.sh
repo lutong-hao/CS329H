@@ -11,7 +11,7 @@ pick_log() {
 pick_log "Starting environment setup on $(hostname)"
 
 if [[ "$(uname -s)" != Linux ]]; then
-  printf 'This environment setup targets the Linux Stanford cluster.\n' >&2
+  printf 'This environment setup targets a Linux compute node.\n' >&2
   exit 1
 fi
 if [[ -z "${SLURM_JOB_ID:-}" ]]; then
@@ -34,8 +34,8 @@ if [[ -n "$pick_python" ]]; then
     exit 1
   fi
 else
-  pick_existing_path=/soalnas/share/data/lhao/cs329h/tools/python-path.txt
-  if [[ -r "$pick_existing_path" ]]; then
+  pick_existing_path="${PICK_PYTHON_PATH_FILE:-}"
+  if [[ -n "$pick_existing_path" && -r "$pick_existing_path" ]]; then
     IFS= read -r pick_python < "$pick_existing_path" || true
   fi
   if ! pick_python_ok "$pick_python"; then

@@ -1,12 +1,12 @@
 {
   "status": "complete",
-  "run": "/soalnas/share/data/lhao/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2",
-  "checkpoint": "/soalnas/share/data/lhao/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2/checkpoint-000100",
+  "run": "/CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2",
+  "checkpoint": "/CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2/checkpoint-000100",
   "checkpoint_step": 100,
   "geometry_sha256": "3c9a7d2b7f0e1b4b622036fef0e925a2226932a525824fec882d164f7dd30971",
   "configuration": {
-    "prompts": "/soalnas/share/data/lhao/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2/train-prompts.jsonl",
-    "output": "/soalnas/share/data/lhao/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2",
+    "prompts": "/CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2/train-prompts.jsonl",
+    "output": "/CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2",
     "teacher_model": "cached SDXL-family image pairs",
     "student_model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
     "pickscore_model": "yuvalkirstain/PickScore_v1",

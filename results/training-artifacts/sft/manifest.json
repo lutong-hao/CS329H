@@ -1,17 +1,25 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "availability": "partial",
   "kind": "sft-report",
-  "source_directory": "/Users/lthao/Desktop/CS329H/project/runs/pilot/sft",
+  "source_directory": "input:project/runs/pilot/sft",
   "source_directory_exists": true,
-  "originals_preserved_byte_for_byte": true,
+  "originals_preserved_byte_for_byte": false,
   "files": [
     {
       "path": "sft_run.json",
-      "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/runs/pilot/sft/sft_run.json",
-      "sha256": "2be58b0fe6c3debc0e5183fa8057f515c045f0b88c18c7c3f8c0bbe7b644c082",
-      "bytes": 4808
+      "kind": "redacted",
+      "source": "input:project/runs/pilot/sft/sft_run.json",
+      "sha256": "027197f7f3725aa53b28c72931b884ce9ae1328e32da98d3f330aa5c932ba761",
+      "bytes": 4768,
+      "pre_redaction_sha256": "2be58b0fe6c3debc0e5183fa8057f515c045f0b88c18c7c3f8c0bbe7b644c082",
+      "pre_redaction_bytes": 4808,
+      "private_original_sha256": "2be58b0fe6c3debc0e5183fa8057f515c045f0b88c18c7c3f8c0bbe7b644c082",
+      "private_original_bytes": 4808,
+      "redacted": true,
+      "public_sha256": "027197f7f3725aa53b28c72931b884ce9ae1328e32da98d3f330aa5c932ba761",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots and connection targets replaced; numeric data retained"
     }
   ],
   "excluded_files": [],
@@ -22,7 +30,8 @@
       "excluded": [],
       "expected_patterns": [
         "summary.md"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "summary_json": {
       "status": "missing",
@@ -30,7 +39,8 @@
       "excluded": [],
       "expected_patterns": [
         "summary.json"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "metrics_png": {
       "status": "missing",
@@ -38,7 +48,8 @@
       "excluded": [],
       "expected_patterns": [
         "metrics.png"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "metrics_pdf": {
       "status": "missing",
@@ -46,7 +57,8 @@
       "excluded": [],
       "expected_patterns": [
         "metrics.pdf"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "geometry_report": {
       "status": "missing",
@@ -54,7 +66,8 @@
       "excluded": [],
       "expected_patterns": [
         "geometry-report.json"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "geometry_tensor": {
       "status": "missing",
@@ -62,7 +75,8 @@
       "excluded": [],
       "expected_patterns": [
         "geometry.pt"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "comparison_features_tensor": {
       "status": "missing",
@@ -70,7 +84,8 @@
       "excluded": [],
       "expected_patterns": [
         "comparison-features.pt"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "training_jsonl": {
       "status": "missing",
@@ -78,7 +93,8 @@
       "excluded": [],
       "expected_patterns": [
         "train.jsonl"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "training_csv": {
       "status": "missing",
@@ -86,7 +102,8 @@
       "excluded": [],
       "expected_patterns": [
         "training.csv"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "evaluation_jsonl": {
       "status": "missing",
@@ -95,7 +112,8 @@
       "expected_patterns": [
         "evaluation.jsonl",
         "pair-scores.jsonl"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "evaluation_report": {
       "status": "missing",
@@ -104,7 +122,8 @@
       "expected_patterns": [
         "evaluation-report.json",
         "report.json"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "checkpoints": {
       "status": "missing",
@@ -113,7 +132,8 @@
       "expected_patterns": [
         "checkpoint*",
         "*.safetensors"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "previews": {
       "status": "missing",
@@ -121,7 +141,8 @@
       "excluded": [],
       "expected_patterns": [
         "preview/*"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "data": {
       "status": "missing",
@@ -131,7 +152,8 @@
         "data/*",
         "train-prompts.jsonl",
         "heldout-prompts.jsonl"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "resolved_config": {
       "status": "missing",
@@ -140,7 +162,8 @@
       "expected_patterns": [
         "resolved-config.json",
         "resolved_config.json"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "actual_training_config": {
       "status": "present",
@@ -151,7 +174,8 @@
       "expected_patterns": [
         "train-config.json",
         "sft_run.json"
-      ]
+      ],
+      "contains_redacted_files": true
     },
     "environment": {
       "status": "missing",
@@ -160,7 +184,8 @@
       "expected_patterns": [
         "environment*",
         "*freeze*"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "status": {
       "status": "missing",
@@ -168,7 +193,8 @@
       "excluded": [],
       "expected_patterns": [
         "status.json"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "stages": {
       "status": "missing",
@@ -179,7 +205,8 @@
         "stages.jsonl",
         "stage*.json",
         "stages/*"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "logs": {
       "status": "missing",
@@ -189,7 +216,8 @@
         "*.log",
         "*.out",
         "logs/*"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "diagnostics": {
       "status": "missing",
@@ -197,7 +225,8 @@
       "excluded": [],
       "expected_patterns": [
         "diagnostics/*"
-      ]
+      ],
+      "contains_redacted_files": false
     }
   },
   "external_references": {
@@ -210,5 +239,8 @@
     "train-config.json is the actual saved training config; it is not renamed or represented as an original resolved-config file.",
     "Tensor banks, full image datasets, and model/optimizer checkpoints belong in the separate cluster archive, not this Git bundle.",
     "Derived JSON reports wrap the exact summary field and identify their source; no missing metrics were invented."
-  ]
+  ],
+  "private_originals_untouched": true,
+  "public_copies_may_be_redacted": true,
+  "hash_provenance": "public_sha256 and sha256 identify the published file. private_original_sha256 identifies the untouched original input when available; pre_redaction_sha256 identifies the packaged file before privacy edits. Embedded measurement hashes and derived input hashes continue to identify private originals, not redacted public serializations. Numeric experiment data are unchanged."
 }

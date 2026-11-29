@@ -1,7 +1,7 @@
 {
   "runs": {
-    "100": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2",
-    "1000": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000"
+    "100": "input:repo/output/generated-pilot-lr1e-5-pres1e-2",
+    "1000": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000"
   },
   "pairing": {
     "prompts": 50,
@@ -12,16 +12,16 @@
     "geometry_sha256": "3c9a7d2b7f0e1b4b622036fef0e925a2226932a525824fec882d164f7dd30971",
     "configuration_differences": {
       "prompts": [
-        "/soalnas/share/data/lhao/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2/train-prompts.jsonl",
-        "/soalnas/share/data/lhao/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2-u1000/train-prompts.jsonl"
+        "/CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2/train-prompts.jsonl",
+        "/CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2-u1000/train-prompts.jsonl"
       ],
       "updates": [
         100,
         1000
       ],
       "output": [
-        "/soalnas/share/data/lhao/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2",
-        "/soalnas/share/data/lhao/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2-u1000"
+        "/CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2",
+        "/CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2-u1000"
       ]
     },
     "same_first_100_training_prompt_ids": true,

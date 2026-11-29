@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 # Submit from the cloned repository after creating logs/.
 #SBATCH --job-name=pickscore-setup
-#SBATCH --account=soal
-#SBATCH --partition=soal
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4

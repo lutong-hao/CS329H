@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "output": "/soalnas/share/data/lhao/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2-u1000",
+  "output": "/CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2-u1000",
   "config_source": "train-config.json",
   "rolling_window_updates": 10,
   "updates": {

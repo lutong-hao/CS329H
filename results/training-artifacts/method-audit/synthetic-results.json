@@ -2,7 +2,7 @@
   "status": "passed",
   "scope": "Constructed feature-level examples, not real CLIP features or image training",
   "implementation": {
-    "transport_source": "/Users/lthao/Desktop/CS329H/project/teammate-code/distillation/transport.py",
+    "transport_source": "input:repo/distillation/transport.py",
     "transport_sha256": "3212986d41bc839e862ac72e0ba370d4863aac4ca35515f92b942738d311ba3b",
     "torch": "2.8.0",
     "geomloss": "0.2.6",

@@ -14,6 +14,11 @@ import json
 from pathlib import Path
 import shutil
 
+try:
+    from .artifact_privacy import sanitize_bundle
+except ImportError:
+    from artifact_privacy import sanitize_bundle
+
 RUNS = ("generated-pilot", "generated-pilot-lr1e-5",
         "generated-pilot-lr1e-5-pres1e-2", "generated-pilot-lr1e-5-pres1e-2-u1000")
 CATEGORIES = {
@@ -220,9 +225,11 @@ def main():
             assert sha(directory / file["path"]) == file["sha256"]
             if file["kind"] == "original":
                 assert sha(Path(file["source"])) == file["sha256"]
+    privacy = sanitize_bundle(output, repo, project)
+    runs = read_json(output / "manifest.json")["runs"]
     print(json.dumps({"output": str(output), "collections": len(runs),
                       "included_files": sum(r["files"] for r in runs),
-                      "bytes": sum(r["bytes"] for r in runs), "availability": "partial", "verification": "all hashes passed"}, indent=2))
+                      "bytes": sum(r["bytes"] for r in runs), "availability": "partial", "verification": "all hashes passed", "privacy": privacy}, indent=2))
 
 
 if __name__ == "__main__":

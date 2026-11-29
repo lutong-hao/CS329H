@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 # CPU allocation for streaming, decoding, hashing and caching comparison data.
 #SBATCH --job-name=pickscore-prepare
-#SBATCH --account=soal
-#SBATCH --partition=soal
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4

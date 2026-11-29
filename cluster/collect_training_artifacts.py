@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Inventory and download existing cluster artifacts; never modify the cluster.
 
-Run from a Mac terminal so SSH can ask for Stanford authentication. Requires
+Run from a local terminal so SSH can ask for authentication. Requires
 ssh, rsync and local Python 3.9+; remote python3 uses only the standard library.
 The default destination, output/, is ignored by Git. No uploads or deletions
 are performed. Existing local files may be refreshed from the remote originals.
@@ -22,7 +22,6 @@ import sys
 import tempfile
 
 
-DEFAULT_REMOTE_ROOT = '/soalnas/share/data/lhao/cs329h-pickscore/output'
 EXPECTED_ARTIFACTS = (
     'summary.md', 'summary.json', 'metrics.png', 'metrics.pdf',
     'geometry-report.json', 'geometry.pt', 'comparison-features.pt',
@@ -327,8 +326,12 @@ def collect(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--remote', default='lhao@scdt.stanford.edu', help='SSH user@host; terminal authentication is supported')
-    parser.add_argument('--remote-root', default=DEFAULT_REMOTE_ROOT, help='Absolute remote output directory')
+    remote = os.environ.get('PICK_REMOTE')
+    remote_root = os.environ.get('PICK_REMOTE_ROOT')
+    parser.add_argument('--remote', default=remote, required=not remote,
+                        help='SSH user@host; required unless PICK_REMOTE is set; terminal authentication is supported')
+    parser.add_argument('--remote-root', default=remote_root, required=not remote_root,
+                        help='Absolute remote output directory; required unless PICK_REMOTE_ROOT is set')
     parser.add_argument('--remote-logs', help='Optional log root; default is the output parent/logs; readable pickscore-*.out/.err/.log files only')
     parser.add_argument('--local-output', type=Path, default=Path(__file__).resolve().parents[1] / 'output',
                         help='Local destination (default: repository output/, ignored by Git)')

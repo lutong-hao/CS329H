@@ -1408,7 +1408,7 @@
         ]
       }
     },
-    "checkpoint": "/soalnas/share/data/lhao/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2-u1000/checkpoint-001000",
+    "checkpoint": "/CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2-u1000/checkpoint-001000",
     "comparison": "Adapted and original SD1.5, identical prompt/noise/DDIM settings; held-out prompts were excluded from geometry and optimizer updates.",
     "uncertainty": "2000 prompt-bootstrap replicates; paired differences; conditional on this trained adapter.",
     "limitations": "PickScore win fraction is an automatic reward comparison, not human preference or independent reward evaluation. Evaluation OT uses each held-out pair to define its metric, with the training-fitted U fixed."

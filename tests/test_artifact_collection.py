@@ -85,9 +85,34 @@ class ArtifactCollectionTests(unittest.TestCase):
             collector.require_space(entries, required - 1)
         self.assertEqual(collector.require_space(entries, required), required)
 
+    def test_cli_requires_connection_settings_without_private_environment(self):
+        with patch.dict(os.environ, {'PICK_REMOTE': '', 'PICK_REMOTE_ROOT': ''}), \
+                patch.object(sys, 'argv', ['collect_training_artifacts.py']), \
+                patch.object(collector, 'collect') as collect, \
+                contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:
+            collector.main()
+        self.assertEqual(error.exception.code, 2)
+        collect.assert_not_called()
+
+    def test_cli_uses_environment_and_allows_explicit_override(self):
+        settings = {'PICK_REMOTE': 'user@example.invalid', 'PICK_REMOTE_ROOT': '/shared/project/output'}
+        with patch.dict(os.environ, settings), patch.object(sys, 'argv', ['collect_training_artifacts.py']), \
+                patch.object(collector, 'collect', return_value=0) as collect:
+            self.assertEqual(collector.main(), 0)
+        self.assertEqual(collect.call_args.args[0].remote, settings['PICK_REMOTE'])
+        self.assertEqual(collect.call_args.args[0].remote_root, settings['PICK_REMOTE_ROOT'])
+        arguments = ['collect_training_artifacts.py', '--remote', 'other@example.invalid',
+                     '--remote-root', '/shared/other/output', '--inventory-only']
+        with patch.dict(os.environ, settings), patch.object(sys, 'argv', arguments), \
+                patch.object(collector, 'collect', return_value=0) as collect:
+            self.assertEqual(collector.main(), 0)
+        self.assertEqual(collect.call_args.args[0].remote, 'other@example.invalid')
+        self.assertEqual(collect.call_args.args[0].remote_root, '/shared/other/output')
+        self.assertTrue(collect.call_args.args[0].inventory_only)
+
     def test_inventory_only_saves_metadata_without_rsync(self):
         local = self.root / 'local'
-        args = argparse.Namespace(remote='lhao@scdt.stanford.edu', remote_root=str(self.output),
+        args = argparse.Namespace(remote='user@example.invalid', remote_root=str(self.output),
                                   remote_logs=str(self.root / 'logs'), local_output=local,
                                   run=['generated-pilot'], checkpoint_mode='final', inventory_only=True)
         inventory = collector.remote_inventory(str(self.output), args.remote_logs, args.run, 'final')
@@ -121,7 +146,7 @@ class ArtifactCollectionTests(unittest.TestCase):
         local = self.root / 'local output with spaces'
         local.mkdir()
         (local / 'existing.txt').write_text('retain me')
-        args = argparse.Namespace(remote='lhao@scdt.stanford.edu', remote_root=str(self.output),
+        args = argparse.Namespace(remote='user@example.invalid', remote_root=str(self.output),
                                   remote_logs=str(logs), local_output=local,
                                   run=['generated-pilot'], checkpoint_mode='final', inventory_only=False)
         with patch.dict(os.environ, {'PATH': str(binary) + os.pathsep + os.environ['PATH']}), \

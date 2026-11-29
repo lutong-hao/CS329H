@@ -1,150 +1,294 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "availability": "partial",
   "kind": "run",
-  "source_directory": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000",
+  "source_directory": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000",
   "source_directory_exists": true,
-  "originals_preserved_byte_for_byte": true,
+  "originals_preserved_byte_for_byte": false,
   "files": [
     {
       "path": "diagnostics/probe-checkpoint-001000/report.json",
-      "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/diagnostics/probe-checkpoint-001000/report.json",
-      "sha256": "7fcd34eacadd66cbfbeb0f7298b00c0d9a931cac653f82ac3dcb8fff1e1850db",
-      "bytes": 41068
+      "kind": "redacted",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/diagnostics/probe-checkpoint-001000/report.json",
+      "sha256": "96a7840a92aec7ce6b32755296475c632d23c668b8ecce325f3934dbf770101c",
+      "bytes": 41036,
+      "pre_redaction_sha256": "7fcd34eacadd66cbfbeb0f7298b00c0d9a931cac653f82ac3dcb8fff1e1850db",
+      "pre_redaction_bytes": 41068,
+      "private_original_sha256": "7fcd34eacadd66cbfbeb0f7298b00c0d9a931cac653f82ac3dcb8fff1e1850db",
+      "private_original_bytes": 41068,
+      "redacted": true,
+      "public_sha256": "96a7840a92aec7ce6b32755296475c632d23c668b8ecce325f3934dbf770101c",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots and connection targets replaced; numeric data retained"
     },
     {
       "path": "diagnostics/training-curves.png",
       "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/diagnostics/training-curves.png",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/diagnostics/training-curves.png",
       "sha256": "52b1bf96a4a3b2f7424cf889bd393cf891f54ed7adc9ae3ea59fc794a71d40a4",
-      "bytes": 522858
+      "bytes": 522858,
+      "pre_redaction_sha256": "52b1bf96a4a3b2f7424cf889bd393cf891f54ed7adc9ae3ea59fc794a71d40a4",
+      "pre_redaction_bytes": 522858,
+      "private_original_sha256": "52b1bf96a4a3b2f7424cf889bd393cf891f54ed7adc9ae3ea59fc794a71d40a4",
+      "private_original_bytes": 522858,
+      "redacted": false,
+      "public_sha256": "52b1bf96a4a3b2f7424cf889bd393cf891f54ed7adc9ae3ea59fc794a71d40a4",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "diagnostics/training-diagnostics.json",
-      "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/diagnostics/training-diagnostics.json",
-      "sha256": "e01958eed35fe9c00b6c49c2a3856ac71aba5dea8197d1e329f2fd6760b89a97",
-      "bytes": 4989
+      "kind": "redacted",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/diagnostics/training-diagnostics.json",
+      "sha256": "12ba3854cf869ef13d9e3f109b49e1202eab328a8624a90217189176d6405236",
+      "bytes": 4981,
+      "pre_redaction_sha256": "e01958eed35fe9c00b6c49c2a3856ac71aba5dea8197d1e329f2fd6760b89a97",
+      "pre_redaction_bytes": 4989,
+      "private_original_sha256": "e01958eed35fe9c00b6c49c2a3856ac71aba5dea8197d1e329f2fd6760b89a97",
+      "private_original_bytes": 4989,
+      "redacted": true,
+      "public_sha256": "12ba3854cf869ef13d9e3f109b49e1202eab328a8624a90217189176d6405236",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots and connection targets replaced; numeric data retained"
     },
     {
       "path": "evaluation.jsonl",
       "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/evaluation.jsonl",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/evaluation.jsonl",
       "sha256": "a62f11628d4a122454b9bccfa56866053d269b44a07f02b3bdfce67ad27c5b2b",
-      "bytes": 37243
+      "bytes": 37243,
+      "pre_redaction_sha256": "a62f11628d4a122454b9bccfa56866053d269b44a07f02b3bdfce67ad27c5b2b",
+      "pre_redaction_bytes": 37243,
+      "private_original_sha256": "a62f11628d4a122454b9bccfa56866053d269b44a07f02b3bdfce67ad27c5b2b",
+      "private_original_bytes": 37243,
+      "redacted": false,
+      "public_sha256": "a62f11628d4a122454b9bccfa56866053d269b44a07f02b3bdfce67ad27c5b2b",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "preview/0500-adapted.png",
       "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0500-adapted.png",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0500-adapted.png",
       "sha256": "388b12fe871c2d33ff2475f1978c90dcd55608829a245eab560118b7e0d0e69d",
-      "bytes": 88439
+      "bytes": 88439,
+      "pre_redaction_sha256": "388b12fe871c2d33ff2475f1978c90dcd55608829a245eab560118b7e0d0e69d",
+      "pre_redaction_bytes": 88439,
+      "private_original_sha256": "388b12fe871c2d33ff2475f1978c90dcd55608829a245eab560118b7e0d0e69d",
+      "private_original_bytes": 88439,
+      "redacted": false,
+      "public_sha256": "388b12fe871c2d33ff2475f1978c90dcd55608829a245eab560118b7e0d0e69d",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "preview/0500-original.png",
       "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0500-original.png",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0500-original.png",
       "sha256": "663803f1809f55cbab0e46dda50be86b0e873b36f1a4c42b12d69ede69ccfdeb",
-      "bytes": 85748
+      "bytes": 85748,
+      "pre_redaction_sha256": "663803f1809f55cbab0e46dda50be86b0e873b36f1a4c42b12d69ede69ccfdeb",
+      "pre_redaction_bytes": 85748,
+      "private_original_sha256": "663803f1809f55cbab0e46dda50be86b0e873b36f1a4c42b12d69ede69ccfdeb",
+      "private_original_bytes": 85748,
+      "redacted": false,
+      "public_sha256": "663803f1809f55cbab0e46dda50be86b0e873b36f1a4c42b12d69ede69ccfdeb",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "preview/0500-prompt.txt",
       "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0500-prompt.txt",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0500-prompt.txt",
       "sha256": "3a1a92991fa968b8b6ff736eb9edd0547879a60af31c1483a59c2760020e41ba",
-      "bytes": 154
+      "bytes": 154,
+      "pre_redaction_sha256": "3a1a92991fa968b8b6ff736eb9edd0547879a60af31c1483a59c2760020e41ba",
+      "pre_redaction_bytes": 154,
+      "private_original_sha256": "3a1a92991fa968b8b6ff736eb9edd0547879a60af31c1483a59c2760020e41ba",
+      "private_original_bytes": 154,
+      "redacted": false,
+      "public_sha256": "3a1a92991fa968b8b6ff736eb9edd0547879a60af31c1483a59c2760020e41ba",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "preview/0501-adapted.png",
       "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0501-adapted.png",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0501-adapted.png",
       "sha256": "640e312498d46f7796f5186120ed0c1c02199577629bbeaed8659905c3b8a77f",
-      "bytes": 125759
+      "bytes": 125759,
+      "pre_redaction_sha256": "640e312498d46f7796f5186120ed0c1c02199577629bbeaed8659905c3b8a77f",
+      "pre_redaction_bytes": 125759,
+      "private_original_sha256": "640e312498d46f7796f5186120ed0c1c02199577629bbeaed8659905c3b8a77f",
+      "private_original_bytes": 125759,
+      "redacted": false,
+      "public_sha256": "640e312498d46f7796f5186120ed0c1c02199577629bbeaed8659905c3b8a77f",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "preview/0501-original.png",
       "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0501-original.png",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0501-original.png",
       "sha256": "c36cdcacd5610067b145aadb343b171472bd54f3820bc541a04fe234f354889e",
-      "bytes": 126789
+      "bytes": 126789,
+      "pre_redaction_sha256": "c36cdcacd5610067b145aadb343b171472bd54f3820bc541a04fe234f354889e",
+      "pre_redaction_bytes": 126789,
+      "private_original_sha256": "c36cdcacd5610067b145aadb343b171472bd54f3820bc541a04fe234f354889e",
+      "private_original_bytes": 126789,
+      "redacted": false,
+      "public_sha256": "c36cdcacd5610067b145aadb343b171472bd54f3820bc541a04fe234f354889e",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "preview/0501-prompt.txt",
       "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0501-prompt.txt",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0501-prompt.txt",
       "sha256": "5cfeb8769801ba8da87f72cc52ed83a703ea6084cc25ae70f1089ae5af05108f",
-      "bytes": 76
+      "bytes": 76,
+      "pre_redaction_sha256": "5cfeb8769801ba8da87f72cc52ed83a703ea6084cc25ae70f1089ae5af05108f",
+      "pre_redaction_bytes": 76,
+      "private_original_sha256": "5cfeb8769801ba8da87f72cc52ed83a703ea6084cc25ae70f1089ae5af05108f",
+      "private_original_bytes": 76,
+      "redacted": false,
+      "public_sha256": "5cfeb8769801ba8da87f72cc52ed83a703ea6084cc25ae70f1089ae5af05108f",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "preview/0502-adapted.png",
       "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0502-adapted.png",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0502-adapted.png",
       "sha256": "243c147fab0b625f0543f7c415c79bd602a575d8abb941fe733b0187af55cdfc",
-      "bytes": 85871
+      "bytes": 85871,
+      "pre_redaction_sha256": "243c147fab0b625f0543f7c415c79bd602a575d8abb941fe733b0187af55cdfc",
+      "pre_redaction_bytes": 85871,
+      "private_original_sha256": "243c147fab0b625f0543f7c415c79bd602a575d8abb941fe733b0187af55cdfc",
+      "private_original_bytes": 85871,
+      "redacted": false,
+      "public_sha256": "243c147fab0b625f0543f7c415c79bd602a575d8abb941fe733b0187af55cdfc",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "preview/0502-original.png",
       "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0502-original.png",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0502-original.png",
       "sha256": "03b0a5dc90df88d9e56ff434b7742a6596aba7368cb933fb0f1412035504de53",
-      "bytes": 84929
+      "bytes": 84929,
+      "pre_redaction_sha256": "03b0a5dc90df88d9e56ff434b7742a6596aba7368cb933fb0f1412035504de53",
+      "pre_redaction_bytes": 84929,
+      "private_original_sha256": "03b0a5dc90df88d9e56ff434b7742a6596aba7368cb933fb0f1412035504de53",
+      "private_original_bytes": 84929,
+      "redacted": false,
+      "public_sha256": "03b0a5dc90df88d9e56ff434b7742a6596aba7368cb933fb0f1412035504de53",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "preview/0502-prompt.txt",
       "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0502-prompt.txt",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0502-prompt.txt",
       "sha256": "c44668449f5a0fbc69d4bc40d8e1faf7649a08b287213a2e1703f29d16219406",
-      "bytes": 73
+      "bytes": 73,
+      "pre_redaction_sha256": "c44668449f5a0fbc69d4bc40d8e1faf7649a08b287213a2e1703f29d16219406",
+      "pre_redaction_bytes": 73,
+      "private_original_sha256": "c44668449f5a0fbc69d4bc40d8e1faf7649a08b287213a2e1703f29d16219406",
+      "private_original_bytes": 73,
+      "redacted": false,
+      "public_sha256": "c44668449f5a0fbc69d4bc40d8e1faf7649a08b287213a2e1703f29d16219406",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "preview/0503-adapted.png",
       "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0503-adapted.png",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0503-adapted.png",
       "sha256": "9ed595b6708e3687b750d1e7bddce4fa5fe170c31c7edf546ca1f2e431df9e0a",
-      "bytes": 146009
+      "bytes": 146009,
+      "pre_redaction_sha256": "9ed595b6708e3687b750d1e7bddce4fa5fe170c31c7edf546ca1f2e431df9e0a",
+      "pre_redaction_bytes": 146009,
+      "private_original_sha256": "9ed595b6708e3687b750d1e7bddce4fa5fe170c31c7edf546ca1f2e431df9e0a",
+      "private_original_bytes": 146009,
+      "redacted": false,
+      "public_sha256": "9ed595b6708e3687b750d1e7bddce4fa5fe170c31c7edf546ca1f2e431df9e0a",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "preview/0503-original.png",
       "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0503-original.png",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0503-original.png",
       "sha256": "3be27123bea37094639128b6aec683f3ebcec6083f2fc445f0ac6475a4775378",
-      "bytes": 145609
+      "bytes": 145609,
+      "pre_redaction_sha256": "3be27123bea37094639128b6aec683f3ebcec6083f2fc445f0ac6475a4775378",
+      "pre_redaction_bytes": 145609,
+      "private_original_sha256": "3be27123bea37094639128b6aec683f3ebcec6083f2fc445f0ac6475a4775378",
+      "private_original_bytes": 145609,
+      "redacted": false,
+      "public_sha256": "3be27123bea37094639128b6aec683f3ebcec6083f2fc445f0ac6475a4775378",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "preview/0503-prompt.txt",
       "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0503-prompt.txt",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0503-prompt.txt",
       "sha256": "86211cedd1c2cf45d19433c1a82b2529cef2f5b33b2b376f40c06b23ec4b25f9",
-      "bytes": 58
+      "bytes": 58,
+      "pre_redaction_sha256": "86211cedd1c2cf45d19433c1a82b2529cef2f5b33b2b376f40c06b23ec4b25f9",
+      "pre_redaction_bytes": 58,
+      "private_original_sha256": "86211cedd1c2cf45d19433c1a82b2529cef2f5b33b2b376f40c06b23ec4b25f9",
+      "private_original_bytes": 58,
+      "redacted": false,
+      "public_sha256": "86211cedd1c2cf45d19433c1a82b2529cef2f5b33b2b376f40c06b23ec4b25f9",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "status.json",
       "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/status.json",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/status.json",
       "sha256": "800e15c763b2511ae8499f53a9c223b54276336146f4eaf61043bf1529bbf3cb",
-      "bytes": 75
+      "bytes": 75,
+      "pre_redaction_sha256": "800e15c763b2511ae8499f53a9c223b54276336146f4eaf61043bf1529bbf3cb",
+      "pre_redaction_bytes": 75,
+      "private_original_sha256": "800e15c763b2511ae8499f53a9c223b54276336146f4eaf61043bf1529bbf3cb",
+      "private_original_bytes": 75,
+      "redacted": false,
+      "public_sha256": "800e15c763b2511ae8499f53a9c223b54276336146f4eaf61043bf1529bbf3cb",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "summary.json",
-      "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/summary.json",
-      "sha256": "479f23703c86b35e3a542c57dba639d7465678c3d2f44bdea2735c2d001eb160",
-      "bytes": 38903
+      "kind": "redacted",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/summary.json",
+      "sha256": "1b2acf1b6d6239a83d67f4cf76c4a40ef3532d8541754e6e5313dcb819c143af",
+      "bytes": 38895,
+      "pre_redaction_sha256": "479f23703c86b35e3a542c57dba639d7465678c3d2f44bdea2735c2d001eb160",
+      "pre_redaction_bytes": 38903,
+      "private_original_sha256": "479f23703c86b35e3a542c57dba639d7465678c3d2f44bdea2735c2d001eb160",
+      "private_original_bytes": 38903,
+      "redacted": true,
+      "public_sha256": "1b2acf1b6d6239a83d67f4cf76c4a40ef3532d8541754e6e5313dcb819c143af",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots and connection targets replaced; numeric data retained"
     },
     {
       "path": "train-config.json",
-      "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/train-config.json",
-      "sha256": "3dc604f85a18bed07340a92fcf67fb98908804b7d515171b7327cc1c731b5402",
-      "bytes": 1550
+      "kind": "redacted",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/train-config.json",
+      "sha256": "a5a4f892ac101a398a470378009c25b48b2874aa2e7b1e63e9ba8786c35e8dfd",
+      "bytes": 1534,
+      "pre_redaction_sha256": "3dc604f85a18bed07340a92fcf67fb98908804b7d515171b7327cc1c731b5402",
+      "pre_redaction_bytes": 1550,
+      "private_original_sha256": "3dc604f85a18bed07340a92fcf67fb98908804b7d515171b7327cc1c731b5402",
+      "private_original_bytes": 1550,
+      "redacted": true,
+      "public_sha256": "a5a4f892ac101a398a470378009c25b48b2874aa2e7b1e63e9ba8786c35e8dfd",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots and connection targets replaced; numeric data retained"
     },
     {
       "path": "train.jsonl",
       "kind": "original",
-      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/train.jsonl",
+      "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/train.jsonl",
       "sha256": "035e5690725c843879aef37ed3e3ae9fab31aa38b9ed35c0f9264c29f2d259d0",
-      "bytes": 468817
+      "bytes": 468817,
+      "pre_redaction_sha256": "035e5690725c843879aef37ed3e3ae9fab31aa38b9ed35c0f9264c29f2d259d0",
+      "pre_redaction_bytes": 468817,
+      "private_original_sha256": "035e5690725c843879aef37ed3e3ae9fab31aa38b9ed35c0f9264c29f2d259d0",
+      "private_original_bytes": 468817,
+      "redacted": false,
+      "public_sha256": "035e5690725c843879aef37ed3e3ae9fab31aa38b9ed35c0f9264c29f2d259d0",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "geometry-report.json",
@@ -154,23 +298,36 @@
       "method": "Exact extraction of summary.json.geometry; not an original standalone report",
       "inputs": [
         {
-          "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/summary.json",
-          "sha256": "479f23703c86b35e3a542c57dba639d7465678c3d2f44bdea2735c2d001eb160"
+          "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/summary.json",
+          "sha256": "479f23703c86b35e3a542c57dba639d7465678c3d2f44bdea2735c2d001eb160",
+          "hash_scope": "private_original_input"
         }
-      ]
+      ],
+      "pre_redaction_sha256": "bc9cfd9993f48cf5e03ed20ba6b0ecea30c63250912a54779058664d38f1ac02",
+      "pre_redaction_bytes": 35936,
+      "redacted": false,
+      "public_sha256": "bc9cfd9993f48cf5e03ed20ba6b0ecea30c63250912a54779058664d38f1ac02",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "evaluation-report.json",
       "kind": "derived",
-      "sha256": "8eae6a7cb2ed7ef22bff81afe055df57391374843d0b8d09cd1bf7494b0556a8",
-      "bytes": 2410,
+      "sha256": "009878d9bdf8b98a84dde0f58f5e7fc6f07540e5c4b0b570e10ae33a5b4539dc",
+      "bytes": 2402,
       "method": "Exact extraction of summary.json.evaluation; not an original standalone report",
       "inputs": [
         {
-          "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/summary.json",
-          "sha256": "479f23703c86b35e3a542c57dba639d7465678c3d2f44bdea2735c2d001eb160"
+          "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/summary.json",
+          "sha256": "479f23703c86b35e3a542c57dba639d7465678c3d2f44bdea2735c2d001eb160",
+          "hash_scope": "private_original_input"
         }
-      ]
+      ],
+      "pre_redaction_sha256": "8eae6a7cb2ed7ef22bff81afe055df57391374843d0b8d09cd1bf7494b0556a8",
+      "pre_redaction_bytes": 2410,
+      "redacted": true,
+      "public_sha256": "009878d9bdf8b98a84dde0f58f5e7fc6f07540e5c4b0b570e10ae33a5b4539dc",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots and connection targets replaced; numeric data retained"
     },
     {
       "path": "summary.md",
@@ -180,10 +337,16 @@
       "method": "Human-readable rendering of existing summary fields only",
       "inputs": [
         {
-          "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/summary.json",
-          "sha256": "479f23703c86b35e3a542c57dba639d7465678c3d2f44bdea2735c2d001eb160"
+          "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/summary.json",
+          "sha256": "479f23703c86b35e3a542c57dba639d7465678c3d2f44bdea2735c2d001eb160",
+          "hash_scope": "private_original_input"
         }
-      ]
+      ],
+      "pre_redaction_sha256": "d18557710f6fc17a2e47fcee4e45a20dc3ba4f93155bf5ba3e7d38f9bd9632de",
+      "pre_redaction_bytes": 1333,
+      "redacted": false,
+      "public_sha256": "d18557710f6fc17a2e47fcee4e45a20dc3ba4f93155bf5ba3e7d38f9bd9632de",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "training.csv",
@@ -193,10 +356,16 @@
       "method": "CSV export of all JSONL records, including retry events; nested values remain JSON; absent and null fields render as empty cells, with original JSONL retained",
       "inputs": [
         {
-          "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/train.jsonl",
-          "sha256": "035e5690725c843879aef37ed3e3ae9fab31aa38b9ed35c0f9264c29f2d259d0"
+          "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/train.jsonl",
+          "sha256": "035e5690725c843879aef37ed3e3ae9fab31aa38b9ed35c0f9264c29f2d259d0",
+          "hash_scope": "private_original_input"
         }
-      ]
+      ],
+      "pre_redaction_sha256": "31d4fd16c45f7b74b839a37d35cb946259bdeec0b2acc1e54adbf3609d9ee762",
+      "pre_redaction_bytes": 224007,
+      "redacted": false,
+      "public_sha256": "31d4fd16c45f7b74b839a37d35cb946259bdeec0b2acc1e54adbf3609d9ee762",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "metrics.png",
@@ -206,14 +375,21 @@
       "method": "Chart of recorded successful-update values; no smoothing or held-out inference",
       "inputs": [
         {
-          "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/train.jsonl",
-          "sha256": "035e5690725c843879aef37ed3e3ae9fab31aa38b9ed35c0f9264c29f2d259d0"
+          "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/train.jsonl",
+          "sha256": "035e5690725c843879aef37ed3e3ae9fab31aa38b9ed35c0f9264c29f2d259d0",
+          "hash_scope": "private_original_input"
         },
         {
-          "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/train-config.json",
-          "sha256": "3dc604f85a18bed07340a92fcf67fb98908804b7d515171b7327cc1c731b5402"
+          "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/train-config.json",
+          "sha256": "3dc604f85a18bed07340a92fcf67fb98908804b7d515171b7327cc1c731b5402",
+          "hash_scope": "private_original_input"
         }
-      ]
+      ],
+      "pre_redaction_sha256": "29f70e3a9737728ea811b02015991a7e1f8891b4124a67d424c54fbcfd39491e",
+      "pre_redaction_bytes": 300125,
+      "redacted": false,
+      "public_sha256": "29f70e3a9737728ea811b02015991a7e1f8891b4124a67d424c54fbcfd39491e",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     },
     {
       "path": "metrics.pdf",
@@ -223,14 +399,21 @@
       "method": "Chart of recorded successful-update values; no smoothing or held-out inference",
       "inputs": [
         {
-          "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/train.jsonl",
-          "sha256": "035e5690725c843879aef37ed3e3ae9fab31aa38b9ed35c0f9264c29f2d259d0"
+          "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/train.jsonl",
+          "sha256": "035e5690725c843879aef37ed3e3ae9fab31aa38b9ed35c0f9264c29f2d259d0",
+          "hash_scope": "private_original_input"
         },
         {
-          "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/train-config.json",
-          "sha256": "3dc604f85a18bed07340a92fcf67fb98908804b7d515171b7327cc1c731b5402"
+          "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000/train-config.json",
+          "sha256": "3dc604f85a18bed07340a92fcf67fb98908804b7d515171b7327cc1c731b5402",
+          "hash_scope": "private_original_input"
         }
-      ]
+      ],
+      "pre_redaction_sha256": "0d3b8221e346d0c8261171fe9c3610743068ae1e872941b7df4afca96c2e9f72",
+      "pre_redaction_bytes": 73719,
+      "redacted": false,
+      "public_sha256": "0d3b8221e346d0c8261171fe9c3610743068ae1e872941b7df4afca96c2e9f72",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
     }
   ],
   "excluded_files": [],
@@ -243,7 +426,8 @@
       "excluded": [],
       "expected_patterns": [
         "summary.md"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "summary_json": {
       "status": "present",
@@ -253,7 +437,8 @@
       "excluded": [],
       "expected_patterns": [
         "summary.json"
-      ]
+      ],
+      "contains_redacted_files": true
     },
     "metrics_png": {
       "status": "derived",
@@ -263,7 +448,8 @@
       "excluded": [],
       "expected_patterns": [
         "metrics.png"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "metrics_pdf": {
       "status": "derived",
@@ -273,7 +459,8 @@
       "excluded": [],
       "expected_patterns": [
         "metrics.pdf"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "geometry_report": {
       "status": "derived",
@@ -283,7 +470,8 @@
       "excluded": [],
       "expected_patterns": [
         "geometry-report.json"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "geometry_tensor": {
       "status": "missing",
@@ -291,7 +479,8 @@
       "excluded": [],
       "expected_patterns": [
         "geometry.pt"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "comparison_features_tensor": {
       "status": "missing",
@@ -299,7 +488,8 @@
       "excluded": [],
       "expected_patterns": [
         "comparison-features.pt"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "training_jsonl": {
       "status": "present",
@@ -309,7 +499,8 @@
       "excluded": [],
       "expected_patterns": [
         "train.jsonl"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "training_csv": {
       "status": "derived",
@@ -319,7 +510,8 @@
       "excluded": [],
       "expected_patterns": [
         "training.csv"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "evaluation_jsonl": {
       "status": "present",
@@ -330,7 +522,8 @@
       "expected_patterns": [
         "evaluation.jsonl",
         "pair-scores.jsonl"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "evaluation_report": {
       "status": "derived",
@@ -341,7 +534,8 @@
       "expected_patterns": [
         "evaluation-report.json",
         "report.json"
-      ]
+      ],
+      "contains_redacted_files": true
     },
     "checkpoints": {
       "status": "missing",
@@ -350,7 +544,8 @@
       "expected_patterns": [
         "checkpoint*",
         "*.safetensors"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "previews": {
       "status": "present",
@@ -371,7 +566,8 @@
       "excluded": [],
       "expected_patterns": [
         "preview/*"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "data": {
       "status": "missing",
@@ -381,7 +577,8 @@
         "data/*",
         "train-prompts.jsonl",
         "heldout-prompts.jsonl"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "resolved_config": {
       "status": "missing",
@@ -390,7 +587,8 @@
       "expected_patterns": [
         "resolved-config.json",
         "resolved_config.json"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "actual_training_config": {
       "status": "present",
@@ -401,7 +599,8 @@
       "expected_patterns": [
         "train-config.json",
         "sft_run.json"
-      ]
+      ],
+      "contains_redacted_files": true
     },
     "environment": {
       "status": "missing",
@@ -410,7 +609,8 @@
       "expected_patterns": [
         "environment*",
         "*freeze*"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "status": {
       "status": "present",
@@ -420,7 +620,8 @@
       "excluded": [],
       "expected_patterns": [
         "status.json"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "stages": {
       "status": "missing",
@@ -431,7 +632,8 @@
         "stages.jsonl",
         "stage*.json",
         "stages/*"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "logs": {
       "status": "missing",
@@ -441,7 +643,8 @@
         "*.log",
         "*.out",
         "logs/*"
-      ]
+      ],
+      "contains_redacted_files": false
     },
     "diagnostics": {
       "status": "present",
@@ -453,12 +656,13 @@
       "excluded": [],
       "expected_patterns": [
         "diagnostics/*"
-      ]
+      ],
+      "contains_redacted_files": true
     }
   },
   "external_references": {
-    "recorded_cluster_output": "/soalnas/share/data/lhao/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2-u1000",
-    "recorded_evaluation_checkpoint": "/soalnas/share/data/lhao/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2-u1000/checkpoint-001000",
+    "recorded_cluster_output": "/CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2-u1000",
+    "recorded_evaluation_checkpoint": "/CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2-u1000/checkpoint-001000",
     "verification": "Recorded references only; remote existence was not checked by this packaging script."
   },
   "notes": [
@@ -466,5 +670,8 @@
     "train-config.json is the actual saved training config; it is not renamed or represented as an original resolved-config file.",
     "Tensor banks, full image datasets, and model/optimizer checkpoints belong in the separate cluster archive, not this Git bundle.",
     "Derived JSON reports wrap the exact summary field and identify their source; no missing metrics were invented."
-  ]
+  ],
+  "private_originals_untouched": true,
+  "public_copies_may_be_redacted": true,
+  "hash_provenance": "public_sha256 and sha256 identify the published file. private_original_sha256 identifies the untouched original input when available; pre_redaction_sha256 identifies the packaged file before privacy edits. Embedded measurement hashes and derived input hashes continue to identify private originals, not redacted public serializations. Numeric experiment data are unchanged."
 }

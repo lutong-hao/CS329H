@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Source from Bash. Keep this experiment separate from the parent SFT project.
 export PICK_REPO_ROOT="${PICK_REPO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
-export PICK_PROJECT_ROOT="${PICK_PROJECT_ROOT:-/soalnas/share/data/lhao/cs329h-pickscore}"
+export PICK_PROJECT_ROOT="${PICK_PROJECT_ROOT:-$PICK_REPO_ROOT}"
 export PICK_VENV="${PICK_VENV:-$PICK_PROJECT_ROOT/.venv}"
 export PICK_OUTPUT_ROOT="${PICK_OUTPUT_ROOT:-$PICK_PROJECT_ROOT/output}"
 export PICK_HF_HOME="${PICK_HF_HOME:-$PICK_PROJECT_ROOT/cache/huggingface}"
 export PICK_PIP_CACHE="${PICK_PIP_CACHE:-$PICK_PROJECT_ROOT/cache/pip}"
 export PICK_SOURCE="${PICK_SOURCE:-generated}"
-export PICK_TEACHER_TRAIN="${PICK_TEACHER_TRAIN:-/soalnas/share/data/lhao/cs329h/runs/pilot/teacher_train}"
-export PICK_TEACHER_VALIDATION="${PICK_TEACHER_VALIDATION:-/soalnas/share/data/lhao/cs329h/runs/pilot/teacher_validation}"
+export PICK_TEACHER_TRAIN="${PICK_TEACHER_TRAIN:-}"
+export PICK_TEACHER_VALIDATION="${PICK_TEACHER_VALIDATION:-}"
 export PICK_GENERATED_DATA="${PICK_GENERATED_DATA:-$PICK_PROJECT_ROOT/data/generated-pairs}"
 export HF_HOME="$PICK_HF_HOME"
 export PIP_CACHE_DIR="$PICK_PIP_CACHE"
