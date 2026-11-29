@@ -1,0 +1,772 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-29T23:08:45.475919+00:00",
+  "scope": "Read-only local training-code review and analysis of downloaded logs/probes. No GPU runs or optimizer updates.",
+  "runs": {
+    "generated-pilot-lr1e-5-pres1e-2": {
+      "configuration": {
+        "learning_rate": 1e-05,
+        "preservation_weight": 0.01,
+        "max_grad_norm": 1.0,
+        "updates": 100,
+        "accumulation_steps": 1,
+        "student_batch": 2,
+        "teacher_batch": 2,
+        "gradient_steps": 8,
+        "student_steps": 10,
+        "precision": "fp16",
+        "lora_rank": 8
+      },
+      "overall": {
+        "step_range": [
+          1,
+          100
+        ],
+        "updates": 100,
+        "clipped_updates": 94,
+        "clipped_fraction": 0.94,
+        "gradient_norm": {
+          "mean": 65.54842563927174,
+          "min": 0.5806251764297485,
+          "p25": 3.5655105113983154,
+          "median": 13.781161785125732,
+          "p75": 36.636013984680176,
+          "p90": 150.46188354492196,
+          "p95": 245.00428085327144,
+          "p99": 377.72380767823313,
+          "max": 2400.839111328125
+        },
+        "median_gradient_clip_multiplier": 0.07256556249372095,
+        "mean_transport": 0.1314088068343699,
+        "mean_raw_preservation": 8.014237423837185,
+        "mean_weighted_preservation": 0.08014237423837184,
+        "mean_training_pickscore_gain": 0.026919384002685547
+      },
+      "checks": {
+        "ordered_contiguous_successful_steps": true,
+        "all_logged_objectives_and_norms_finite": true,
+        "max_loss_minus_transport_minus_weighted_preservation_abs_error": 2.682209016002801e-08,
+        "learning_rate_matches_config_every_row": true,
+        "unique_training_prompts": 87,
+        "updates_with_gradient_norm_over_10": 55,
+        "updates_with_gradient_norm_over_100": 12
+      },
+      "windows_100_updates": [
+        {
+          "step_range": [
+            1,
+            100
+          ],
+          "updates": 100,
+          "clipped_updates": 94,
+          "clipped_fraction": 0.94,
+          "gradient_norm": {
+            "mean": 65.54842563927174,
+            "min": 0.5806251764297485,
+            "p25": 3.5655105113983154,
+            "median": 13.781161785125732,
+            "p75": 36.636013984680176,
+            "p90": 150.46188354492196,
+            "p95": 245.00428085327144,
+            "p99": 377.72380767823313,
+            "max": 2400.839111328125
+          },
+          "median_gradient_clip_multiplier": 0.07256556249372095,
+          "mean_transport": 0.1314088068343699,
+          "mean_raw_preservation": 8.014237423837185,
+          "mean_weighted_preservation": 0.08014237423837184,
+          "mean_training_pickscore_gain": 0.026919384002685547
+        }
+      ],
+      "probe": {
+        "source": "output/generated-pilot-lr1e-5-pres1e-2/diagnostics/probe-checkpoint-000100/report.json",
+        "status": "complete",
+        "checkpoint_step": 100,
+        "optimizer_updates": 0,
+        "adapter_parameters_unchanged": true,
+        "replay_features_exact_every_record": true,
+        "zero_lora_equals_original_every_record": true,
+        "records": [
+          {
+            "phase": "zero_lora",
+            "prompt_id": 365,
+            "transport_feature_gradient_norm": 0.08465706748507033,
+            "transport_parameter_gradient_norm": 15.518966760011834,
+            "weighted_preservation_parameter_gradient_norm": 0.0,
+            "weighted_preservation_to_transport_parameter_gradient_ratio": 0.0,
+            "parameter_gradient_cosine": null,
+            "feature_gradient_cosine": null,
+            "combined_parameter_gradient_norm": 15.518966760011834,
+            "probe_final_loss_scale": 1024.0,
+            "probe_backoff_events": 0
+          },
+          {
+            "phase": "zero_lora",
+            "prompt_id": 106,
+            "transport_feature_gradient_norm": 0.07454171150899139,
+            "transport_parameter_gradient_norm": 3.801166446606918,
+            "weighted_preservation_parameter_gradient_norm": 0.0,
+            "weighted_preservation_to_transport_parameter_gradient_ratio": 0.0,
+            "parameter_gradient_cosine": null,
+            "feature_gradient_cosine": null,
+            "combined_parameter_gradient_norm": 3.801166446606918,
+            "probe_final_loss_scale": 1024.0,
+            "probe_backoff_events": 0
+          },
+          {
+            "phase": "zero_lora",
+            "prompt_id": 490,
+            "transport_feature_gradient_norm": 0.07795806905663845,
+            "transport_parameter_gradient_norm": 83.70234179680006,
+            "weighted_preservation_parameter_gradient_norm": 0.0,
+            "weighted_preservation_to_transport_parameter_gradient_ratio": 0.0,
+            "parameter_gradient_cosine": null,
+            "feature_gradient_cosine": null,
+            "combined_parameter_gradient_norm": 83.70234179680006,
+            "probe_final_loss_scale": 1024.0,
+            "probe_backoff_events": 0
+          },
+          {
+            "phase": "zero_lora",
+            "prompt_id": 445,
+            "transport_feature_gradient_norm": 0.09263538549746313,
+            "transport_parameter_gradient_norm": 1.2591871351166326,
+            "weighted_preservation_parameter_gradient_norm": 0.0,
+            "weighted_preservation_to_transport_parameter_gradient_ratio": 0.0,
+            "parameter_gradient_cosine": null,
+            "feature_gradient_cosine": null,
+            "combined_parameter_gradient_norm": 1.2591871351166326,
+            "probe_final_loss_scale": 1024.0,
+            "probe_backoff_events": 0
+          },
+          {
+            "phase": "checkpoint",
+            "prompt_id": 365,
+            "transport_feature_gradient_norm": 0.08085244481742875,
+            "transport_parameter_gradient_norm": 20.504266847941462,
+            "weighted_preservation_parameter_gradient_norm": 47.37521833397347,
+            "weighted_preservation_to_transport_parameter_gradient_ratio": 2.3105053540955907,
+            "parameter_gradient_cosine": 0.20752848692036485,
+            "feature_gradient_cosine": -4.085633281614719e-09,
+            "combined_parameter_gradient_norm": 55.38971181074384,
+            "probe_final_loss_scale": 128.0,
+            "probe_backoff_events": 3
+          },
+          {
+            "phase": "checkpoint",
+            "prompt_id": 106,
+            "transport_feature_gradient_norm": 0.07738778161706868,
+            "transport_parameter_gradient_norm": 7.1654295924835845,
+            "weighted_preservation_parameter_gradient_norm": 14.5094744993711,
+            "weighted_preservation_to_transport_parameter_gradient_ratio": 2.0249273699641535,
+            "parameter_gradient_cosine": -0.07722485704165004,
+            "feature_gradient_cosine": 7.053513119098579e-09,
+            "combined_parameter_gradient_norm": 15.678348671855765,
+            "probe_final_loss_scale": 256.0,
+            "probe_backoff_events": 2
+          },
+          {
+            "phase": "checkpoint",
+            "prompt_id": 490,
+            "transport_feature_gradient_norm": 0.07002185113051147,
+            "transport_parameter_gradient_norm": 274.00590581532214,
+            "weighted_preservation_parameter_gradient_norm": 663.1679132502893,
+            "weighted_preservation_to_transport_parameter_gradient_ratio": 2.4202686846365253,
+            "parameter_gradient_cosine": -0.9292528820561284,
+            "feature_gradient_cosine": -2.1441494591413315e-09,
+            "combined_parameter_gradient_norm": 420.9017200950118,
+            "probe_final_loss_scale": 16.0,
+            "probe_backoff_events": 6
+          },
+          {
+            "phase": "checkpoint",
+            "prompt_id": 445,
+            "transport_feature_gradient_norm": 0.09285153355552114,
+            "transport_parameter_gradient_norm": 0.9598892598546633,
+            "weighted_preservation_parameter_gradient_norm": 1.3436486126534004,
+            "weighted_preservation_to_transport_parameter_gradient_ratio": 1.3997954439628193,
+            "parameter_gradient_cosine": 0.5217666082196853,
+            "feature_gradient_cosine": 9.711841371185238e-10,
+            "combined_parameter_gradient_norm": 2.0180882022971427,
+            "probe_final_loss_scale": 1024.0,
+            "probe_backoff_events": 0
+          }
+        ]
+      },
+      "raw_amp_retry_file_present": false
+    },
+    "generated-pilot-lr1e-5-pres1e-2-u1000": {
+      "configuration": {
+        "learning_rate": 1e-05,
+        "preservation_weight": 0.01,
+        "max_grad_norm": 1.0,
+        "updates": 1000,
+        "accumulation_steps": 1,
+        "student_batch": 2,
+        "teacher_batch": 2,
+        "gradient_steps": 8,
+        "student_steps": 10,
+        "precision": "fp16",
+        "lora_rank": 8
+      },
+      "overall": {
+        "step_range": [
+          1,
+          1000
+        ],
+        "updates": 1000,
+        "clipped_updates": 962,
+        "clipped_fraction": 0.962,
+        "gradient_norm": {
+          "mean": 65.99923789632321,
+          "min": 0.31329572200775146,
+          "p25": 4.0923004150390625,
+          "median": 13.10339879989624,
+          "p75": 40.59124946594238,
+          "p90": 123.25629653930665,
+          "p95": 262.28700408935543,
+          "p99": 1153.3846911621088,
+          "max": 3122.686767578125
+        },
+        "median_gradient_clip_multiplier": 0.0763165551832421,
+        "mean_transport": 0.12883529867697507,
+        "mean_raw_preservation": 14.148125865451991,
+        "mean_weighted_preservation": 0.14148125865451994,
+        "mean_training_pickscore_gain": 0.01022031307220459
+      },
+      "checks": {
+        "ordered_contiguous_successful_steps": true,
+        "all_logged_objectives_and_norms_finite": true,
+        "max_loss_minus_transport_minus_weighted_preservation_abs_error": 6.854534151390368e-08,
+        "learning_rate_matches_config_every_row": true,
+        "unique_training_prompts": 436,
+        "updates_with_gradient_norm_over_10": 560,
+        "updates_with_gradient_norm_over_100": 120
+      },
+      "windows_100_updates": [
+        {
+          "step_range": [
+            1,
+            100
+          ],
+          "updates": 100,
+          "clipped_updates": 95,
+          "clipped_fraction": 0.95,
+          "gradient_norm": {
+            "mean": 37.37966724693775,
+            "min": 0.3437995910644531,
+            "p25": 3.3475075364112854,
+            "median": 9.940676212310791,
+            "p75": 31.77713632583618,
+            "p90": 81.68396453857447,
+            "p95": 142.27022628784175,
+            "p99": 377.8792047119155,
+            "max": 656.0441284179688
+          },
+          "median_gradient_clip_multiplier": 0.10061227735722097,
+          "mean_transport": 0.132012153333053,
+          "mean_raw_preservation": 9.180225330889225,
+          "mean_weighted_preservation": 0.09180225330889226,
+          "mean_training_pickscore_gain": 0.014182329177856445
+        },
+        {
+          "step_range": [
+            101,
+            200
+          ],
+          "updates": 100,
+          "clipped_updates": 95,
+          "clipped_fraction": 0.95,
+          "gradient_norm": {
+            "mean": 56.04050707221031,
+            "min": 0.31329572200775146,
+            "p25": 3.4474911093711853,
+            "median": 11.170355796813965,
+            "p75": 35.77128028869629,
+            "p90": 68.38210754394534,
+            "p95": 90.81914100646965,
+            "p99": 540.6706512451279,
+            "max": 2631.362548828125
+          },
+          "median_gradient_clip_multiplier": 0.08953566627393322,
+          "mean_transport": 0.12152935334481299,
+          "mean_raw_preservation": 12.053244353532792,
+          "mean_weighted_preservation": 0.12053244353532792,
+          "mean_training_pickscore_gain": -0.007573890686035156
+        },
+        {
+          "step_range": [
+            201,
+            300
+          ],
+          "updates": 100,
+          "clipped_updates": 99,
+          "clipped_fraction": 0.99,
+          "gradient_norm": {
+            "mean": 103.48827712237835,
+            "min": 0.9340398907661438,
+            "p25": 4.569567084312439,
+            "median": 17.201696395874023,
+            "p75": 62.61352348327637,
+            "p90": 185.3903274536135,
+            "p95": 264.4804458618164,
+            "p99": 1381.4358056640715,
+            "max": 3122.686767578125
+          },
+          "median_gradient_clip_multiplier": 0.058140986529622865,
+          "mean_transport": 0.12246198597829788,
+          "mean_raw_preservation": 13.584149105548859,
+          "mean_weighted_preservation": 0.1358414910554886,
+          "mean_training_pickscore_gain": -0.024720096588134767
+        },
+        {
+          "step_range": [
+            301,
+            400
+          ],
+          "updates": 100,
+          "clipped_updates": 96,
+          "clipped_fraction": 0.96,
+          "gradient_norm": {
+            "mean": 68.7874068981409,
+            "min": 0.7200086116790771,
+            "p25": 4.813463449478149,
+            "median": 10.996936321258545,
+            "p75": 29.725947856903076,
+            "p90": 113.1383941650391,
+            "p95": 287.11084442138673,
+            "p99": 1047.1916125488312,
+            "max": 1645.792236328125
+          },
+          "median_gradient_clip_multiplier": 0.09094527520885093,
+          "mean_transport": 0.11070433300919831,
+          "mean_raw_preservation": 12.56539851717651,
+          "mean_weighted_preservation": 0.12565398517176507,
+          "mean_training_pickscore_gain": 0.020039615631103517
+        },
+        {
+          "step_range": [
+            401,
+            500
+          ],
+          "updates": 100,
+          "clipped_updates": 93,
+          "clipped_fraction": 0.93,
+          "gradient_norm": {
+            "mean": 74.35507314831018,
+            "min": 0.4965217411518097,
+            "p25": 4.962835431098938,
+            "median": 11.955451965332031,
+            "p75": 44.310139656066895,
+            "p90": 209.1789566040044,
+            "p95": 401.5165557861328,
+            "p99": 663.4803894043022,
+            "max": 1691.8785400390625
+          },
+          "median_gradient_clip_multiplier": 0.08375825175587973,
+          "mean_transport": 0.12800093730445952,
+          "mean_raw_preservation": 15.498017382025719,
+          "mean_weighted_preservation": 0.1549801738202572,
+          "mean_training_pickscore_gain": -0.014909000396728515
+        },
+        {
+          "step_range": [
+            501,
+            600
+          ],
+          "updates": 100,
+          "clipped_updates": 98,
+          "clipped_fraction": 0.98,
+          "gradient_norm": {
+            "mean": 67.55904090106488,
+            "min": 0.5399770140647888,
+            "p25": 3.719875156879425,
+            "median": 17.46292018890381,
+            "p75": 52.117682456970215,
+            "p90": 114.38023757934587,
+            "p95": 311.26749420166004,
+            "p99": 742.37649902344,
+            "max": 1223.047119140625
+          },
+          "median_gradient_clip_multiplier": 0.05726444144089257,
+          "mean_transport": 0.1318821635376662,
+          "mean_raw_preservation": 14.201682691574097,
+          "mean_weighted_preservation": 0.142016826915741,
+          "mean_training_pickscore_gain": 0.008792438507080079
+        },
+        {
+          "step_range": [
+            601,
+            700
+          ],
+          "updates": 100,
+          "clipped_updates": 98,
+          "clipped_fraction": 0.98,
+          "gradient_norm": {
+            "mean": 123.15954883754253,
+            "min": 0.5572895407676697,
+            "p25": 5.560588359832764,
+            "median": 19.252405166625977,
+            "p75": 46.558878898620605,
+            "p90": 154.0678833007814,
+            "p95": 712.9708923339837,
+            "p99": 2280.5731225585937,
+            "max": 2288.51318359375
+          },
+          "median_gradient_clip_multiplier": 0.05194554558818637,
+          "mean_transport": 0.15690612444654106,
+          "mean_raw_preservation": 16.195808511972427,
+          "mean_weighted_preservation": 0.16195808511972432,
+          "mean_training_pickscore_gain": 0.030996923446655274
+        },
+        {
+          "step_range": [
+            701,
+            800
+          ],
+          "updates": 100,
+          "clipped_updates": 96,
+          "clipped_fraction": 0.96,
+          "gradient_norm": {
+            "mean": 43.71555787205696,
+            "min": 0.5576803684234619,
+            "p25": 4.567583680152893,
+            "median": 11.658660411834717,
+            "p75": 33.63330554962158,
+            "p90": 134.86884307861342,
+            "p95": 204.8249618530273,
+            "p99": 364.04950042724624,
+            "max": 398.4796447753906
+          },
+          "median_gradient_clip_multiplier": 0.08577329786144891,
+          "mean_transport": 0.1322981689730659,
+          "mean_raw_preservation": 15.18770895242691,
+          "mean_weighted_preservation": 0.15187708952426912,
+          "mean_training_pickscore_gain": 0.03316184997558594
+        },
+        {
+          "step_range": [
+            801,
+            900
+          ],
+          "updates": 100,
+          "clipped_updates": 96,
+          "clipped_fraction": 0.96,
+          "gradient_norm": {
+            "mean": 31.899995390176773,
+            "min": 0.37815338373184204,
+            "p25": 3.9413896203041077,
+            "median": 11.92013931274414,
+            "p75": 37.035035133361816,
+            "p90": 85.83453445434584,
+            "p95": 133.90800323486326,
+            "p99": 249.06356246948266,
+            "max": 293.79095458984375
+          },
+          "median_gradient_clip_multiplier": 0.08389169350866246,
+          "mean_transport": 0.12919546834658832,
+          "mean_raw_preservation": 15.625653907060624,
+          "mean_weighted_preservation": 0.15625653907060622,
+          "mean_training_pickscore_gain": 0.010317144393920898
+        },
+        {
+          "step_range": [
+            901,
+            1000
+          ],
+          "updates": 100,
+          "clipped_updates": 96,
+          "clipped_fraction": 0.96,
+          "gradient_norm": {
+            "mean": 53.6073044744134,
+            "min": 0.37559637427330017,
+            "p25": 5.105712890625,
+            "median": 15.873425960540771,
+            "p75": 41.112996101379395,
+            "p90": 136.73175048828142,
+            "p95": 242.28615417480447,
+            "p99": 615.9913720703131,
+            "max": 728.5787353515625
+          },
+          "median_gradient_clip_multiplier": 0.06302860854606389,
+          "mean_transport": 0.12336229849606753,
+          "mean_raw_preservation": 17.389369902312755,
+          "mean_weighted_preservation": 0.17389369902312757,
+          "mean_training_pickscore_gain": 0.03191581726074219
+        }
+      ],
+      "probe": {
+        "source": "output/generated-pilot-lr1e-5-pres1e-2-u1000/diagnostics/probe-checkpoint-001000/report.json",
+        "status": "complete",
+        "checkpoint_step": 1000,
+        "optimizer_updates": 0,
+        "adapter_parameters_unchanged": true,
+        "replay_features_exact_every_record": true,
+        "zero_lora_equals_original_every_record": true,
+        "records": [
+          {
+            "phase": "zero_lora",
+            "prompt_id": 365,
+            "transport_feature_gradient_norm": 0.08465706748507033,
+            "transport_parameter_gradient_norm": 15.514569714540755,
+            "weighted_preservation_parameter_gradient_norm": 0.0,
+            "weighted_preservation_to_transport_parameter_gradient_ratio": 0.0,
+            "parameter_gradient_cosine": null,
+            "feature_gradient_cosine": null,
+            "combined_parameter_gradient_norm": 15.514569714540755,
+            "probe_final_loss_scale": 1024.0,
+            "probe_backoff_events": 0
+          },
+          {
+            "phase": "zero_lora",
+            "prompt_id": 106,
+            "transport_feature_gradient_norm": 0.07454171150899139,
+            "transport_parameter_gradient_norm": 3.7937598626873736,
+            "weighted_preservation_parameter_gradient_norm": 0.0,
+            "weighted_preservation_to_transport_parameter_gradient_ratio": 0.0,
+            "parameter_gradient_cosine": null,
+            "feature_gradient_cosine": null,
+            "combined_parameter_gradient_norm": 3.7937598626873736,
+            "probe_final_loss_scale": 1024.0,
+            "probe_backoff_events": 0
+          },
+          {
+            "phase": "zero_lora",
+            "prompt_id": 490,
+            "transport_feature_gradient_norm": 0.07795806905663845,
+            "transport_parameter_gradient_norm": 82.78167296653326,
+            "weighted_preservation_parameter_gradient_norm": 0.0,
+            "weighted_preservation_to_transport_parameter_gradient_ratio": 0.0,
+            "parameter_gradient_cosine": null,
+            "feature_gradient_cosine": null,
+            "combined_parameter_gradient_norm": 82.78167296653326,
+            "probe_final_loss_scale": 1024.0,
+            "probe_backoff_events": 0
+          },
+          {
+            "phase": "zero_lora",
+            "prompt_id": 445,
+            "transport_feature_gradient_norm": 0.09263538549746313,
+            "transport_parameter_gradient_norm": 1.2598715001300786,
+            "weighted_preservation_parameter_gradient_norm": 0.0,
+            "weighted_preservation_to_transport_parameter_gradient_ratio": 0.0,
+            "parameter_gradient_cosine": null,
+            "feature_gradient_cosine": null,
+            "combined_parameter_gradient_norm": 1.2598715001300786,
+            "probe_final_loss_scale": 1024.0,
+            "probe_backoff_events": 0
+          },
+          {
+            "phase": "checkpoint",
+            "prompt_id": 365,
+            "transport_feature_gradient_norm": 0.07589170285204477,
+            "transport_parameter_gradient_norm": 8.075358874693276,
+            "weighted_preservation_parameter_gradient_norm": 52.38795647708622,
+            "weighted_preservation_to_transport_parameter_gradient_ratio": 6.487384311954316,
+            "parameter_gradient_cosine": -0.20106734236908014,
+            "feature_gradient_cosine": -6.4836198597714126e-09,
+            "combined_parameter_gradient_norm": 51.37689853824175,
+            "probe_final_loss_scale": 256.0,
+            "probe_backoff_events": 2
+          },
+          {
+            "phase": "checkpoint",
+            "prompt_id": 106,
+            "transport_feature_gradient_norm": 0.07649773007166781,
+            "transport_parameter_gradient_norm": 20.532472700945,
+            "weighted_preservation_parameter_gradient_norm": 64.44509109978279,
+            "weighted_preservation_to_transport_parameter_gradient_ratio": 3.1386911863185736,
+            "parameter_gradient_cosine": 0.9958436295024518,
+            "feature_gradient_cosine": -7.1452897704956655e-09,
+            "combined_parameter_gradient_norm": 84.91281875366442,
+            "probe_final_loss_scale": 128.0,
+            "probe_backoff_events": 3
+          },
+          {
+            "phase": "checkpoint",
+            "prompt_id": 490,
+            "transport_feature_gradient_norm": 0.07409101053844601,
+            "transport_parameter_gradient_norm": 16.256085586637784,
+            "weighted_preservation_parameter_gradient_norm": 100.536579097448,
+            "weighted_preservation_to_transport_parameter_gradient_ratio": 6.184550306507201,
+            "parameter_gradient_cosine": -0.03189267233708595,
+            "feature_gradient_cosine": -2.43960298938159e-09,
+            "combined_parameter_gradient_norm": 101.32925379237632,
+            "probe_final_loss_scale": 64.0,
+            "probe_backoff_events": 4
+          },
+          {
+            "phase": "checkpoint",
+            "prompt_id": 445,
+            "transport_feature_gradient_norm": 0.0939542474499417,
+            "transport_parameter_gradient_norm": 0.8447453550941746,
+            "weighted_preservation_parameter_gradient_norm": 0.7402916524844134,
+            "weighted_preservation_to_transport_parameter_gradient_ratio": 0.8763488878869108,
+            "parameter_gradient_cosine": -0.2130194149578078,
+            "feature_gradient_cosine": 1.7552282823706487e-09,
+            "combined_parameter_gradient_norm": 0.9975969541096421,
+            "probe_final_loss_scale": 1024.0,
+            "probe_backoff_events": 0
+          }
+        ]
+      },
+      "raw_amp_retry_file_present": false,
+      "saved_amp_retry_aggregate": {
+        "events": 2,
+        "distinct_step_labels": [
+          121
+        ],
+        "interpretation": "Retry events may include old attempts and are not successful optimizer updates.",
+        "events_without_step": 0
+      },
+      "saved_prompt_sampling": {
+        "updates_with_prompt_ids": 1000,
+        "total_updates": 1000,
+        "population": 500,
+        "complete_prompt_history": true,
+        "actual_draws": 1000,
+        "actual_unique": 436,
+        "actual_coverage_fraction": 0.872,
+        "expected_unique_under_uniform_sampling": 432.4677387766582,
+        "expectation": "N * (1 - (1 - 1/N)^draws), assuming independent uniform draws with replacement; this is an expectation, not the actual coverage."
+      }
+    }
+  },
+  "code_review": {
+    "finding": "No evident double scaling, replay double counting, or clipping-order bug found in the reviewed code.",
+    "reviewed_order": [
+      {
+        "path": "distillation/train.py",
+        "lines": [
+          95,
+          119,
+          134
+        ],
+        "check": "Form the full multi-image loss and differentiate once with respect to all student features."
+      },
+      {
+        "path": "distillation/train.py",
+        "lines": [
+          143,
+          146,
+          149
+        ],
+        "check": "Replay each image once with its own feature cotangent; divide by accumulation_steps once; scale each VJP before backward."
+      },
+      {
+        "path": "distillation/precision.py",
+        "lines": [
+          31,
+          34,
+          38,
+          92,
+          101,
+          102
+        ],
+        "check": "Zero gradients per effective-batch attempt; unscale once after accumulation; clip unscaled finite gradients; then optimizer step and scaler update."
+      },
+      {
+        "path": "distillation/models.py",
+        "lines": [
+          103,
+          106,
+          110,
+          153,
+          157,
+          168
+        ],
+        "check": "Zero-dropout LoRA with float32 master parameters; deterministic eval mode; explicit truncated-backprop boundary; checkpoint timestep bound as a default argument."
+      }
+    ],
+    "adamw_interpretation": "Gradient clipping applies a common multiplier before AdamW moment updates. This multiplier is not an effective learning-rate multiplier or parameter-step bound: constant gradient rescaling largely cancels between Adam first/second moments, while varying clipping changes the moment history and influence of outliers.",
+    "empirical_interpretation": "Frequent clipping is stable across the 1,000 updates, rather than a monotonic norm explosion. Large transport-only parameter gradients already occur at zero LoRA; at the final checkpoint preservation dominates three of four probed parameter gradients despite weight0.01.",
+    "amp_interpretation": "The saved diagnostic aggregate reports two retry events at step121. Their raw records are not downloaded. Overflow recovery and post-unscale clipping address different numerical situations."
+  },
+  "limitations": [
+    "Logged grad_norm is the total unscaled gradient norm before clipping, not a parameter-update norm.",
+    "Pre/post parameter changes and Adam moments are not present in these downloaded logs; actual optimizer-update magnitudes cannot be recovered.",
+    "Probe component ratios describe four fixed training prompts and do not estimate the population distribution.",
+    "Exact no-grad/replay feature equality supports forward replay consistency on the probed cases; it is not by itself a proof of complete Jacobian correctness.",
+    "The 100-update and 1,000-update runs are independent fresh runs, not one exactly shared training prefix.",
+    "The raw amp-retries.jsonl files are absent locally. Available retry counts below are copied from saved diagnostic aggregates.",
+    "Probe backoffs use unweighted preservation component gradients; they are not the training weighted-loss retry counts."
+  ],
+  "independent_runs_prefix_comparison": {
+    "compared_updates": 100,
+    "different_rows_by_field": {
+      "step": 0,
+      "prompt_ids": 0,
+      "loss": 99,
+      "transport": 99,
+      "preservation": 99,
+      "grad_norm": 100,
+      "pickscore_gain": 99
+    },
+    "first_gradient_norm_100_run": 0.6965317130088806,
+    "first_gradient_norm_1000_run": 0.6948169469833374,
+    "interpretation": "Prompt sampling matches, but first-step gradient differences precede later trajectory divergence. The available evidence does not identify a unique cause."
+  },
+  "earlier_weight_one_diagnostic": {
+    "clipping": {
+      "max_grad_norm": 1.0,
+      "observed_updates": 100,
+      "exceed_count": 99,
+      "exceed_fraction": 0.99,
+      "norm": "Total gradient norm measured before clipping, after AMP unscaling."
+    },
+    "scalar_loss_scales": {
+      "preservation_weight": 1.0,
+      "mean_transport": 0.13566299271769822,
+      "mean_raw_preservation": 31.765917879343032,
+      "mean_weighted_preservation": 31.765917879343032,
+      "weighted_preservation_to_transport_ratio": 234.15315586797414
+    },
+    "amp_retries": {
+      "events": 7,
+      "distinct_step_labels": [
+        3,
+        21
+      ],
+      "interpretation": "Retry events may include old attempts and are not successful optimizer updates.",
+      "events_without_step": 0
+    }
+  },
+  "sources": {
+    "output/generated-pilot-lr1e-5-pres1e-2/train-config.json": {
+      "sha256": "03f7456493768724d3c2f377fb7edfff9583ef7a0d01020e9f5cbea0dc364c3d"
+    },
+    "output/generated-pilot-lr1e-5-pres1e-2/train.jsonl": {
+      "sha256": "a126968ac329e004669f573f7d4652ba73a1b5376255f3525ed1fc291993e3cc"
+    },
+    "output/generated-pilot-lr1e-5-pres1e-2/diagnostics/probe-checkpoint-000100/report.json": {
+      "sha256": "9344373682fd86ed1ebe46549bf12763bae3e157c6ddcda651536a12aa849bff"
+    },
+    "output/generated-pilot-lr1e-5-pres1e-2-u1000/train-config.json": {
+      "sha256": "3dc604f85a18bed07340a92fcf67fb98908804b7d515171b7327cc1c731b5402"
+    },
+    "output/generated-pilot-lr1e-5-pres1e-2-u1000/train.jsonl": {
+      "sha256": "035e5690725c843879aef37ed3e3ae9fab31aa38b9ed35c0f9264c29f2d259d0"
+    },
+    "output/generated-pilot-lr1e-5-pres1e-2-u1000/diagnostics/probe-checkpoint-001000/report.json": {
+      "sha256": "7fcd34eacadd66cbfbeb0f7298b00c0d9a931cac653f82ac3dcb8fff1e1850db"
+    },
+    "output/generated-pilot-lr1e-5-pres1e-2-u1000/diagnostics/training-diagnostics.json": {
+      "sha256": "e01958eed35fe9c00b6c49c2a3856ac71aba5dea8197d1e329f2fd6760b89a97"
+    },
+    "output/generated-pilot/diagnostics/training-diagnostics.json": {
+      "sha256": "d0dc5246e558a4799f43c60d5772a9b4a0ef5569f9c366032e612143d446fb81"
+    },
+    "distillation/train.py": {
+      "sha256": "a180d6d6210267cd368a66f4a64c4fdfbe5f2cc6b7ddd9f3a7c954afe0cc48d5"
+    },
+    "distillation/precision.py": {
+      "sha256": "1c961888a62ab0d37f9e9cf213c7daf874b44a7cc10578617cd00b5ed3626766"
+    },
+    "distillation/models.py": {
+      "sha256": "5b06441a13465eb6de51ee2d8afab054184f4f9feb2051a54c8489738df095d0"
+    },
+    "distillation/probe.py": {
+      "sha256": "6e8fba8ee36a8e0da81f8975c7b406e0933b35a55443dff49169f13c36be493b"
+    }
+  }
+}

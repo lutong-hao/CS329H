@@ -1,0 +1,158 @@
+{
+  "command": [
+    "/soalnas/share/data/lhao/cs329h/.venv/bin/python",
+    "/soalnas/share/data/lhao/cs329h/vendor/diffusers/train_text_to_image_lora.py",
+    "--pretrained_model_name_or_path",
+    "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "--revision",
+    "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "--train_data_dir",
+    "/soalnas/share/data/lhao/cs329h/runs/pilot/teacher_train",
+    "--image_column",
+    "image",
+    "--caption_column",
+    "text",
+    "--output_dir",
+    "/soalnas/share/data/lhao/cs329h/runs/pilot/sft",
+    "--seed",
+    "329",
+    "--center_crop",
+    "--gradient_checkpointing",
+    "--report_to",
+    "tensorboard",
+    "--logging_dir",
+    "logs",
+    "--resolution",
+    "512",
+    "--rank",
+    "8",
+    "--learning_rate",
+    "0.0001",
+    "--train_batch_size",
+    "1",
+    "--gradient_accumulation_steps",
+    "4",
+    "--max_train_steps",
+    "1000",
+    "--checkpointing_steps",
+    "250",
+    "--checkpoints_total_limit",
+    "3",
+    "--mixed_precision",
+    "fp16",
+    "--dataloader_num_workers",
+    "2",
+    "--lr_scheduler",
+    "constant",
+    "--lr_warmup_steps",
+    "0"
+  ],
+  "created_at": "2026-11-16T09:06:00.043666+00:00",
+  "lora_sha256": "c886cd32820c6db1792f742f5965b7a7ac24ec6624b9310d0dad5b94c4550610",
+  "resumed_from": null,
+  "returncode": 0,
+  "schema_version": 1,
+  "spec": {
+    "config": {
+      "generation": {
+        "batch_size": 1,
+        "precision": "fp16",
+        "samples_per_prompt": 4,
+        "scheduler": "ddim"
+      },
+      "models": {
+        "student": {
+          "guidance_scale": 7.5,
+          "height": 512,
+          "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+          "num_inference_steps": 30,
+          "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+          "width": 512
+        },
+        "teacher": {
+          "guidance_scale": 5.0,
+          "height": 1024,
+          "id": "stabilityai/stable-diffusion-xl-base-1.0",
+          "num_inference_steps": 30,
+          "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+          "width": 1024
+        }
+      },
+      "seed": 329,
+      "sft": {
+        "checkpointing_steps": 250,
+        "checkpoints_total_limit": 3,
+        "dataloader_num_workers": 2,
+        "gradient_accumulation_steps": 4,
+        "learning_rate": 0.0001,
+        "lr_scheduler": "constant",
+        "lr_warmup_steps": 0,
+        "max_train_steps": 1000,
+        "mixed_precision": "fp16",
+        "rank": 8,
+        "resolution": 512,
+        "train_batch_size": 1
+      }
+    },
+    "dataset": {
+      "generation_run_sha256": "b9c6e0d39cc1d7a394472fa006c665c2faa635dbbd80a0956ae7dd209eeda536",
+      "metadata_sha256": "6c24d6d049c33ec1b0e1b64426c87d1133e5a8cea3778f3d6c5467f178b1f690",
+      "path": "/soalnas/share/data/lhao/cs329h/runs/pilot/teacher_train",
+      "prompts": 500,
+      "samples": 2000,
+      "sha256": "f8268bd2affc13d45f4f14c4ee6ee017a547cdf0909888b459384c536f13ae39",
+      "teacher": {
+        "id": "stabilityai/stable-diffusion-xl-base-1.0",
+        "requested_revision": "462165984030d82259a11f4367a4eed129e94a7b",
+        "resolved_revision": "462165984030d82259a11f4367a4eed129e94a7b",
+        "role": "teacher"
+      }
+    },
+    "held_out_manifests": {
+      "test_sha256": "b56006428a85ca9cf32cb38aed16baa81402e52be065521def018c3fdd66b348",
+      "validation_sha256": "30ddd3d7df602c7ead1acc8d338f5596824260e34eb859749df64b2717a77399"
+    },
+    "preprocessing": {
+      "center_crop": true,
+      "random_flip": false
+    },
+    "runtime_versions": {
+      "Pillow": "11.3.0",
+      "accelerate": "1.10.1",
+      "datasets": "4.1.1",
+      "diffusers": "0.35.1",
+      "huggingface-hub": "0.34.4",
+      "numpy": "2.2.6",
+      "peft": "0.17.1",
+      "python": "3.11.14",
+      "safetensors": "0.6.2",
+      "torch": "2.8.0+cu126",
+      "torchvision": "0.23.0+cu126",
+      "transformers": "4.56.2"
+    },
+    "settings": {
+      "checkpointing_steps": 250,
+      "checkpoints_total_limit": 3,
+      "dataloader_num_workers": 2,
+      "gradient_accumulation_steps": 4,
+      "learning_rate": 0.0001,
+      "lr_scheduler": "constant",
+      "lr_warmup_steps": 0,
+      "max_train_steps": 1000,
+      "mixed_precision": "fp16",
+      "rank": 8,
+      "resolution": 512,
+      "train_batch_size": 1
+    },
+    "student": {
+      "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "requested_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+      "resolved_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+      "variant": null
+    },
+    "trainer_sha256": "7bec474c8cc7a0ad9e1455143992d57b426ae2c0e9aae2b3db079352aa5ccd98"
+  },
+  "spec_sha256": "af50ae479ac62e4f3e4944e2607d23aa3924638e0eaf511197d5bb81ce010c48",
+  "status": "complete",
+  "updated_at": "2026-11-16T09:22:18.233522+00:00"
+}

@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "availability": "partial",
+  "kind": "analysis",
+  "source_directory": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/analysis-100-vs-1000",
+  "source_directory_exists": true,
+  "originals_preserved_byte_for_byte": true,
+  "files": [
+    {
+      "path": "comparison.png",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/analysis-100-vs-1000/comparison.png",
+      "sha256": "3fa755686b72ff08042ea6e62287d97da8cb799cb992c8c793401db6afb21871",
+      "bytes": 150699
+    },
+    {
+      "path": "paired-comparison.json",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/analysis-100-vs-1000/paired-comparison.json",
+      "sha256": "e04345a409c4b3f740b5966305d644569d55066783e2d1dfd7bd37105db977e6",
+      "bytes": 30251
+    },
+    {
+      "path": "preview-comparison.png",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/analysis-100-vs-1000/preview-comparison.png",
+      "sha256": "9c776a72743628186294cba525ae367cee0bf88609badde87a2b02f202fb276b",
+      "bytes": 1854933
+    }
+  ],
+  "excluded_files": [
+    {
+      "path": "compare_runs.py",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/analysis-100-vs-1000/compare_runs.py",
+      "bytes": 11257,
+      "reason": "not a compact report (source code retained in original location)",
+      "sha256": "43d74967daeefdf0a9b9b9d96337285df9c061cccda330d7856c1b198849fc9d"
+    }
+  ],
+  "requested_categories": {
+    "summary_markdown": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "summary.md"
+      ]
+    },
+    "summary_json": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "summary.json"
+      ]
+    },
+    "metrics_png": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "metrics.png"
+      ]
+    },
+    "metrics_pdf": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "metrics.pdf"
+      ]
+    },
+    "geometry_report": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "geometry-report.json"
+      ]
+    },
+    "geometry_tensor": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "geometry.pt"
+      ]
+    },
+    "comparison_features_tensor": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "comparison-features.pt"
+      ]
+    },
+    "training_jsonl": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "train.jsonl"
+      ]
+    },
+    "training_csv": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "training.csv"
+      ]
+    },
+    "evaluation_jsonl": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "evaluation.jsonl",
+        "pair-scores.jsonl"
+      ]
+    },
+    "evaluation_report": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "evaluation-report.json",
+        "report.json"
+      ]
+    },
+    "checkpoints": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "checkpoint*",
+        "*.safetensors"
+      ]
+    },
+    "previews": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "preview/*"
+      ]
+    },
+    "data": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "data/*",
+        "train-prompts.jsonl",
+        "heldout-prompts.jsonl"
+      ]
+    },
+    "resolved_config": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "resolved-config.json",
+        "resolved_config.json"
+      ]
+    },
+    "actual_training_config": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "train-config.json",
+        "sft_run.json"
+      ]
+    },
+    "environment": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "environment*",
+        "*freeze*"
+      ]
+    },
+    "status": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "status.json"
+      ]
+    },
+    "stages": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "stages.json",
+        "stages.jsonl",
+        "stage*.json",
+        "stages/*"
+      ]
+    },
+    "logs": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "*.log",
+        "*.out",
+        "logs/*"
+      ]
+    },
+    "diagnostics": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "diagnostics/*"
+      ]
+    }
+  },
+  "external_references": {
+    "recorded_cluster_output": null,
+    "recorded_evaluation_checkpoint": null,
+    "verification": "Recorded references only; remote existence was not checked by this packaging script."
+  },
+  "notes": [
+    "Missing original artifacts are not reconstructed or claimed to exist.",
+    "train-config.json is the actual saved training config; it is not renamed or represented as an original resolved-config file.",
+    "Tensor banks, full image datasets, and model/optimizer checkpoints belong in the separate cluster archive, not this Git bundle.",
+    "Derived JSON reports wrap the exact summary field and identify their source; no missing metrics were invented."
+  ]
+}

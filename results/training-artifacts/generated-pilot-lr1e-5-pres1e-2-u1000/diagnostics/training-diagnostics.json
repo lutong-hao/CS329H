@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "output": "/soalnas/share/data/lhao/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2-u1000",
+  "config_source": "train-config.json",
+  "rolling_window_updates": 10,
+  "updates": {
+    "count": 1000,
+    "first_step": 1,
+    "last_step": 1000,
+    "missing_step_labels": 0
+  },
+  "prompt_sampling": {
+    "updates_with_prompt_ids": 1000,
+    "total_updates": 1000,
+    "population": 500,
+    "complete_prompt_history": true,
+    "actual_draws": 1000,
+    "actual_unique": 436,
+    "actual_coverage_fraction": 0.872,
+    "expected_unique_under_uniform_sampling": 432.4677387766582,
+    "expectation": "N * (1 - (1 - 1/N)^draws), assuming independent uniform draws with replacement; this is an expectation, not the actual coverage."
+  },
+  "windows": {
+    "first": {
+      "first_step": 1,
+      "last_step": 10,
+      "updates": 10,
+      "means": {
+        "loss": 0.15875947922468187,
+        "transport": 0.09961684439331293,
+        "preservation": 5.914263650774956,
+        "weighted_preservation": 0.059142636507749556,
+        "pickscore_gain": 0.041194725036621097,
+        "grad_norm": 45.31339396238327
+      },
+      "observations": {
+        "loss": 10,
+        "transport": 10,
+        "preservation": 10,
+        "weighted_preservation": 10,
+        "pickscore_gain": 10,
+        "grad_norm": 10
+      }
+    },
+    "last": {
+      "first_step": 991,
+      "last_step": 1000,
+      "updates": 10,
+      "means": {
+        "loss": 0.27578024193644524,
+        "transport": 0.12408435679972171,
+        "preservation": 15.169588851928712,
+        "weighted_preservation": 0.15169588851928711,
+        "pickscore_gain": 0.18503570556640625,
+        "grad_norm": 8.619174930453301
+      },
+      "observations": {
+        "loss": 10,
+        "transport": 10,
+        "preservation": 10,
+        "weighted_preservation": 10,
+        "pickscore_gain": 10,
+        "grad_norm": 10
+      }
+    }
+  },
+  "clipping": {
+    "max_grad_norm": 1.0,
+    "observed_updates": 1000,
+    "exceed_count": 962,
+    "exceed_fraction": 0.962,
+    "norm": "Total gradient norm measured before clipping, after AMP unscaling."
+  },
+  "scalar_loss_scales": {
+    "preservation_weight": 0.01,
+    "mean_transport": 0.12883529867697507,
+    "mean_raw_preservation": 14.148125865451991,
+    "mean_weighted_preservation": 0.1414812586545199,
+    "weighted_preservation_to_transport_ratio": 1.0981560186331518
+  },
+  "drift_normalization": {
+    "rank": 64,
+    "feature_dimension": 1280,
+    "inside": "projected_drift_squared / rank",
+    "outside": "preservation / (feature_dimension - rank)"
+  },
+  "amp_retries": {
+    "events": 2,
+    "distinct_step_labels": [
+      121
+    ],
+    "interpretation": "Retry events may include old attempts and are not successful optimizer updates.",
+    "events_without_step": 0
+  },
+  "evaluation": {
+    "available": true,
+    "heldout_prompts": 50,
+    "samples_per_prompt": 2,
+    "metrics": {
+      "original_pickscore": {
+        "mean": 17.703506660461425,
+        "ci95": [
+          17.368394795417785,
+          18.039106031417848
+        ]
+      },
+      "adapted_pickscore": {
+        "mean": 17.73177551269531,
+        "ci95": [
+          17.39288826751709,
+          18.06000588512421
+        ]
+      },
+      "teacher_pickscore": {
+        "mean": 22.22650115966797,
+        "ci95": [
+          21.831710864067077,
+          22.625978569030764
+        ]
+      },
+      "pickscore_gain": {
+        "mean": 0.02826910972595215,
+        "ci95": [
+          -0.02772812819480896,
+          0.08575977230072021
+        ]
+      },
+      "pickscore_win_fraction": {
+        "mean": 0.52,
+        "ci95": [
+          0.41,
+          0.62
+        ]
+      },
+      "original_transport": {
+        "mean": 0.0975663078483194,
+        "ci95": [
+          0.07411071418924257,
+          0.12403542327322066
+        ]
+      },
+      "adapted_transport": {
+        "mean": 0.09583876271732152,
+        "ci95": [
+          0.07348074100562371,
+          0.12233631684933789
+        ]
+      },
+      "transport_improvement": {
+        "mean": 0.0017275451309978962,
+        "ci95": [
+          -0.0015385243666823953,
+          0.00527720407489687
+        ]
+      },
+      "preservation_squared": {
+        "mean": 15.980171973705291,
+        "ci95": [
+          13.410050181806087,
+          18.919197922348978
+        ]
+      },
+      "projected_drift_squared": {
+        "mean": 2.7084642255306246,
+        "ci95": [
+          2.109381964340806,
+          3.4472659459412096
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Only the total pre-clipping gradient norm is logged; per-term gradient norms and gradient balance cannot be recovered.",
+    "Raw and rolling training curves use different sampled prompts/noise; window differences are not paired evidence or held-out quality estimates.",
+    "Scalar loss magnitudes and their ratio do not establish the relative gradient contributions of transport and preservation."
+  ]
+}

@@ -3,8 +3,12 @@ __pycache__/
 .venv/
 .env
 .DS_Store
-output/
-data/
+/output/
+/data/
+/cache/
+/logs/
+.cache/
+environment.freeze.txt
 *.pt
 *.npy
 *.safetensors

@@ -1,0 +1,3 @@
+# Evidence hashes describe exact bytes; preserve original line endings in Git.
+results/** -text
+results/**/*.csv whitespace=cr-at-eol

@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "availability": "partial",
+  "kind": "run",
+  "source_directory": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000",
+  "source_directory_exists": true,
+  "originals_preserved_byte_for_byte": true,
+  "files": [
+    {
+      "path": "diagnostics/probe-checkpoint-001000/report.json",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/diagnostics/probe-checkpoint-001000/report.json",
+      "sha256": "7fcd34eacadd66cbfbeb0f7298b00c0d9a931cac653f82ac3dcb8fff1e1850db",
+      "bytes": 41068
+    },
+    {
+      "path": "diagnostics/training-curves.png",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/diagnostics/training-curves.png",
+      "sha256": "52b1bf96a4a3b2f7424cf889bd393cf891f54ed7adc9ae3ea59fc794a71d40a4",
+      "bytes": 522858
+    },
+    {
+      "path": "diagnostics/training-diagnostics.json",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/diagnostics/training-diagnostics.json",
+      "sha256": "e01958eed35fe9c00b6c49c2a3856ac71aba5dea8197d1e329f2fd6760b89a97",
+      "bytes": 4989
+    },
+    {
+      "path": "evaluation.jsonl",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/evaluation.jsonl",
+      "sha256": "a62f11628d4a122454b9bccfa56866053d269b44a07f02b3bdfce67ad27c5b2b",
+      "bytes": 37243
+    },
+    {
+      "path": "preview/0500-adapted.png",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0500-adapted.png",
+      "sha256": "388b12fe871c2d33ff2475f1978c90dcd55608829a245eab560118b7e0d0e69d",
+      "bytes": 88439
+    },
+    {
+      "path": "preview/0500-original.png",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0500-original.png",
+      "sha256": "663803f1809f55cbab0e46dda50be86b0e873b36f1a4c42b12d69ede69ccfdeb",
+      "bytes": 85748
+    },
+    {
+      "path": "preview/0500-prompt.txt",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0500-prompt.txt",
+      "sha256": "3a1a92991fa968b8b6ff736eb9edd0547879a60af31c1483a59c2760020e41ba",
+      "bytes": 154
+    },
+    {
+      "path": "preview/0501-adapted.png",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0501-adapted.png",
+      "sha256": "640e312498d46f7796f5186120ed0c1c02199577629bbeaed8659905c3b8a77f",
+      "bytes": 125759
+    },
+    {
+      "path": "preview/0501-original.png",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0501-original.png",
+      "sha256": "c36cdcacd5610067b145aadb343b171472bd54f3820bc541a04fe234f354889e",
+      "bytes": 126789
+    },
+    {
+      "path": "preview/0501-prompt.txt",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0501-prompt.txt",
+      "sha256": "5cfeb8769801ba8da87f72cc52ed83a703ea6084cc25ae70f1089ae5af05108f",
+      "bytes": 76
+    },
+    {
+      "path": "preview/0502-adapted.png",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0502-adapted.png",
+      "sha256": "243c147fab0b625f0543f7c415c79bd602a575d8abb941fe733b0187af55cdfc",
+      "bytes": 85871
+    },
+    {
+      "path": "preview/0502-original.png",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0502-original.png",
+      "sha256": "03b0a5dc90df88d9e56ff434b7742a6596aba7368cb933fb0f1412035504de53",
+      "bytes": 84929
+    },
+    {
+      "path": "preview/0502-prompt.txt",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0502-prompt.txt",
+      "sha256": "c44668449f5a0fbc69d4bc40d8e1faf7649a08b287213a2e1703f29d16219406",
+      "bytes": 73
+    },
+    {
+      "path": "preview/0503-adapted.png",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0503-adapted.png",
+      "sha256": "9ed595b6708e3687b750d1e7bddce4fa5fe170c31c7edf546ca1f2e431df9e0a",
+      "bytes": 146009
+    },
+    {
+      "path": "preview/0503-original.png",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0503-original.png",
+      "sha256": "3be27123bea37094639128b6aec683f3ebcec6083f2fc445f0ac6475a4775378",
+      "bytes": 145609
+    },
+    {
+      "path": "preview/0503-prompt.txt",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/preview/0503-prompt.txt",
+      "sha256": "86211cedd1c2cf45d19433c1a82b2529cef2f5b33b2b376f40c06b23ec4b25f9",
+      "bytes": 58
+    },
+    {
+      "path": "status.json",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/status.json",
+      "sha256": "800e15c763b2511ae8499f53a9c223b54276336146f4eaf61043bf1529bbf3cb",
+      "bytes": 75
+    },
+    {
+      "path": "summary.json",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/summary.json",
+      "sha256": "479f23703c86b35e3a542c57dba639d7465678c3d2f44bdea2735c2d001eb160",
+      "bytes": 38903
+    },
+    {
+      "path": "train-config.json",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/train-config.json",
+      "sha256": "3dc604f85a18bed07340a92fcf67fb98908804b7d515171b7327cc1c731b5402",
+      "bytes": 1550
+    },
+    {
+      "path": "train.jsonl",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/train.jsonl",
+      "sha256": "035e5690725c843879aef37ed3e3ae9fab31aa38b9ed35c0f9264c29f2d259d0",
+      "bytes": 468817
+    },
+    {
+      "path": "geometry-report.json",
+      "kind": "derived",
+      "sha256": "bc9cfd9993f48cf5e03ed20ba6b0ecea30c63250912a54779058664d38f1ac02",
+      "bytes": 35936,
+      "method": "Exact extraction of summary.json.geometry; not an original standalone report",
+      "inputs": [
+        {
+          "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/summary.json",
+          "sha256": "479f23703c86b35e3a542c57dba639d7465678c3d2f44bdea2735c2d001eb160"
+        }
+      ]
+    },
+    {
+      "path": "evaluation-report.json",
+      "kind": "derived",
+      "sha256": "8eae6a7cb2ed7ef22bff81afe055df57391374843d0b8d09cd1bf7494b0556a8",
+      "bytes": 2410,
+      "method": "Exact extraction of summary.json.evaluation; not an original standalone report",
+      "inputs": [
+        {
+          "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/summary.json",
+          "sha256": "479f23703c86b35e3a542c57dba639d7465678c3d2f44bdea2735c2d001eb160"
+        }
+      ]
+    },
+    {
+      "path": "summary.md",
+      "kind": "derived",
+      "sha256": "d18557710f6fc17a2e47fcee4e45a20dc3ba4f93155bf5ba3e7d38f9bd9632de",
+      "bytes": 1333,
+      "method": "Human-readable rendering of existing summary fields only",
+      "inputs": [
+        {
+          "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/summary.json",
+          "sha256": "479f23703c86b35e3a542c57dba639d7465678c3d2f44bdea2735c2d001eb160"
+        }
+      ]
+    },
+    {
+      "path": "training.csv",
+      "kind": "derived",
+      "sha256": "31d4fd16c45f7b74b839a37d35cb946259bdeec0b2acc1e54adbf3609d9ee762",
+      "bytes": 224007,
+      "method": "CSV export of all JSONL records, including retry events; nested values remain JSON; absent and null fields render as empty cells, with original JSONL retained",
+      "inputs": [
+        {
+          "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/train.jsonl",
+          "sha256": "035e5690725c843879aef37ed3e3ae9fab31aa38b9ed35c0f9264c29f2d259d0"
+        }
+      ]
+    },
+    {
+      "path": "metrics.png",
+      "kind": "derived",
+      "sha256": "29f70e3a9737728ea811b02015991a7e1f8891b4124a67d424c54fbcfd39491e",
+      "bytes": 300125,
+      "method": "Chart of recorded successful-update values; no smoothing or held-out inference",
+      "inputs": [
+        {
+          "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/train.jsonl",
+          "sha256": "035e5690725c843879aef37ed3e3ae9fab31aa38b9ed35c0f9264c29f2d259d0"
+        },
+        {
+          "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/train-config.json",
+          "sha256": "3dc604f85a18bed07340a92fcf67fb98908804b7d515171b7327cc1c731b5402"
+        }
+      ]
+    },
+    {
+      "path": "metrics.pdf",
+      "kind": "derived",
+      "sha256": "0d3b8221e346d0c8261171fe9c3610743068ae1e872941b7df4afca96c2e9f72",
+      "bytes": 73719,
+      "method": "Chart of recorded successful-update values; no smoothing or held-out inference",
+      "inputs": [
+        {
+          "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/train.jsonl",
+          "sha256": "035e5690725c843879aef37ed3e3ae9fab31aa38b9ed35c0f9264c29f2d259d0"
+        },
+        {
+          "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000/train-config.json",
+          "sha256": "3dc604f85a18bed07340a92fcf67fb98908804b7d515171b7327cc1c731b5402"
+        }
+      ]
+    }
+  ],
+  "excluded_files": [],
+  "requested_categories": {
+    "summary_markdown": {
+      "status": "derived",
+      "included": [
+        "summary.md"
+      ],
+      "excluded": [],
+      "expected_patterns": [
+        "summary.md"
+      ]
+    },
+    "summary_json": {
+      "status": "present",
+      "included": [
+        "summary.json"
+      ],
+      "excluded": [],
+      "expected_patterns": [
+        "summary.json"
+      ]
+    },
+    "metrics_png": {
+      "status": "derived",
+      "included": [
+        "metrics.png"
+      ],
+      "excluded": [],
+      "expected_patterns": [
+        "metrics.png"
+      ]
+    },
+    "metrics_pdf": {
+      "status": "derived",
+      "included": [
+        "metrics.pdf"
+      ],
+      "excluded": [],
+      "expected_patterns": [
+        "metrics.pdf"
+      ]
+    },
+    "geometry_report": {
+      "status": "derived",
+      "included": [
+        "geometry-report.json"
+      ],
+      "excluded": [],
+      "expected_patterns": [
+        "geometry-report.json"
+      ]
+    },
+    "geometry_tensor": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "geometry.pt"
+      ]
+    },
+    "comparison_features_tensor": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "comparison-features.pt"
+      ]
+    },
+    "training_jsonl": {
+      "status": "present",
+      "included": [
+        "train.jsonl"
+      ],
+      "excluded": [],
+      "expected_patterns": [
+        "train.jsonl"
+      ]
+    },
+    "training_csv": {
+      "status": "derived",
+      "included": [
+        "training.csv"
+      ],
+      "excluded": [],
+      "expected_patterns": [
+        "training.csv"
+      ]
+    },
+    "evaluation_jsonl": {
+      "status": "present",
+      "included": [
+        "evaluation.jsonl"
+      ],
+      "excluded": [],
+      "expected_patterns": [
+        "evaluation.jsonl",
+        "pair-scores.jsonl"
+      ]
+    },
+    "evaluation_report": {
+      "status": "derived",
+      "included": [
+        "evaluation-report.json"
+      ],
+      "excluded": [],
+      "expected_patterns": [
+        "evaluation-report.json",
+        "report.json"
+      ]
+    },
+    "checkpoints": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "checkpoint*",
+        "*.safetensors"
+      ]
+    },
+    "previews": {
+      "status": "present",
+      "included": [
+        "preview/0500-adapted.png",
+        "preview/0500-original.png",
+        "preview/0500-prompt.txt",
+        "preview/0501-adapted.png",
+        "preview/0501-original.png",
+        "preview/0501-prompt.txt",
+        "preview/0502-adapted.png",
+        "preview/0502-original.png",
+        "preview/0502-prompt.txt",
+        "preview/0503-adapted.png",
+        "preview/0503-original.png",
+        "preview/0503-prompt.txt"
+      ],
+      "excluded": [],
+      "expected_patterns": [
+        "preview/*"
+      ]
+    },
+    "data": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "data/*",
+        "train-prompts.jsonl",
+        "heldout-prompts.jsonl"
+      ]
+    },
+    "resolved_config": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "resolved-config.json",
+        "resolved_config.json"
+      ]
+    },
+    "actual_training_config": {
+      "status": "present",
+      "included": [
+        "train-config.json"
+      ],
+      "excluded": [],
+      "expected_patterns": [
+        "train-config.json",
+        "sft_run.json"
+      ]
+    },
+    "environment": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "environment*",
+        "*freeze*"
+      ]
+    },
+    "status": {
+      "status": "present",
+      "included": [
+        "status.json"
+      ],
+      "excluded": [],
+      "expected_patterns": [
+        "status.json"
+      ]
+    },
+    "stages": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "stages.json",
+        "stages.jsonl",
+        "stage*.json",
+        "stages/*"
+      ]
+    },
+    "logs": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "*.log",
+        "*.out",
+        "logs/*"
+      ]
+    },
+    "diagnostics": {
+      "status": "present",
+      "included": [
+        "diagnostics/probe-checkpoint-001000/report.json",
+        "diagnostics/training-curves.png",
+        "diagnostics/training-diagnostics.json"
+      ],
+      "excluded": [],
+      "expected_patterns": [
+        "diagnostics/*"
+      ]
+    }
+  },
+  "external_references": {
+    "recorded_cluster_output": "/soalnas/share/data/lhao/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2-u1000",
+    "recorded_evaluation_checkpoint": "/soalnas/share/data/lhao/cs329h-pickscore/output/generated-pilot-lr1e-5-pres1e-2-u1000/checkpoint-001000",
+    "verification": "Recorded references only; remote existence was not checked by this packaging script."
+  },
+  "notes": [
+    "Missing original artifacts are not reconstructed or claimed to exist.",
+    "train-config.json is the actual saved training config; it is not renamed or represented as an original resolved-config file.",
+    "Tensor banks, full image datasets, and model/optimizer checkpoints belong in the separate cluster archive, not this Git bundle.",
+    "Derived JSON reports wrap the exact summary field and identify their source; no missing metrics were invented."
+  ]
+}

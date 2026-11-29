@@ -26,7 +26,10 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     for name in ("original", "adapted"):
         if name == "adapted":
-            pipe.load_lora_weights(str(args.checkpoint))
+            pipe.load_lora_weights(
+                str(args.checkpoint), weight_name="pytorch_lora_weights.safetensors",
+                local_files_only=True, use_safetensors=True,
+            )
         image = pipe(
             args.prompt, negative_prompt="", num_inference_steps=cfg.student_steps,
             height=cfg.student_resolution, width=cfg.student_resolution,

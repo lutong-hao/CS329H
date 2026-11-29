@@ -1,4 +1,4 @@
-"""Cached labeled comparisons: data selection and train/held-out geometry."""
+"""Cached teacher image pairs: data selection and train/held-out geometry."""
 import base64
 from collections import Counter
 import hashlib
@@ -41,7 +41,10 @@ def decode(blob):
     return blob, pixels
 
 
-def data(root, train_pairs, eval_pairs, manifest=None, images=None, seed=329, max_rows=100000):
+def data(root, train_pairs, eval_pairs, manifest=None, images=None, seed=329, max_rows=100000,
+         allow_unlabeled=False):
+    if allow_unlabeled and manifest is None:
+        raise ValueError('--allow-unlabeled requires a local --manifest')
     root = Path(root)
     dest = root / 'data'
     dest.mkdir(parents=True, exist_ok=True)
@@ -51,9 +54,11 @@ def data(root, train_pairs, eval_pairs, manifest=None, images=None, seed=329, ma
                    manifest_sha256=sha(manifest) if manifest else None,
                    dataset=DATASET if manifest is None else 'local manifest',
                    dataset_revision=REVISION if manifest is None else None,
-                   generator_prefix='stable-diffusion-xl', max_rows=max_rows)
+                   generator_prefix='stable-diffusion-xl', max_rows=max_rows,
+                   allow_unlabeled=allow_unlabeled)
     if path.exists():
         saved = json.loads((dest / 'selection.json').read_text())
+        saved['request'].setdefault('allow_unlabeled', False)
         if saved['request'] != request or saved['manifest_sha256'] != sha(path):
             raise ValueError('Cached data selection changed; choose a fresh --output directory')
         for row in rows(path):
@@ -64,8 +69,13 @@ def data(root, train_pairs, eval_pairs, manifest=None, images=None, seed=329, ma
     if manifest:
         if images is None:
             raise ValueError('--images is required with --manifest')
-        stream = iter(rows(manifest))
+        local_rows = rows(manifest)
+        explicit_splits = any('split' in row for row in local_rows)
+        if explicit_splits and any(row.get('split') not in ('train', 'heldout') for row in local_rows):
+            raise ValueError('Local manifest splits must be present on every row and be train or heldout')
+        stream = iter(local_rows)
     else:
+        explicit_splits = False
         from datasets import load_dataset
         stream = iter(load_dataset(DATASET, revision=REVISION, split='train',
                                    streaming=True, columns=COLUMNS).shuffle(seed=seed, buffer_size=32))
@@ -81,8 +91,9 @@ def data(root, train_pairs, eval_pairs, manifest=None, images=None, seed=329, ma
         if manifest:
             prompt = raw['prompt']
             generators = raw['generators']
-            winner = 0 if raw.get('label') == 1 else 1
-            valid = raw.get('label') in (0, 1)
+            unlabeled = allow_unlabeled and 'label' in raw and raw['label'] is None
+            winner = None if unlabeled else (0 if raw.get('label') == 1 else 1)
+            valid = raw.get('label') in (0, 1) or unlabeled
             uids = raw.get('uids', raw['images'])
         else:
             prompt = raw['caption']
@@ -97,8 +108,11 @@ def data(root, train_pairs, eval_pairs, manifest=None, images=None, seed=329, ma
             continue
         if len(uids) != 2 or not all(uids) or uids[0] == uids[1] or set(uids) & seen_uids:
             continue
-        split_number = int.from_bytes(hashlib.sha256(f'{seed}:{key}'.encode()).digest()[:8], 'big') / 2**64
-        split = 'heldout' if split_number < eval_pairs / (train_pairs + eval_pairs) else 'train'
+        if explicit_splits:
+            split = raw['split']
+        else:
+            split_number = int.from_bytes(hashlib.sha256(f'{seed}:{key}'.encode()).digest()[:8], 'big') / 2**64
+            split = 'heldout' if split_number < eval_pairs / (train_pairs + eval_pairs) else 'train'
         if counts[split] >= wanted[split]:
             continue
         try:
@@ -110,6 +124,10 @@ def data(root, train_pairs, eval_pairs, manifest=None, images=None, seed=329, ma
             decoded = [decode(blob) for blob in blobs]
         except (OSError, ValueError, TypeError):
             continue
+        if manifest and 'image_sha256' in raw:
+            actual = [hashlib.sha256(blob).hexdigest() for blob, _ in decoded]
+            if actual != raw['image_sha256']:
+                raise ValueError('Source image checksum differs from local manifest')
         pixels = [item[1] for item in decoded]
         if pixels[0] == pixels[1] or set(pixels) & seen_pixels:
             continue
@@ -119,9 +137,14 @@ def data(root, train_pairs, eval_pairs, manifest=None, images=None, seed=329, ma
             (dest / name).write_bytes(blob)
             image_names.append(name)
             checksums.append(hashlib.sha256(blob).hexdigest())
-        selected.append(dict(prompt=prompt, prompt_key=key, images=image_names,
-                             image_sha256=checksums, decoded_hashes=pixels, uids=uids,
-                             generators=generators, winner=winner, split=split))
+        item = dict(prompt=prompt, prompt_key=key, images=image_names,
+                    image_sha256=checksums, decoded_hashes=pixels, uids=uids,
+                    generators=generators, winner=winner, split=split)
+        if manifest:
+            for field in ('source', 'provenance'):
+                if field in raw:
+                    item[field] = raw[field]
+        selected.append(item)
         seen_prompts.add(key)
         seen_pixels.update(pixels)
         seen_uids.update(uids)
@@ -141,8 +164,14 @@ def data(root, train_pairs, eval_pairs, manifest=None, images=None, seed=329, ma
     temporary.write_text(content)
     write_json(dest / 'selection.json', dict(request=request, scanned_rows=scanned, counts=dict(counts),
         generator_counts=dict(Counter(m for r in selected for m in r['generators'])),
+        source_counts=dict(Counter(r.get('source', 'local manifest' if manifest else DATASET) for r in selected)),
+        labeled_counts={split: sum(r['split'] == split and r['winner'] is not None for r in selected)
+                        for split in wanted},
+        split_policy='Preserved explicit source splits' if explicit_splits else 'Seeded normalized-prompt hash',
+        source_manifest=str(Path(manifest).resolve()) if manifest else None,
         manifest_sha256=hashlib.sha256(content.encode()).hexdigest(),
-        limitations='Seeded streaming subset of dataset train split, not a uniform sample of the full dataset. Both images must have SDXL-family labels. Disjoint from experiment training, not necessarily reward-model pretraining.'))
+        limitations=('Local teacher-image pairs; source provenance is retained per row. Unlabeled pairs have no human preference ground truth.'
+                     if manifest else 'Seeded streaming subset of dataset train split, not a uniform sample of the full dataset. Both images must have SDXL-family labels. Disjoint from experiment training, not necessarily reward-model pretraining.')))
     temporary.replace(path)
     return path
 
@@ -162,6 +191,20 @@ def geometry_matrices(g, train_mask, rank=64):
     ev, q = np.linalg.eigh(hc)
     roots = (q * np.sqrt(np.maximum(ev, 0))[:, None, :]) @ q.transpose(0, 2, 1)
     return h, values, vectors, u, hc, roots
+
+
+def preference_agreement(comparisons, scores, train_mask):
+    """Report human-label agreement only for pairs with an actual winner."""
+    labels = torch.tensor([r['winner'] if r['winner'] is not None else -1 for r in comparisons])
+    mask = torch.as_tensor(train_mask, dtype=torch.bool)
+    margin = scores[:, 0] - scores[:, 1]
+    accuracy = torch.where(margin == 0, .5, ((margin > 0) == (labels == 0)).float())
+    result = {}
+    for split, selected in (('train', mask), ('heldout', ~mask)):
+        labeled = selected & (labels >= 0)
+        result[f'{split}_labeled_comparisons'] = int(labeled.sum())
+        result[f'{split}_pickscore_preference_accuracy'] = float(accuracy[labeled].mean()) if labeled.any() else None
+    return result
 
 
 def build_geometry(cfg):
@@ -216,19 +259,20 @@ def build_geometry(cfg):
     heldout = capture(gradients.numpy()[~mask], vectors) if len(ranks) == 2 else None
     held_g = gradients.numpy()[~mask].astype(np.float64)
     retention = float(np.square(held_g @ u).sum() / np.square(held_g).sum())
-    labels = torch.tensor([r['winner'] for r in comparisons])
-    margin = scores[:, 0] - scores[:, 1]
-    accuracy = torch.where(margin == 0, .5, ((margin > 0) == (labels == 0)).float())
+    agreement = preference_agreement(comparisons, scores, mask)
+    selection = json.loads((root / 'data/selection.json').read_text())
     report = dict(rank=cfg.rank, feature_dimension=h.shape[0], train_comparisons=int(mask.sum()),
         heldout_comparisons=int((~mask).sum()), train_gradients=int(mask.sum() * 2), numerical_rank=available,
         eigenvalues=ev.tolist(), trace_H=float(np.trace(h)), retained_energy=float(ev[:cfg.rank].sum() / ev.sum()),
         heldout_retained_energy=retention, rank_comparison=heldout,
-        train_pickscore_preference_accuracy=float(accuracy[mask].mean()),
-        heldout_pickscore_preference_accuracy=float(accuracy[~mask].mean()),
+        **agreement,
+        data_source=selection['request']['dataset'], source_counts=selection.get('source_counts', {}),
+        selection_provenance='data/selection.json', source_provenance='data/comparisons.jsonl',
+        comparison_manifest_sha256=cfg.comparison_manifest_sha256,
         coordinates='1280-dimensional post-layernorm CLS before projection/normalization',
         gradient='Scalar PickScore gradient at each image; preference labels do not weight H or the OT targets',
-        teacher='Both cached SDXL-family comparison images, equally weighted',
+        teacher='Both cached SDXL-family teacher images, equally weighted',
         preprocessing=spec['preprocess'],
-        limitations='Dataset-specific teacher-only geometry. This is not the balanced SDXL 1.0/original-SD1.5 anchor distribution. Energy is not preference accuracy.')
+        limitations='Source-specific teacher-only geometry. This is not the balanced SDXL 1.0/original-SD1.5 anchor distribution. Energy is not preference accuracy; unlabeled pairs cannot measure human-label agreement.')
     write_json(root / 'geometry-report.json', report)
     print('GEOMETRY_READY', json.dumps({k: v for k, v in report.items() if k != 'eigenvalues'}), flush=True)

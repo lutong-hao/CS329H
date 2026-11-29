@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "availability": "partial",
+  "kind": "sft-report",
+  "source_directory": "/Users/lthao/Desktop/CS329H/project/runs/pilot/sft-pickscore-evaluation",
+  "source_directory_exists": true,
+  "originals_preserved_byte_for_byte": true,
+  "files": [
+    {
+      "path": "pair-scores.jsonl",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/runs/pilot/sft-pickscore-evaluation/pair-scores.jsonl",
+      "sha256": "0df728c35191fbef65b4282b1285c5969f898eec866540d2d2ee884ffe8da8bc",
+      "bytes": 245800
+    },
+    {
+      "path": "per-prompt.json",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/runs/pilot/sft-pickscore-evaluation/per-prompt.json",
+      "sha256": "a8eb092d625d3ee0c4545b319204d0b7048bb00be423b7d37812d3d2abc06f63",
+      "bytes": 30523
+    },
+    {
+      "path": "provenance.json",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/runs/pilot/sft-pickscore-evaluation/provenance.json",
+      "sha256": "f2624071bf904776e32f55bedebbd3d44d03db15fbbe77a842efcf09bad5fe49",
+      "bytes": 8357
+    },
+    {
+      "path": "report.json",
+      "kind": "original",
+      "source": "/Users/lthao/Desktop/CS329H/project/runs/pilot/sft-pickscore-evaluation/report.json",
+      "sha256": "08538827947088b3a180e46e1aad24d779e01b7abf549e9ae1c302f0184e7943",
+      "bytes": 44157
+    }
+  ],
+  "excluded_files": [
+    {
+      "path": ".evaluation.lock",
+      "source": "/Users/lthao/Desktop/CS329H/project/runs/pilot/sft-pickscore-evaluation/.evaluation.lock",
+      "bytes": 0,
+      "reason": "not a compact report (source code retained in original location)",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "requested_categories": {
+    "summary_markdown": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "summary.md"
+      ]
+    },
+    "summary_json": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "summary.json"
+      ]
+    },
+    "metrics_png": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "metrics.png"
+      ]
+    },
+    "metrics_pdf": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "metrics.pdf"
+      ]
+    },
+    "geometry_report": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "geometry-report.json"
+      ]
+    },
+    "geometry_tensor": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "geometry.pt"
+      ]
+    },
+    "comparison_features_tensor": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "comparison-features.pt"
+      ]
+    },
+    "training_jsonl": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "train.jsonl"
+      ]
+    },
+    "training_csv": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "training.csv"
+      ]
+    },
+    "evaluation_jsonl": {
+      "status": "present",
+      "included": [
+        "pair-scores.jsonl"
+      ],
+      "excluded": [],
+      "expected_patterns": [
+        "evaluation.jsonl",
+        "pair-scores.jsonl"
+      ]
+    },
+    "evaluation_report": {
+      "status": "present",
+      "included": [
+        "report.json"
+      ],
+      "excluded": [],
+      "expected_patterns": [
+        "evaluation-report.json",
+        "report.json"
+      ]
+    },
+    "checkpoints": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "checkpoint*",
+        "*.safetensors"
+      ]
+    },
+    "previews": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "preview/*"
+      ]
+    },
+    "data": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "data/*",
+        "train-prompts.jsonl",
+        "heldout-prompts.jsonl"
+      ]
+    },
+    "resolved_config": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "resolved-config.json",
+        "resolved_config.json"
+      ]
+    },
+    "actual_training_config": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "train-config.json",
+        "sft_run.json"
+      ]
+    },
+    "environment": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "environment*",
+        "*freeze*"
+      ]
+    },
+    "status": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "status.json"
+      ]
+    },
+    "stages": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "stages.json",
+        "stages.jsonl",
+        "stage*.json",
+        "stages/*"
+      ]
+    },
+    "logs": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "*.log",
+        "*.out",
+        "logs/*"
+      ]
+    },
+    "diagnostics": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "diagnostics/*"
+      ]
+    }
+  },
+  "external_references": {
+    "recorded_cluster_output": null,
+    "recorded_evaluation_checkpoint": null,
+    "verification": "Recorded references only; remote existence was not checked by this packaging script."
+  },
+  "notes": [
+    "Missing original artifacts are not reconstructed or claimed to exist.",
+    "train-config.json is the actual saved training config; it is not renamed or represented as an original resolved-config file.",
+    "Tensor banks, full image datasets, and model/optimizer checkpoints belong in the separate cluster archive, not this Git bundle.",
+    "Derived JSON reports wrap the exact summary field and identify their source; no missing metrics were invented."
+  ]
+}

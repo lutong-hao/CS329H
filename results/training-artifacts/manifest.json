@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "availability": "partial",
+  "source_repo": "/Users/lthao/Desktop/CS329H/project/teammate-code",
+  "source_project": "/Users/lthao/Desktop/CS329H/project",
+  "runs": [
+    {
+      "path": "generated-pilot",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot",
+      "source_exists": true,
+      "files": 2,
+      "bytes": 526569,
+      "manifest_sha256": "3875a289a85e6083202bf833a06deb2d6df34072a9fd2a30a2e731d34b5fba82",
+      "availability": "partial"
+    },
+    {
+      "path": "generated-pilot-lr1e-5",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5",
+      "source_exists": false,
+      "files": 0,
+      "bytes": 0,
+      "manifest_sha256": "cb3dd98c29cad43b1f6444105894d3fcdd89d22db64de0badf40775972f7bc85",
+      "availability": "partial"
+    },
+    {
+      "path": "generated-pilot-lr1e-5-pres1e-2",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2",
+      "source_exists": true,
+      "files": 24,
+      "bytes": 1409460,
+      "manifest_sha256": "fb613bd350cd4de5b72405a20da9a8b88991f34f8f86dfa6272c8dd2fcb833e5",
+      "availability": "partial"
+    },
+    {
+      "path": "generated-pilot-lr1e-5-pres1e-2-u1000",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/generated-pilot-lr1e-5-pres1e-2-u1000",
+      "source_exists": true,
+      "files": 26,
+      "bytes": 2642547,
+      "manifest_sha256": "a22dff813819acbe54f5734488e6437933e5d96ce52fade71b1beafb00469b33",
+      "availability": "partial"
+    },
+    {
+      "path": "analysis-100-vs-1000",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/analysis-100-vs-1000",
+      "source_exists": true,
+      "files": 3,
+      "bytes": 2035883,
+      "manifest_sha256": "8dcdaf67b779050071aa50b3e49400e86f50f9077314f4cfdbaf69c059836d5c",
+      "availability": "partial"
+    },
+    {
+      "path": "method-audit",
+      "source": "/Users/lthao/Desktop/CS329H/project/teammate-code/output/method-audit",
+      "source_exists": true,
+      "files": 3,
+      "bytes": 165501,
+      "manifest_sha256": "417a0239f091517a7cb3d2b418b6259da6db28e3265a98aa95280384be756c26",
+      "availability": "partial"
+    },
+    {
+      "path": "sft",
+      "source": "/Users/lthao/Desktop/CS329H/project/runs/pilot/sft",
+      "source_exists": true,
+      "files": 1,
+      "bytes": 4808,
+      "manifest_sha256": "c0dade4c6a989802720dee2c45d7515a33978ad44c1c1faef3da253aa447239e",
+      "availability": "partial"
+    },
+    {
+      "path": "sft-pickscore-evaluation",
+      "source": "/Users/lthao/Desktop/CS329H/project/runs/pilot/sft-pickscore-evaluation",
+      "source_exists": true,
+      "files": 4,
+      "bytes": 328837,
+      "manifest_sha256": "e68027b7f8f6e45af58ceb25b0e061053249200b5576b5d2c9c94e66090f90a0",
+      "availability": "partial"
+    },
+    {
+      "path": "sft-pickscore-analysis",
+      "source": "/Users/lthao/Desktop/CS329H/project/runs/pilot/sft-pickscore-analysis",
+      "source_exists": true,
+      "files": 4,
+      "bytes": 162042,
+      "manifest_sha256": "67cd781f88c2f6b8bc5982f7851619d225d90bcba1d5d098d2fa35a14965a5ff",
+      "availability": "partial"
+    }
+  ],
+  "policy": "Compact original reports plus explicitly derived convenience files; no model weights or full image datasets.",
+  "packager": {
+    "path": "/Users/lthao/Desktop/CS329H/project/teammate-code/scripts/package_training_artifacts.py",
+    "sha256": "d62ad963a0d8c6bd22e921ccfabbd77666b3f99c14c3d60cb10c564f1ed73045"
+  }
+}

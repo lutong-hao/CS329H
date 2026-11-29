@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "tolerance": 0.001,
+  "max_absolute_score_difference": 2.288818359375e-05,
+  "seconds": 6.572134000016376,
+  "pairs": [
+    {
+      "prompt_id": "033eefe633e0e5f0ba0b56fb60a82ff226986cbd045e7b96e94128820377a813",
+      "sample_index": 0,
+      "cpu_original": 19.373920440673828,
+      "cpu_sft": 18.70857810974121,
+      "mps_original": 19.37390899658203,
+      "mps_sft": 18.70856475830078,
+      "original_absolute_error": 1.1444091796875e-05,
+      "sft_absolute_error": 1.33514404296875e-05,
+      "gain_absolute_error": 1.9073486328125e-06
+    },
+    {
+      "prompt_id": "55577d13e573823728b000c1d6ad11092313cb5607f6aebf90b3addf7708c2e8",
+      "sample_index": 3,
+      "cpu_original": 20.660518646240234,
+      "cpu_sft": 21.822750091552734,
+      "mps_original": 20.660518646240234,
+      "mps_sft": 21.822771072387695,
+      "original_absolute_error": 0.0,
+      "sft_absolute_error": 2.09808349609375e-05,
+      "gain_absolute_error": 2.09808349609375e-05
+    },
+    {
+      "prompt_id": "925036c3e312bb67caff22f9dc59c50f6b02314c0374eac5b63be7fd022d94f8",
+      "sample_index": 0,
+      "cpu_original": 22.784767150878906,
+      "cpu_sft": 22.967662811279297,
+      "mps_original": 22.784753799438477,
+      "mps_sft": 22.9676570892334,
+      "original_absolute_error": 1.33514404296875e-05,
+      "sft_absolute_error": 5.7220458984375e-06,
+      "gain_absolute_error": 7.62939453125e-06
+    },
+    {
+      "prompt_id": "fdd4b625b016b377f753d0f46b1c15bd9f09662272948b5b9871529cca6bdd40",
+      "sample_index": 1,
+      "cpu_original": 22.917749404907227,
+      "cpu_sft": 22.691755294799805,
+      "mps_original": 22.91774559020996,
+      "mps_sft": 22.69173240661621,
+      "original_absolute_error": 3.814697265625e-06,
+      "sft_absolute_error": 2.288818359375e-05,
+      "gain_absolute_error": 1.9073486328125e-05
+    }
+  ]
+}

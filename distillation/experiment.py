@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import subprocess
 import sys
 import time
@@ -44,7 +45,11 @@ def evaluate(cfg, samples=2):
     geometry = load(root / 'geometry.pt')
     checkpoint = Path((root / 'latest-checkpoint.txt').read_text().strip())
     student = StudentSampler(cfg)
-    student.pipe.load_lora_weights(str(checkpoint))
+    # Diffusers cannot infer the checkpoint filename when HF_HUB_OFFLINE is set.
+    student.pipe.load_lora_weights(
+        str(checkpoint), weight_name='pytorch_lora_weights.safetensors',
+        local_files_only=True, use_safetensors=True,
+    )
     student.has_adapter = True
     model = PickScoreFeatures(cfg)
     transport = Transport(cfg.epsilon)
@@ -161,21 +166,84 @@ def report(root):
         '\nSee summary.json for all metrics and uncertainty definitions. Reward gain is not a human-quality result.\n')
 
 
+def requested_settings(args):
+    """Persist experiment settings, excluding execution boundaries and resume."""
+    return dict(config=json.loads(args.config.read_text()), train_pairs=args.train_pairs,
+                eval_pairs=args.eval_pairs, eval_samples=args.eval_samples, updates=args.updates,
+                precision=args.precision, manifest=str(args.manifest.resolve()) if args.manifest else None,
+                images=str(args.images.resolve()) if args.images else None, max_rows=args.max_rows,
+                allow_unlabeled=args.allow_unlabeled)
+
+
+def execution_stages(stop_after=None):
+    # Limit the plan itself, so a completed geometry marker cannot bypass a stop.
+    return ('geometry',) if stop_after == 'geometry' else ('geometry', 'train', 'evaluate', 'report')
+
+
+def student_cache_files(repo_files, variant):
+    """Select a Diffusers SD1.5 snapshot without unrelated full checkpoints."""
+    files = set(repo_files)
+    selected = {name for name in files if name == 'model_index.json'
+                or (name.endswith('.json') and '/' in name)
+                or name.startswith(('tokenizer/', 'scheduler/', 'feature_extractor/'))}
+    found_variant = False
+    for component in ('unet', 'vae', 'text_encoder', 'safety_checker'):
+        available = {name for name in files if name.startswith(component + '/')
+                     and name.endswith('.safetensors')}
+        if component == 'safety_checker' and not any(name.startswith(component + '/') for name in files):
+            continue
+        preferred = {name for name in available if variant and f'.{variant}' in Path(name).name}
+        found_variant |= bool(preferred)
+        # Diffusers may use default weights for components with no variant.
+        default = {name for name in available if re.fullmatch(
+            r'(?:diffusion_pytorch_model|model)(?:-\d+-of-\d+)?\.safetensors', Path(name).name)}
+        weights = preferred or default
+        if not weights:
+            raise ValueError(f'No supported safetensors weights for student component {component}')
+        selected.update(weights)
+    if variant and not found_variant:
+        raise ValueError(f'Student snapshot has no {variant!r} safetensors variant')
+    if 'model_index.json' not in files:
+        raise ValueError('Student snapshot is missing model_index.json')
+    return sorted(selected)
+
+
+def prepare_model_cache(cfg):
+    """Download pinned model files on a CPU host without constructing models."""
+    from huggingface_hub import HfApi, snapshot_download
+
+    api = HfApi()
+    student_files = api.list_repo_files(cfg.student_model, revision=cfg.student_revision)
+    requests = (
+        (cfg.student_model, cfg.student_revision, student_cache_files(student_files, cfg.student_variant)),
+        # PickScore revisions can contain either safetensors or PyTorch weights.
+        (cfg.pickscore_model, cfg.pickscore_revision,
+         ['config.json', '*.safetensors', 'pytorch_model*.bin', '*.index.json']),
+        (cfg.pickscore_processor, cfg.processor_revision,
+         ['*.json', '*.txt', '*.model', 'tokenizer*', 'vocab*', 'merges.txt']),
+    )
+    snapshots = []
+    for model, revision, patterns in requests:
+        print(f'PREPARING MODEL CACHE: {model}@{revision}', flush=True)
+        cached = snapshot_download(repo_id=model, revision=revision,
+                                   allow_patterns=patterns, max_workers=1)
+        snapshots.append(dict(model=model, revision=revision, snapshot=str(cached)))
+    return snapshots
+
+
 def run(args):
-    from huggingface_hub import HfApi
-    if not torch.cuda.is_available():
+    if not args.prepare_only and not torch.cuda.is_available():
         raise RuntimeError('Select a CUDA GPU runtime and install a matching PyTorch build before running.')
     root = args.output.resolve()
     root.mkdir(parents=True, exist_ok=True)
-    requested = dict(config=json.loads(args.config.read_text()), train_pairs=args.train_pairs,
-                     eval_pairs=args.eval_pairs, eval_samples=args.eval_samples, updates=args.updates,
-                     precision=args.precision, manifest=str(args.manifest.resolve()) if args.manifest else None,
-                     images=str(args.images.resolve()) if args.images else None, max_rows=args.max_rows)
+    requested = requested_settings(args)
     request_file = root / 'request.json'
     if request_file.exists():
         if not args.resume:
             raise ValueError('Output already exists; use --resume or a new --output directory')
-        if json.loads(request_file.read_text()) != requested:
+        previous_request = json.loads(request_file.read_text())
+        previous_request.setdefault('allow_unlabeled', False)
+        if previous_request != requested:
             raise ValueError('Run settings changed; choose a new --output directory')
     else:
         write_json(request_file, requested)
@@ -183,7 +251,8 @@ def run(args):
     write_json(root / 'status.json', {'status': 'running', 'stage': 'data'})
     try:
         manifest = data(root, args.train_pairs, args.eval_pairs, args.manifest, args.images,
-                        seed=requested['config'].get('seed', 329), max_rows=args.max_rows)
+                        seed=requested['config'].get('seed', 329), max_rows=args.max_rows,
+                        allow_unlabeled=args.allow_unlabeled)
         config_path = root / 'resolved-config.json'
         if config_path.exists():
             cfg = Config.load(config_path)
@@ -195,7 +264,7 @@ def run(args):
             cfg.prompts = str(root / 'train-prompts.jsonl')
             cfg.rank = 64
             cfg.teacher_source = 'cached_comparisons'
-            cfg.teacher_model = 'cached SDXL-family dataset comparisons'
+            cfg.teacher_model = 'cached SDXL-family image pairs'
             cfg.teacher_revision = sha(manifest)
             cfg.teacher_variant = None
             cfg.comparison_gradient = 'scalar_score'
@@ -204,7 +273,11 @@ def run(args):
             cfg.comparison_manifest_sha256 = sha(manifest)
             if args.updates is not None:
                 cfg.updates = args.updates
-            cfg.precision = ('bf16' if torch.cuda.is_bf16_supported() else 'fp16') if args.precision == 'auto' else args.precision
+            # CPU preparation resolves auto to fp16 and persists it. A later GPU
+            # resume must preserve the precision used by the prepared protocol.
+            use_bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
+            cfg.precision = ('bf16' if use_bf16 else 'fp16') if args.precision == 'auto' else args.precision
+            from huggingface_hub import HfApi
             api = HfApi()
             for model, revision in [('student_model', 'student_revision'), ('pickscore_model', 'pickscore_revision'),
                                     ('pickscore_processor', 'processor_revision')]:
@@ -212,6 +285,14 @@ def run(args):
             Path(cfg.prompts).write_text(''.join(json.dumps({'prompt': r['prompt']})+'\n' for r in rows(manifest) if r['split']=='train'))
             write_json(config_path, cfg.to_dict())
             cfg = Config.load(config_path)
+        if args.prepare_only:
+            write_json(root / 'status.json', {'status': 'running', 'stage': 'model-cache'})
+            snapshots = prepare_model_cache(cfg)
+            write_json(root / 'prepared-models.json', snapshots)
+            write_json(root / 'status.json', dict(status='prepared', precision=cfg.precision,
+                       seconds_this_invocation=time.monotonic()-started))
+            print(f'PREPARED: {config_path} (precision={cfg.precision}); resume inside a GPU allocation.', flush=True)
+            return
         environment = dict(python=sys.version, platform=platform.platform(), torch=torch.__version__,
                            cuda=torch.version.cuda, gpu=torch.cuda.get_device_name(0),
                            gpu_memory_gib=torch.cuda.get_device_properties(0).total_memory/2**30,
@@ -219,7 +300,7 @@ def run(args):
                                      ('diffusers', 'transformers', 'peft', 'geomloss', 'datasets')})
         write_json(root / 'environment.json', environment)
         # Each stage releases its model/GPU allocations on process exit.
-        for stage in ('geometry', 'train', 'evaluate', 'report'):
+        for stage in execution_stages(args.stop_after):
             marker = root / f'{stage}.complete'
             if marker.exists():
                 continue
@@ -247,6 +328,11 @@ def run(args):
             if code:
                 raise RuntimeError(f'{stage} failed; see {root / (stage + ".log")}')
             marker.touch()
+        if args.stop_after == 'geometry':
+            write_json(root / 'status.json', dict(status='ready_for_training',
+                       seconds_this_invocation=time.monotonic()-started))
+            print(f'GEOMETRY COMPLETE: {root / "geometry-report.json"}; resume without --stop-after to train.', flush=True)
+            return
         write_json(root / 'status.json', {'status': 'complete', 'seconds_this_invocation': time.monotonic()-started})
         print(f'COMPLETE: {root / "summary.md"}', flush=True)
     except BaseException as exc:
@@ -283,6 +369,8 @@ def main():
     parser.add_argument('--output', type=Path, default=Path('output/comparison64'))
     parser.add_argument('--manifest', type=Path)
     parser.add_argument('--images', type=Path)
+    parser.add_argument('--allow-unlabeled', action='store_true',
+                        help='Allow a local manifest of image pairs without human preference labels')
     parser.add_argument('--train-pairs', type=int, default=512)
     parser.add_argument('--eval-pairs', type=int, default=128)
     parser.add_argument('--eval-samples', type=int, default=2)
@@ -290,6 +378,10 @@ def main():
     parser.add_argument('--max-rows', type=int, default=100000)
     parser.add_argument('--precision', choices=('auto', 'fp16', 'bf16', 'fp32'), default='auto')
     parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--prepare-only', action='store_true',
+                        help='Select/cache data and download pinned models without requiring a GPU')
+    parser.add_argument('--stop-after', choices=('geometry',),
+                        help='Stop after geometry so its report can be reviewed before training')
     parser.add_argument('--stage', choices=('all', 'geometry', 'train', 'evaluate', 'report'), default='all', help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.train_pairs < 64 or args.eval_pairs < 8 or args.eval_samples < 2 or args.max_rows < 1:
@@ -298,6 +390,10 @@ def main():
         parser.error('--updates must be positive')
     if args.manifest and not args.images:
         parser.error('--images is required with --manifest')
+    if args.allow_unlabeled and not args.manifest:
+        parser.error('--allow-unlabeled requires --manifest')
+    if args.stage != 'all' and (args.prepare_only or args.stop_after):
+        parser.error('--prepare-only and --stop-after apply to the complete workflow only')
     if args.stage == 'all':
         run(args)
     else:
