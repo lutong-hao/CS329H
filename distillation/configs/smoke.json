@@ -15,11 +15,12 @@
   "student_batch": 2,
   "teacher_batch": 2,
   "epsilon": 0.05,
-  "preservation_weight": 1.0,
-  "learning_rate": 0.0001,
+  "preservation_weight": 0.0,
+  "learning_rate": 1e-05,
   "lora_rank": 4,
   "updates": 2,
   "checkpoint_every": 1,
   "precision": "bf16",
-  "activation_checkpointing": true
+  "activation_checkpointing": true,
+  "geometry_anchors": "balanced"
 }

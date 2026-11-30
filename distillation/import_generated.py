@@ -1,7 +1,6 @@
 """Reuse completed SDXL 1.0 teacher train/validation runs as unlabeled image pairs.
 
-Only sample indices 0 and 1 are selected per prompt; all remaining images stay
-unused. Images are referenced in place, never copied. Test runs are not accepted.
+All recorded samples are selected per prompt, without reward filtering. Images are referenced in place, never copied. Test runs are not accepted.
 """
 import argparse
 from collections import defaultdict
@@ -13,7 +12,6 @@ import unicodedata
 
 
 MODEL = 'stabilityai/stable-diffusion-xl-base-1.0'
-SAMPLES = (0, 1)
 
 
 def digest(path):
@@ -85,7 +83,7 @@ def read_run(directory, expected_split):
     run_sha, metadata_sha = digest(run_path), digest(metadata_path)
     output, pixel_ids = [], set()
     for identity in sorted(prompts):
-        selected = [groups[identity][i] for i in SAMPLES]
+        selected = [groups[identity][i] for i in range(per_prompt)]
         checksums, pixels = [], []
         for row, path in selected:
             checksum = digest(path)
@@ -103,18 +101,18 @@ def read_run(directory, expected_split):
             checksums.append(checksum)
         output.append(dict(
             prompt=prompts[identity], images=[str(path) for _, path in selected],
-            generators=['stable-diffusion-xl-base-1.0'] * 2,
+            generators=['stable-diffusion-xl-base-1.0'] * per_prompt,
             label=None, split='train' if expected_split == 'train' else 'heldout',
-            uids=[f'{MODEL}@{revision}:{identity}:{i}' for i in SAMPLES],
+            uids=[f'{MODEL}@{revision}:{identity}:{i}' for i in range(per_prompt)],
             image_sha256=checksums, source='generated_sdxl_1.0',
             provenance=dict(source_run=str(directory), source_split=expected_split,
                 source_prompt_id=identity, model=model, generation=run['generation'],
-                sample_indices=list(SAMPLES), seeds=[row['seed'] for row, _ in selected],
+                sample_indices=list(range(per_prompt)), seeds=[row['seed'] for row, _ in selected],
                 run_sha256=run_sha, metadata_sha256=metadata_sha, decoded_hashes=pixels)))
     summary = dict(directory=str(directory), original_split=expected_split,
         model=model, generation=run['generation'], run_sha256=run_sha,
         metadata_sha256=metadata_sha, prompts=len(prompts), original_images=count,
-        selected_images=2 * len(prompts), unused_images=count - 2 * len(prompts))
+        selected_images=count, unused_images=0)
     return output, summary, set(prompts), set(text_keys), pixel_ids
 
 
@@ -139,8 +137,8 @@ def import_generated(train, validation, output):
     provenance = dict(schema_version=1, source='generated_sdxl_1.0',
         sources={'train': train_source, 'heldout': val_source},
         manifest_sha256=hashlib.sha256(content.encode()).hexdigest(),
-        selected_sample_indices=list(SAMPLES), human_preference_labels=False,
-        selection='Original train/validation splits preserved; sample indices 0 and 1 per prompt. Remaining images are unused. Test runs are never imported.')
+        selected_sample_indices="all recorded samples", human_preference_labels=False,
+        selection='Original train/validation splits preserved; all recorded samples per prompt. Test runs are never imported.')
     destination.mkdir(parents=True, exist_ok=True)
     temporary = destination / 'provenance.tmp'
     temporary.write_text(json.dumps(provenance, indent=2) + '\n')
@@ -149,7 +147,7 @@ def import_generated(train, validation, output):
     temporary.write_text(content)
     temporary.replace(manifest)
     print(f'Imported {len(train_rows)} train and {len(val_rows)} held-out prompts; '
-          f'two images each, no human labels: {manifest}', flush=True)
+          f'all images per prompt, no human labels: {manifest}', flush=True)
     return manifest
 
 

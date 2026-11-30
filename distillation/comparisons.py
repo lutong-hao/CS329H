@@ -102,11 +102,12 @@ def data(root, train_pairs, eval_pairs, manifest=None, images=None, seed=329, ma
             valid = raw['has_label'] and (raw['label_0'], raw['label_1']) in ((0, 1), (1, 0))
             uids = [raw['image_0_uid'], raw['image_1_uid']]
         key = normalized(prompt)
-        if not valid or not key or key in seen_prompts or len(generators) != 2:
+        image_count = len(raw["images"]) if manifest else 2
+        if not valid or not key or key in seen_prompts or image_count < 2 or len(generators) != image_count or (winner is not None and image_count != 2):
             continue
         if not all(isinstance(m, str) and m.startswith('stable-diffusion-xl') for m in generators):
             continue
-        if len(uids) != 2 or not all(uids) or uids[0] == uids[1] or set(uids) & seen_uids:
+        if len(uids) != image_count or not all(uids) or len(set(uids)) != image_count or set(uids) & seen_uids:
             continue
         if explicit_splits:
             split = raw['split']
@@ -129,7 +130,7 @@ def data(root, train_pairs, eval_pairs, manifest=None, images=None, seed=329, ma
             if actual != raw['image_sha256']:
                 raise ValueError('Source image checksum differs from local manifest')
         pixels = [item[1] for item in decoded]
-        if pixels[0] == pixels[1] or set(pixels) & seen_pixels:
+        if len(set(pixels)) != len(pixels) or set(pixels) & seen_pixels:
             continue
         image_names, checksums = [], []
         for blob, pixel_id in decoded:
@@ -177,17 +178,17 @@ def data(root, train_pairs, eval_pairs, manifest=None, images=None, seed=329, ma
 
 
 def geometry_matrices(g, train_mask, rank=64):
-    """Fit U on training comparisons only; each comparison contributes two gradients."""
+    """Fit U on training comparisons only; each prompt contributes its frozen anchor gradients."""
     g = np.asarray(g, dtype=np.float64)
-    if g.ndim != 3 or g.shape[1] != 2 or not np.isfinite(g).all():
-        raise ValueError('Expected finite [comparisons, 2, feature_dimension] gradients')
+    if g.ndim != 3 or g.shape[1] < 2 or not np.isfinite(g).all():
+        raise ValueError('Expected finite [prompts, anchors >= 2, feature_dimension] gradients')
     h, values, vectors = eigensystem(g[train_mask])
     available = int((values > values[0] * 1e-10).sum())
     if available < rank:
         raise ValueError(f'Only {available} nonzero directions; requested {rank}')
     u = vectors[:, :rank].copy()
     projected = g @ u
-    hc = np.einsum('nlk,nlj->nkj', projected, projected) / 2
+    hc = np.einsum('nlk,nlj->nkj', projected, projected) / g.shape[1]
     ev, q = np.linalg.eigh(hc)
     roots = (q * np.sqrt(np.maximum(ev, 0))[:, None, :]) @ q.transpose(0, 2, 1)
     return h, values, vectors, u, hc, roots
@@ -209,7 +210,8 @@ def preference_agreement(comparisons, scores, train_mask):
 
 def build_geometry(cfg):
     from PIL import Image, ImageOps
-    from .models import PickScoreFeatures
+    from .models import PickScoreFeatures, StudentSampler
+    from .prepare import sample_seed
     from .prepare import atomic_save, initialize_output
 
     root = Path(cfg.output)
@@ -222,6 +224,8 @@ def build_geometry(cfg):
     initialize_output(cfg, prompts)
     model = PickScoreFeatures(cfg)
     all_features, all_gradients, all_scores = [], [], []
+    anchor_features, anchor_gradients = [], []
+    student = StudentSampler(cfg) if cfg.geometry_anchors == "balanced" else None
     for i, row in enumerate(comparisons):
         f = []
         for name in row['images']:
@@ -232,25 +236,36 @@ def build_geometry(cfg):
                 f.append(model.encode_images(pixels))
         with torch.no_grad():
             features = torch.cat(f)
-            text = model.encode_text([row['prompt']]).expand(2, -1)
+            text = model.encode_text([row['prompt']]).expand(len(f), -1)
             scores = model.score(features, text)
         g = model.gradients(features, text)
         if not torch.isfinite(features).all() or not torch.isfinite(scores).all() or not torch.isfinite(g).all():
             raise FloatingPointError('Non-finite cached comparison features, scores or gradients')
+        anchors = features[:cfg.anchors_per_source]
+        if student is not None:
+            with torch.no_grad():
+                conditioning = student.conditioning(row['prompt'])
+                originals = [model.encode_images(student.sample(
+                    student.noise(sample_seed(cfg.seed, 'original-anchor', i, j)), conditioning))
+                    for j in range(len(anchors))]
+                anchors = torch.cat([anchors, *originals])
+        anchor_features.append(anchors.cpu())
+        anchor_gradients.append(model.gradients(anchors, text[:1].expand(len(anchors), -1)).cpu())
         all_features.append(features.cpu())
         all_scores.append(scores.cpu())
         all_gradients.append(g.cpu())
         if (i + 1) % 16 == 0:
             print(f'COMPARISON_GRADIENTS {i + 1}/{len(comparisons)}', flush=True)
     f, scores, gradients = map(torch.stack, (all_features, all_scores, all_gradients))
-    h, ev, vectors, u, hc, roots = geometry_matrices(gradients.numpy(), mask, cfg.rank)
+    h, ev, vectors, u, hc, roots = geometry_matrices(torch.stack(anchor_gradients).numpy(), mask, cfg.rank)
     spec = protocol(cfg, prompts)
     bank = dict(protocol=spec, protocol_hash=fingerprint(spec), H=torch.from_numpy(h),
                 U=torch.from_numpy(u).float(), Hc=torch.from_numpy(hc[mask]).float(),
                 root=torch.from_numpy(roots[mask]).float(), eigenvalues=torch.from_numpy(ev.copy()),
-                gradients=gradients[mask], teacher_features=f[mask], teacher_scores=scores[mask])
+                gradients=torch.stack(anchor_gradients)[mask], anchor_features=torch.stack(anchor_features)[mask],
+                anchor_population=cfg.geometry_anchors, teacher_features=f[mask], teacher_scores=scores[mask])
     atomic_save(bank, root / 'geometry.pt')
-    atomic_save(dict(gradients=gradients, features=f, scores=scores,
+    atomic_save(dict(gradients=gradients, anchor_gradients=torch.stack(anchor_gradients), features=f, scores=scores,
                      train_mask=torch.from_numpy(mask), roots=torch.from_numpy(roots).float()),
                 root / 'comparison-features.pt')
     available = int((ev > ev[0] * 1e-10).sum())
@@ -262,7 +277,7 @@ def build_geometry(cfg):
     agreement = preference_agreement(comparisons, scores, mask)
     selection = json.loads((root / 'data/selection.json').read_text())
     report = dict(rank=cfg.rank, feature_dimension=h.shape[0], train_comparisons=int(mask.sum()),
-        heldout_comparisons=int((~mask).sum()), train_gradients=int(mask.sum() * 2), numerical_rank=available,
+        heldout_comparisons=int((~mask).sum()), train_gradients=int(mask.sum() * anchor_gradients[0].shape[0]), anchor_population=cfg.geometry_anchors, numerical_rank=available,
         eigenvalues=ev.tolist(), trace_H=float(np.trace(h)), retained_energy=float(ev[:cfg.rank].sum() / ev.sum()),
         heldout_retained_energy=retention, rank_comparison=heldout,
         **agreement,
@@ -271,8 +286,8 @@ def build_geometry(cfg):
         comparison_manifest_sha256=cfg.comparison_manifest_sha256,
         coordinates='1280-dimensional post-layernorm CLS before projection/normalization',
         gradient='Scalar PickScore gradient at each image; preference labels do not weight H or the OT targets',
-        teacher='Both cached SDXL-family teacher images, equally weighted',
+        teacher='All cached teacher images, equally weighted',
         preprocessing=spec['preprocess'],
-        limitations='Source-specific teacher-only geometry. This is not the balanced SDXL 1.0/original-SD1.5 anchor distribution. Energy is not preference accuracy; unlabeled pairs cannot measure human-label agreement.')
+        limitations='Geometry anchors are separate from teacher targets; only training anchors fit U. Energy is not preference accuracy. Held-out local metrics use frozen teacher/original anchors, never adapted images.')
     write_json(root / 'geometry-report.json', report)
     print('GEOMETRY_READY', json.dumps({k: v for k, v in report.items() if k != 'eigenvalues'}), flush=True)

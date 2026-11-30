@@ -87,6 +87,36 @@ class MatchedEvaluationTests(unittest.TestCase):
                     bank=torch.load(path, weights_only=True);bank['features'][0]+=1;torch.save(bank,path)
                 with self.assertRaises(ValueError):validate_inputs(source,adapter)
 
+    def test_checkpoint_detects_modified_heldout_bank_and_adapter(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source, adapter = self.fixture(Path(tmp))
+            state = {'geometry_hash': digest(source/'geometry.pt'),
+                     'adapter_sha256': digest(adapter/'pytorch_lora_weights.safetensors'),
+                     'artifact_hashes': {'comparison-features.pt': digest(source/'comparison-features.pt')}}
+            torch.save(state, adapter/'training-state.pt')
+            validate_inputs(source, adapter)
+            bank = torch.load(source/'comparison-features.pt', weights_only=True)
+            bank['features'][3] += 1
+            torch.save(bank, source/'comparison-features.pt')
+            with self.assertRaisesRegex(ValueError, 'artifact hash'):
+                validate_inputs(source, adapter)
+            (adapter/'pytorch_lora_weights.safetensors').write_bytes(b'wrong exported adapter')
+            with self.assertRaisesRegex(ValueError, 'adapter hash'):
+                validate_inputs(source, adapter)
+
+    def test_evaluation_rejects_changed_sampler_before_loading_models(self):
+        from dataclasses import replace
+        from unittest.mock import patch
+        from distillation.experiment import evaluate
+        with tempfile.TemporaryDirectory() as tmp:
+            source, adapter = self.fixture(Path(tmp))
+            cfg, _, _ = validate_inputs(source, adapter)
+            with patch('distillation.models.StudentSampler', side_effect=AssertionError('Must reject before GPU load')):
+                with self.assertRaisesRegex(ValueError, 'configuration differs'):
+                    evaluate(replace(cfg, output=str(source), student_steps=11), 2, inputs=source, checkpoint=adapter)
+                with self.assertRaisesRegex(ValueError, 'sample count differs'):
+                    evaluate(replace(cfg, output=str(source)), 4, inputs=source, checkpoint=adapter)
+
 
 if __name__ == '__main__':
     unittest.main()

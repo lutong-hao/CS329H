@@ -69,6 +69,7 @@ class OfflineCheckpointTests(unittest.TestCase):
             with patch('diffusers.loaders.lora_base.HF_HUB_OFFLINE', True), \
                     patch('requests.sessions.Session.request',
                           side_effect=AssertionError('Checkpoint reload attempted a network request')), \
+                    patch('distillation.matched_evaluation.validate_inputs', return_value=(cfg, 2, {})), \
                     patch.object(models, 'StudentSampler', return_value=student), \
                     patch.object(models, 'PickScoreFeatures', side_effect=ReloadComplete):
                 # The evaluation entry point must get past the real adapter loader.

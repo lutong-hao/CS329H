@@ -33,10 +33,11 @@ def mean_ci(values, seed=329):
 
 
 @torch.no_grad()
-def evaluate(cfg, samples=2, *, inputs=None, checkpoint=None):
-    from .models import PickScoreFeatures, StudentSampler
+def evaluate(cfg, samples=None, *, inputs=None, checkpoint=None, evaluation_data=None):
+    from .models import PickScoreFeatures, StudentSampler, load_adapter
     from .prepare import load, sample_seed
     from .transport import Transport, preservation
+    from .diagnostics import diversity, metric_reward_agreement
     from PIL import Image
 
     root = Path(cfg.output)
@@ -46,16 +47,30 @@ def evaluate(cfg, samples=2, *, inputs=None, checkpoint=None):
     geometry = load(source / 'geometry.pt')
     checkpoint = (Path(checkpoint) if checkpoint is not None else
                   Path((root / 'latest-checkpoint.txt').read_text().strip()))
+    from .matched_evaluation import validate_inputs
+    source_cfg, source_samples, contract = validate_inputs(source, checkpoint)
+    if any(value != vars(source_cfg).get(key) for key, value in vars(cfg).items() if key != 'output'):
+        raise ValueError('Evaluation configuration differs from the matched source settings')
+    samples = source_samples if samples is None else samples
+    if samples != source_samples:
+        raise ValueError('Evaluation sample count differs from the matched source settings')
+    write_json(root / "evaluation-contract.json", contract)
+    seed_namespace = 'heldout-evaluation'
+    if evaluation_data is not None:
+        comparisons, bank = evaluation_data['comparisons'], evaluation_data['bank']
+        seed_namespace = 'final-test-evaluation'
     student = StudentSampler(cfg)
-    # Diffusers cannot infer the checkpoint filename when HF_HUB_OFFLINE is set.
-    student.pipe.load_lora_weights(
-        str(checkpoint), weight_name='pytorch_lora_weights.safetensors',
-        local_files_only=True, use_safetensors=True,
-    )
-    student.has_adapter = True
+    load_adapter(student, checkpoint)
     model = PickScoreFeatures(cfg)
-    transport = Transport(cfg.epsilon)
+    transport = Transport(cfg.epsilon, cfg.metric, cfg.local_metric_weight)
+    independent = None
+    if cfg.independent_model:
+        from dataclasses import replace
+        independent = PickScoreFeatures(replace(cfg, pickscore_model=cfg.independent_model,
+            pickscore_processor=cfg.independent_model, pickscore_revision=cfg.independent_revision,
+            processor_revision=cfg.independent_revision))
     u = geometry['U'].to('cuda')
+    global_h = (geometry['U'].double().T @ geometry['H'].double() @ geometry['U'].double()).float().to('cuda')
     values = []
     destination = root / 'evaluation.jsonl'
     destination.write_text('')
@@ -67,14 +82,19 @@ def evaluate(cfg, samples=2, *, inputs=None, checkpoint=None):
         text = model.encode_text([row['prompt']])
         conditioning = student.conditioning(row['prompt'])
         current, original = [], []
+        independent_current, independent_original = [], []
+        independent_text = independent.encode_text([row['prompt']]) if independent else None
         sample_rows = []
         for j in range(samples):
-            seed = sample_seed(cfg.seed, 'heldout-evaluation', i, j)
+            seed = sample_seed(cfg.seed, seed_namespace, i, j)
             noise = student.noise(seed)
             with student.original():
                 x0 = student.sample(noise, conditioning)
             x = student.sample(noise, conditioning)
             f0, f = model.encode_images(x0), model.encode_images(x)
+            if independent:
+                independent_current.append(independent.encode_images(x))
+                independent_original.append(independent.encode_images(x0))
             current.append(f)
             original.append(f0)
             sample_rows.append(dict(seed=seed, original_pickscore=float(model.score(f0, text)),
@@ -87,7 +107,7 @@ def evaluate(cfg, samples=2, *, inputs=None, checkpoint=None):
                 (preview / f'{i:04d}-prompt.txt').write_text(row['prompt'] + '\n')
         f, f0 = torch.cat(current), torch.cat(original)
         target = bank['features'][i].to('cuda')
-        geom = {'U': u, 'root': bank['roots'][i:i+1].to('cuda')}
+        geom = {'U': u, 'root': bank['roots'][i:i+1].to('cuda'), 'global_Hc': global_h}
         ids = torch.tensor([0], device='cuda')
         original_ot = float(transport(f0[None], target[None], geom, ids))
         adapted_ot = float(transport(f[None], target[None], geom, ids))
@@ -102,18 +122,31 @@ def evaluate(cfg, samples=2, *, inputs=None, checkpoint=None):
             transport_improvement=original_ot-adapted_ot,
             preservation_squared=float(preservation(f, f0, u)),
             projected_drift_squared=float(((f - f0) @ u).square().sum(-1).mean()))
+        result.update(student_diversity=diversity(f), original_diversity=diversity(f0), teacher_diversity=diversity(target),
+                      metric_reward_agreement=metric_reward_agreement(torch.cat([f, f0, target]),
+                          model.score(torch.cat([f, f0, target]), text), u, geom['root'][0]))
+        if independent:
+            independent_f, independent_f0 = torch.cat(independent_current), torch.cat(independent_original)
+            result.update(independent_score_gain=float((independent.score(independent_f, independent_text) -
+                          independent.score(independent_f0, independent_text)).mean()),
+                          independent_diversity=diversity(independent_f),
+                          original_independent_diversity=diversity(independent_f0))
         append(destination, result)
         values.append(result)
         print(f'EVALUATION {len(values)}', flush=True)
     metrics = ['original_pickscore', 'adapted_pickscore', 'teacher_pickscore', 'pickscore_gain',
                'pickscore_win_fraction', 'original_transport', 'adapted_transport',
                'transport_improvement', 'preservation_squared', 'projected_drift_squared']
-    report = dict(heldout_prompts=len(values), samples_per_prompt=samples,
+    metrics += ['student_diversity', 'original_diversity', 'teacher_diversity']
+    if independent:
+        metrics += ['independent_score_gain', 'independent_diversity', 'original_independent_diversity']
+    report = dict(scope=seed_namespace, independent_evaluator={'model': cfg.independent_model, 'revision': cfg.independent_revision},
+                  heldout_prompts=len(values), samples_per_prompt=samples,
                   metrics={k: mean_ci([r[k] for r in values]) for k in metrics},
                   checkpoint=str(checkpoint),
                   comparison='Adapted and original SD1.5, identical prompt/noise/DDIM settings; held-out prompts were excluded from geometry and optimizer updates.',
                   uncertainty='2000 prompt-bootstrap replicates; paired differences; conditional on this trained adapter.',
-                  limitations='PickScore win fraction is an automatic reward comparison, not human preference or independent reward evaluation. Evaluation OT uses each held-out pair to define its metric, with the training-fitted U fixed.')
+                  limitations='PickScore win fraction is an automatic reward comparison, not human preference or independent reward evaluation. Evaluation OT uses fixed teacher/original anchors to define each local metric, with the training-fitted U fixed.')
     write_json(root / 'evaluation-report.json', report)
 
 
@@ -224,6 +257,9 @@ def prepare_model_cache(cfg):
         (cfg.pickscore_processor, cfg.processor_revision,
          ['*.json', '*.txt', '*.model', 'tokenizer*', 'vocab*', 'merges.txt']),
     )
+    if cfg.independent_model:
+        requests += ((cfg.independent_model, cfg.independent_revision,
+                      ["*.json", "*.txt", "tokenizer*", "vocab*", "merges.txt", "*.safetensors", "pytorch_model.bin"]),)
     snapshots = []
     for model, revision, patterns in requests:
         print(f'PREPARING MODEL CACHE: {model}@{revision}', flush=True)
@@ -270,7 +306,11 @@ def run(args):
             cfg.teacher_revision = sha(manifest)
             cfg.teacher_variant = None
             cfg.comparison_gradient = 'scalar_score'
-            cfg.teacher_samples = cfg.teacher_batch = cfg.anchors_per_source = 2
+            counts = {len(row["images"]) for row in rows(manifest)}
+            if len(counts) != 1:
+                raise ValueError("Use a uniform teacher sample count per prompt; no silent truncation")
+            cfg.teacher_samples = cfg.teacher_batch = counts.pop()
+            cfg.anchors_per_source = min(cfg.anchors_per_source, cfg.teacher_samples)
             cfg.gradient_steps = 8
             cfg.comparison_manifest_sha256 = sha(manifest)
             if args.updates is not None:
@@ -284,9 +324,12 @@ def run(args):
             for model, revision in [('student_model', 'student_revision'), ('pickscore_model', 'pickscore_revision'),
                                     ('pickscore_processor', 'processor_revision')]:
                 setattr(cfg, revision, api.model_info(getattr(cfg, model), revision=getattr(cfg, revision)).sha)
+            if cfg.independent_model:
+                cfg.independent_revision = api.model_info(cfg.independent_model, revision=cfg.independent_revision or "main").sha
             Path(cfg.prompts).write_text(''.join(json.dumps({'prompt': r['prompt']})+'\n' for r in rows(manifest) if r['split']=='train'))
             write_json(config_path, cfg.to_dict())
             cfg = Config.load(config_path)
+        print("RESOLVED_CONFIG " + json.dumps(cfg.to_dict(), sort_keys=True), flush=True)
         if args.prepare_only:
             write_json(root / 'status.json', {'status': 'running', 'stage': 'model-cache'})
             snapshots = prepare_model_cache(cfg)
@@ -375,7 +418,7 @@ def main():
                         help='Allow a local manifest of image pairs without human preference labels')
     parser.add_argument('--train-pairs', type=int, default=512)
     parser.add_argument('--eval-pairs', type=int, default=128)
-    parser.add_argument('--eval-samples', type=int, default=2)
+    parser.add_argument('--eval-samples', type=int, default=4)
     parser.add_argument('--updates', type=int)
     parser.add_argument('--max-rows', type=int, default=100000)
     parser.add_argument('--precision', choices=('auto', 'fp16', 'bf16', 'fp32'), default='auto')

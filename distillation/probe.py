@@ -149,7 +149,7 @@ def local_metric_report(square_root, relative_threshold=1e-6):
     return dict(eigenvalues=eigenvalues.tolist(), numerical_rank=rank,
                 relative_eigenvalue_threshold=relative_threshold,
                 directions_below_threshold=root.shape[0] - rank,
-                interpretation='This Hc uses two teacher-image gradients, so its exact rank is at most two. '
+                interpretation='The rank is bounded by the number and span of the frozen anchor gradients. '
                                'Most directions inside U can be unpenalized by the local transport cost; '
                                'numerical rank depends on the threshold and float32 saved root. This does not prove the global subspace is poor.')
 
@@ -189,8 +189,8 @@ def run(args):
     if not 1 <= args.prompts <= len(prompts):
         raise ValueError(f'--prompts must be between 1 and {len(prompts)} training prompts')
     bank = load(root / 'geometry.pt')
-    if cfg.teacher_source != 'cached_comparisons' or bank['gradients'].shape[1] != 2:
-        raise ValueError('This probe supports cached comparison geometry with exactly two teacher-image anchors per prompt')
+    if cfg.teacher_source != 'cached_comparisons':
+        raise ValueError('This probe supports cached comparison geometry with cached teacher targets')
     if bank['protocol_hash'] != fingerprint(protocol(cfg, prompts)):
         raise ValueError('Saved geometry does not match the training protocol')
     geometry_hash = file_hash(root / 'geometry.pt')
@@ -200,6 +200,7 @@ def run(args):
     state = load(state_path)
     if state['geometry_hash'] != geometry_hash:
         raise ValueError('Checkpoint was trained against a different geometry file')
+    state['config'] = Config(**state['config']).to_dict()
     ignored = {'updates', 'checkpoint_every'}
     if any(state['config'].get(key) != value for key, value in cfg.to_dict().items() if key not in ignored):
         raise ValueError('Checkpoint configuration differs from this training run')
@@ -216,7 +217,7 @@ def run(args):
                   threshold_interpretation='These are engineering tolerances for this probe, not mathematical proof of exact gradient equivalence.',
                   limitations=[
                       'These are fixed training prompts, not held-out quality evidence.',
-                      'Both phases use the same two student noises and teacher-image indices. Probe losses use two student images even if a future training configuration uses more.',
+                      'Both phases use the same configured number of student noises and fixed teacher-image indices.',
                       'Parameter VJPs follow the configured truncated denoising cutoff; this is not a full-denoising-gradient claim.',
                       'Component VJPs are unscaled separately and summed in CPU float64 for robust norms; rounding can differ slightly from float32 training accumulation.',
                       'No optimizer is constructed; existing logs, geometry, configuration, and checkpoint files are never rewritten.',
@@ -241,11 +242,12 @@ def run(args):
             cuda_matmul_allow_tf32=torch.backends.cuda.matmul.allow_tf32,
             packages={name: importlib.metadata.version(name) for name in ('diffusers', 'transformers', 'peft')})
         student = StudentSampler(cfg, trainable=True)
-        model, transport = PickScoreFeatures(cfg), Transport(cfg.epsilon)
+        model, transport = PickScoreFeatures(cfg), Transport(cfg.epsilon, cfg.metric, cfg.local_metric_weight)
         parameters = student.parameters()
         if any(parameter.dtype != torch.float32 for parameter in parameters):
             raise ValueError('Probe expects the same float32 LoRA master parameters used during training')
         geometry = {key: bank[key].to('cuda') for key in ('U', 'root')}
+        geometry["global_Hc"] = (bank["U"].double().T @ bank["H"].double() @ bank["U"].double()).float().to("cuda")
         initial_adapter = get_peft_model_state_dict(student.pipe.unet)
         if set(initial_adapter) != set(checkpoint_adapter):
             raise ValueError('Checkpoint adapter keys differ from the fresh training adapter')
@@ -264,7 +266,7 @@ def run(args):
             for prompt_id in prompt_ids:
                 record = dict(phase=phase, prompt_id=prompt_id, prompt=prompts[prompt_id])
                 report['records'].append(record)
-                seeds = [sample_seed(cfg.seed, 'fixed-gradient-probe-v1', prompt_id, index) for index in range(2)]
+                seeds = [sample_seed(cfg.seed, 'fixed-gradient-probe-v1', prompt_id, index) for index in range(cfg.student_batch)]
                 selection_rng = torch.Generator().manual_seed(sample_seed(cfg.seed, 'fixed-probe-teachers', prompt_id, 0))
                 selection = torch.randperm(bank['teacher_features'].shape[1], generator=selection_rng)[:cfg.teacher_batch]
                 record.update(student_seeds=seeds, teacher_indices=selection.tolist(),
@@ -284,13 +286,17 @@ def run(args):
                 target = bank['teacher_features'][prompt_id, selection].to('cuda')
                 ids = torch.tensor([prompt_id], device='cuda')
 
+                text = model.encode_text([prompts[prompt_id]])
                 def losses(value):
                     return dict(transport=transport(value[None], target[None], geometry, ids),
-                                preservation=preservation(value, reference, geometry['U']))
+                                preservation=preservation(value, reference, geometry['U']),
+                                reward=-model.score(value, text).mean())
 
                 values, gradients = component_feature_gradients(current, losses)
                 record['first_pass_losses'] = dict(**values, weighted_preservation=cfg.preservation_weight * values['preservation'],
                                                   total=values['transport'] + cfg.preservation_weight * values['preservation'])
+                if getattr(args, 'numerics', False):
+                    record['fixed_prefix_numerics'] = fixed_batch_numerics(student, model, seeds[0], conditioning, gradients['transport'][:1])
                 record['feature_gradients'] = gradient_statistics([gradients['transport']], [gradients['preservation']], cfg.preservation_weight)
                 with torch.no_grad():
                     text = model.encode_text([prompts[prompt_id]])
@@ -309,6 +315,12 @@ def run(args):
                 record['replay_features'] = compare_features(current, replayed)
                 record['parameter_gradients'] = gradient_statistics(parameter_grads['transport'], parameter_grads['preservation'], cfg.preservation_weight)
                 record['vjp_scaling'] = scaling
+                from .diagnostics import module_gradient_norms
+                record['module_gradients'] = {name: module_gradient_norms(
+                    [n for n, p in student.pipe.unet.named_parameters() if p.requires_grad], values)
+                    for name, values in parameter_grads.items()}
+                record['reward_alignment'] = {name: gradient_statistics(values, parameter_grads['reward'], 1.0)['transport_preservation_cosine']
+                    for name, values in parameter_grads.items() if name != 'reward'}
                 with torch.no_grad():
                     replay_losses = {}
                     for name, value in losses(replayed.to(current)).items():
@@ -347,6 +359,7 @@ def main():
     parser.add_argument('--checkpoint', type=Path, help='Saved training checkpoint directory; defaults to latest')
     parser.add_argument('--prompts', type=int, default=4, help='Number of seeded training prompts (default: 4)')
     parser.add_argument('--destination', type=Path, help='New diagnostic directory; an existing directory is never overwritten')
+    parser.add_argument('--numerics', action='store_true', help='Trace stage VJPs and compare checkpointing/finite differences with fixed prefix')
     parser.add_argument('--strict-replay', action='store_true', help='Exit nonzero on numerical warnings after preserving the completed report')
     args = parser.parse_args()
     try:
@@ -355,6 +368,82 @@ def main():
         parser.exit(1, f'Probe failed: {error}\n')
     if args.strict_replay and not passed:
         parser.exit(1, 'Probe completed with numerical warnings; review the saved report before training.\n')
+
+
+
+
+def fixed_batch_numerics(student, model, seed, conditioning, cotangent, *, step_sizes=(1e-2, 1e-3)):
+    """Real sampler VJP check with the detached prefix held fixed.
+
+    Only one image graph is resident. The cotangent comes from the complete
+    multi-image objective. This reports numerical errors rather than claiming
+    that an fp16 finite difference proves correctness.
+    """
+    from .diagnostics import GradientTrace, module_gradient_norms
+    parameters = student.parameters()
+    names = [n for n, p in student.pipe.unet.named_parameters() if p.requires_grad]
+    before = [p.detach().clone() for p in parameters]
+    original_checkpointing = student.cfg.activation_checkpointing
+    original_feature_checkpointing = model.use_checkpoint
+    report, reference = {}, None
+    try:
+        # Compute exactly one unperturbed prefix, reused by all +/- perturbations.
+        prefix_image, prefix = student.sample(student.noise(seed), conditioning, student.cfg.gradient_steps, return_prefix=True)
+        del prefix_image
+        if prefix is None:
+            raise ValueError('Numerical derivative requires a nonempty differentiable suffix')
+        prefix = prefix.detach()
+        for enabled in (False, True):
+            student.cfg.activation_checkpointing = enabled
+            model.use_checkpoint = enabled
+            trace = GradientTrace()
+            image = student.sample(student.noise(seed), conditioning, student.cfg.gradient_steps,
+                                   fixed_prefix=prefix, trace=trace)
+            feature = model.encode_images(image, trace=trace)
+            scalar = (feature * cotangent.to(feature)).sum()
+            grads = torch.autograd.grad(scalar, parameters + trace.leaves, allow_unused=True)[:len(parameters)]
+            grads = [torch.zeros_like(p) if g is None else g.detach() for p, g in zip(parameters, grads)]
+            for g in grads:
+                require_finite(g, 'numerical-check VJP')
+            report['checkpoint_on' if enabled else 'checkpoint_off'] = dict(
+                scalar=float(scalar.detach()), stages=trace.values,
+                modules=module_gradient_norms(names, grads))
+            if reference is None:
+                reference = grads
+            else:
+                report['checkpoint_gradient_difference'] = compare_features(
+                    torch.cat([g.flatten() for g in reference]), torch.cat([g.flatten() for g in grads]))
+            del scalar, feature, image, grads
+        norm = sum(g.double().square().sum() for g in reference).sqrt()
+        if norm == 0:
+            report['finite_difference'] = {'status': 'zero gradient; no direction to test'}
+        else:
+            direction = [g / norm.to(g) for g in reference]
+            analytic = sum(float((g.double() * d.double()).sum()) for g, d in zip(reference, direction))
+            checks = []
+            for step in step_sizes:
+                values = []
+                for sign in (-1, 1):
+                    with torch.no_grad():
+                        for p, initial, d in zip(parameters, before, direction):
+                            p.copy_(initial + sign * step * d)
+                    image = student.sample(student.noise(seed), conditioning, student.cfg.gradient_steps, fixed_prefix=prefix)
+                    with torch.no_grad():
+                        values.append(float((model.encode_images(image.detach()) * cotangent).sum()))
+                    del image
+                numerical = (values[1] - values[0]) / (2 * step)
+                checks.append(dict(step_size=step, analytic=analytic, finite_difference=numerical,
+                                   absolute_error=abs(analytic - numerical),
+                                   relative_error=abs(analytic - numerical) / max(abs(analytic), abs(numerical), 1e-12)))
+            report['finite_difference'] = checks
+        report['prefix_policy'] = 'Unperturbed detached prefix reused for every forward/perturbation'
+        return report
+    finally:
+        with torch.no_grad():
+            for p, initial in zip(parameters, before):
+                p.copy_(initial)
+        student.cfg.activation_checkpointing = original_checkpointing
+        model.use_checkpoint = original_feature_checkpointing
 
 
 if __name__ == '__main__':

@@ -76,6 +76,8 @@ def validate_inputs(source, adapter):
     for key in ('student_revision', 'pickscore_revision', 'processor_revision'):
         if not re.fullmatch(r'[0-9a-f]{40}', getattr(cfg, key)):
             raise ValueError(f'{key} is not a pinned model revision')
+    if cfg.independent_model and not re.fullmatch(r'[0-9a-f]{40}', cfg.independent_revision):
+        raise ValueError('Independent evaluator revision is not pinned')
     if cfg.teacher_source != 'cached_comparisons':
         raise ValueError('Matched evaluation requires cached comparison inputs')
     weights = adapter / 'pytorch_lora_weights.safetensors'
@@ -109,12 +111,33 @@ def validate_inputs(source, adapter):
         raise ValueError('Feature-bank length differs')
     if not torch.equal(bank['features'][mask], geometry['teacher_features']):
         raise ValueError('Feature bank and geometry do not match')
+    state_path = adapter / 'training-state.pt'
+    if state_path.exists():
+        state = torch.load(state_path, map_location='cpu', weights_only=True)
+        if state.get('adapter_sha256') and state['adapter_sha256'] != digest(weights):
+            raise ValueError('Exported adapter hash differs from training checkpoint')
+        for name, expected in state.get('artifact_hashes', {}).items():
+            if Path(name).is_absolute() or '..' in Path(name).parts or digest(source / name) != expected:
+                raise ValueError(f'Checkpoint artifact hash differs: {name}')
+        if state['geometry_hash'] != digest(source / 'geometry.pt'):
+            raise ValueError('Checkpoint geometry hash differs from evaluation source')
+    provenance_path = adapter / 'provenance.json'
+    if provenance_path.exists():
+        provenance = json.loads(provenance_path.read_text())
+        checks = {'geometry_sha256': source / 'geometry.pt',
+                  'comparison_manifest_sha256': manifest,
+                  'comparison_features_sha256': source / 'comparison-features.pt',
+                  'adapter_sha256': weights}
+        if any(provenance.get(name) != digest(path) for name, path in checks.items()):
+            raise ValueError('Adapter provenance hashes differ from evaluation inputs')
     request = json.loads((source / 'request.json').read_text())
     samples = request['eval_samples']
     if type(samples) is not int or samples < 2:
         raise ValueError('Source evaluation sample count must be at least two')
-    files = [config_path, manifest, source / 'geometry.pt', source / 'comparison-features.pt',
+    files = ([state_path] if state_path.exists() else []) + [config_path, manifest, source / 'geometry.pt', source / 'comparison-features.pt',
              source / 'request.json', source / 'train-prompts.jsonl', weights, adapter / 'config.json']
+    if provenance_path.exists():
+        files.append(provenance_path)
     contract = {
         'source': str(source), 'adapter': str(adapter),
         'source_sha256': {str(p): digest(p) for p in files},

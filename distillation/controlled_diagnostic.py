@@ -20,7 +20,7 @@ import time
 from .config import Config, fingerprint, protocol, read_prompts
 
 
-MODES = ('selective', 'euclidean', 'reward')
+MODES = ('selective', 'global', 'mixture', 'euclidean', 'reward')
 
 
 def digest(path):
@@ -40,7 +40,7 @@ def append_json(path, value):
         stream.write(json.dumps(value, allow_nan=False) + '\n')
 
 
-def fixed_plan(total_prompts, count, seed):
+def fixed_plan(total_prompts, count, seed, student_samples=2, teacher_samples=2):
     if type(count) is not int or not 1 <= count <= min(8, total_prompts):
         raise ValueError('Use between 1 and 8 existing training prompts')
     ids = random.Random(seed).sample(range(total_prompts), count)
@@ -48,8 +48,8 @@ def fixed_plan(total_prompts, count, seed):
     for prompt_id in ids:
         seeds = [int.from_bytes(hashlib.sha256(
             f'{seed}:controlled-fixed-v1:{prompt_id}:{j}'.encode()).digest()[:8], 'little') % (2**63 - 1)
-                 for j in range(2)]
-        rows.append(dict(prompt_id=prompt_id, student_seeds=seeds, teacher_indices=[0, 1]))
+                 for j in range(student_samples)]
+        rows.append(dict(prompt_id=prompt_id, student_seeds=seeds, teacher_indices=list(range(teacher_samples))))
     return rows
 
 
@@ -60,7 +60,7 @@ def scheduled_prompt(plan, successful_updates):
 
 
 def objective_name(mode):
-    return {'selective': 'selective_transport', 'euclidean': 'euclidean_transport',
+    return {'global': 'global_transport', 'mixture': 'mixture_transport', 'selective': 'selective_transport', 'euclidean': 'euclidean_transport',
             'reward': 'negative_pickscore'}[mode]
 
 
@@ -128,8 +128,8 @@ def source_inputs(source):
         if not path.is_file() or not path.resolve().is_relative_to(source):
             raise ValueError(f'Missing or external source input: {name}')
     cfg = Config.load(source / config_name)
-    if cfg.teacher_source != 'cached_comparisons' or cfg.teacher_samples != 2:
-        raise ValueError('Expected cached geometry with exactly two teacher anchors per training prompt')
+    if cfg.teacher_source != 'cached_comparisons':
+        raise ValueError('Expected cached teacher geometry')
     for name in ('student_revision', 'pickscore_revision', 'processor_revision'):
         if not re.fullmatch(r'[0-9a-f]{40}', getattr(cfg, name)):
             raise ValueError(f'{name} must be a pinned commit')
@@ -143,7 +143,7 @@ def source_inputs(source):
     normalized = lambda value: ' '.join(value.casefold().split())
     if set(map(normalized, prompts)) & {normalized(row['prompt']) for row in rows if row['split'] == 'heldout'}:
         raise ValueError('Source training and held-out prompts overlap')
-    if any(row.get('prompt_id') != i or len(row.get('images', [])) != 2 for i, row in enumerate(training)):
+    if any(row.get('prompt_id') != i or len(row.get('images', [])) != cfg.teacher_samples for i, row in enumerate(training)):
         raise ValueError('Source training IDs/teacher pairs do not match geometry ordering')
     expected = protocol(cfg, prompts)
     if json.loads((source / 'protocol.json').read_text()) != expected:
@@ -158,20 +158,24 @@ def run(args):
     validate_args(args)
     source, output = args.source.resolve(), args.output.resolve()
     cfg, prompts, hashes = source_inputs(source)
-    plan = fixed_plan(len(prompts), args.prompts, cfg.seed)
+    source_protocol_hash = fingerprint(protocol(cfg, prompts))
+    plan = fixed_plan(len(prompts), args.prompts, cfg.seed, args.student_samples, cfg.teacher_samples)
     if args.gradient_steps is not None and not 1 <= args.gradient_steps <= cfg.student_steps:
         raise ValueError('--gradient-steps must be within the source sampling schedule')
     cfg = replace(cfg, output=str(output), updates=args.updates,
                   learning_rate=args.learning_rate or cfg.learning_rate,
                   max_grad_norm=args.max_grad_norm or cfg.max_grad_norm,
                   gradient_steps=args.gradient_steps or cfg.gradient_steps,
-                  preservation_weight=args.preservation_weight, student_batch=2, teacher_batch=2)
+                  preservation_weight=args.preservation_weight, student_batch=args.student_samples, teacher_batch=cfg.teacher_samples,
+                  precision=args.precision or cfg.precision,
+                  activation_checkpointing=(cfg.activation_checkpointing if args.checkpointing is None else args.checkpointing == "on"))
     output.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
     report = dict(status='starting', diagnostic_only=True, mode=args.mode,
                   source=str(source), source_hashes=hashes, configuration=cfg.to_dict(),
-                  plan=plan, initialization='Fresh standard zero-effect LoRA; no source adapter loaded',
-                  schedule='One fixed prompt per successful update, deterministic round robin; two fixed noises and both teacher anchors',
+                  plan=plan, initialization=('Exact shared initialization' if args.initialization else 'Fresh standard zero-effect LoRA'),
+                  initialization_sha256=digest(args.initialization) if args.initialization else None,
+                  schedule='One fixed prompt per successful update, deterministic round robin; fixed noises and all teacher targets',
                   optimizer_updates=0, evaluations=[], gradient_probes=[],
                   limitations=['These same training prompts and noises are optimized and evaluated; this is not held-out quality evidence.',
                                'VJPs differentiate only the configured final gradient_steps, not necessarily the entire denoising trajectory.',
@@ -190,9 +194,9 @@ def run(args):
         from .transport import Transport, preservation
         require_cuda(cfg)
         bank = torch.load(source / 'geometry.pt', map_location='cpu', weights_only=True)
-        if bank['protocol_hash'] != fingerprint(protocol(cfg, prompts)):
+        if bank['protocol_hash'] != source_protocol_hash:
             raise ValueError('Source geometry protocol hash differs from the saved inputs')
-        if bank['teacher_features'].shape[:2] != (len(prompts), 2):
+        if bank['teacher_features'].shape[:2] != (len(prompts), cfg.teacher_samples):
             raise ValueError('Source teacher bank does not match training prompt/pair counts')
         for name in ('U', 'root', 'teacher_features'):
             require_finite(bank[name], f'source {name}')
@@ -203,10 +207,24 @@ def run(args):
         parameters = student.parameters()
         if not parameters or any(parameter.dtype != torch.float32 for parameter in parameters):
             raise ValueError('Expected float32 LoRA master parameters')
+        from .prepare import atomic_save
+        from peft import get_peft_model_state_dict, set_peft_model_state_dict
+        if args.initialization:
+            initial = torch.load(args.initialization, map_location='cpu', weights_only=True)['adapter']
+            current_state = get_peft_model_state_dict(student.pipe.unet)
+            if set(initial) != set(current_state) or any(initial[k].shape != current_state[k].shape for k in initial):
+                raise ValueError('Initialization adapter architecture differs')
+            set_peft_model_state_dict(student.pipe.unet, initial, adapter_name='default')
+        from .diagnostics import diversity, module_gradient_norms
+        atomic_save({"adapter": {k: v.detach().cpu().clone() for k, v in get_peft_model_state_dict(student.pipe.unet).items()},
+                     "torch_rng": torch.get_rng_state(), "cuda_rng": torch.cuda.get_rng_state_all()}, output / "initialization.pt")
         optimizer = torch.optim.AdamW(parameters, lr=cfg.learning_rate, weight_decay=0.0)
         scaler = torch.amp.GradScaler('cuda', enabled=cfg.precision == 'fp16', init_scale=1024.0)
         geometry = {name: bank[name].to('cuda') for name in ('U', 'root')}
+        geometry["global_Hc"] = (bank["U"].double().T @ bank["H"].double() @ bank["U"].double()).float().to("cuda")
         transport = Transport(cfg.epsilon)
+        global_transport = Transport(cfg.epsilon, "global")
+        mixture_transport = Transport(cfg.epsilon, "mixture", cfg.local_metric_weight)
         cache = {}
         for item in plan:
             pid = item['prompt_id']
@@ -241,7 +259,9 @@ def run(args):
         def all_losses(x, pid):
             c = cache[pid]
             ids = torch.tensor([pid], device='cuda')
-            return dict(selective_transport=transport(x[None], c['teacher'][None], geometry, ids),
+            return dict(global_transport=global_transport(x[None], c['teacher'][None], geometry, ids),
+                        mixture_transport=mixture_transport(x[None], c['teacher'][None], geometry, ids),
+                        selective_transport=transport(x[None], c['teacher'][None], geometry, ids),
                         euclidean_transport=transport(x[None], c['teacher'][None], geometry, ids, euclidean=True),
                         preservation=preservation(x, c['original'], geometry['U']),
                         negative_pickscore=-features.score(x, c['text']).mean())
@@ -255,7 +275,8 @@ def run(args):
             original = float(features.score(c['original'], c['text']).mean())
             return {**{name: float(value) for name, value in losses.items()},
                     'objective': float(objective_value(losses, args.mode, cfg.preservation_weight)),
-                    'pickscore': current, 'original_pickscore': original, 'pickscore_gain': current - original,
+                    'student_diversity': diversity(x), 'original_diversity': diversity(c['original']),
+                    'teacher_diversity': diversity(c['teacher']), 'pickscore': current, 'original_pickscore': original, 'pickscore_gain': current - original,
                     'teacher_pickscore': float(features.score(c['teacher'], c['text']).mean()),
                     'projected_drift_squared': float(((x - c['original']) @ geometry['U']).square().sum(-1).mean())}
 
@@ -285,10 +306,19 @@ def run(args):
                         replay, item['student_seeds'], cotangents, parameters,
                         initial_scale=1024.0 if cfg.precision == 'fp16' else 1.0,
                         max_retries=10 if cfg.precision == 'fp16' else 0)
+                    if args.numerics and step == 0:
+                        from .probe import fixed_batch_numerics
+                        row['fixed_prefix_numerics'] = fixed_batch_numerics(student, features, item['student_seeds'][0],
+                            cache[pid]['conditioning'], cotangents['alignment'][:1])
                     row['replay'] = checked_replay(current, replayed, f'probe step {step} prompt {pid}')
                     row['component_gradients'] = gradient_statistics(grads['alignment'], grads['preservation'], cfg.preservation_weight)
                     row['component_gradients']['transport_label'] = objective_name(args.mode)
                     row['vjp_scaling'] = scaling
+                    row['module_gradients'] = {name: module_gradient_norms(
+                        [n for n, p in student.pipe.unet.named_parameters() if p.requires_grad], values)
+                        for name, values in grads.items()}
+                    row['reward_alignment'] = {name: gradient_statistics(values, grads['reward'], 1.0)['transport_preservation_cosine']
+                        for name, values in grads.items() if name != 'reward'}
                     if full_gradients is None:
                         full_gradients = {name: [value / len(plan) for value in values] for name, values in grads.items()}
                     else:
@@ -347,10 +377,12 @@ def run(args):
             clipped += norm > cfg.max_grad_norm
             delta = math.sqrt(sum(float((parameter.detach().cpu().double() - before).square().sum())
                                   for parameter, before in zip(parameters, before_parameters)))
+            with torch.no_grad():
+                after_metrics = metrics(sample_features(item), pid)
             torch.cuda.synchronize()
             row = dict(step=completed + 1, prompt_id=pid, student_seeds=item['student_seeds'],
                        scope='Single fixed training prompt, pre-update loss; post-update parameter delta',
-                       **result['metrics'], grad_norm=norm, clip_threshold=cfg.max_grad_norm,
+                       **result['metrics'], same_batch_after=after_metrics, grad_norm=norm, clip_threshold=cfg.max_grad_norm,
                        clipping_factor=min(1.0, cfg.max_grad_norm / (norm + 1e-6)), parameter_delta_l2=delta,
                        replay=result['replay'], learning_rate=cfg.learning_rate,
                        seconds=time.monotonic() - step_start, peak_cuda_gib=torch.cuda.max_memory_allocated() / 2**30)
@@ -359,14 +391,29 @@ def run(args):
             probe_now = (completed + 1) % args.gradient_every == 0 or completed + 1 == args.updates
             if probe_now or (completed + 1) % args.evaluate_every == 0:
                 evaluate(completed + 1, gradient_probe=probe_now)
+        atomic_save({"optimizer": optimizer.state_dict(), "scaler": scaler.state_dict(),
+                     "adapter": {k: v.detach().cpu().clone() for k, v in get_peft_model_state_dict(student.pipe.unet).items()},
+                     "rng": rng.get_state(), "torch_rng": torch.get_rng_state(), "cuda_rng": torch.cuda.get_rng_state_all(),
+                     "source_hashes": hashes, "configuration": cfg.to_dict()}, output / "final-state.pt")
         if args.save_final_adapter:
             from diffusers import StableDiffusionPipeline
             from diffusers.utils import convert_state_dict_to_diffusers
-            from peft import get_peft_model_state_dict
+            from peft import get_peft_model_state_dict, set_peft_model_state_dict
+        if args.initialization:
+            initial = torch.load(args.initialization, map_location='cpu', weights_only=True)['adapter']
+            current_state = get_peft_model_state_dict(student.pipe.unet)
+            if set(initial) != set(current_state) or any(initial[k].shape != current_state[k].shape for k in initial):
+                raise ValueError('Initialization adapter architecture differs')
+            set_peft_model_state_dict(student.pipe.unet, initial, adapter_name='default')
             state = {name: value.detach().cpu().clone() for name, value in get_peft_model_state_dict(student.pipe.unet).items()}
             StableDiffusionPipeline.save_lora_weights(save_directory=str(output / 'adapter-final'),
                 unet_lora_layers=convert_state_dict_to_diffusers(state), safe_serialization=True)
             write_json(output / 'adapter-final' / 'config.json', cfg.to_dict())
+            write_json(output / 'adapter-final' / 'provenance.json', {
+                'geometry_sha256': hashes['geometry.pt'],
+                'comparison_manifest_sha256': hashes['data/comparisons.jsonl'],
+                'comparison_features_sha256': digest(source / 'comparison-features.pt'),
+                'adapter_sha256': digest(output / 'adapter-final' / 'pytorch_lora_weights.safetensors')})
             report['saved_adapter'] = 'adapter-final'
         report.update(status='complete_with_warnings' if warnings else 'complete', warnings=warnings,
                       clipped_updates=clipped, clipping_fraction=clipped / args.updates,
@@ -388,7 +435,7 @@ def parser():
     result.add_argument('--source', type=Path, required=True, help='Existing cached-comparison run; read only')
     result.add_argument('--output', type=Path, required=True, help='Fresh directory outside source; never overwritten')
     result.add_argument('--mode', choices=MODES, default='selective')
-    result.add_argument('--preservation-weight', type=float, default=.01)
+    result.add_argument('--preservation-weight', type=float, default=0.0)
     result.add_argument('--updates', type=int, default=100, help='Successful updates, bounded at 200')
     result.add_argument('--prompts', type=int, default=4, help='Fixed training prompts, bounded at 8')
     result.add_argument('--evaluate-every', type=int, default=10)
@@ -396,6 +443,11 @@ def parser():
     result.add_argument('--learning-rate', type=float)
     result.add_argument('--max-grad-norm', type=float)
     result.add_argument('--gradient-steps', type=int, help='Optional truncated-backprop cutoff; sampling schedule stays fixed')
+    result.add_argument('--initialization', type=Path, help='Exact saved initialization.pt shared across controls')
+    result.add_argument('--numerics', action='store_true', help='Trace and finite-difference check at initialization')
+    result.add_argument('--student-samples', type=int, choices=(2, 4), default=4)
+    result.add_argument('--precision', choices=('fp32', 'fp16', 'bf16'))
+    result.add_argument('--checkpointing', choices=('on', 'off'))
     result.add_argument('--save-final-adapter', action='store_true', help='Optional final LoRA only; no optimizer checkpoints')
     return result
 

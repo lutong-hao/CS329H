@@ -57,16 +57,16 @@ class GeneratedImportTests(unittest.TestCase):
         self.assertTrue(all(row['label'] is None for row in pairs))
         self.assertEqual({path.name for path in self.output.iterdir()}, {'manifest.jsonl', 'provenance.json'})
         for pair in pairs:
-            self.assertEqual(len(pair['images']), 2)
+            self.assertEqual(len(pair['images']), 3)
             self.assertTrue(all(Path(path).is_absolute() and Path(path).is_file() for path in pair['images']))
-            self.assertEqual(pair['provenance']['sample_indices'], [0, 1])
+            self.assertEqual(pair['provenance']['sample_indices'], [0, 1, 2])
             self.assertEqual(pair['provenance']['model']['resolved_revision'], 'a' * 40)
             source = Path(pair['provenance']['source_run'])
             self.assertEqual(pair['provenance']['run_sha256'], digest(source / 'run.json'))
             self.assertEqual(pair['provenance']['metadata_sha256'], digest(source / 'metadata.jsonl'))
             self.assertEqual(pair['image_sha256'], [digest(path) for path in pair['images']])
         provenance = json.loads((self.output / 'provenance.json').read_text())
-        self.assertEqual(provenance['sources']['train']['unused_images'], 2)
+        self.assertEqual(provenance['sources']['train']['unused_images'], 0)
         self.assertEqual(provenance['manifest_sha256'], digest(manifest))
 
     def test_selected_image_checksum_is_verified_before_publishing(self):

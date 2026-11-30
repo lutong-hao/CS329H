@@ -54,15 +54,21 @@ class PickScoreFeatures:
         top, left = (size[0] - ch) // 2, (size[1] - cw) // 2
         return (x[:, :, top:top + ch, left:left + cw] - self.mean) / self.std
 
-    def encode_images(self, images):
+    def encode_images(self, images, trace=None):
         pixels = self.preprocess(images)
+        if trace is not None:
+            trace.watch("pickscore_pixels", pixels)
 
         def encode(x):
             return self.model.vision_model(pixel_values=x).pooler_output
 
         if self.use_checkpoint and torch.is_grad_enabled() and pixels.requires_grad:
-            return checkpoint(encode, pixels, use_reentrant=False)
-        return encode(pixels)
+            result = checkpoint(encode, pixels, use_reentrant=False)
+        else:
+            result = encode(pixels)
+        if trace is not None:
+            trace.watch("pickscore_features", result)
+        return result
 
     @torch.no_grad()
     def encode_text(self, prompts):
@@ -83,14 +89,42 @@ class PickScoreFeatures:
         return g.detach()
 
 
+def load_adapter(student, checkpoint):
+    """One exported-adapter precision policy for previews and evaluations."""
+    previous = set(getattr(student.pipe.unet, "peft_config", {}))
+    student.pipe.load_lora_weights(str(checkpoint), weight_name='pytorch_lora_weights.safetensors',
+                                  local_files_only=True, use_safetensors=True)
+    for name, parameter in student.pipe.unet.named_parameters():
+        if '.lora_' in name:
+            parameter.data = parameter.data.float()
+    # Loading into a reduced-precision base can round newly injected adapter
+    # tensors before PEFT upcasts them. Restore the saved fp32 values afterward.
+    from pathlib import Path
+    from safetensors.torch import load_file
+    from diffusers.utils import convert_unet_state_dict_to_peft
+    from peft import set_peft_model_state_dict, get_peft_model_state_dict
+    added = set(student.pipe.unet.peft_config) - previous
+    if len(added) != 1:
+        raise ValueError("Expected exactly one newly loaded adapter")
+    adapter_name = added.pop()
+    saved = load_file(str(Path(checkpoint) / 'pytorch_lora_weights.safetensors'))
+    saved = convert_unet_state_dict_to_peft({k[len('unet.'):]: v for k, v in saved.items() if k.startswith('unet.')})
+    set_peft_model_state_dict(student.pipe.unet, saved, adapter_name=adapter_name)
+    actual = get_peft_model_state_dict(student.pipe.unet, adapter_name=adapter_name)
+    if set(actual) != set(saved) or any(not torch.equal(actual[k].detach().cpu(), v) for k, v in saved.items()):
+        raise ValueError("Exported adapter did not restore exactly")
+    student.has_adapter = True
+
+
 class StudentSampler:
-    def __init__(self, cfg, trainable=False):
+    def __init__(self, cfg, trainable=False, device="cuda"):
         self.cfg = cfg
+        self.device = torch.device(device)
         self.dtype = dtype_for(cfg)
         self.pipe = StableDiffusionPipeline.from_pretrained(
             cfg.student_model, revision=cfg.student_revision, torch_dtype=self.dtype,
             variant=cfg.student_variant, use_safetensors=True,
-        ).to("cuda")
+        ).to(self.device)
         self.pipe.set_progress_bar_config(disable=True)
         self.pipe.scheduler = DDIMScheduler.from_config(self.pipe.scheduler.config)
         self.pipe.unet.eval().requires_grad_(False)
@@ -109,7 +143,7 @@ class StudentSampler:
                     p.data = p.data.float()
         self.pipe.unet.eval()  # Deterministic replay; eval does not disable autograd.
         self.scheduler = self.pipe.scheduler
-        self.scheduler.set_timesteps(cfg.student_steps, device="cuda")
+        self.scheduler.set_timesteps(cfg.student_steps, device=self.device)
 
     def parameters(self):
         return [p for p in self.pipe.unet.parameters() if p.requires_grad]
@@ -129,7 +163,7 @@ class StudentSampler:
     @torch.no_grad()
     def conditioning(self, prompt):
         positive, negative = self.pipe.encode_prompt(
-            prompt=prompt, device=torch.device("cuda"), num_images_per_prompt=1,
+            prompt=prompt, device=self.device, num_images_per_prompt=1,
             do_classifier_free_guidance=True, negative_prompt="",
         )
         return torch.cat([negative, positive]).to(self.dtype)
@@ -140,23 +174,32 @@ class StudentSampler:
         shape = (1, self.pipe.unet.config.in_channels,
                  self.cfg.student_resolution // self.pipe.vae_scale_factor,
                  self.cfg.student_resolution // self.pipe.vae_scale_factor)
-        return torch.randn(shape, generator=generator, dtype=torch.float32).to("cuda", self.dtype)
+        return torch.randn(shape, generator=generator, dtype=torch.float32).to(self.device, self.dtype)
 
-    def sample(self, noise, conditioning, gradient_steps=0):
+    def sample(self, noise, conditioning, gradient_steps=0, *, fixed_prefix=None, trace=None, return_prefix=False):
         if not 0 <= gradient_steps <= len(self.scheduler.timesteps):
             raise ValueError("Invalid gradient_steps")
         latents = noise.detach().clone() * self.scheduler.init_noise_sigma
         cutoff = len(self.scheduler.timesteps) - gradient_steps
+        prefix = None
+        if fixed_prefix is not None and gradient_steps == 0:
+            raise ValueError("fixed_prefix requires a differentiable suffix")
 
         for i, t in enumerate(self.scheduler.timesteps):
+            if fixed_prefix is not None and i < cutoff:
+                continue
             track = gradient_steps > 0 and i >= cutoff
             if i == cutoff:
-                latents = latents.detach()  # Truncated BPTT boundary.
+                latents = (fixed_prefix if fixed_prefix is not None else latents).detach().clone()
+                prefix = latents.clone()
+                if trace is not None:
+                    latents.requires_grad_(True)
+                    trace.watch("suffix_input", latents)
 
             # Bind t now: checkpoint recomputes later, after the loop ends.
             def predict(x, timestep=t):
                 inp = self.scheduler.scale_model_input(torch.cat([x, x]), timestep)
-                amp = torch.autocast("cuda", dtype=self.dtype) if self.dtype != torch.float32 else nullcontext()
+                amp = torch.autocast(self.device.type, dtype=self.dtype) if self.dtype != torch.float32 else nullcontext()
                 with amp:
                     eps = self.pipe.unet(inp, timestep, encoder_hidden_states=conditioning,
                                          return_dict=False)[0]
@@ -169,7 +212,11 @@ class StudentSampler:
                 else:
                     eps = predict(latents)
                 # eta=0: no added noise and no mutable multistep solver history.
+                if track and trace is not None:
+                    trace.watch(f"denoise_{i:03d}_prediction", eps)
                 latents = self.scheduler.step(eps, t, latents, eta=0.0, return_dict=False)[0]
+                if track and trace is not None:
+                    trace.watch(f"denoise_{i:03d}_latent", latents)
 
         def decode(z):
             decoded = self.pipe.vae.decode(z.float() / self.pipe.vae.config.scaling_factor,
@@ -178,5 +225,9 @@ class StudentSampler:
 
         with torch.enable_grad() if gradient_steps else torch.no_grad():
             if gradient_steps and self.cfg.activation_checkpointing:
-                return checkpoint(decode, latents, use_reentrant=False)
-            return decode(latents)
+                result = checkpoint(decode, latents, use_reentrant=False)
+            else:
+                result = decode(latents)
+            if trace is not None:
+                trace.watch("vae_image", result)
+            return (result, prefix) if return_prefix else result

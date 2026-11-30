@@ -125,7 +125,7 @@ def inspect_bundle(root):
     if len({row['prompt'] for row in comparisons}) != len(comparisons):
         raise ValueError('Cached comparison prompts are not unique across splits')
     for index, row in enumerate(comparisons):
-        if row['prompt_id'] != index or len(row['images']) != 2 or len(row['image_sha256']) != 2:
+        if row['prompt_id'] != index or len(row['images']) != cfg.teacher_samples or len(row['image_sha256']) != cfg.teacher_samples:
             raise ValueError('Comparison ordering or paired image metadata changed')
         for name, checksum in zip(row['images'], row['image_sha256']):
             if not isinstance(name, str) or Path(name).parts[:1] != ('images',):
@@ -149,6 +149,8 @@ def inspect_bundle(root):
     models = read_json(root / 'prepared-models.json')
     pins = [(cfg.student_model, cfg.student_revision), (cfg.pickscore_model, cfg.pickscore_revision),
             (cfg.pickscore_processor, cfg.processor_revision)]
+    if cfg.independent_model:
+        pins.append((cfg.independent_model, cfg.independent_revision))
     if any(not re.fullmatch(r'[0-9a-f]{40}', revision) for _, revision in pins):
         raise ValueError('Model revisions must be pinned commit hashes')
     if [(row['model'], row['revision']) for row in models] != pins or any(not row.get('snapshot') for row in models):
@@ -268,8 +270,8 @@ def validate_tensor_banks(output, bundle):
         raise ValueError('Comparison feature bank has a different train/held-out order')
     cfg = bundle['config']
     dimension = geometry['U'].shape[0]
-    shapes = {'features': (len(mask), 2, dimension), 'gradients': (len(mask), 2, dimension),
-              'scores': (len(mask), 2), 'roots': (len(mask), cfg.rank, cfg.rank)}
+    shapes = {'features': (len(mask), cfg.teacher_samples, dimension), 'gradients': (len(mask), cfg.teacher_samples, dimension),
+              'scores': (len(mask), cfg.teacher_samples), 'roots': (len(mask), cfg.rank, cfg.rank)}
     if tuple(geometry['U'].shape) != (dimension, cfg.rank) or not torch.isfinite(geometry['U']).all():
         raise ValueError('Invalid geometry subspace')
     for key, shape in shapes.items():
@@ -277,7 +279,8 @@ def validate_tensor_banks(output, bundle):
             raise ValueError(f'Invalid comparison feature bank: {key}')
     for key, geometry_key in [('features', 'teacher_features'), ('scores', 'teacher_scores'),
                               ('gradients', 'gradients'), ('roots', 'root')]:
-        if not torch.equal(bank[key][mask], geometry[geometry_key]):
+        source_key = 'anchor_gradients' if key == 'gradients' and 'anchor_gradients' in bank else key
+        if not torch.equal(bank[source_key][mask], geometry[geometry_key]):
             raise ValueError(f'Geometry and comparison feature banks disagree: {key}')
 
 

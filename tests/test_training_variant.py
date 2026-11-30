@@ -42,7 +42,7 @@ class TrainingVariantTests(unittest.TestCase):
         self.manifest.write_text('Original source manifest bytes\n')
         checksum = variant.digest(data / 'comparisons.jsonl')
         cfg = Config(output=str(self.source), prompts=str(self.source / 'train-prompts.jsonl'),
-                     teacher_source='cached_comparisons', teacher_revision=checksum,
+                     teacher_source='cached_comparisons', teacher_revision=checksum, preservation_weight=1., learning_rate=1e-4,
                      comparison_manifest_sha256=checksum, teacher_samples=2,
                      teacher_batch=2, anchors_per_source=2, student_batch=2,
                      student_revision='a' * 40, pickscore_revision='b' * 40,

@@ -10,13 +10,14 @@ from diffusers.utils import convert_state_dict_to_diffusers
 from peft import get_peft_model_state_dict, set_peft_model_state_dict
 
 from .transport import Transport, preservation
-from .config import fingerprint, protocol, write_json
+from .config import Config, fingerprint, protocol, write_json
 from .models import PickScoreFeatures, StudentSampler
 from .prepare import atomic_save, initialize_output, load, sample_seed
 from .precision import scaled_optimizer_update
 
 
 def save_checkpoint(student, optimizer, scaler, rng, cfg, geometry_hash, step, root):
+    from .probe import file_hash
     destination = root / f"checkpoint-{step:06d}"
     destination.mkdir(parents=True, exist_ok=True)
     state = {k: v.detach().cpu().clone() for k, v in get_peft_model_state_dict(student.pipe.unet).items()}
@@ -29,6 +30,9 @@ def save_checkpoint(student, optimizer, scaler, rng, cfg, geometry_hash, step, r
         "rng": rng.get_state(), "torch_rng": torch.get_rng_state(),
         "cuda_rng": torch.cuda.get_rng_state_all(), "step": step,
         "config": cfg.to_dict(), "geometry_hash": geometry_hash,
+        "adapter_sha256": file_hash(destination / "pytorch_lora_weights.safetensors"),
+        "artifact_hashes": {name: file_hash(root / name) for name in
+            ("geometry.pt", "comparison-features.pt", "data/comparisons.jsonl", "protocol.json") if (root / name).is_file()},
     }, destination / "training-state.pt")
     write_json(destination / "config.json", cfg.to_dict())
     (root / "latest-checkpoint.txt").write_text(str(destination.resolve()) + "\n")
@@ -55,12 +59,16 @@ def train(cfg, prompts, resume=None):
     optimizer = torch.optim.AdamW(params, lr=cfg.learning_rate, weight_decay=0.0)
     scaler = torch.amp.GradScaler("cuda", enabled=cfg.precision == "fp16", init_scale=1024.0)
     geometry = {k: bank[k].to("cuda") for k in ("U", "root")}
-    transport = Transport(cfg.epsilon)
+    geometry["global_Hc"] = (bank["U"].double().T @ bank["H"].double() @ bank["U"].double()).float().to("cuda")
+    transport = Transport(cfg.epsilon, cfg.metric, cfg.local_metric_weight)
+    from .diagnostics import diversity
+    from .probe import compare_features
     start = 0
     if resume:
         state = load(Path(resume) / "training-state.pt")
         if state["geometry_hash"] != geometry_hash:
             raise ValueError("Resume checkpoint was trained with a different geometry file")
+        state["config"] = Config(**state["config"]).to_dict()
         ignored = {"updates", "checkpoint_every"}
         if any(state["config"].get(k) != v for k, v in cfg.to_dict().items() if k not in ignored):
             raise ValueError("Resume may change only updates and checkpoint_every")
@@ -73,6 +81,8 @@ def train(cfg, prompts, resume=None):
         start = state["step"]
     elif (root / "train.jsonl").exists():
         raise ValueError("Training log already exists; use --resume or a fresh output directory")
+    if not resume:
+        save_checkpoint(student, optimizer, scaler, rng, cfg, geometry_hash, 0, root)
     write_json(root / "train-config.json", cfg.to_dict())
     write_json(root / "trainable-parameters.json", {
         "count": sum(p.numel() for p in params),
@@ -88,9 +98,11 @@ def train(cfg, prompts, resume=None):
         started = time.monotonic()
         torch.cuda.reset_peak_memory_stats()
 
+        before_parameters = [p.detach().clone() for p in params]
+
         def backward():
             totals = {"loss": 0.0, "transport": 0.0, "preservation": 0.0}
-            diagnostics = {k: 0.0 for k in ("student_pickscore", "original_pickscore", "teacher_pickscore", "pickscore_gain", "projected_drift_squared")}
+            diagnostics = {k: 0.0 for k in ("student_pickscore", "original_pickscore", "teacher_pickscore", "pickscore_gain", "projected_drift_squared", "student_diversity", "original_diversity", "teacher_diversity")}
             prompt_ids = []
             for micro in range(cfg.accumulation_steps):
                 prompt_id = int(torch.randint(len(prompts), (1,), generator=rng))
@@ -124,7 +136,8 @@ def train(cfg, prompts, resume=None):
                     values = {'student_pickscore': score, 'original_pickscore': original_score,
                               'teacher_pickscore': features.score(target, text).mean(),
                               'pickscore_gain': score - original_score,
-                              'projected_drift_squared': ((x - x0) @ geometry['U']).square().sum(-1).mean()}
+                              'projected_drift_squared': ((x - x0) @ geometry['U']).square().sum(-1).mean(),
+                              'student_diversity': diversity(x), 'original_diversity': diversity(x0), 'teacher_diversity': diversity(target)}
                     for key, value in values.items():
                         diagnostics[key] += float(value) / cfg.accumulation_steps
                 if not torch.isfinite(loss):
@@ -136,6 +149,7 @@ def train(cfg, prompts, resume=None):
                     raise FloatingPointError("Non-finite feature gradient")
                 for name, value in (("loss", loss), ("transport", alignment), ("preservation", reg)):
                     totals[name] += float(value.detach()) / cfg.accumulation_steps
+                first_pass = x.detach()
                 del current, reference, x, x0, loss, alignment, reg, image
 
                 # Replay one image at a time; weights stay fixed until ALL VJPs are
@@ -143,6 +157,9 @@ def train(cfg, prompts, resume=None):
                 for j, seed in enumerate(seeds):
                     image = student.sample(student.noise(seed), conditioning, cfg.gradient_steps)
                     f = features.encode_images(image)
+                    check = compare_features(first_pass[j:j + 1], f)
+                    if check["status"] == "severe":
+                        raise FloatingPointError(f"Training replay mismatch: {check}")
                     vjp = (f * feature_grad[j:j + 1]).sum() / cfg.accumulation_steps
                     if not torch.isfinite(vjp):
                         raise FloatingPointError("Non-finite unscaled replay VJP")
@@ -165,6 +182,8 @@ def train(cfg, prompts, resume=None):
         torch.cuda.synchronize()
         row = {"step": step + 1, **result["totals"], **result["diagnostics"],
                "prompt_ids": result["prompt_ids"],
+               "parameter_delta_l2": sum(float((p.detach().double() - old.double()).square().sum()) for p, old in zip(params, before_parameters)) ** .5,
+               "clipping_factor": min(1.0, cfg.max_grad_norm / (float(grad_norm) + 1e-6)),
                "learning_rate": optimizer.param_groups[0]['lr'],
                "step_seconds": time.monotonic() - started, "grad_norm": float(grad_norm),
                "peak_cuda_gib": torch.cuda.max_memory_allocated() / 2**30}

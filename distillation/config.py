@@ -38,14 +38,19 @@ class Config:
     student_batch: int = 4
     teacher_batch: int = 8
     epsilon: float = 0.05
-    preservation_weight: float = 1.0
-    learning_rate: float = 1e-4
+    preservation_weight: float = 0.0
+    learning_rate: float = 1e-5
     updates: int = 1000
     accumulation_steps: int = 1
     lora_rank: int = 8
     max_grad_norm: float = 1.0
     checkpoint_every: int = 100
     activation_checkpointing: bool = True
+    geometry_anchors: str = "teacher_only"  # Legacy files retain their original protocol.
+    metric: str = "local"
+    local_metric_weight: float = 0.5
+    independent_model: str = ""
+    independent_revision: str = ""
 
     @classmethod
     def load(cls, path):
@@ -65,6 +70,12 @@ class Config:
             raise ValueError("precision must be fp16, bf16, or fp32")
         if cfg.teacher_source not in {"generated", "cached_comparisons"}:
             raise ValueError("Unknown teacher_source")
+        if cfg.geometry_anchors not in {"teacher_only", "balanced"}:
+            raise ValueError("Unknown geometry anchor population")
+        if cfg.metric not in {"local", "global", "mixture", "euclidean"}:
+            raise ValueError("Unknown transport metric")
+        if not 0 <= cfg.local_metric_weight <= 1:
+            raise ValueError("local_metric_weight must lie in [0,1]")
         if cfg.comparison_gradient != "scalar_score":
             raise ValueError("This pipeline uses scalar-score gradients at both comparison images")
         if any(r < 64 or r % 8 for r in (cfg.teacher_resolution, cfg.student_resolution)):
@@ -103,7 +114,8 @@ def protocol(cfg, prompts):
             "anchors_per_source", "rank")
     keys += ("teacher_variant", "student_variant")
     keys += ("teacher_source", "comparison_manifest_sha256", "comparison_gradient")
-    return {"version": 1, "features": "pickscore-pooled-before-projection",
+    extra = {"geometry_anchors": cfg.geometry_anchors} if cfg.geometry_anchors != "teacher_only" else {}
+    return {**extra, "version": 1, "features": "pickscore-pooled-before-projection",
             "preprocess": "torch-bicubic-antialias-center-crop-float32-v1",
             "teacher_sampling_settings_applicable": cfg.teacher_source == "generated",
             "sampler": "DDIM-eta0", "prompts": prompts,

@@ -8,13 +8,18 @@
   "student_resolution": 256,
   "student_steps": 10,
   "gradient_steps": 8,
-  "teacher_samples": 2,
-  "anchors_per_source": 2,
+  "teacher_samples": 4,
+  "anchors_per_source": 4,
   "rank": 64,
-  "student_batch": 2,
-  "teacher_batch": 2,
+  "student_batch": 4,
+  "teacher_batch": 4,
   "updates": 100,
   "checkpoint_every": 25,
   "precision": "fp16",
-  "activation_checkpointing": true
+  "activation_checkpointing": true,
+  "learning_rate": 1e-05,
+  "preservation_weight": 0.0,
+  "geometry_anchors": "balanced",
+  "independent_model": "openai/clip-vit-base-patch32",
+  "independent_revision": ""
 }

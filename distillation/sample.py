@@ -6,7 +6,7 @@ import torch
 from diffusers import DDIMScheduler, StableDiffusionPipeline
 
 from .config import Config
-from .models import dtype_for, require_cuda
+from .models import StudentSampler, require_cuda, load_adapter
 
 
 def main():
@@ -18,25 +18,19 @@ def main():
     args = parser.parse_args()
     cfg = Config.load(args.checkpoint / "config.json")
     require_cuda(cfg)
-    pipe = StableDiffusionPipeline.from_pretrained(
-        cfg.student_model, revision=cfg.student_revision, torch_dtype=dtype_for(cfg),
-        variant=cfg.student_variant, use_safetensors=True,
-    ).to("cuda")
-    pipe.scheduler = DDIMScheduler.from_config(pipe.scheduler.config)
+    student = StudentSampler(cfg)
+    pipe = student.pipe
+    conditioning = student.conditioning(args.prompt)
+    noise = student.noise(args.seed)
     args.output.mkdir(parents=True, exist_ok=True)
     for name in ("original", "adapted"):
         if name == "adapted":
-            pipe.load_lora_weights(
-                str(args.checkpoint), weight_name="pytorch_lora_weights.safetensors",
-                local_files_only=True, use_safetensors=True,
-            )
-        image = pipe(
-            args.prompt, negative_prompt="", num_inference_steps=cfg.student_steps,
-            height=cfg.student_resolution, width=cfg.student_resolution,
-            guidance_scale=cfg.student_guidance, eta=0.0,
-            generator=torch.Generator(device="cpu").manual_seed(args.seed),
-        ).images[0]
-        image.save(args.output / f"{name}.png")
+            load_adapter(student, args.checkpoint)
+        from PIL import Image
+        with torch.no_grad():
+            image = student.sample(noise, conditioning)
+        array = (image[0].permute(1, 2, 0).cpu().clamp(0, 1).numpy() * 255).round().astype("uint8")
+        Image.fromarray(array).save(args.output / f"{name}.png")
     (args.output / "prompt.txt").write_text(args.prompt + "\n")
 
 

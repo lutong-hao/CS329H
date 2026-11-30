@@ -33,16 +33,23 @@ def fit_geometry(reward, anchors, c, k):
 
 
 class Transport:
-    def __init__(self, epsilon):
+    def __init__(self, epsilon, metric="local", local_weight=0.5):
+        self.metric, self.local_weight = metric, local_weight
         self.loss = SamplesLoss(loss="sinkhorn", p=2, blur=math.sqrt(epsilon),
                                 debias=True, backend="tensorized", scaling=0.8)
 
     def __call__(self, x, y, geometry, ids, euclidean=False):
-        if euclidean:
+        if euclidean or self.metric == "euclidean":
             # Full-feature baseline cost ||x-y||^2/d, explicitly dimension-normalized.
             tx, ty = x * math.sqrt(2 / x.shape[-1]), y * math.sqrt(2 / y.shape[-1])
         else:
             u, roots = geometry["U"], geometry["root"][ids]
+            if self.metric in {"global", "mixture"}:
+                global_h = geometry["global_Hc"].expand(len(ids), -1, -1)
+                h = global_h if self.metric == "global" else (
+                    self.local_weight * (roots @ roots.transpose(-1, -2)) + (1 - self.local_weight) * global_h)
+                ev, vectors = torch.linalg.eigh(h)
+                roots = (vectors * ev.clamp_min(0).sqrt().unsqueeze(-2)) @ vectors.transpose(-1, -2)
             scale = math.sqrt(2 / u.shape[1])
             tx = torch.bmm(x @ u, roots) * scale
             ty = torch.bmm(y @ u, roots) * scale

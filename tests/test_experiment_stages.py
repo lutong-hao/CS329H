@@ -26,7 +26,7 @@ class ExperimentStagesTests(unittest.TestCase):
             def cached_data(output, *unused, **kwargs):
                 path = output / 'data' / 'comparisons.jsonl'
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(json.dumps({'prompt': 'A test prompt', 'split': 'train'}) + '\n')
+                path.write_text(json.dumps({'prompt': 'A test prompt', 'split': 'train', 'images': ['a', 'b']}) + '\n')
                 return path
 
             api = Mock()
