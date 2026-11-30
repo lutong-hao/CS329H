@@ -11,31 +11,11 @@ feature bank, and pinned model cache available. Use the original cluster runs, n
 redacted reports published on GitHub. Both wrappers use the existing Python
 environment and model cache offline.
 
-## 1. Update the code in your open cluster terminal
+## 1. Transfer the code from your Mac
 
-In the cluster terminal where you are already logged in, enter the existing
-repository. Replace the placeholder URL below with the exact commit archive
-URL supplied in chat. The commit pins the code version for these experiments.
-
-```bash
-cd /path/to/cluster/repository
-(
-  set -euo pipefail
-  PICK_CODE_ARCHIVE_URL='https://github.com/OWNER/REPO/archive/COMMIT.tar.gz'
-  PICK_CODE_ARCHIVE=$(mktemp)
-  trap 'rm -f "$PICK_CODE_ARCHIVE"' EXIT
-  curl -fL "$PICK_CODE_ARCHIVE_URL" -o "$PICK_CODE_ARCHIVE"
-  tar -xzf "$PICK_CODE_ARCHIVE" --strip-components=1 --wildcards \
-    '*/distillation/*' '*/cluster/*'
-)
-```
-
-This replaces implementation files under `distillation/` and `cluster/` only.
-Existing data, model caches, outputs, original reports, and the private `.env`
-stay in place. The subshell stops on a failed download or extraction without
-closing your login shell. Proceed to step 2 only after this block succeeds.
-
-### Optional alternative: transfer from your Mac
+Copy the updated code once from your Mac, then continue with step 2 in the
+cluster terminal where you are already logged in. The repository archive is
+not currently available for an unauthenticated cluster download.
 
 From the local repository in a Mac terminal, load your private `.env`. In the
 existing collection setup, `PICK_REMOTE_ROOT` names the remote **output**
@@ -56,7 +36,9 @@ rsync -av --exclude='__pycache__/' --exclude='*.pyc' --exclude='.DS_Store' \
 
 If the suffix check fails, set `PICK_REMOTE_REPO` to the remote repository
 directory explicitly before transferring. This copies source files only; it
-does not transfer `.env`, models, checkpoints, or image caches.
+updates existing code files while preserving original reports, outputs, data,
+model caches, and the private `.env`. Proceed to step 2 only after the transfer
+succeeds.
 
 ## 2. Run the three fixed-training diagnostics
 
