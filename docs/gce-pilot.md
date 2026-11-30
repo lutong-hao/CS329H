@@ -60,7 +60,10 @@ must restore independent evaluation and run the held-out protocol.
 
 ## Budget and lifecycle
 
-One `g2-standard-4` L4 in `us-central1-b`, 100GB balanced disk, no service account.
+One `g2-standard-4` L4 in `us-central1-b`, 150GB balanced disk, no service account.
+The selected official image requires at least 100GB; the additional space is for
+downloaded weights and results. The launcher verifies free SSD quota before
+creating resources. No existing disks are resized or removed.
 The November 29, 2026 [Google price table](https://cloud.google.com/products/compute/pricing/accelerator-optimized)
 lists $0.706832276/hour for this VM. Three hours is $2.12 compute; allow about
 $0.10 for disk/IP, $0.25 for small result transfers, and additional tax margin.

@@ -14,7 +14,7 @@ python3 - "$record" <<'PY'
 import json, sys
 from pathlib import Path
 root=Path(sys.argv[1])
-for scope, required in [('project', {'GPUS_ALL_REGIONS': 1}), ('region', {'NVIDIA_L4_GPUS': 1})]:
+for scope, required in [('project', {'GPUS_ALL_REGIONS': 1}), ('region', {'NVIDIA_L4_GPUS': 1, 'SSD_TOTAL_GB': 150})]:
     quotas={q['metric']: q for q in json.loads((root/f'{scope}.json').read_text())['quotas']}
     for metric, amount in required.items():
         q=quotas.get(metric)
@@ -44,7 +44,7 @@ SH
 create_vm() {
 gcloud compute instances create "$vm" --project="$project" --zone="$zone" \
   --machine-type=g2-standard-4 --image="$image" --image-project=deeplearning-platform-release \
-  --boot-disk-size=100GB --boot-disk-type=pd-balanced --boot-disk-auto-delete \
+  --boot-disk-size=150GB --boot-disk-type=pd-balanced --boot-disk-auto-delete \
   --provisioning-model=STANDARD --maintenance-policy=TERMINATE --no-restart-on-failure \
   --max-run-duration=3h --instance-termination-action=DELETE --no-service-account --no-scopes \
   --tags="$vm" --labels=purpose=pickscore-pilot,budget-usd=10,disposable=true \
