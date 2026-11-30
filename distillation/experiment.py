@@ -33,17 +33,19 @@ def mean_ci(values, seed=329):
 
 
 @torch.no_grad()
-def evaluate(cfg, samples=2):
+def evaluate(cfg, samples=2, *, inputs=None, checkpoint=None):
     from .models import PickScoreFeatures, StudentSampler
     from .prepare import load, sample_seed
     from .transport import Transport, preservation
     from PIL import Image
 
     root = Path(cfg.output)
-    comparisons = rows(root / 'data/comparisons.jsonl')
-    bank = load(root / 'comparison-features.pt')
-    geometry = load(root / 'geometry.pt')
-    checkpoint = Path((root / 'latest-checkpoint.txt').read_text().strip())
+    source = Path(inputs) if inputs is not None else root
+    comparisons = rows(source / 'data/comparisons.jsonl')
+    bank = load(source / 'comparison-features.pt')
+    geometry = load(source / 'geometry.pt')
+    checkpoint = (Path(checkpoint) if checkpoint is not None else
+                  Path((root / 'latest-checkpoint.txt').read_text().strip()))
     student = StudentSampler(cfg)
     # Diffusers cannot infer the checkpoint filename when HF_HUB_OFFLINE is set.
     student.pipe.load_lora_weights(

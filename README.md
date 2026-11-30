@@ -7,6 +7,8 @@ what is included and what still needs collection.
 
 For compute-cluster setup and reuse of existing SDXL images, see the separate
 [cluster setup guide](docs/CLUSTER_SETUP.md).
+For the fixed-training diagnostic and matched DPO baseline, see
+[next experiment instructions](docs/NEXT_EXPERIMENTS.md).
 
 Run one command to **load cached image comparisons → build a 64-direction
 PickScore space → train SD1.5 → evaluate and save statistics**.
