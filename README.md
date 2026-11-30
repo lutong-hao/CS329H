@@ -1,5 +1,15 @@
 # CS329H: comparison-based PickScore distillation
 
+**Reviewing the completed runs? Start with the [results review guide](docs/RESULTS_REVIEW.md)**
+for the experiment table, plots, code pointers, known limitations, and runnable
+CPU analyses. The [artifact index](results/training-artifacts/README.md) lists
+what is included and what still needs collection.
+
+For compute-cluster setup and reuse of existing SDXL images, see the separate
+[cluster setup guide](docs/CLUSTER_SETUP.md).
+For the fixed-training diagnostic and matched DPO baseline, see
+[next experiment instructions](docs/NEXT_EXPERIMENTS.md).
+
 Run one command to **load cached image comparisons → build a 64-direction
 PickScore space → train SD1.5 → evaluate and save statistics**.
 
@@ -12,8 +22,10 @@ steps**, updating UNet LoRA adapters; the base model and PickScore stay frozen.
 
 Use a Python 3.10+ environment with a working CUDA PyTorch 2.7+ installation and
 its matching torchvision build. A 24 GB NVIDIA GPU is the intended target for
-the default 256px SD1.5 configuration; the new complete workflow still needs
-an end-to-end GPU validation on your hardware.
+the default 256px SD1.5 configuration. The staged workflow has completed
+100- and 1,000-update GPU runs using the existing generated SDXL images; their
+downloaded reports are collected in [results/](results/training-artifacts/README.md). This validates
+that execution path, not every dataset source or hardware configuration.
 
 From this repository:
 
@@ -137,6 +149,55 @@ Edit `distillation/configs/comparison64.json` for resolution, sampling, optimize
 regularization, or checkpoint settings. The launcher fixes subspace rank to 64
 and gradient steps to 8. It pins model revisions and saves the resolved config.
 
+### Mathematical scope of the pilot
+
+The implemented objective is a selective distillation surrogate:
+
+```text
+L = Sinkhorn_epsilon(T_c f_student, T_c f_teacher)
+    + lambda * mean ||(I - U U^T)(f_student - f_original)||^2
+T_c f = sqrt(2/k) * H_c^(1/2) * U^T f,  k = 64
+```
+
+The factor `sqrt(2/k)` compensates for GeomLoss's ground cost of half the
+squared Euclidean distance, giving the intended quadratic cost divided by k.
+The teacher targets are equally weighted. PickScore determines the geometry
+and is measured during evaluation; there is no direct reward-maximization term.
+
+For the empirical matrix `H = mean(g g^T)`, its leading k eigenvectors maximize
+`trace(U^T H U) = mean ||U^T g||^2` among all orthonormal k-column matrices U.
+Thus the reported captured energy has an exact empirical interpretation. It
+does not prove an intrinsic reward dimension or capture on student images.
+The local quadratic interpretation uses a first-order Taylor approximation
+of reward and does not guarantee correctness for large feature displacements.
+
+There is an important nullspace: two teacher gradients give each prompt's
+`H_c` rank at most two. Matching therefore observes at most two linear
+combinations inside the global 64-dimensional space; preservation acts only
+outside that space. At least 62 in-subspace directions receive no direct
+penalty for that prompt. Shared model parameters and other prompts can still
+couple these directions. The Sinkhorn term compares transformed distributions,
+and is not a distance that distinguishes all original feature distributions.
+
+Feature-gradient replay applies the chain rule to the coupled multi-image loss
+before summing per-image parameter gradients. Its correctness requires the
+replayed features to match the first pass at unchanged parameters and random
+inputs. The sampler deliberately detaches the prefix before the last eight
+steps: these are truncated-backpropagation gradients, not full gradients
+through all ten denoising steps. GPU replay consistency must be checked on
+the actual models and precision.
+
+The two scalar loss terms have different normalization, so their magnitudes
+do not establish their relative influence on parameter updates. Complementary
+feature preservation also does not guarantee preservation of every human-valued
+image attribute. These limitations allow a mathematically coherent objective
+to produce no reward improvement in a short run; effectiveness remains an
+empirical question.
+
+Background: [active subspaces](https://arxiv.org/abs/1408.0545),
+[Sinkhorn divergences](https://proceedings.mlr.press/v89/feydy19a.html),
+and [GeomLoss ground-cost conventions](https://www.kernel-operations.io/geomloss/api/pytorch-api.html).
+
 ## Statistics and outputs
 
 Everything is written under `output/comparison64/` by default:
@@ -160,6 +221,18 @@ intervals resample prompts and condition on this fitted basis/trained adapter.
 PickScore win fraction is an automatic reward metric, not human preference or an
 independent quality evaluation. No FID or human-evaluation claim is made.
 
+### Review and collect existing runs
+
+See the [results review guide](docs/RESULTS_REVIEW.md) for the experiment table,
+plots, implementation pointers, and runnable analyses. The
+[artifact index](results/training-artifacts/README.md) identifies available,
+derived, redacted, and missing records. Personal machine and cluster details are
+removed from public copies; original downloads remain in the private archive.
+
+Operational setup, job submission, and artifact collection are documented in the
+separate [cluster setup guide](docs/CLUSTER_SETUP.md). Account names, hostnames,
+and storage paths are supplied privately through environment variables.
+
 ## Other entry points
 
 The earlier workflows remain available:
@@ -174,6 +247,10 @@ The earlier workflows remain available:
 - `python -m distillation.sample --checkpoint PATH --prompt "Your prompt"`:
   load an exported adapter and generate an original/adapted preview.
 
-The earlier small GPU test verified the core distillation path. CPU checks cover
-comparison selection, held-out separation, rank-64 geometry, and statistics.
-The newly connected full workflow has not yet been validated end to end on a GPU.
+CPU checks cover comparison selection, held-out separation, rank-64 geometry,
+statistics, training retries, and checkpoint reload. The staged generated-image
+workflow has also completed preparation, geometry, training, and held-out GPU
+evaluation. The 1,000-update run's mean PickScore gain was +0.0283, with a 95%
+prompt-bootstrap interval of [-0.0277, 0.0858]; this is not evidence of a reliable
+quality improvement. The [results index](results/training-artifacts/README.md) distinguishes original
+downloads, derived summaries, and artifacts still missing from the local archive.

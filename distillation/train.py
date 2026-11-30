@@ -13,6 +13,7 @@ from .transport import Transport, preservation
 from .config import fingerprint, protocol, write_json
 from .models import PickScoreFeatures, StudentSampler
 from .prepare import atomic_save, initialize_output, load, sample_seed
+from .precision import scaled_optimizer_update
 
 
 def save_checkpoint(student, optimizer, scaler, rng, cfg, geometry_hash, step, root):
@@ -86,73 +87,84 @@ def train(cfg, prompts, resume=None):
     for step in range(start, cfg.updates):
         started = time.monotonic()
         torch.cuda.reset_peak_memory_stats()
-        optimizer.zero_grad(set_to_none=True)
-        totals = {"loss": 0.0, "transport": 0.0, "preservation": 0.0}
-        diagnostics = {k: 0.0 for k in ("student_pickscore", "original_pickscore", "teacher_pickscore", "pickscore_gain", "projected_drift_squared")}
-        prompt_ids = []
-        for micro in range(cfg.accumulation_steps):
-            prompt_id = int(torch.randint(len(prompts), (1,), generator=rng))
-            prompt_ids.append(prompt_id)
-            conditioning = conditioning_bank[prompt_id].to("cuda")
-            seeds = [sample_seed(cfg.seed, f"training-{step}-{micro}", prompt_id, j)
-                     for j in range(cfg.student_batch)]
-            current, reference = [], []
-            # First pass: sample the entire empirical distribution without a graph.
-            # Both original and adapted student use identical noise/CFG/scheduler.
-            with torch.no_grad():
-                for seed in seeds:
-                    noise = student.noise(seed)
-                    with student.original():
+
+        def backward():
+            totals = {"loss": 0.0, "transport": 0.0, "preservation": 0.0}
+            diagnostics = {k: 0.0 for k in ("student_pickscore", "original_pickscore", "teacher_pickscore", "pickscore_gain", "projected_drift_squared")}
+            prompt_ids = []
+            for micro in range(cfg.accumulation_steps):
+                prompt_id = int(torch.randint(len(prompts), (1,), generator=rng))
+                prompt_ids.append(prompt_id)
+                conditioning = conditioning_bank[prompt_id].to("cuda")
+                seeds = [sample_seed(cfg.seed, f"training-{step}-{micro}", prompt_id, j)
+                         for j in range(cfg.student_batch)]
+                current, reference = [], []
+                # First pass: sample the entire empirical distribution without a graph.
+                # Both original and adapted student use identical noise/CFG/scheduler.
+                with torch.no_grad():
+                    for seed in seeds:
+                        noise = student.noise(seed)
+                        with student.original():
+                            image = student.sample(noise, conditioning)
+                            reference.append(features.encode_images(image))
                         image = student.sample(noise, conditioning)
-                        reference.append(features.encode_images(image))
-                    image = student.sample(noise, conditioning)
-                    current.append(features.encode_images(image))
-            x = torch.cat(current).detach().requires_grad_(True)
-            x0 = torch.cat(reference).detach()
-            selection = torch.randperm(cfg.teacher_samples, generator=rng)[:cfg.teacher_batch]
-            target = bank["teacher_features"][prompt_id, selection].to("cuda")
-            alignment = transport(x[None], target[None], geometry,
-                                  torch.tensor([prompt_id], device="cuda"))
-            reg = preservation(x, x0, geometry["U"])
-            loss = alignment + cfg.preservation_weight * reg
-            with torch.no_grad():
-                text = text_bank[prompt_id].to('cuda')
-                score = features.score(x, text).mean()
-                original_score = features.score(x0, text).mean()
-                values = {'student_pickscore': score, 'original_pickscore': original_score,
-                          'teacher_pickscore': features.score(target, text).mean(),
-                          'pickscore_gain': score - original_score,
-                          'projected_drift_squared': ((x - x0) @ geometry['U']).square().sum(-1).mean()}
-                for key, value in values.items():
-                    diagnostics[key] += float(value) / cfg.accumulation_steps
-            if not torch.isfinite(loss):
-                raise FloatingPointError("Non-finite loss; inspect geometry scale and precision")
-            # Differentiate the full multi-image OT objective BEFORE replaying
-            # images individually. This is not per-image OT or detached training.
-            feature_grad = torch.autograd.grad(loss, x)[0].detach()
-            if not torch.isfinite(feature_grad).all():
-                raise FloatingPointError("Non-finite feature gradient")
-            for name, value in (("loss", loss), ("transport", alignment), ("preservation", reg)):
-                totals[name] += float(value.detach()) / cfg.accumulation_steps
-            del current, reference, x, x0, loss, alignment, reg, image
+                        current.append(features.encode_images(image))
+                x = torch.cat(current).detach().requires_grad_(True)
+                x0 = torch.cat(reference).detach()
+                selection = torch.randperm(cfg.teacher_samples, generator=rng)[:cfg.teacher_batch]
+                target = bank["teacher_features"][prompt_id, selection].to("cuda")
+                alignment = transport(x[None], target[None], geometry,
+                                      torch.tensor([prompt_id], device="cuda"))
+                reg = preservation(x, x0, geometry["U"])
+                loss = alignment + cfg.preservation_weight * reg
+                with torch.no_grad():
+                    text = text_bank[prompt_id].to('cuda')
+                    score = features.score(x, text).mean()
+                    original_score = features.score(x0, text).mean()
+                    values = {'student_pickscore': score, 'original_pickscore': original_score,
+                              'teacher_pickscore': features.score(target, text).mean(),
+                              'pickscore_gain': score - original_score,
+                              'projected_drift_squared': ((x - x0) @ geometry['U']).square().sum(-1).mean()}
+                    for key, value in values.items():
+                        diagnostics[key] += float(value) / cfg.accumulation_steps
+                if not torch.isfinite(loss):
+                    raise FloatingPointError("Non-finite loss; inspect geometry scale and precision")
+                # Differentiate the full multi-image OT objective BEFORE replaying
+                # images individually. This is not per-image OT or detached training.
+                feature_grad = torch.autograd.grad(loss, x)[0].detach()
+                if not torch.isfinite(feature_grad).all():
+                    raise FloatingPointError("Non-finite feature gradient")
+                for name, value in (("loss", loss), ("transport", alignment), ("preservation", reg)):
+                    totals[name] += float(value.detach()) / cfg.accumulation_steps
+                del current, reference, x, x0, loss, alignment, reg, image
 
-            # Replay one image at a time; weights stay fixed until ALL VJPs are
-            # accumulated. Each graph covers only the final gradient_steps.
-            for j, seed in enumerate(seeds):
-                image = student.sample(student.noise(seed), conditioning, cfg.gradient_steps)
-                f = features.encode_images(image)
-                vjp = (f * feature_grad[j:j + 1]).sum() / cfg.accumulation_steps
-                scaler.scale(vjp).backward()
-                del image, f, vjp
+                # Replay one image at a time; weights stay fixed until ALL VJPs are
+                # accumulated. Each graph covers only the final gradient_steps.
+                for j, seed in enumerate(seeds):
+                    image = student.sample(student.noise(seed), conditioning, cfg.gradient_steps)
+                    f = features.encode_images(image)
+                    vjp = (f * feature_grad[j:j + 1]).sum() / cfg.accumulation_steps
+                    if not torch.isfinite(vjp):
+                        raise FloatingPointError("Non-finite unscaled replay VJP")
+                    scaler.scale(vjp).backward()
+                    del image, f, vjp
 
-        scaler.unscale_(optimizer)
-        if not any(p.grad is not None for p in params):
-            raise RuntimeError("No LoRA gradients; differentiable sampling path is broken")
-        grad_norm = torch.nn.utils.clip_grad_norm_(params, cfg.max_grad_norm, error_if_nonfinite=True)
-        scaler.step(optimizer)
-        scaler.update()
+            return dict(totals=totals, diagnostics=diagnostics, prompt_ids=prompt_ids)
+
+        def record_amp_retry(event, result):
+            retry = {"step": step + 1, "prompt_ids": result["prompt_ids"],
+                     **result["totals"], **event}
+            with (root / "amp-retries.jsonl").open("a") as stream:
+                stream.write(json.dumps(retry) + "\n")
+            print("AMP_RETRY " + json.dumps(retry), flush=True)
+
+        result, grad_norm = scaled_optimizer_update(
+            backward, params, optimizer, scaler, rng, cfg.max_grad_norm,
+            on_retry=record_amp_retry,
+        )
         torch.cuda.synchronize()
-        row = {"step": step + 1, **totals, **diagnostics, "prompt_ids": prompt_ids,
+        row = {"step": step + 1, **result["totals"], **result["diagnostics"],
+               "prompt_ids": result["prompt_ids"],
                "learning_rate": optimizer.param_groups[0]['lr'],
                "step_seconds": time.monotonic() - started, "grad_norm": float(grad_norm),
                "peak_cuda_gib": torch.cuda.max_memory_allocated() / 2**30}

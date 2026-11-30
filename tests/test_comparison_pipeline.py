@@ -45,6 +45,11 @@ class ComparisonPipelineTests(unittest.TestCase):
             self.assertTrue(all(len(r['images'])==2 for r in selected))
             changed = json.loads((path.parent/'selection.json').read_text())
             self.assertIn('stable-diffusion-xl-beta-v2-2-2', changed['generator_counts'])
+            # Existing labeled caches created before unlabeled support still resume.
+            changed['request'].pop('allow_unlabeled')
+            (path.parent/'selection.json').write_text(json.dumps(changed))
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(data(root/'run', 64, 8, manifest, images), path)
             with self.assertRaises(ValueError):
                 data(root/'run', 65, 8, manifest, images)
 
