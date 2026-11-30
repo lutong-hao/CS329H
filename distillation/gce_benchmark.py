@@ -19,6 +19,8 @@ def main():
         records = rows(manifest)
         assert all(len(r['images']) == 64 for r in records)
         cfg = Config.load('distillation/configs/gce-benchmark.json')
+        import torch
+        cfg.precision = 'bf16' if torch.cuda.is_bf16_supported() else 'fp16'
         cfg.output = str(root)
         cfg.prompts = str(root/'train-prompts.jsonl')
         cfg.comparison_manifest_sha256 = sha(manifest)

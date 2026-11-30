@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
 # Run in authenticated Cloud Shell after data preparation and network approval.
-# Usage: bash distillation/gce_pilot_launch.sh PROJECT ZONE VM IMAGE PAYLOAD
+# Usage: bash distillation/gce_pilot_launch.sh PROJECT ZONE VM IMAGE PAYLOAD [MACHINE]
 set -euo pipefail
 project=${1:?project}; zone=${2:?zone}; vm=${3:?new VM name}; image=${4:?pinned official image}; payload=${5:?startup payload}
+machine=${6:-g2-standard-4}
+accelerator_args=()
+case "$machine" in
+  g2-standard-4) ;;
+  n1-standard-4) accelerator_args=(--accelerator=type=nvidia-tesla-t4,count=1) ;;
+  *) echo 'Unsupported benchmark machine'; exit 2;;
+esac
 test -s "$payload"
 case "$zone" in us-central1-a|us-central1-b|us-central1-c) ;; *) echo 'This budget was priced for us-central1'; exit 2;; esac
 record="output/gce-$vm"
@@ -10,11 +17,13 @@ mkdir "$record"
 gcloud compute images describe "$image" --project=deeplearning-platform-release --format=json > "$record/image.json"
 gcloud compute project-info describe --project="$project" --format=json > "$record/project.json"
 gcloud compute regions describe us-central1 --project="$project" --format=json > "$record/region.json"
-python3 - "$record" <<'PY'
+python3 - "$record" "$machine" <<'PY'
 import json, sys
 from pathlib import Path
 root=Path(sys.argv[1])
-for scope, required in [('project', {'GPUS_ALL_REGIONS': 1}), ('region', {'NVIDIA_L4_GPUS': 1, 'SSD_TOTAL_GB': 150})]:
+regional = {'SSD_TOTAL_GB': 150}
+regional.update({'NVIDIA_T4_GPUS': 1, 'CPUS': 4} if sys.argv[2] == 'n1-standard-4' else {'NVIDIA_L4_GPUS': 1})
+for scope, required in [('project', {'GPUS_ALL_REGIONS': 1}), ('region', regional)]:
     quotas={q['metric']: q for q in json.loads((root/f'{scope}.json').read_text())['quotas']}
     for metric, amount in required.items():
         q=quotas.get(metric)
@@ -43,7 +52,7 @@ SH
 # Never retry capacity/quota errors or replace a running VM.
 create_vm() {
 gcloud compute instances create "$vm" --project="$project" --zone="$zone" \
-  --machine-type=g2-standard-4 --image="$image" --image-project=deeplearning-platform-release \
+  --machine-type="$machine" "${accelerator_args[@]}" --image="$image" --image-project=deeplearning-platform-release \
   --boot-disk-size=150GB --boot-disk-type=pd-balanced --boot-disk-auto-delete \
   --provisioning-model=STANDARD --maintenance-policy=TERMINATE --no-restart-on-failure \
   --max-run-duration=3h --instance-termination-action=DELETE --no-service-account --no-scopes \
@@ -69,6 +78,15 @@ assert all(x['autoDelete'] for x in d['disks'])
 assert not d.get('serviceAccounts')
 print('Verified 3-hour deletion, automatic disk deletion, no restart, no cloud credentials.')
 PY
+ssh_ready=false
+for attempt in $(seq 1 24); do
+  if gcloud compute ssh "$vm" --project="$project" --zone="$zone" --tunnel-through-iap --quiet \
+    --ssh-flag='-o ConnectTimeout=10' --command='test -d /opt/pickscore-pilot' > "$record/ssh-ready.log" 2>&1; then
+    ssh_ready=true; break
+  fi
+  sleep 10
+done
+if ! "$ssh_ready"; then cat "$record/ssh-ready.log" >&2; exit 1; fi
 gcloud compute scp "$payload" "$vm:pickscore-payload.sh" --project="$project" --zone="$zone" --tunnel-through-iap --quiet
 gcloud compute ssh "$vm" --project="$project" --zone="$zone" --tunnel-through-iap --quiet \
   --command='sudo mv pickscore-payload.sh /opt/pickscore-pilot/payload.sh && sudo touch /opt/pickscore-pilot/payload.ready'

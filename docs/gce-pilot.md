@@ -19,6 +19,11 @@ full update wall time, parameter movement and peak CUDA memory. The model remain
 This small timing subset does not establish convergence or full-bank subspace
 stability. It does not automatically start longer training.
 
+When L4 capacity is unavailable, the launcher accepts `n1-standard-4` as its
+sixth argument and attaches one T4. The benchmark then uses FP16 with gradient
+scaling, retains the CUDA numerical gate, and records GPU model and precision
+in the throughput report. T4 timings must not be presented as L4 measurements.
+
 Prepare a local unlabeled manifest with four `train` and two `heldout` records,
 64 images each, and an `images/` directory. The payload builder verifies distinct
 UIDs and decoded pixels across all records before packaging:
