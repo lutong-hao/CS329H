@@ -39,14 +39,25 @@ for attempt in $(seq 1 90); do
 done
 echo 'Payload did not arrive; no diagnostic started' > /opt/pickscore-pilot/bootstrap-error
 SH
-# ONE attempt. No retry, reservation, retained disk, service account, or bucket.
+# One fixed VM identity; retry only a policy-propagation rejection before creation.
+# Never retry capacity/quota errors or replace a running VM.
+create_vm() {
 gcloud compute instances create "$vm" --project="$project" --zone="$zone" \
   --machine-type=g2-standard-4 --image="$image" --image-project=deeplearning-platform-release \
   --boot-disk-size=100GB --boot-disk-type=pd-balanced --boot-disk-auto-delete \
   --provisioning-model=STANDARD --maintenance-policy=TERMINATE --no-restart-on-failure \
   --max-run-duration=3h --instance-termination-action=DELETE --no-service-account --no-scopes \
   --tags="$vm" --labels=purpose=pickscore-pilot,budget-usd=10,disposable=true \
-  --metadata-from-file="startup-script=$record/bootstrap.sh" --format=json > "$record/instance.json"
+  --metadata-from-file="startup-script=$record/bootstrap.sh" --format=json > "$record/instance.json" 2> "$record/create-error.log"
+}
+for attempt in $(seq 1 16); do
+  if create_vm; then break; fi
+  cat "$record/create-error.log" >&2
+  if ! grep -q "Constraint constraints/compute.vmExternalIpAccess violated" "$record/create-error.log" || (( attempt == 16 )); then exit 1; fi
+  if gcloud compute instances describe "$vm" --project="$project" --zone="$zone" >/dev/null 2>&1; then exit 1; fi
+  echo "Waiting 60 seconds for the approved network policy to propagate (attempt $attempt/16)."
+  sleep 60
+done
 gcloud compute instances describe "$vm" --project="$project" --zone="$zone" \
   --format=json > "$record/verified-instance.json"
 python3 - "$record/verified-instance.json" <<'PY'
