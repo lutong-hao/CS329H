@@ -46,7 +46,8 @@ python -m distillation.diagnostic_suite \
   --source output/balanced-all --output output/controls --updates 100
 ```
 
-This writes a plan only. Add `--execute` in a GPU environment to run the plan.
+This writes a plan only. Add `--execute --max-seconds SECONDS` in a GPU environment to run the plan.
+For the bounded seven-case Google Cloud pilot, see [the launch guide](docs/gce-pilot.md).
 It compares preservation weights `0`, `0.001`, `0.01`; two versus four student
 samples; direct reward optimization; local, global, mixed, and Euclidean costs;
 and checkpointing/precision controls. Every condition reuses exact initialization,

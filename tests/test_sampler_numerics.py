@@ -160,3 +160,24 @@ def test_half_precision_base_restores_exact_fp32_adapter_values():
     name = next(iter(student.pipe.unet.peft_config))
     actual = get_peft_model_state_dict(student.pipe.unet, adapter_name=name)
     assert all(v.dtype == torch.float32 and torch.equal(v, expected[k]) for k, v in actual.items())
+
+
+def test_diagnostic_export_saves_updated_weights_and_leaves_model_unchanged(tmp_path):
+    from distillation.controlled_diagnostic import export_adapter
+    student, _, _ = tiny_models()
+    initial = {k: v.detach().clone() for k, v in get_peft_model_state_dict(student.pipe.unet).items()}
+    with torch.no_grad():
+        for p in student.parameters():
+            p.add_(.0137)
+    trained = {k: v.detach().clone() for k, v in get_peft_model_state_dict(student.pipe.unet).items()}
+    assert all(not torch.equal(trained[k], initial[k]) for k in trained)
+    (tmp_path / 'comparison-features.pt').write_bytes(b'fixture bank')
+    export_adapter(student, student.cfg, tmp_path,
+                   {'geometry.pt': 'g', 'data/comparisons.jsonl': 'm'}, tmp_path)
+    assert all(torch.equal(v, trained[k]) for k, v in get_peft_model_state_dict(student.pipe.unet).items())
+    student.pipe.unet.delete_adapters('default')
+    student.has_adapter = False
+    load_adapter(student, tmp_path / 'adapter-final')
+    name = next(iter(student.pipe.unet.peft_config))
+    actual = get_peft_model_state_dict(student.pipe.unet, adapter_name=name)
+    assert all(torch.equal(v, trained[k]) for k, v in actual.items())

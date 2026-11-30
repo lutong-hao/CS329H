@@ -154,6 +154,24 @@ def source_inputs(source):
     return cfg, prompts, hashes
 
 
+def export_adapter(student, cfg, source, hashes, output):
+    """Export the current trained parameters without restoring initialization."""
+    from diffusers import StableDiffusionPipeline
+    from diffusers.utils import convert_state_dict_to_diffusers
+    from peft import get_peft_model_state_dict
+    state = {name: value.detach().cpu().clone()
+             for name, value in get_peft_model_state_dict(student.pipe.unet).items()}
+    destination = Path(output) / 'adapter-final'
+    StableDiffusionPipeline.save_lora_weights(save_directory=str(destination),
+        unet_lora_layers=convert_state_dict_to_diffusers(state), safe_serialization=True)
+    write_json(destination / 'config.json', cfg.to_dict())
+    write_json(destination / 'provenance.json', {
+        'geometry_sha256': hashes['geometry.pt'],
+        'comparison_manifest_sha256': hashes['data/comparisons.jsonl'],
+        'comparison_features_sha256': digest(Path(source) / 'comparison-features.pt'),
+        'adapter_sha256': digest(destination / 'pytorch_lora_weights.safetensors')})
+
+
 def run(args):
     validate_args(args)
     source, output = args.source.resolve(), args.output.resolve()
@@ -396,24 +414,7 @@ def run(args):
                      "rng": rng.get_state(), "torch_rng": torch.get_rng_state(), "cuda_rng": torch.cuda.get_rng_state_all(),
                      "source_hashes": hashes, "configuration": cfg.to_dict()}, output / "final-state.pt")
         if args.save_final_adapter:
-            from diffusers import StableDiffusionPipeline
-            from diffusers.utils import convert_state_dict_to_diffusers
-            from peft import get_peft_model_state_dict, set_peft_model_state_dict
-        if args.initialization:
-            initial = torch.load(args.initialization, map_location='cpu', weights_only=True)['adapter']
-            current_state = get_peft_model_state_dict(student.pipe.unet)
-            if set(initial) != set(current_state) or any(initial[k].shape != current_state[k].shape for k in initial):
-                raise ValueError('Initialization adapter architecture differs')
-            set_peft_model_state_dict(student.pipe.unet, initial, adapter_name='default')
-            state = {name: value.detach().cpu().clone() for name, value in get_peft_model_state_dict(student.pipe.unet).items()}
-            StableDiffusionPipeline.save_lora_weights(save_directory=str(output / 'adapter-final'),
-                unet_lora_layers=convert_state_dict_to_diffusers(state), safe_serialization=True)
-            write_json(output / 'adapter-final' / 'config.json', cfg.to_dict())
-            write_json(output / 'adapter-final' / 'provenance.json', {
-                'geometry_sha256': hashes['geometry.pt'],
-                'comparison_manifest_sha256': hashes['data/comparisons.jsonl'],
-                'comparison_features_sha256': digest(source / 'comparison-features.pt'),
-                'adapter_sha256': digest(output / 'adapter-final' / 'pytorch_lora_weights.safetensors')})
+            export_adapter(student, cfg, source, hashes, output)
             report['saved_adapter'] = 'adapter-final'
         report.update(status='complete_with_warnings' if warnings else 'complete', warnings=warnings,
                       clipped_updates=clipped, clipping_fraction=clipped / args.updates,

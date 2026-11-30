@@ -8,10 +8,8 @@ from pathlib import Path
 import unicodedata
 
 import numpy as np
-import torch
 
 from .config import fingerprint, protocol, write_json
-from .spectrum import capture, eigensystem
 
 DATASET = 'liuhuohuo2/pick-a-pic-v2'
 REVISION = 'f602d48e244a68f04e9bcb6ca2a9ed5bcb578576'
@@ -179,6 +177,7 @@ def data(root, train_pairs, eval_pairs, manifest=None, images=None, seed=329, ma
 
 def geometry_matrices(g, train_mask, rank=64):
     """Fit U on training comparisons only; each prompt contributes its frozen anchor gradients."""
+    from .spectrum import eigensystem
     g = np.asarray(g, dtype=np.float64)
     if g.ndim != 3 or g.shape[1] < 2 or not np.isfinite(g).all():
         raise ValueError('Expected finite [prompts, anchors >= 2, feature_dimension] gradients')
@@ -196,6 +195,7 @@ def geometry_matrices(g, train_mask, rank=64):
 
 def preference_agreement(comparisons, scores, train_mask):
     """Report human-label agreement only for pairs with an actual winner."""
+    import torch
     labels = torch.tensor([r['winner'] if r['winner'] is not None else -1 for r in comparisons])
     mask = torch.as_tensor(train_mask, dtype=torch.bool)
     margin = scores[:, 0] - scores[:, 1]
@@ -209,6 +209,8 @@ def preference_agreement(comparisons, scores, train_mask):
 
 
 def build_geometry(cfg):
+    import torch
+    from .spectrum import capture
     from PIL import Image, ImageOps
     from .models import PickScoreFeatures, StudentSampler
     from .prepare import sample_seed

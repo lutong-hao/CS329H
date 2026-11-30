@@ -68,7 +68,7 @@ python -m distillation.diagnostic_suite --source output/balanced-all \
   --output output/controls --updates 100
 ```
 
-To execute, use a **different fresh output directory** and add `--execute`.
+To execute, use a **different fresh output directory** and add `--execute --max-seconds SECONDS` for an explicit total deadline.
 Each condition is a separate process so model allocations are released between
 runs. Conditions share the first condition's exact `initialization.pt`.
 The plan includes fp32, bf16, and fp16 controls; run only supported precisions
