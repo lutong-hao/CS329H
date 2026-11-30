@@ -1,0 +1,36 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+COMPARISON_GRADIENTS 16/550
+COMPARISON_GRADIENTS 32/550
+COMPARISON_GRADIENTS 48/550
+COMPARISON_GRADIENTS 64/550
+COMPARISON_GRADIENTS 80/550
+COMPARISON_GRADIENTS 96/550
+COMPARISON_GRADIENTS 112/550
+COMPARISON_GRADIENTS 128/550
+COMPARISON_GRADIENTS 144/550
+COMPARISON_GRADIENTS 160/550
+COMPARISON_GRADIENTS 176/550
+COMPARISON_GRADIENTS 192/550
+COMPARISON_GRADIENTS 208/550
+COMPARISON_GRADIENTS 224/550
+COMPARISON_GRADIENTS 240/550
+COMPARISON_GRADIENTS 256/550
+COMPARISON_GRADIENTS 272/550
+COMPARISON_GRADIENTS 288/550
+COMPARISON_GRADIENTS 304/550
+COMPARISON_GRADIENTS 320/550
+COMPARISON_GRADIENTS 336/550
+COMPARISON_GRADIENTS 352/550
+COMPARISON_GRADIENTS 368/550
+COMPARISON_GRADIENTS 384/550
+COMPARISON_GRADIENTS 400/550
+COMPARISON_GRADIENTS 416/550
+COMPARISON_GRADIENTS 432/550
+COMPARISON_GRADIENTS 448/550
+COMPARISON_GRADIENTS 464/550
+COMPARISON_GRADIENTS 480/550
+COMPARISON_GRADIENTS 496/550
+COMPARISON_GRADIENTS 512/550
+COMPARISON_GRADIENTS 528/550
+COMPARISON_GRADIENTS 544/550
+GEOMETRY_READY {"rank": 64, "feature_dimension": 1280, "train_comparisons": 500, "heldout_comparisons": 50, "train_gradients": 1000, "numerical_rank": 661, "trace_H": 1.40626521704583, "retained_energy": 0.8370703145868358, "heldout_retained_energy": 0.7641757907268975, "rank_comparison": {"64": {"fraction": 0.7641757907268976, "ci95": [0.7436374314413274, 0.7842371764750083]}, "128": {"fraction": 0.8225425118183405, "ci95": [0.8060038374554293, 0.8386515451637654]}, "extra_128_over_64": {"fraction": 0.05836672109144292, "ci95": [0.05312570793800625, 0.0638167153857102]}}, "train_labeled_comparisons": 0, "train_pickscore_preference_accuracy": null, "heldout_labeled_comparisons": 0, "heldout_pickscore_preference_accuracy": null, "data_source": "local manifest", "source_counts": {"generated_sdxl_1.0": 550}, "selection_provenance": "data/selection.json", "source_provenance": "data/comparisons.jsonl", "comparison_manifest_sha256": "d517e76bcd8887a4557bcf3be61c5e8c1125e97d58c894273ed2b0e6a2254c03", "coordinates": "1280-dimensional post-layernorm CLS before projection/normalization", "gradient": "Scalar PickScore gradient at each image; preference labels do not weight H or the OT targets", "teacher": "Both cached SDXL-family teacher images, equally weighted", "preprocessing": "torch-bicubic-antialias-center-crop-float32-v1", "limitations": "Source-specific teacher-only geometry. This is not the balanced SDXL 1.0/original-SD1.5 anchor distribution. Energy is not preference accuracy; unlabeled pairs cannot measure human-label agreement."}

@@ -1,0 +1,30 @@
+DATA {'train': 32} scanned 32
+DATA {'train': 64} scanned 64
+DATA {'train': 96} scanned 96
+DATA {'train': 128} scanned 128
+DATA {'train': 160} scanned 160
+DATA {'train': 192} scanned 192
+DATA {'train': 224} scanned 224
+DATA {'train': 256} scanned 256
+DATA {'train': 288} scanned 288
+DATA {'train': 320} scanned 320
+DATA {'train': 352} scanned 352
+DATA {'train': 384} scanned 384
+DATA {'train': 416} scanned 416
+DATA {'train': 448} scanned 448
+DATA {'train': 480} scanned 480
+DATA {'train': 500, 'heldout': 12} scanned 512
+DATA {'train': 500, 'heldout': 44} scanned 544
+PREPARING MODEL CACHE: stable-diffusion-v1-5/stable-diffusion-v1-5@451f4fe16113bff5a5d2269ed5ad43b0592e9a14
+
+Fetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s]
+Fetching 15 files: 100%|██████████| 15/15 [00:00<00:00, 845.59it/s]
+PREPARING MODEL CACHE: yuvalkirstain/PickScore_v1@a4e4367c6dfa7288a00c550414478f865b875800
+
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]
+Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 623.07it/s]
+PREPARING MODEL CACHE: laion/CLIP-ViT-H-14-laion2B-s32B-b79K@1c2b8495b28150b8a4922ee1c8edee224c284c0c
+
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 858.76it/s]
+PREPARED: /CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot/resolved-config.json (precision=fp16); resume inside a GPU allocation.

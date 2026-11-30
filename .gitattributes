@@ -1,3 +1,5 @@
 # Evidence hashes describe exact bytes; preserve original line endings in Git.
 results/** -text
 results/**/*.csv whitespace=cr-at-eol
+# Captured progress bars can have trailing spaces; retain their evidence bytes.
+results/**/*.out whitespace=-blank-at-eol,cr-at-eol

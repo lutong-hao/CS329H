@@ -19,7 +19,7 @@ try:
 except ImportError:
     from artifact_privacy import sanitize_bundle
 
-RUNS = ("generated-pilot", "generated-pilot-lr1e-5",
+RUNS = ("generated-smoke", "generated-pilot", "generated-pilot-lr1e-5",
         "generated-pilot-lr1e-5-pres1e-2", "generated-pilot-lr1e-5-pres1e-2-u1000")
 CATEGORIES = {
     "summary_markdown": ["summary.md"], "summary_json": ["summary.json"],
@@ -35,10 +35,10 @@ CATEGORIES = {
     "actual_training_config": ["train-config.json", "sft_run.json"],
     "environment": ["environment*", "*freeze*"], "status": ["status.json"],
     "stages": ["stages.json", "stages.jsonl", "stage*.json", "stages/*"],
-    "logs": ["*.log", "*.out", "logs/*"], "diagnostics": ["diagnostics/*"],
+    "logs": ["*.log", "*.out", "*.err", "logs/*"], "diagnostics": ["diagnostics/*"],
 }
 LARGE_SUFFIXES = {".pt", ".pth", ".safetensors", ".npy", ".npz", ".bin", ".tar", ".tgz"}
-SMALL_SUFFIXES = {".json", ".jsonl", ".csv", ".md", ".txt", ".log", ".out", ".png", ".pdf"}
+SMALL_SUFFIXES = {".json", ".jsonl", ".csv", ".md", ".txt", ".log", ".out", ".err", ".png", ".pdf"}
 
 
 def sha(path):
@@ -61,6 +61,7 @@ def read_json(path):
 def package(source, destination, kind, max_bytes):
     destination.mkdir(parents=True, exist_ok=True)
     files, excluded = [], []
+    log_number = 0
     for path in sorted(source.rglob("*")) if source.is_dir() else []:
         if not path.is_file():
             continue
@@ -79,12 +80,17 @@ def package(source, destination, kind, max_bytes):
                              "reason": "large/model/data artifact" if large or image_data else "not a compact report (source code retained in original location)",
                              "sha256": sha(path) if size <= max_bytes else None})
             continue
-        target = destination / relative
+        if kind == "scheduler-logs":
+            log_number += 1
+            public_relative = Path(f"log-{log_number:03d}{path.suffix.lower()}")
+        else:
+            public_relative = relative
+        target = destination / public_relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target)
         digest = sha(path)
         assert sha(target) == digest
-        files.append({"path": str(relative), "kind": "original", "source": str(path),
+        files.append({"path": str(public_relative), "kind": "original", "source": str(path),
                       "sha256": digest, "bytes": size})
 
     def derived(name, inputs, method):
@@ -162,7 +168,9 @@ def package(source, destination, kind, max_bytes):
     for category, patterns in CATEGORIES.items():
         included = [f for f in files if any(fnmatch.fnmatchcase(f["path"], pattern) for pattern in patterns)]
         skipped = [f for f in excluded if any(fnmatch.fnmatchcase(f["path"], pattern) for pattern in patterns)]
-        status = "present" if any(f["kind"] == "original" for f in included) else "derived" if included else "excluded" if skipped else "missing"
+        status = ("partial" if included and skipped else
+                  "present" if any(f["kind"] == "original" for f in included) else
+                  "derived" if included else "excluded" if skipped else "missing")
         categories[category] = {"status": status, "included": [f["path"] for f in included],
                                 "excluded": [f["path"] for f in skipped], "expected_patterns": patterns}
     config = read_json(source / "train-config.json") or {}
@@ -184,6 +192,43 @@ def package(source, destination, kind, max_bytes):
             "manifest_sha256": sha(destination / "manifest.json"), "availability": "partial"}
 
 
+def collection_summary(repo):
+    """Publish only an allowlisted receipt; keep connection details private."""
+    inventories = sorted((repo / "output" / ".collection").glob("*/inventory.json"))
+    if not inventories:
+        return None
+    source = inventories[-1]
+    inventory = read_json(source)
+    if inventory.get("status") in {"inventoried", "transferring"}:
+        raise ValueError("Wait for the active collection to finish before packaging")
+    regular = [entry for entry in inventory["entries"] if entry["kind"] == "file"]
+    matched = 0
+    for entry in regular:
+        folder = repo / "output" if entry["source"] == "output" else repo / "output" / "cluster-logs"
+        path = folder / entry["path"]
+        if path.is_file() and not path.is_symlink() and path.stat().st_size == entry["bytes"]:
+            matched += 1
+    return {
+        "schema_version": 1,
+        "artifact_kind": "derived",
+        "source": "Private collector inventory; connection details and source filenames withheld",
+        "private_original_sha256": sha(source),
+        "recorded_status": inventory["status"],
+        "local_size_verification": "passed" if matched == len(regular) else "partial",
+        "selected_files": len(regular),
+        "size_matched_files": matched,
+        "selected_bytes": sum(entry["bytes"] for entry in regular),
+        "checkpoint_mode": inventory["checkpoint_mode"],
+        "runs": [run["name"] for run in inventory["runs"]],
+        "scheduler_log_files": sum(entry["source"] == "logs" for entry in regular),
+        "intermediate_checkpoints_omitted": sum(len(run.get("omitted_checkpoints", [])) for run in inventory["runs"]),
+        "inventory_error_count": len(inventory.get("errors", [])),
+        "inventory_warning_count": len(inventory.get("warnings", [])),
+        "scope": "Selected final checkpoints and regular files under the listed run directories, plus scheduler logs. External image references are not automatically collected. Git includes compact sanitized reports; model/tensor/image data remain private.",
+        "verification_limit": "File type and size matched to the remote inventory. This receipt does not claim remote content-hash verification.",
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[1])
@@ -196,15 +241,20 @@ def main():
     output = args.output.resolve() if args.output else repo / "results" / "training-artifacts"
     if output.exists():
         raise SystemExit(f"Refusing to overwrite an existing bundle: {output}; choose --output NEW_DIRECTORY")
+    receipt = collection_summary(repo)
     output.mkdir(parents=True)
     jobs = [(repo / "output" / name, name, "run") for name in RUNS]
     jobs += [(repo / "output" / name, name, "analysis") for name in ("analysis-100-vs-1000", "method-audit")]
+    jobs += [(repo / "output" / "cluster-logs", "scheduler-logs", "scheduler-logs")]
     jobs += [(project / "runs" / "pilot" / name, name, "sft-report") for name in ("sft", "sft-pickscore-evaluation", "sft-pickscore-analysis")]
     runs = [package(source, output / name, kind, int(args.max_file_mib * 1024 * 1024)) for source, name, kind in jobs]
     index = {"schema_version": 1, "availability": "partial", "source_repo": str(repo),
              "source_project": str(project), "runs": runs,
              "policy": "Compact original reports plus explicitly derived convenience files; no model weights or full image datasets.",
              "packager": {"path": str(Path(__file__).resolve()), "sha256": sha(Path(__file__))}}
+    if receipt is not None:
+        write_json(output / "collection-summary.json", receipt)
+        index["collection_summary"] = {"path": "collection-summary.json", "sha256": sha(output / "collection-summary.json")}
     write_json(output / "manifest.json", index)
     readme = ["# Training evidence bundle", "", "This is a **partial local collection**, not a complete training archive. Every subdirectory has a manifest recording source paths, byte counts, SHA-256 hashes, requested artifact availability, and derivation provenance. Original files are copied byte for byte; the source runs are unchanged.", "",
               "## Available collections", "", "| Collection | Source found locally | Included files |", "|---|---|---:|"]

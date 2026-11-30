@@ -1,0 +1,80 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+COMPARISON_GRADIENTS 16/72
+COMPARISON_GRADIENTS 32/72
+COMPARISON_GRADIENTS 48/72
+COMPARISON_GRADIENTS 64/72
+GEOMETRY_READY {"rank": 64, "feature_dimension": 1280, "train_comparisons": 64, "heldout_comparisons": 8, "train_gradients": 128, "numerical_rank": 128, "trace_H": 1.4338318563796455, "retained_energy": 0.9993672534193316, "heldout_retained_energy": 0.68996247991607, "rank_comparison": {"64": {"fraction": 0.68996247991607, "ci95": [0.6193694523288364, 0.7633302685540863]}, "128": {"fraction": 0.7359545295690819, "ci95": [0.6773769471892922, 0.7976056832633441]}, "extra_128_over_64": {"fraction": 0.04599204965301196, "ci95": [0.03407382110664414, 0.0591122811408414]}}, "train_labeled_comparisons": 0, "train_pickscore_preference_accuracy": null, "heldout_labeled_comparisons": 0, "heldout_pickscore_preference_accuracy": null, "data_source": "local manifest", "source_counts": {"generated_sdxl_1.0": 72}, "selection_provenance": "data/selection.json", "source_provenance": "data/comparisons.jsonl", "comparison_manifest_sha256": "f5d8eb03c3e5400c6d30a6ad50af03b6ae1b5f82048737b2b31bd6fd72021b22", "coordinates": "1280-dimensional post-layernorm CLS before projection/normalization", "gradient": "Scalar PickScore gradient at each image; preference labels do not weight H or the OT targets", "teacher": "Both cached SDXL-family teacher images, equally weighted", "preprocessing": "torch-bicubic-antialias-center-crop-float32-v1", "limitations": "Source-specific teacher-only geometry. This is not the balanced SDXL 1.0/original-SD1.5 anchor distribution. Energy is not preference accuracy; unlabeled pairs cannot measure human-label agreement."}
+Couldn't connect to the Hub: Cannot reach https://huggingface.co/api/models/stable-diffusion-v1-5/stable-diffusion-v1-5/revision/451f4fe16113bff5a5d2269ed5ad43b0592e9a14: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable..
+Will try to load from local cache.
+
+Loading pipeline components...:   0%|          | 0/7 [00:00<?, ?it/s]
+Loading pipeline components...:  14%|█▍        | 1/7 [00:00<00:03,  1.70it/s]
+Loading pipeline components...:  29%|██▊       | 2/7 [00:00<00:01,  2.96it/s]`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading pipeline components...:  57%|█████▋    | 4/7 [00:01<00:00,  3.84it/s]
+Loading pipeline components...:  86%|████████▌ | 6/7 [00:01<00:00,  6.07it/s]
+Loading pipeline components...: 100%|██████████| 7/7 [00:01<00:00,  5.99it/s]
+Loading pipeline components...: 100%|██████████| 7/7 [00:01<00:00,  4.77it/s]
+Token indices sequence length is longer than the specified maximum sequence length for this model (122 > 77). Running this sequence through the model will result in indexing errors
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['details , low angle shot , tight close up angle , nikon z 9 camera , 1 0 5 mm lens macro , high - resolution dsl photograph , max details , ultra realistic , hyper realistic , hdr , annie leibovitz']
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ["a backdrop of numerous trees , their branches and leaves partially covered in snow . the snowflakes , appearing as white dots , are falling softly , creating a serene and peaceful atmosphere . the deer 's fur appears slightly damp , suggesting it has recently been rained on , adding to the tranquil and natural beauty of the image ."]
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['pless top , which allows the focus to remain on her face and skin . her hair , a warm brown color , is styled in soft , loose waves that cascade over her shoulder . the lighting is soft and diffused , highlighting the smooth texture of her skin . she is positioned in a way that one arm is draped across her chest , her hand gently resting on her opposite shoulder . this pose lends an air of grace and understated elegance to the image . the overall impression is one of natural beauty and tranquility .']
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['while some are pecking at the snow - covered ground . the lighting is natural , with soft shadows and warm sunlight highlighting the joyful expressions of the family . a clear blue sky and frosty trees create a vibrant , cheerful winter atmosphere .']
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: [", standing as if in response to his prayer , is a depiction of jesus christ . he 's robed in white , with a radiant halo , his hands raised in a gesture of welcome or blessing . sunlight streams in through the tall arched windows , illuminating the scene and creating a sense of divine presence . the church is adorned with traditional fixtures , including ornate chandeliers , rows of wooden pews , and floral arrangements . the light and color palette are soft and ethereal , enhancing the overall atmosphere of peace and sanctity ."]
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['. abstract expressionist pieces stand alongside figurative works , creating a visually rich and eclectic display . the lighting in the gallery is a combination of natural daylight streaming in and artificial light from track lighting along the ceiling , highlighting the details and colors of the artworks . the overall impression is one of a vibrant and engaging space dedicated to the celebration of art in its many forms . the flooring appears to be a polished stone , reflecting the light and adding a sense of spaciousness to the gallery .']
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['a stem . below these two fruits , centrally positioned , is a bright red fruit that might be a tomato or a pomegranate , also with a stem at its top . in the bottom - right corner of the picture , there is a pile of colored pencils including various colors such as red , orange , yellow , green , and blue , along with some white pencils . these pencils are arranged diagonally , adding dynamic elements to the scene .']
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: [', decorative arch or halo , embellished with vibrant colors such as orange , pink , green , and yellow . this arch is set against a solid dark background , which emphasizes the brightness of the goddess and her surroundings . the idol is set on a platform with other decorative elements , including animal figures , which appear to be part of the religious iconography . below , several hands holding smartphones are visible , each capturing the idol in photos or videos . this detail suggests that the image was taken during a public display or festival , where people are documenting their experience of seeing the goddess . the overall impression is one of reverence and celebration , with the bright colors and elaborate decorations creating a visually striking scene .']
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['bricks and creating a stark contrast against the darkness .']
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ["torso . the background is dark and slightly blurred , suggesting an urban setting with a large window or glass facade reflecting trees or other buildings . the lighting is soft and diffused , creating a muted color palette . there 's a slight depth of field , keeping the man in sharp focus while the background remains indistinct . the overall mood is subdued and contemplative ."]
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['back in a natural , slightly tousled fashion . the lighting is dramatic , casting shadows that define his facial features and the contours of his body . his head is angled downwards , obscuring his eyes and lending a sense of introspection . the backdrop is a muted gray or charcoal color , further emphasizing the somber and understated aesthetic of the photograph . his hands rest on his lap , adding to the overall sense of quiet contemplation . overall , the image has a modern , sophisticated feel , suggesting a fashion or portrait photography context . the use of monochrome color palette , combined with the pose and lighting , creates a powerful and evocative image .']
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: [", with a slight smile , and he looks directly at the viewer . the background consists of a blurred street scene , with trees and buildings visible in the distance . the lighting suggests it might be late afternoon or early evening , as the scene is bathed in a soft , natural light . the focus remains sharp on the man , while the background elements are intentionally blurred to keep the viewer 's attention on the subject . the overall impression is relaxed and casual ."]
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['drops off sharply . the sky above is a light blue , creating a serene atmosphere . the image is taken from a low angle , emphasizing the rugged terrain and the inviting message on the mug .']
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ["and white , typical of the shiba inu breed . its paws rest elegantly on the sofa cushion , further enhancing its relaxed demeanor . the background is simple , a plain white wall that helps to keep the focus firmly on the dog . the overall composition is bright and cheerful , and the image is well - lit , casting soft shadows that add depth . the dog 's expression is neutral , which adds to the humorous effect of the sunglasses . it 's a lighthearted and endearing image ."]
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ["extended , with her right hand reaching towards her left foot and her left hand holding a delicate white flower with green leaves . her head is tilted back , gazing upwards , and her hair is neatly tied in a ponytail . the bridge she is on is constructed from wooden planks and features a wooden railing on the right side . the background is lush with greenery , including trees and bushes , and a striking tree with pink blossoms adds a splash of color to the scene . the overall composition highlights the woman 's grace and poise amidst the tranquil beauty of nature ."]
+{"step": 1, "loss": 0.02841680869460106, "transport": 0.02841680869460106, "preservation": 0.0, "student_pickscore": 19.06743812561035, "original_pickscore": 19.06743812561035, "teacher_pickscore": 20.841745376586914, "pickscore_gain": 0.0, "projected_drift_squared": 0.0, "prompt_ids": [9], "learning_rate": 0.0001, "step_seconds": 9.447448847815394, "grad_norm": 0.17457973957061768, "peak_cuda_gib": 7.920520305633545}
+{"step": 2, "loss": 2.0749595165252686, "transport": 0.1168566569685936, "preservation": 1.9581029415130615, "student_pickscore": 17.614334106445312, "original_pickscore": 17.62734603881836, "teacher_pickscore": 21.301204681396484, "pickscore_gain": -0.013011932373046875, "projected_drift_squared": 0.1515815556049347, "prompt_ids": [44], "learning_rate": 0.0001, "step_seconds": 5.705325538292527, "grad_norm": 199.7788848876953, "peak_cuda_gib": 7.932399749755859}
+Saved /CLUSTER_STORAGE/cs329h-pickscore/output/generated-smoke/checkpoint-000002
+Couldn't connect to the Hub: Cannot reach https://huggingface.co/api/models/stable-diffusion-v1-5/stable-diffusion-v1-5/revision/451f4fe16113bff5a5d2269ed5ad43b0592e9a14: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable..
+Will try to load from local cache.
+
+Loading pipeline components...:   0%|          | 0/7 [00:00<?, ?it/s]`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading pipeline components...:  71%|███████▏  | 5/7 [00:00<00:00, 34.22it/s]
+Loading pipeline components...: 100%|██████████| 7/7 [00:00<00:00, 26.65it/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/CLUSTER_STORAGE/cs329h-pickscore/distillation/experiment.py", line 409, in <module>
+    main()
+  File "/CLUSTER_STORAGE/cs329h-pickscore/distillation/experiment.py", line 403, in main
+    evaluate(cfg, args.eval_samples)
+  File "/CLUSTER_STORAGE/cs329h-pickscore/.venv/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/CLUSTER_STORAGE/cs329h-pickscore/distillation/experiment.py", line 48, in evaluate
+    student.pipe.load_lora_weights(str(checkpoint))
+  File "/CLUSTER_STORAGE/cs329h-pickscore/.venv/lib/python3.11/site-packages/diffusers/loaders/lora_pipeline.py", line 209, in load_lora_weights
+    state_dict, network_alphas, metadata = self.lora_state_dict(pretrained_model_name_or_path_or_dict, **kwargs)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/CLUSTER_STORAGE/cs329h-pickscore/.venv/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/CLUSTER_STORAGE/cs329h-pickscore/.venv/lib/python3.11/site-packages/diffusers/loaders/lora_pipeline.py", line 315, in lora_state_dict
+    state_dict, metadata = _fetch_state_dict(
+                           ^^^^^^^^^^^^^^^^^^
+  File "/CLUSTER_STORAGE/cs329h-pickscore/.venv/lib/python3.11/site-packages/diffusers/loaders/lora_base.py", line 223, in _fetch_state_dict
+    weight_name = _best_guess_weight_name(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/CLUSTER_STORAGE/cs329h-pickscore/.venv/lib/python3.11/site-packages/diffusers/loaders/lora_base.py", line 280, in _best_guess_weight_name
+    raise ValueError("When using the offline mode, you must specify a `weight_name`.")
+ValueError: When using the offline mode, you must specify a `weight_name`.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/CLUSTER_STORAGE/cs329h-pickscore/distillation/experiment.py", line 409, in <module>
+    main()
+  File "/CLUSTER_STORAGE/cs329h-pickscore/distillation/experiment.py", line 394, in main
+    run(args)
+  File "/CLUSTER_STORAGE/cs329h-pickscore/distillation/experiment.py", line 325, in run
+    raise RuntimeError(f'{stage} failed; see {root / (stage + ".log")}')
+RuntimeError: evaluate failed; see /CLUSTER_STORAGE/cs329h-pickscore/output/generated-smoke/evaluate.log

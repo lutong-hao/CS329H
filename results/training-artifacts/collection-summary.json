@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "derived",
+  "source": "Private collector inventory; connection details and source filenames withheld",
+  "private_original_sha256": "f92ee57aed772bb5f738b00881a12bed926e11ad0033e2d1f3812d2510a52430",
+  "recorded_status": "collected",
+  "local_size_verification": "passed",
+  "selected_files": 4819,
+  "size_matched_files": 4819,
+  "selected_bytes": 7502110428,
+  "checkpoint_mode": "final",
+  "runs": [
+    "generated-pilot",
+    "generated-pilot-lr1e-5",
+    "generated-pilot-lr1e-5-pres1e-2",
+    "generated-pilot-lr1e-5-pres1e-2-u1000",
+    "generated-smoke"
+  ],
+  "scheduler_log_files": 19,
+  "intermediate_checkpoints_omitted": 48,
+  "inventory_error_count": 0,
+  "inventory_warning_count": 0,
+  "scope": "Selected final checkpoints and regular files under the listed run directories, plus scheduler logs. External image references are not automatically collected. Git includes compact sanitized reports; model/tensor/image data remain private.",
+  "verification_limit": "File type and size matched to the remote inventory. This receipt does not claim remote content-hash verification."
+}

@@ -1,0 +1,53 @@
+Couldn't connect to the Hub: Cannot reach https://huggingface.co/api/models/stable-diffusion-v1-5/stable-diffusion-v1-5/revision/451f4fe16113bff5a5d2269ed5ad43b0592e9a14: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable..
+Will try to load from local cache.
+
+Loading pipeline components...:   0%|          | 0/7 [00:00<?, ?it/s]`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading pipeline components...:  71%|███████▏  | 5/7 [00:00<00:00, 34.22it/s]
+Loading pipeline components...: 100%|██████████| 7/7 [00:00<00:00, 26.65it/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/CLUSTER_STORAGE/cs329h-pickscore/distillation/experiment.py", line 409, in <module>
+    main()
+  File "/CLUSTER_STORAGE/cs329h-pickscore/distillation/experiment.py", line 403, in main
+    evaluate(cfg, args.eval_samples)
+  File "/CLUSTER_STORAGE/cs329h-pickscore/.venv/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/CLUSTER_STORAGE/cs329h-pickscore/distillation/experiment.py", line 48, in evaluate
+    student.pipe.load_lora_weights(str(checkpoint))
+  File "/CLUSTER_STORAGE/cs329h-pickscore/.venv/lib/python3.11/site-packages/diffusers/loaders/lora_pipeline.py", line 209, in load_lora_weights
+    state_dict, network_alphas, metadata = self.lora_state_dict(pretrained_model_name_or_path_or_dict, **kwargs)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/CLUSTER_STORAGE/cs329h-pickscore/.venv/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/CLUSTER_STORAGE/cs329h-pickscore/.venv/lib/python3.11/site-packages/diffusers/loaders/lora_pipeline.py", line 315, in lora_state_dict
+    state_dict, metadata = _fetch_state_dict(
+                           ^^^^^^^^^^^^^^^^^^
+  File "/CLUSTER_STORAGE/cs329h-pickscore/.venv/lib/python3.11/site-packages/diffusers/loaders/lora_base.py", line 223, in _fetch_state_dict
+    weight_name = _best_guess_weight_name(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/CLUSTER_STORAGE/cs329h-pickscore/.venv/lib/python3.11/site-packages/diffusers/loaders/lora_base.py", line 280, in _best_guess_weight_name
+    raise ValueError("When using the offline mode, you must specify a `weight_name`.")
+ValueError: When using the offline mode, you must specify a `weight_name`.
+Couldn't connect to the Hub: Cannot reach https://huggingface.co/api/models/stable-diffusion-v1-5/stable-diffusion-v1-5/revision/451f4fe16113bff5a5d2269ed5ad43b0592e9a14: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable..
+Will try to load from local cache.
+
+Loading pipeline components...:   0%|          | 0/7 [00:00<?, ?it/s]`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading pipeline components...:  43%|████▎     | 3/7 [00:00<00:00, 20.92it/s]
+Loading pipeline components...:  86%|████████▌ | 6/7 [00:00<00:00, 22.47it/s]
+Loading pipeline components...: 100%|██████████| 7/7 [00:00<00:00, 23.44it/s]
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+EVALUATION 1
+EVALUATION 2
+EVALUATION 3
+EVALUATION 4
+EVALUATION 5
+EVALUATION 6
+EVALUATION 7
+Token indices sequence length is longer than the specified maximum sequence length for this model (149 > 77). Running this sequence through the model will result in indexing errors
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ["atop its skull add a touch of whimsy and playfulness to the otherwise menacing figure . as the camera approaches , the graffiti skeleton comes to life , its body pulsating with an otherworldly energy . it 's clear that this is no ordinary work of art - it 's a living , breathing being , bound to the alleyway by its own powerful magic"]
+EVALUATION 8

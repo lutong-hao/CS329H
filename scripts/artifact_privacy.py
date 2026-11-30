@@ -12,12 +12,22 @@ from pathlib import Path
 import re
 
 
-TEXT = {".json", ".jsonl", ".csv", ".txt", ".md", ".log", ".out"}
+TEXT = {".json", ".jsonl", ".csv", ".txt", ".md", ".log", ".out", ".err"}
+JOB_ID_KEYS = frozenset({"jobid", "slurmjobid", "slurmarrayjobid", "slurmarraytaskid",
+                         "schedulerjobid", "batchjobid"})
+HOST_KEYS = frozenset({"hostname", "host", "nodename", "nodelist", "slurmnodelist",
+                       "slurmjobnodelist", "slurmclustername", "clusterhostname"})
+ACCOUNT_KEYS = frozenset({"username", "account", "slurmjobuser", "slurmjobaccount"})
 HASH_NOTE = ("public_sha256 and sha256 identify the published file. private_original_sha256 "
              "identifies the untouched original input when available; pre_redaction_sha256 "
              "identifies the packaged file before privacy edits. Embedded measurement hashes "
              "and derived input hashes continue to identify private originals, not redacted "
-             "public serializations. Numeric experiment data are unchanged.")
+             "public serializations. Numeric experiment metrics are unchanged. Recognized "
+             "numeric scheduler job identifiers are identity metadata and become JOB_ID.")
+
+
+def identity_key(key):
+    return re.sub(r"[^a-z0-9]", "", str(key).lower())
 
 
 def sha(path):
@@ -29,7 +39,13 @@ def save(path, value):
 
 
 def numbers(value, path=()):
-    """Compare every JSON numeric leaf without conflating strings or booleans."""
+    """Compare numeric experiment data, excluding explicit scheduler-ID fields.
+
+    Only named identity fields are exempt. Seeds, steps, model/version numbers,
+    memory, ranks, timings and losses remain subject to exact preservation.
+    """
+    if path and identity_key(path[-1]) in JOB_ID_KEYS:
+        return []
     if isinstance(value, bool):
         return []
     if isinstance(value, (int, float)):
@@ -63,6 +79,27 @@ class Redactor:
         value = re.sub(r"/(?:Users|home)/[^/\s\"'<>`]+", "/LOCAL_HOME", value)
         value = re.sub(r"\b[A-Za-z0-9_.-]+@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}\b",
                        "ACCOUNT@CLUSTER_HOST", value)
+        # Institutional/internal fully qualified hosts can also occur bare.
+        value = re.sub(r"\b(?:[A-Za-z0-9-]+\.)+(?:edu|internal|local)\b", "CLUSTER_HOST", value)
+        # Scheduler contexts, not arbitrary long integers (which may be seeds).
+        value = re.sub(r"(?i)(\bsubmitted\s+batch\s+job\s+)\d+(?:_\d+)?", r"\1JOB_ID", value)
+        value = re.sub(r"(?i)(\bJOB\s+)\d+(?:_\d+)?(?=\s+ON\s+)", r"\1JOB_ID", value)
+        value = re.sub(r"(?i)(\bJOB\s+JOB_ID\s+ON\s+)[A-Za-z0-9_.\[\],-]+", r"\1CLUSTER_HOST", value)
+        value = re.sub(r"(?i)(\b(?:SLURM_(?:ARRAY_)?JOB_ID|SLURM_ARRAY_TASK_ID|JobId|job_id)\s*[=:]\s*)\d+(?:_\d+)?",
+                       r"\1JOB_ID", value)
+        # JSON snippets embedded in plain-text logs do not pass through value().
+        value = re.sub(r'(?i)("(?:job_id|jobId|slurm_job_id|slurm_array_job_id|slurm_array_task_id)"\s*:\s*)\d+',
+                       r'\1"JOB_ID"', value)
+        value = re.sub(r'(?i)("(?:hostname|host|nodename|nodelist|slurm_nodelist)"\s*:\s*")[^"\n]+',
+                       r'\1CLUSTER_HOST', value)
+        value = re.sub(r"(?i)(\b(?:hostname|NodeName|NodeList|SLURM_NODELIST|SLURM_JOB_NODELIST)\s*[=:]\s*)[A-Za-z0-9_.\[\],-]+",
+                       r"\1CLUSTER_HOST", value)
+        value = re.sub(r"(?i)(Starting environment setup on\s+)[A-Za-z0-9_.-]+", r"\1CLUSTER_HOST", value)
+        # Raw scheduler filenames remain in manifest source references even when
+        # the packager publishes the content as log-001.out, log-002.out, etc.
+        value = re.sub(r"(?i)(\b[A-Za-z][A-Za-z0-9_.-]*[-_])\d{5,}(?=\.(?:out|err)\b)",
+                       r"\1JOB_ID", value)
+        value = re.sub(r"(?i)(/slurmd?/job)\d+(?=/|\b)", r"\1-JOB_ID", value)
         return value
 
     def value(self, value):
@@ -71,8 +108,37 @@ class Redactor:
         if isinstance(value, list):
             return [self.value(item) for item in value]
         if isinstance(value, dict):
-            return {key: self.value(item) for key, item in value.items()}
+            result = {}
+            for key, item in value.items():
+                normalized = identity_key(key)
+                if normalized in JOB_ID_KEYS and item is not None:
+                    result[key] = "JOB_ID"
+                elif normalized in HOST_KEYS and item is not None:
+                    result[key] = "CLUSTER_HOST"
+                elif normalized in ACCOUNT_KEYS and item is not None:
+                    result[key] = "ACCOUNT"
+                else:
+                    result[key] = self.value(item)
+            return result
         return value
+
+    def document(self, path, text):
+        """Keep JSON valid when a numeric job identifier becomes a placeholder."""
+        if path.suffix == ".json":
+            before = json.loads(text)
+            after = self.value(before)
+            return text if before == after else json.dumps(after, indent=2, allow_nan=False) + "\n"
+        if path.suffix == ".jsonl":
+            lines = []
+            for line in text.splitlines(keepends=True):
+                if not line.strip():
+                    lines.append(line)
+                    continue
+                before = json.loads(line)
+                after = self.value(before)
+                lines.append(line if before == after else json.dumps(after, allow_nan=False) + "\n")
+            return "".join(lines)
+        return self.text(text)
 
 
 def public_readme(bundle, index):
@@ -80,10 +146,12 @@ def public_readme(bundle, index):
              "This is a **partial public collection** of recorded results. Personal filesystem roots, account names and connection targets have been replaced with portable placeholders. Private source downloads remain untouched. Public copies with redactions are explicitly identified; they are not claimed to be byte-identical originals.", "",
              "## Available collections", "", "| Collection | Source available when collected | Included files |", "|---|---|---:|"]
     lines += [f"| [{row['path']}]({row['path']}/manifest.json) | {row['source_exists']} | {row['files']} |" for row in index["runs"]]
+    if "collection_summary" in index:
+        lines += ["", "The [local collection receipt](collection-summary.json) records the selected downloads and local file-size verification. The local archive includes final checkpoints and image data; this public bundle includes compact evidence only. The receipt does not claim remote content-hash verification."]
     lines += ["", "## Provenance and availability", "",
               "- Each manifest records public hashes and byte counts, private-original hashes where applicable, redaction status, derivation inputs, and missing artifacts. Embedded experiment fingerprints retain their original private-input meaning; they are not recomputed from sanitized paths.",
               "- `input:repo/...` and `input:project/...` are portable source references. `/CLUSTER_STORAGE/...`, `/LOCAL_HOME/...` and `ACCOUNT@CLUSTER_HOST` are placeholders, not usable access credentials. No public mapping to private paths is provided.",
-              "- `summary.md`, `training.csv`, and metrics charts are derived convenience files where missing from the original run. Extracted geometry/evaluation reports are labeled DERIVED. Numerical experiment values are unchanged by privacy edits.",
+              "- `summary.md`, `training.csv`, and metrics charts are derived convenience files where missing from the original run. Extracted geometry/evaluation reports are labeled DERIVED. Numerical experiment values are unchanged by privacy edits; numeric scheduler job IDs are the explicit identity-metadata exception and are replaced with `JOB_ID`.",
               "- Missing resolved configurations, environment snapshots, data manifests, stage records and logs remain missing. Saved training configurations retain their original filenames but may contain redacted paths.",
               "- Checkpoints, tensor banks and full image datasets belong in a separate private archive. Local absence does not establish remote absence, and recorded external references are unverified placeholders.",
               "", "## Interpretation", "",
@@ -112,7 +180,7 @@ def sanitize_bundle(bundle, repo, project):
             was_changed = False
             if path.suffix.lower() in TEXT:
                 before = path.read_text()
-                after = redactor.text(before)
+                after = redactor.document(path, before)
                 old_numbers = numeric_records(path, before)
                 if old_numbers is not None:
                     if old_numbers != numeric_records(path, after):
@@ -136,13 +204,14 @@ def sanitize_bundle(bundle, repo, project):
             for dependency in record.get("inputs", []):
                 dependency["hash_scope"] = "private_original_input"
             if record["redacted"]:
-                record["privacy_transform"] = "Personal roots and connection targets replaced; numeric data retained"
+                record["privacy_transform"] = "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
         manifest = redactor.value(manifest)
-        manifest["schema_version"] = 2
+        manifest["schema_version"] = 3
         manifest["originals_preserved_byte_for_byte"] = False
         manifest["private_originals_untouched"] = True
         manifest["public_copies_may_be_redacted"] = True
         manifest["hash_provenance"] = HASH_NOTE
+        manifest["numeric_identity_exceptions"] = sorted(JOB_ID_KEYS)
         for item in manifest.get("excluded_files", []):
             if item.get("sha256"):
                 item["hash_scope"] = "private_original_excluded_file"
@@ -151,10 +220,15 @@ def sanitize_bundle(bundle, repo, project):
             category["contains_redacted_files"] = any(entry["redacted"] for entry in entries)
         save(directory / "manifest.json", manifest)
     index = redactor.value(index)
-    index["schema_version"] = 2
-    index["privacy"] = {"private_sources_untouched": True, "public_numeric_data_unchanged": True,
-                        "transformations": "Portable source roots and anonymous connection targets", "hash_provenance": HASH_NOTE}
+    index["schema_version"] = 3
+    index["privacy"] = {"private_sources_untouched": True, "public_numeric_experiment_metrics_unchanged": True,
+                        "numeric_identity_exceptions": sorted(JOB_ID_KEYS),
+                        "transformations": "Portable roots, anonymous hosts/accounts and scheduler job IDs", "hash_provenance": HASH_NOTE}
     index["policy"] = "Privacy-sanitized reports plus clearly derived convenience files; no model weights or full image datasets"
+    if "collection_summary" in index:
+        receipt_path = bundle / index["collection_summary"]["path"]
+        if sha(receipt_path) != index["collection_summary"]["sha256"]:
+            raise ValueError("Collection receipt hash mismatch")
     for row in index["runs"]:
         manifest = json.loads((bundle / row["path"] / "manifest.json").read_text())
         row["manifest_sha256"] = sha(bundle / row["path"] / "manifest.json")

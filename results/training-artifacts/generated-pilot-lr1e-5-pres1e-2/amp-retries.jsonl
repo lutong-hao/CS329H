@@ -1,0 +1,2 @@
+{"step": 67, "prompt_ids": [465], "loss": 0.3939012289047241, "transport": 0.09841085225343704, "preservation": 29.54903793334961, "attempt": 1, "scale_before": 1024.0, "scale_after": 512.0, "nonfinite_tensors": 10, "will_retry": true}
+{"step": 67, "prompt_ids": [465], "loss": 0.3939012289047241, "transport": 0.09841085225343704, "preservation": 29.54903793334961, "attempt": 2, "scale_before": 512.0, "scale_after": 256.0, "nonfinite_tensors": 3, "will_retry": true}

@@ -1,43 +1,52 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "availability": "partial",
   "source_repo": "input:repo",
   "source_project": "input:project",
   "runs": [
     {
+      "path": "generated-smoke",
+      "source": "input:repo/output/generated-smoke",
+      "source_exists": true,
+      "files": 39,
+      "bytes": 1504846,
+      "manifest_sha256": "a7757b62dadf2fd4ff4d51798c7d7f521488e9ba7766b59c198deba701574bde",
+      "availability": "partial"
+    },
+    {
       "path": "generated-pilot",
       "source": "input:repo/output/generated-pilot",
       "source_exists": true,
-      "files": 2,
-      "bytes": 526561,
-      "manifest_sha256": "ed1361fa4d3bb3ea41c3715f1d102f81a78de43c2cd483cf804a89eda36e1961",
+      "files": 44,
+      "bytes": 4008211,
+      "manifest_sha256": "da4d7fa8a48c51eb69039cbf4eea8fd965efa7eceed49529bf6d61854cf428ee",
       "availability": "partial"
     },
     {
       "path": "generated-pilot-lr1e-5",
       "source": "input:repo/output/generated-pilot-lr1e-5",
-      "source_exists": false,
-      "files": 0,
-      "bytes": 0,
-      "manifest_sha256": "ffb16dc898c8cc2ac30d91e053d2202e8c040a062f0d49dfb6adbf709cc30637",
+      "source_exists": true,
+      "files": 44,
+      "bytes": 5449640,
+      "manifest_sha256": "a125d0451d945a4c4ce84055efb5e09552bdb5cd03774f019081f6bcd7262b6f",
       "availability": "partial"
     },
     {
       "path": "generated-pilot-lr1e-5-pres1e-2",
       "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2",
       "source_exists": true,
-      "files": 24,
-      "bytes": 1409396,
-      "manifest_sha256": "8dcf953d9e155631150cece50bcf53321a4ef17eb38b6e7399853cb4aa133915",
+      "files": 42,
+      "bytes": 4907181,
+      "manifest_sha256": "5d18e8ff10c1eccc312b146e485183926f01f3c12579847cc400a0fc398ce63a",
       "availability": "partial"
     },
     {
       "path": "generated-pilot-lr1e-5-pres1e-2-u1000",
       "source": "input:repo/output/generated-pilot-lr1e-5-pres1e-2-u1000",
       "source_exists": true,
-      "files": 26,
-      "bytes": 2642475,
-      "manifest_sha256": "66ab7db06f067b14ce1f060d16c68526a692bd588dc011f50d632e32476bd15b",
+      "files": 44,
+      "bytes": 6494689,
+      "manifest_sha256": "e14fe96ea57e435b6bec2ec02083a90087db0c43fd543ca84f06ddee4ed10472",
       "availability": "partial"
     },
     {
@@ -46,7 +55,7 @@
       "source_exists": true,
       "files": 3,
       "bytes": 2035773,
-      "manifest_sha256": "e86094b19766eac10852d885f1e8e30fce3b8ae5ac57701b6819fedbd935ba14",
+      "manifest_sha256": "d46e347152fc5688a7ae91fada05b52eaa4d50105d08bfc323963f37b446c111",
       "availability": "partial"
     },
     {
@@ -55,7 +64,16 @@
       "source_exists": true,
       "files": 3,
       "bytes": 165462,
-      "manifest_sha256": "5b467efe6f327802e3c7968f36f97214cca9fa904e1ab51ef8c8404f163ddb26",
+      "manifest_sha256": "95ee1048f2b6416c0bc36c3f5771a7f932939ad22c2cb2282fb31bdc780e6c2c",
+      "availability": "partial"
+    },
+    {
+      "path": "scheduler-logs",
+      "source": "input:repo/output/cluster-logs",
+      "source_exists": true,
+      "files": 19,
+      "bytes": 1214327,
+      "manifest_sha256": "77b1a534a6cacc99e19b8313e5b3fc2e7fb1f1096a45d7011f93be783c23b4aa",
       "availability": "partial"
     },
     {
@@ -64,7 +82,7 @@
       "source_exists": true,
       "files": 1,
       "bytes": 4768,
-      "manifest_sha256": "cb22e2ff4a902628ed4b515ea148dea087af8fd27cf68ea32b1e3fbb067a31dd",
+      "manifest_sha256": "0dd36034215cbd1ec05abef64f53ed44eaa03f4b0d41cdf9fef617495d6b6176",
       "availability": "partial"
     },
     {
@@ -73,7 +91,7 @@
       "source_exists": true,
       "files": 4,
       "bytes": 319901,
-      "manifest_sha256": "da2029583113a26a97a1490cf431ed235a66c905da0b507cb7204beb75fba494",
+      "manifest_sha256": "40bb0060b982f8f04d062605c9c93d5246d98dd8da56a380d077cd1bfcf7c11a",
       "availability": "partial"
     },
     {
@@ -82,23 +100,35 @@
       "source_exists": true,
       "files": 4,
       "bytes": 161998,
-      "manifest_sha256": "2bf6039e91a4f0803fea52ff3796257376f74cc6c2afe7089da489f5bde8b477",
+      "manifest_sha256": "d3711b28b191a32016bd14755d4eef3313f68a85097d01dc300fb84d1a51d23d",
       "availability": "partial"
     }
   ],
   "policy": "Privacy-sanitized reports plus clearly derived convenience files; no model weights or full image datasets",
   "packager": {
     "path": "scripts/package_training_artifacts.py",
-    "sha256": "40cf19d5f0cc375fae82e60cbacd74db4ea6809d920d2277730e275c74c4fd0d"
+    "sha256": "cacb16bbdf7ebf87c0a061be792d6ec49a4be0abea564c477358a8743171a9b2"
+  },
+  "collection_summary": {
+    "path": "collection-summary.json",
+    "sha256": "3512e770a6e4e838dd8ce931f08dfb0a1d4c037ce4c9e7329f2dc7872a56e528"
   },
   "privacy": {
     "private_sources_untouched": true,
-    "public_numeric_data_unchanged": true,
-    "transformations": "Portable source roots and anonymous connection targets",
-    "hash_provenance": "public_sha256 and sha256 identify the published file. private_original_sha256 identifies the untouched original input when available; pre_redaction_sha256 identifies the packaged file before privacy edits. Embedded measurement hashes and derived input hashes continue to identify private originals, not redacted public serializations. Numeric experiment data are unchanged."
+    "public_numeric_experiment_metrics_unchanged": true,
+    "numeric_identity_exceptions": [
+      "batchjobid",
+      "jobid",
+      "schedulerjobid",
+      "slurmarrayjobid",
+      "slurmarraytaskid",
+      "slurmjobid"
+    ],
+    "transformations": "Portable roots, anonymous hosts/accounts and scheduler job IDs",
+    "hash_provenance": "public_sha256 and sha256 identify the published file. private_original_sha256 identifies the untouched original input when available; pre_redaction_sha256 identifies the packaged file before privacy edits. Embedded measurement hashes and derived input hashes continue to identify private originals, not redacted public serializations. Numeric experiment metrics are unchanged. Recognized numeric scheduler job identifiers are identity metadata and become JOB_ID."
   },
   "privacy_transform": {
     "path": "scripts/artifact_privacy.py",
-    "sha256": "24a10241e35cb0a500031300496194089f7f5a8fa96fbcdd2ca1d0593fa9aed9"
+    "sha256": "c6b53f14569cd5a3450ece911497c4042c73e9805b9b62a409095fb43e2687d0"
   }
 }

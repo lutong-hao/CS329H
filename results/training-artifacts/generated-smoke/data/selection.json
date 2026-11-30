@@ -1,0 +1,32 @@
+{
+  "request": {
+    "train_pairs": 64,
+    "eval_pairs": 8,
+    "seed": 329,
+    "manifest_sha256": "1ad9272082ff222e1940aad25f64a1fc2510a8b81b407aa8ec7d3619c45a96e7",
+    "dataset": "local manifest",
+    "dataset_revision": null,
+    "generator_prefix": "stable-diffusion-xl",
+    "max_rows": 100000,
+    "allow_unlabeled": true
+  },
+  "scanned_rows": 508,
+  "counts": {
+    "train": 64,
+    "heldout": 8
+  },
+  "generator_counts": {
+    "stable-diffusion-xl-base-1.0": 144
+  },
+  "source_counts": {
+    "generated_sdxl_1.0": 72
+  },
+  "labeled_counts": {
+    "train": 0,
+    "heldout": 0
+  },
+  "split_policy": "Preserved explicit source splits",
+  "source_manifest": "/CLUSTER_STORAGE/cs329h-pickscore/data/generated-pairs/manifest.jsonl",
+  "manifest_sha256": "f5d8eb03c3e5400c6d30a6ad50af03b6ae1b5f82048737b2b31bd6fd72021b22",
+  "limitations": "Local teacher-image pairs; source provenance is retained per row. Unlabeled pairs have no human preference ground truth."
+}
