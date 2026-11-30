@@ -4,7 +4,7 @@
 set -euo pipefail
 project=${1:?project}; zone=${2:?zone}; vm=${3:?new VM name}; image=${4:?pinned official image}; payload=${5:?startup payload}
 test -s "$payload"
-test "$zone" = us-central1-b || { echo 'This budget was priced for us-central1-b'; exit 2; }
+case "$zone" in us-central1-a|us-central1-b|us-central1-c) ;; *) echo 'This budget was priced for us-central1'; exit 2;; esac
 record="output/gce-$vm"
 mkdir "$record"
 gcloud compute images describe "$image" --project=deeplearning-platform-release --format=json > "$record/image.json"
