@@ -11,11 +11,19 @@ import subprocess
 import zipfile
 
 
-def build(root, data):
+def build(root, data, benchmark=False):
     root, data = Path(root), Path(data)
     # Validate content hashes and selection settings without model dependencies.
     from .comparisons import data as validate_data
-    validate_data(data.parent, 64, 8)
+    if benchmark:
+        import tempfile
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            selected = validate_data(tmp, 4, 2, data/'manifest.jsonl', data/'images', allow_unlabeled=True)
+            if any(len(json.loads(line)['images']) != 64 for line in selected.read_text().splitlines()):
+                raise ValueError('Benchmark requires 64 distinct teacher images per prompt')
+    else:
+        validate_data(data.parent, 64, 8)
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as archive:
         for folder in ('distillation', 'synthetic'):
@@ -24,7 +32,7 @@ def build(root, data):
                     archive.write(path, path.relative_to(root))
         for path in sorted(data.rglob('*')):
             if path.is_file():
-                archive.write(path, Path('output/source/data') / path.relative_to(data))
+                archive.write(path, Path('output/benchmark-input' if benchmark else 'output/source/data') / path.relative_to(data))
         archive.writestr('output/source-commit.txt', subprocess.check_output(
             ['git', 'rev-parse', 'HEAD'], cwd=root, text=True))
     payload = base64.b64encode(buffer.getvalue()).decode()
@@ -52,15 +60,18 @@ tar -czf results.tgz --exclude='*/data/images' output startup.log
 echo "PICKSCORE_PILOT_EXIT_CODE=$status"
 touch DONE
 exit "$status"
-'''.replace('__PAYLOAD__', payload)
+'''.replace('__PAYLOAD__', payload).replace('bash distillation/gce_pilot_run.sh',
+    'bash distillation/gce_benchmark_run.sh' if benchmark else 'bash distillation/gce_pilot_run.sh').replace(
+    "--exclude='*/data/images'", "--exclude='*/data/images' --exclude='output/benchmark-input/images'")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--benchmark', action='store_true')
     args = parser.parse_args()
-    script = build(Path(__file__).resolve().parents[1], args.data)
+    script = build(Path(__file__).resolve().parents[1], args.data, args.benchmark)
     with args.output.open('x') as stream:
         stream.write(script)
     print(args.output)

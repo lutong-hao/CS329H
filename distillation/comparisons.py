@@ -175,19 +175,22 @@ def data(root, train_pairs, eval_pairs, manifest=None, images=None, seed=329, ma
     return path
 
 
-def geometry_matrices(g, train_mask, rank=64):
+def geometry_matrices(g, train_mask, rank=64, anchor_weights=None):
     """Fit U on training comparisons only; each prompt contributes its frozen anchor gradients."""
     from .spectrum import eigensystem
     g = np.asarray(g, dtype=np.float64)
     if g.ndim != 3 or g.shape[1] < 2 or not np.isfinite(g).all():
         raise ValueError('Expected finite [prompts, anchors >= 2, feature_dimension] gradients')
-    h, values, vectors = eigensystem(g[train_mask])
+    weights = np.full(g.shape[1], 1 / g.shape[1]) if anchor_weights is None else np.asarray(anchor_weights, dtype=np.float64)
+    if weights.shape != (g.shape[1],) or not np.isfinite(weights).all() or (weights <= 0).any() or not np.isclose(weights.sum(), 1):
+        raise ValueError('Anchor weights must be positive and sum to one')
+    h, values, vectors = eigensystem(g[train_mask] * np.sqrt(weights * g.shape[1])[None, :, None])
     available = int((values > values[0] * 1e-10).sum())
     if available < rank:
         raise ValueError(f'Only {available} nonzero directions; requested {rank}')
     u = vectors[:, :rank].copy()
     projected = g @ u
-    hc = np.einsum('nlk,nlj->nkj', projected, projected) / g.shape[1]
+    hc = np.einsum('nlk,nlj,l->nkj', projected, projected, weights)
     ev, q = np.linalg.eigh(hc)
     roots = (q * np.sqrt(np.maximum(ev, 0))[:, None, :]) @ q.transpose(0, 2, 1)
     return h, values, vectors, u, hc, roots
@@ -210,6 +213,7 @@ def preference_agreement(comparisons, scores, train_mask):
 
 def build_geometry(cfg):
     import torch
+    import time
     from .spectrum import capture
     from PIL import Image, ImageOps
     from .models import PickScoreFeatures, StudentSampler
@@ -228,7 +232,11 @@ def build_geometry(cfg):
     all_features, all_gradients, all_scores = [], [], []
     anchor_features, anchor_gradients = [], []
     student = StudentSampler(cfg) if cfg.geometry_anchors == "balanced" else None
+    timings = []
+    weights = None
     for i, row in enumerate(comparisons):
+        torch.cuda.synchronize()
+        started = time.monotonic()
         f = []
         for name in row['images']:
             with Image.open(root / 'data' / name) as im:
@@ -244,22 +252,34 @@ def build_geometry(cfg):
         if not torch.isfinite(features).all() or not torch.isfinite(scores).all() or not torch.isfinite(g).all():
             raise FloatingPointError('Non-finite cached comparison features, scores or gradients')
         anchors = features[:cfg.anchors_per_source]
+        teacher_count = len(anchors)
+        torch.cuda.synchronize()
+        teacher_seconds = time.monotonic() - started
+        student_started = time.monotonic()
         if student is not None:
+            student_count = cfg.student_anchors_per_prompt or teacher_count
             with torch.no_grad():
                 conditioning = student.conditioning(row['prompt'])
                 originals = [model.encode_images(student.sample(
                     student.noise(sample_seed(cfg.seed, 'original-anchor', i, j)), conditioning))
-                    for j in range(len(anchors))]
+                    for j in range(student_count)]
                 anchors = torch.cat([anchors, *originals])
+            weights = np.r_[np.full(teacher_count, .5 / teacher_count), np.full(student_count, .5 / student_count)]
         anchor_features.append(anchors.cpu())
         anchor_gradients.append(model.gradients(anchors, text[:1].expand(len(anchors), -1)).cpu())
         all_features.append(features.cpu())
         all_scores.append(scores.cpu())
         all_gradients.append(g.cpu())
+        torch.cuda.synchronize()
+        timing = dict(prompt_id=i, teacher_images=len(f), student_anchors=len(anchors)-teacher_count,
+                      teacher_seconds=teacher_seconds, student_seconds=time.monotonic()-student_started)
+        timings.append(timing)
+        write_json(root / 'geometry-timings.json', timings)
+        print('GEOMETRY_TIMING', json.dumps(timing), flush=True)
         if (i + 1) % 16 == 0:
             print(f'COMPARISON_GRADIENTS {i + 1}/{len(comparisons)}', flush=True)
     f, scores, gradients = map(torch.stack, (all_features, all_scores, all_gradients))
-    h, ev, vectors, u, hc, roots = geometry_matrices(torch.stack(anchor_gradients).numpy(), mask, cfg.rank)
+    h, ev, vectors, u, hc, roots = geometry_matrices(torch.stack(anchor_gradients).numpy(), mask, cfg.rank, weights)
     spec = protocol(cfg, prompts)
     bank = dict(protocol=spec, protocol_hash=fingerprint(spec), H=torch.from_numpy(h),
                 U=torch.from_numpy(u).float(), Hc=torch.from_numpy(hc[mask]).float(),

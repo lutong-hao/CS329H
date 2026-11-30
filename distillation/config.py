@@ -31,6 +31,7 @@ class Config:
     student_guidance: float = 7.5
     teacher_samples: int = 8
     anchors_per_source: int = 4
+    student_anchors_per_prompt: int | None = None
     rank: int = 64
     teacher_source: str = "generated"
     comparison_manifest_sha256: str = ""
@@ -64,6 +65,11 @@ class Config:
             raise ValueError("gradient_steps must be between 1 and student_steps")
         if cfg.teacher_samples < max(cfg.anchors_per_source, cfg.teacher_batch):
             raise ValueError("teacher_samples must cover anchors_per_source and teacher_batch")
+        if cfg.student_anchors_per_prompt is not None:
+            if type(cfg.student_anchors_per_prompt) is not int or cfg.student_anchors_per_prompt < 1:
+                raise ValueError("student_anchors_per_prompt must be a positive integer")
+            if cfg.teacher_source != "cached_comparisons" or cfg.geometry_anchors != "balanced":
+                raise ValueError("Separate student anchor counts require balanced cached comparisons")
         if cfg.student_batch < 2 or cfg.teacher_batch < 2:
             raise ValueError("Use at least two images per prompt for distribution matching")
         if cfg.precision not in {"fp16", "bf16", "fp32"}:
@@ -115,6 +121,9 @@ def protocol(cfg, prompts):
     keys += ("teacher_variant", "student_variant")
     keys += ("teacher_source", "comparison_manifest_sha256", "comparison_gradient")
     extra = {"geometry_anchors": cfg.geometry_anchors} if cfg.geometry_anchors != "teacher_only" else {}
+    if cfg.student_anchors_per_prompt is not None:
+        extra.update(student_anchors_per_prompt=cfg.student_anchors_per_prompt,
+                     anchor_source_weights=[0.5, 0.5])
     return {**extra, "version": 1, "features": "pickscore-pooled-before-projection",
             "preprocess": "torch-bicubic-antialias-center-crop-float32-v1",
             "teacher_sampling_settings_applicable": cfg.teacher_source == "generated",

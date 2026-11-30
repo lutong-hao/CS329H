@@ -1,5 +1,43 @@
 # Bounded Google Cloud diagnostic pilot
 
+## Dense-anchor timing benchmark
+
+The revised timing run uses `distillation/configs/gce-benchmark.json`: four
+training prompts and two separate diagnostic prompts, each with 64 unique cached
+SDXL-family images and 128 original SD1.5 anchors. It pools teacher/student
+gradient second moments with equal source mass, then averages prompts equally.
+Geometry and local metric calculations use the same weights. The number of
+student anchors is included in the frozen geometry protocol.
+
+The main trainer accumulates four distinct prompts (without replacement within
+each prompt-bank pass), with eight fresh student samples and 64 teacher targets
+per prompt. The benchmark runs a CUDA numerical check, followed by eight real
+optimizer updates; the first two updates are excluded from steady-state timings.
+It records synchronized teacher encoding, student anchor generation/encoding,
+full update wall time, parameter movement and peak CUDA memory. The model remains
+256px, ten DDIM steps, gradients through the final eight, BF16, LoRA rank eight.
+This small timing subset does not establish convergence or full-bank subspace
+stability. It does not automatically start longer training.
+
+Prepare a local unlabeled manifest with four `train` and two `heldout` records,
+64 images each, and an `images/` directory. The payload builder verifies distinct
+UIDs and decoded pixels across all records before packaging:
+
+```bash
+python -m distillation.build_gce_pilot --benchmark \
+  --data output/benchmark-input --output benchmark-payload.sh
+```
+
+Use the existing bounded launcher and collector. The three-hour VM deletion
+limit remains in force, including failures or a disconnected browser. The $10
+budget is a ceiling; this first measurement is bounded to approximately $2.12
+of on-demand L4 compute plus disk/IP and transfer charges. Do not interpret the
+outer cap as a forecast of useful training time. `output/throughput-report.json`
+is emitted only after successful, finite updates with nonzero parameter changes.
+
+The sections below describe the earlier two-image diagnostic pilot, which remains
+available separately.
+
 This pilot is separate from long training. It uses the Pick-a-Pic pinned revision
 already specified by `distillation.comparisons`: 64 training prompts and 8 held-out
 prompts, two SDXL-family images per prompt. The held-out prompts are excluded from

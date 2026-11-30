@@ -105,7 +105,12 @@ def train(cfg, prompts, resume=None):
             diagnostics = {k: 0.0 for k in ("student_pickscore", "original_pickscore", "teacher_pickscore", "pickscore_gain", "projected_drift_squared", "student_diversity", "original_diversity", "teacher_diversity")}
             prompt_ids = []
             for micro in range(cfg.accumulation_steps):
-                prompt_id = int(torch.randint(len(prompts), (1,), generator=rng))
+                if cfg.accumulation_steps == 1:
+                    prompt_id = int(torch.randint(len(prompts), (1,), generator=rng))
+                else:
+                    if micro % len(prompts) == 0:
+                        prompt_order = torch.randperm(len(prompts), generator=rng)
+                    prompt_id = int(prompt_order[micro % len(prompts)])
                 prompt_ids.append(prompt_id)
                 conditioning = conditioning_bank[prompt_id].to("cuda")
                 seeds = [sample_seed(cfg.seed, f"training-{step}-{micro}", prompt_id, j)

@@ -13,6 +13,21 @@ from distillation.experiment import mean_ci, report
 
 
 class ComparisonPipelineTests(unittest.TestCase):
+    def test_unequal_anchor_counts_preserve_equal_source_mass(self):
+        g = np.zeros((3, 6, 3))
+        g[:2, :2, 0] = 1
+        g[:2, 2:, 1] = 2
+        g[2, :, 2] = 100  # Held-out gradients cannot affect H or U.
+        weights = np.array([.25, .25, .125, .125, .125, .125])
+        h, _, _, u, hc, roots = geometry_matrices(g, np.array([True, True, False]), 2, weights)
+        np.testing.assert_allclose(h, np.diag([.5, 2., 0.]))
+        np.testing.assert_allclose(hc[:2].mean(0), u.T @ h @ u)
+        np.testing.assert_allclose(roots @ roots, hc, atol=1e-12)
+        np.testing.assert_allclose(hc[2], 0)
+        for bad in (weights * 2, np.zeros(6), np.ones(5), np.full(6, np.nan)):
+            with self.assertRaises(ValueError):
+                geometry_matrices(g, np.array([True, True, False]), 2, bad)
+
     def test_pair_selection_is_disjoint_and_reuses_exact_cache(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

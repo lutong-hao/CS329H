@@ -14,7 +14,7 @@ python3 - "$record" <<'PY'
 import json, sys
 from pathlib import Path
 root=Path(sys.argv[1])
-for scope, required in [('project', {'GPUS_ALL_REGIONS': 1}), ('region', {'NVIDIA_L4_GPUS': 1, 'G2_CPUS': 4})]:
+for scope, required in [('project', {'GPUS_ALL_REGIONS': 1}), ('region', {'NVIDIA_L4_GPUS': 1})]:
     quotas={q['metric']: q for q in json.loads((root/f'{scope}.json').read_text())['quotas']}
     for metric, amount in required.items():
         q=quotas.get(metric)
@@ -45,7 +45,7 @@ gcloud compute instances create "$vm" --project="$project" --zone="$zone" \
   --boot-disk-size=100GB --boot-disk-type=pd-balanced --boot-disk-auto-delete \
   --provisioning-model=STANDARD --maintenance-policy=TERMINATE --no-restart-on-failure \
   --max-run-duration=3h --instance-termination-action=DELETE --no-service-account --no-scopes \
-  --tags="$vm" --labels=purpose=pickscore-pilot,budget-usd=5,disposable=true \
+  --tags="$vm" --labels=purpose=pickscore-pilot,budget-usd=10,disposable=true \
   --metadata-from-file="startup-script=$record/bootstrap.sh" --format=json > "$record/instance.json"
 gcloud compute instances describe "$vm" --project="$project" --zone="$zone" \
   --format=json > "$record/verified-instance.json"
