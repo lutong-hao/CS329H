@@ -25,7 +25,7 @@ PY
 gcloud compute firewall-rules create "$vm-iap" --project="$project" --network=default \
   --direction=INGRESS --priority=800 --allow=tcp:22 --source-ranges=35.235.240.0/20 --target-tags="$vm"
 gcloud compute firewall-rules create "$vm-deny" --project="$project" --network=default \
-  --direction=INGRESS --priority=900 --deny=all --source-ranges=0.0.0.0/0 --target-tags="$vm"
+  --direction=INGRESS --priority=900 --action=DENY --rules=all --source-ranges=0.0.0.0/0 --target-tags="$vm"
 cat > "$record/bootstrap.sh" <<'SH'
 #!/usr/bin/env bash
 set -euo pipefail
