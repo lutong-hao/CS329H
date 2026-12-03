@@ -10,6 +10,8 @@ Diffusion DPO, start with the [public-data debugging handoff](docs/PUBLIC_1K_RES
 It separates completed evaluations from ongoing training, explains the remaining
 clipping concern, and links the compact evidence bundle. The pilot defaults
 described below differ from this campaign's full ten-step FP32 configuration.
+For the image dataset, geometry caches, checksum verification, and collaborator reuse,
+see the [data-sharing guide](docs/SHARING_EXPERIMENT_DATA.md).
 
 For compute-cluster setup and reuse of existing SDXL images, see the separate
 [cluster setup guide](docs/CLUSTER_SETUP.md).

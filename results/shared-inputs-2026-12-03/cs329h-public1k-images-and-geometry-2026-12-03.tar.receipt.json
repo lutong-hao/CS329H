@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "archive": "cs329h-public1k-images-and-geometry-2026-12-03.tar",
+  "sha256": "9018b5f04d677c21bce64b95221773d3a570591aecc2f777970d053213c00b70",
+  "bytes": 6884782080,
+  "files": 36959,
+  "manifest_sha256": "28294179cab5faae4ef839b69fd836eb32e08611f66fe312873331ff25fc9b97",
+  "completed_utc": "2026-12-03T22:28:07.062723+00:00"
+}
