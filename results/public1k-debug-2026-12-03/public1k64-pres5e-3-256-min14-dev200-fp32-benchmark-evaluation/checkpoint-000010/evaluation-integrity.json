@@ -1,0 +1,8 @@
+{
+  "sha256": {
+    "evaluation.jsonl": "f7ab7de2ebcde9e3be016da0bbb68902ea1b0477e96c8aa7cbf8a82fd6ca382a",
+    "evaluation-report.json": "4376684db88e3d3e52ed3017e3cebccf75cbb7a04ccb0a3a4e19c4b5b68c7fd6",
+    "evaluation-contract.json": "58da3249d796b10b72a1a4ae189281a7b626ffd0b06dc94b721d778f7aaac8ba",
+    "status.json": "91c23fb85e7452c3f6be45d512619aa22aa2ee6df1fd4a3a8b9e4cc2775396fd"
+  }
+}

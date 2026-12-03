@@ -1,0 +1,2 @@
+# Separate optional environment; does not modify the CUDA training environment.
+wandb==0.31.2

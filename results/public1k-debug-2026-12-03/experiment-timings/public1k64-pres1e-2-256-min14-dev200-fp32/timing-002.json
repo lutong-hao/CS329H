@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "phase": "benchmark",
+  "method": "ot",
+  "scope": "training",
+  "run_identity": "d9e7a4c2b1c47bba415cca551fb6b387247080aa82dc5489514820647111d580",
+  "started_utc": "2026-12-02T12:10:09.242183+00:00",
+  "warnings": [],
+  "measurement_note": "Wrapper wall time inside an allocation; excludes queue delay and any work before this wrapper. Unaccounted time combines setup, validation, checkpoint I/O and other child work, not an individual stage estimate.",
+  "gpu": {
+    "name": "NVIDIA H200 NVL",
+    "visible_device_count": 1,
+    "memory_gib": 139.7930908203125,
+    "torch_version": "2.8.0+cu126",
+    "cuda_version": "12.6"
+  },
+  "hardware_probe_seconds": 2.443161992356181,
+  "exit_code": 0,
+  "finished_utc": "2026-12-02T12:59:15.717138+00:00",
+  "allocation_seconds": 2946.474973021075,
+  "child_wall_seconds": 2944.0292243603617,
+  "settings": {
+    "updates": 250,
+    "accumulation_steps": 4,
+    "precision": "fp32",
+    "strict_numerics": true,
+    "student_resolution": 256,
+    "student_steps": 10,
+    "gradient_steps": 10,
+    "checkpoint_every": 200
+  },
+  "comparison_manifest_sha256": "89eb44248d2f552dfb9ef40eb9206b1a91072c4b9f87826bc99327ea3ec73d25",
+  "updates": {
+    "before_last_step": 0,
+    "after_last_step": 10,
+    "new_step_count": 10,
+    "timed_step_count": 10,
+    "recorded_update_seconds": 2843.687278777361
+  },
+  "unaccounted_child_seconds": 100.34194558300078
+}

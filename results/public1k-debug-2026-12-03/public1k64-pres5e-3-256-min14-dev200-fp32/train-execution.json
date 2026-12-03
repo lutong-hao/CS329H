@@ -1,0 +1,7 @@
+{
+  "configured_updates": 250,
+  "start_step": 10,
+  "stop_after_updates": null,
+  "execution_stop_step": 250,
+  "status": "running"
+}

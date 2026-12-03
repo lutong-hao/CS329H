@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "protocol_hash": "49ba46a3135498e13f43be3b2bc0b0b6af927b4d403a8d4743534ecd2f345be6",
+  "sha256": {
+    "geometry.pt": "7da207607b8c899f345b083635d7e57ffaa72fd92bc41097024407c665fda5f7",
+    "comparison-features.pt": "2a7bd92882ceba9f1f27648f2c93c60bffafb23797784e2ec49ce2bcec6144a1",
+    "data/comparisons.jsonl": "89eb44248d2f552dfb9ef40eb9206b1a91072c4b9f87826bc99327ea3ec73d25"
+  }
+}

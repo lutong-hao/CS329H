@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "kind": "derived_overview",
+  "source_manifest_sha256": "edb371ec610b592465e5785614d1f2dbc0b2048c6f36eb698ecc9c6d0417e76d",
+  "inputs": {
+    "public1k64-pres1e-2-256-min14-dev200-fp32/evaluation-report.json": "0caf75287a4bbcd4b50ebb0bada1155c675a8c4d4fd0e954e3a1c5cdb6f9db77",
+    "public1k64-pres1e-2-256-min14-dev200-fp32/status.json": "a05a26d5e7fdce3c08a05324d6440c331cd461dfe8aa608cd76b5d73184faf85",
+    "public1k64-pres1e-2-256-min14-dev200-fp32-benchmark-evaluation/checkpoint-000010/evaluation-report.json": "468b63ce29f1348b8ced9d146ac8a676b7390347ea2f80077fb789ba0d3481c9",
+    "public1k64-pres1e-2-256-min14-dev200-fp32-benchmark-evaluation/checkpoint-000010/status.json": "0387c6e7609d31a3e1395cdc84f14349c2fef207a68253befa31882ddafbad28",
+    "public1k64-pres5e-3-256-min14-dev200-fp32-benchmark-evaluation/checkpoint-000010/evaluation-report.json": "9878ed3d1adec867d2ed86165125132377d1679e67f1fd18f6b4e6a0f1f42d3e",
+    "public1k64-pres5e-3-256-min14-dev200-fp32-benchmark-evaluation/checkpoint-000010/status.json": "91c23fb85e7452c3f6be45d512619aa22aa2ee6df1fd4a3a8b9e4cc2775396fd",
+    "public1k64-dpo-cover-beta5000-lr1e-5-256-min14-dev200-fp32-benchmark-evaluation/checkpoint-000010/evaluation-report.json": "05f3822fcf13ca4b33b456b4f6cc15f883047f4a84476d3dfc109968ef65dfea",
+    "public1k64-dpo-cover-beta5000-lr1e-5-256-min14-dev200-fp32-benchmark-evaluation/checkpoint-000010/status.json": "1d30c6844fce2da1db345d3e665843a99b68a074ca934f8c961bfb6bdc68a4df",
+    "public1k64-dpo-cover-beta5000-lr1e-5-256-min14-dev200-fp32/train.jsonl": "b76a19f2b687e331326b6b762d5ee9d6170715b94bd5dd943a57dafa2b816920",
+    "public1k64-dpo-cover-beta5000-lr1e-5-256-min14-dev200-fp32/train-config.json": "92e696ae11d830e047ca262a2c84972ad8ca9b43689d27c19833b89a7dd175f5",
+    "public1k64-dpo-cover-beta5000-lr1e-5-256-min14-dev200-fp32/status.json": "329ff1f5996f98e64f340e02e7d123c1ad498d6c71f2e28377eb1e87d65af267",
+    "public1k64-dpo-cover-beta5000-lr1e-5-256-min14-dev200-fp32/train-execution.json": "0d66c2cd0be93659d597144981ae887d748423b8102d12a9960c4e10a321aaed",
+    "public1k64-pres1e-2-256-min14-dev200-fp32/train.jsonl": "6552bd6caa8b2be5ad31b62972cb02b753a980b3dccba2f3135bad6aa6ffbcca",
+    "public1k64-pres1e-2-256-min14-dev200-fp32/train-config.json": "5086bc1f15ee883c470b25baae096d64560bf0b363dee5b029053e6294a5aa07",
+    "public1k64-pres1e-2-256-min14-dev200-fp32/train-execution.json": "5577373466f1babc59fff8b8d0692e271ced7624e2d9c946b791c52b167e58e5",
+    "public1k64-pres5e-3-256-min14-dev200-fp32/train.jsonl": "fecf415f96b78ba469e9b314f5e31fa800ae651b99cfbc2ca2e8a3e7d38545c0",
+    "public1k64-pres5e-3-256-min14-dev200-fp32/train-config.json": "321861ca058273c65004703af6984f4fe7131bb79acefc8ef48ae3bf6fcd3a3c",
+    "public1k64-pres5e-3-256-min14-dev200-fp32/status.json": "ec7ff15824878e0f873ed99baee1c0b3f4d386279ee0ab84304cc38227b5a883",
+    "public1k64-pres5e-3-256-min14-dev200-fp32/train-execution.json": "dbfe29d6aede5532d90eb7169d44b550f5a39a148d24e7982a9f7703639c46a9"
+  },
+  "generator": {
+    "path": "scripts/summarize_public_training.py",
+    "sha256": "19cc9d867cca437c0a409c08b18c4ae37b193718d28cf62dce3aa7159e28fa4f"
+  },
+  "files": {
+    "README.md": {
+      "sha256": "49deb20707fa4e80b0c6fb9c57e8debf4f23c166705020f1e16f9cb8ce130428",
+      "bytes": 1100
+    },
+    "evaluations.csv": {
+      "sha256": "34b45d6fd65f45bd4a0c26d6408a5fa1fd7d381cfb82a2b026482948b54f35fa",
+      "bytes": 1183
+    },
+    "summary.csv": {
+      "sha256": "b18d802fbec5b636ffa2e595f6b9b07f3b46598d0f52fe50e2fc37542a7684e4",
+      "bytes": 919
+    },
+    "summary.json": {
+      "sha256": "e8475f29af9e554d65669d04d83cbf413f54d0bb28901eedadc9a4a680f67d4a",
+      "bytes": 38544
+    },
+    "training-curves.pdf": {
+      "sha256": "78b06b4f55b0c9659c347823cecc2a9926084e68d22debe6dc46e28d592945ac",
+      "bytes": 40889
+    },
+    "training-curves.png": {
+      "sha256": "a2ec5500fcdfea6e14fa719e0b860f1591df216dfcc5698bcf72597444634dc1",
+      "bytes": 600120
+    }
+  }
+}

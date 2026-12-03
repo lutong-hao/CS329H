@@ -1,0 +1,76 @@
+{
+  "accumulation_steps": 4,
+  "all_selected_prompt_ids_preserved": true,
+  "anchor_cache_transfer": {
+    "changed_seed_prompts": 0,
+    "feature_dimension": 1280,
+    "geometry_recomputed": false,
+    "limitations": [
+      "Image RGB tensors were not persisted; their recorded hashes and digest are checked.",
+      "H, U and Hc must be rebuilt using only the destination training subset."
+    ],
+    "missing_prompts": 167,
+    "request": {
+      "destination_manifest_sha256": "89eb44248d2f552dfb9ef40eb9206b1a91072c4b9f87826bc99327ea3ec73d25",
+      "destination_protocol_sha256": "49ba46a3135498e13f43be3b2bc0b0b6af927b4d403a8d4743534ecd2f345be6",
+      "prompt_id_map_sha256": "0dacb347b648cbdf2b3cbd10cd7f80209b06d577280679a82c66171aa5108062",
+      "schema_version": 1,
+      "source_manifest_sha256": "15016d1282b02fbb9800901ed15c8033f002afa235c314ecf3b693c68712ea5f",
+      "source_protocol_sha256": "b520fde26ab57b98a5d3a40a0de02d4d78c463ff40471698206da230c78e93a8"
+    },
+    "reused_prompts": 1033,
+    "reused_samples": 35354,
+    "schema_version": 1,
+    "status": "complete"
+  },
+  "checkpoints_every": 200,
+  "counts_by_split": {
+    "heldout": 200,
+    "train": 1000
+  },
+  "files": {
+    "comparisons.jsonl": "89eb44248d2f552dfb9ef40eb9206b1a91072c4b9f87826bc99327ea3ec73d25"
+  },
+  "image_count": 35730,
+  "image_validation": "Existing prepared decoded-pixel/UID checks retained; encoded file hashes rechecked before and after hard linking. No images downloaded, copied, or re-encoded.",
+  "image_validation_performed": true,
+  "limitations": [
+    "This is a deterministic subset of the original frequent-prompt selection, not a fresh uniform sample of Pick-a-Pic.",
+    "Selected development texts and teacher images are unchanged. IDs may be remapped when the training count shrinks; all methods must use fresh evaluations bound to this new source.",
+    "Global geometry must be fitted anew from these training prompts. No parent geometry or training checkpoint is reused."
+  ],
+  "minimum_teacher_images": 14,
+  "parent_counts_by_split": {
+    "heldout": 500,
+    "train": 1000
+  },
+  "prompt_count": 1200,
+  "schema_version": 1,
+  "seconds_this_invocation": 593.9551388453692,
+  "selected_development_policy": "First N development rows of the verified SHA256(prompt_key) order; independent of scores, training outcomes, and cache completion",
+  "selected_training_policy": "First N training rows of the verified SHA256(prompt_key) order; independent of scores, training outcomes, and cache completion.",
+  "source_hashes": {
+    "data/comparisons.jsonl": "15016d1282b02fbb9800901ed15c8033f002afa235c314ecf3b693c68712ea5f",
+    "data/selection.json": "d8f9cf72aee54fb87d9621abb356c6e7c61b013f0e4f6ca456e3165df72a29c2",
+    "prepared-models.json": "39993a87adbdc703b15b0dfbdfa79aa42d63936b55febfb9cc1be38965481b56",
+    "request.json": "9a03b790bc07d8e842918a594c4980a4488ea118afb223cce817f75cf3ec9a35",
+    "resolved-config.json": "0ce52d759aeaadab5e249a70fd4776ce6d4b1a2e1f7dc355dca63cc0080fd770",
+    "train-prompts.jsonl": "9ddc7f2178c630b74f2ca2093dc24cf91ef4777213bee0260064c986c0b39bbc"
+  },
+  "status": "complete",
+  "teacher_count_histogram": {
+    "17": 1,
+    "23": 22,
+    "24": 114,
+    "25": 49,
+    "26": 57,
+    "27": 64,
+    "28": 88,
+    "29": 38,
+    "30": 23,
+    "31": 28,
+    "32": 716
+  },
+  "training_prompt_bank_unchanged": true,
+  "updates": 250
+}

@@ -1,0 +1,47 @@
+{
+  "counts": {
+    "heldout": 200,
+    "train": 1000
+  },
+  "generator_counts": {
+    "stable-diffusion-xl-beta-v2-2-2": 15246,
+    "stable-diffusion-xl-beta-v2-2-3": 4290,
+    "stable-diffusion-xl-beta-v2-2-3-5": 1046,
+    "stable-diffusion-xl-beta-v2-2-5-a": 39,
+    "stable-diffusion-xl-beta-v2-2-5-b": 3546,
+    "stable-diffusion-xl-beta-v2-2-5-c": 379,
+    "stable-diffusion-xl-beta-v2-2-5-d": 374,
+    "stable-diffusion-xl-beta-v2-2-5-e": 1380,
+    "stable-diffusion-xl-beta-v2-2-5-f": 1310,
+    "stable-diffusion-xl-beta-v2-2-5-g": 879,
+    "stable-diffusion-xl-beta-v2-2-5-h": 916,
+    "stable-diffusion-xl-v2-2": 6325
+  },
+  "labeled_counts": {
+    "heldout": 0,
+    "train": 0
+  },
+  "limitations": "Local teacher-image pairs; source provenance is retained per row. Unlabeled pairs have no human preference ground truth.",
+  "manifest_sha256": "89eb44248d2f552dfb9ef40eb9206b1a91072c4b9f87826bc99327ea3ec73d25",
+  "parent_manifest_sha256": "15016d1282b02fbb9800901ed15c8033f002afa235c314ecf3b693c68712ea5f",
+  "request": {
+    "allow_unlabeled": true,
+    "dataset": "local manifest",
+    "dataset_revision": null,
+    "eval_pairs": 200,
+    "generator_prefix": "stable-diffusion-xl",
+    "manifest_sha256": "89eb44248d2f552dfb9ef40eb9206b1a91072c4b9f87826bc99327ea3ec73d25",
+    "max_rows": 1000000,
+    "min_teacher_samples": 14,
+    "seed": 329,
+    "teacher_samples": 32,
+    "train_pairs": 1000,
+    "variable_teacher_samples": true
+  },
+  "scanned_rows": 1500,
+  "source_counts": {
+    "liuhuohuo2/pick-a-pic-v2": 1200
+  },
+  "source_manifest": "input:repo/output/public1k64-inputs-256-min14-dev200-fp32/data/comparisons.jsonl",
+  "split_policy": "Preserved original splits; deterministic SHA256 prompt-order training prefix; First N development rows of the verified SHA256(prompt_key) order; independent of scores, training outcomes, and cache completion"
+}

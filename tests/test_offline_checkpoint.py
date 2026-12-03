@@ -12,6 +12,7 @@ from diffusers.utils import convert_state_dict_to_diffusers
 from peft import LoraConfig, get_peft_model_state_dict
 
 from distillation import experiment, models
+from distillation.config import Config
 
 
 class ReloadComplete(Exception):
@@ -65,11 +66,13 @@ class OfflineCheckpointTests(unittest.TestCase):
                 requires_safety_checker=False,
             )
             student = SimpleNamespace(pipe=pipe, has_adapter=False)
-            cfg = SimpleNamespace(output=str(root))
+            cfg = Config(output=str(root))
             with patch('diffusers.loaders.lora_base.HF_HUB_OFFLINE', True), \
                     patch('requests.sessions.Session.request',
                           side_effect=AssertionError('Checkpoint reload attempted a network request')), \
                     patch.object(models, 'StudentSampler', return_value=student), \
+                    patch('distillation.matched_evaluation.validate_inputs',
+                          return_value=(cfg, 2, {'source_sha256': {}})), \
                     patch.object(models, 'PickScoreFeatures', side_effect=ReloadComplete):
                 # The evaluation entry point must get past the real adapter loader.
                 # No full reward model or CUDA tensor is constructed afterward.

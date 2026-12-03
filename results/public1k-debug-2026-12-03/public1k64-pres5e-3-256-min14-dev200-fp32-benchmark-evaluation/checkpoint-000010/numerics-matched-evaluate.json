@@ -1,0 +1,68 @@
+{
+  "stage": "matched-evaluate",
+  "requested": true,
+  "precision": "fp32",
+  "policy_version": 1,
+  "policy": {
+    "enabled": true,
+    "policy_version": 1,
+    "before": {
+      "cuda_initialized": false,
+      "float32_matmul_precision": "highest",
+      "cuda_matmul_allow_tf32": false,
+      "cudnn_allow_tf32": true,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": false,
+      "deterministic_algorithms": false,
+      "deterministic_warn_only": false,
+      "sdpa_backends": {
+        "math": true,
+        "flash": true,
+        "efficient": true,
+        "cudnn": true
+      },
+      "cublas_workspace_config": null
+    },
+    "effective": {
+      "cuda_initialized": false,
+      "float32_matmul_precision": "highest",
+      "cuda_matmul_allow_tf32": false,
+      "cudnn_allow_tf32": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": true,
+      "deterministic_warn_only": true,
+      "sdpa_backends": {
+        "math": true,
+        "flash": false,
+        "efficient": false,
+        "cudnn": false
+      },
+      "cublas_workspace_config": ":4096:8"
+    },
+    "cublas_workspace_policy": "configured_before_pytorch_cuda_initialization",
+    "limitations": [
+      "Deterministic algorithms use warn_only=True; unsupported operations may remain nondeterministic. Inspect emitted PyTorch warnings.",
+      "These settings do not prove backward correctness, select float32 model weights, or guarantee identical results across hardware and software versions.",
+      "CUDA contexts or cuBLAS handles created inside this block persist after the original Python backend flags and environment are restored."
+    ]
+  },
+  "status": "complete",
+  "effective_at_exit": {
+    "cuda_initialized": true,
+    "float32_matmul_precision": "highest",
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "deterministic_algorithms": true,
+    "deterministic_warn_only": true,
+    "sdpa_backends": {
+      "math": true,
+      "flash": false,
+      "efficient": false,
+      "cudnn": false
+    },
+    "cublas_workspace_config": ":4096:8"
+  }
+}

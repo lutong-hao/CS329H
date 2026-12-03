@@ -1,8 +1,9 @@
 # Next experiments: fixed training cases and matched DPO
 
-These runs are prepared but have no new GPU results yet. Unattended SSH
-authentication did not succeed, so submit the jobs from an authenticated cluster
-terminal. The fixed-training diagnostics reuse
+For the latest numerical checks, larger image banks, and balanced geometry,
+start with [the diagnostic plan](DIAGNOSTIC_PLAN.md). Earlier versions of these
+controls and DPO have completed; the extended diagnostics described below still
+need a new GPU run. Submit from an authenticated cluster terminal. The fixed-training diagnostics reuse
 `generated-pilot-lr1e-5-pres1e-2` (pilot C); the 1,000-update DPO comparison uses
 `generated-pilot-lr1e-5-pres1e-2-u1000` (pilot D). They share the same frozen
 geometry, training data, and model pins. Neither new run requires an old adapter
@@ -40,7 +41,7 @@ updates existing code files while preserving original reports, outputs, data,
 model caches, and the private `.env`. Proceed to step 2 only after the transfer
 succeeds.
 
-## 2. Run the three fixed-training diagnostics
+## 2. Run the four fixed-training diagnostics
 
 In a Bash terminal on the cluster, enter the repository that already contains
 the prepared environment and source data. Reuse your private `PICK_ACCOUNT`
@@ -59,18 +60,18 @@ if [[ -n "${PICK_PARTITION:-}" ]]; then
   pick_slurm+=(--partition="$PICK_PARTITION")
 fi
 PICK_DIAG_SOURCE="$PICK_OUTPUT_ROOT/generated-pilot-lr1e-5-pres1e-2"
-PICK_DIAG_OUTPUT="$PICK_OUTPUT_ROOT/fixed-training-diagnostics"
+PICK_DIAG_OUTPUT="$PICK_OUTPUT_ROOT/fixed-training-diagnostics-v2"
 mkdir -p logs
-sbatch "${pick_slurm[@]}" --array=0-2%1 cluster/controlled.sbatch \
+sbatch "${pick_slurm[@]}" --array=0-3%1 cluster/controlled.sbatch \
   "$PICK_DIAG_SOURCE" "$PICK_DIAG_OUTPUT"
 ```
 
-Use a new output name for another attempt. The array runs three fresh LoRA
+Use a new output name for another attempt. The array runs four fresh LoRA
 adapters on the same four **training** prompts and two fixed generation seeds
 per prompt for 100 updates at learning rate `1e-5`. One prompt is used per
 successful update in round-robin order. The prompts and noise stay fixed so
 before/after changes can be compared on the same cases. The array limit `%1`
-runs one task at a time. All three use the source run's gradient cutoff: the
+runs one task at a time. All four use the source run's gradient cutoff: the
 final eight of ten denoising steps.
 
 | Array task / output subdirectory | Objective | Question |
@@ -78,12 +79,16 @@ final eight of ten denoising steps.
 | 0 / `selective-pres1e-2` | Selective transport + preservation weight `0.01` | Can the existing objective fit a tiny fixed training set? |
 | 1 / `selective-pres0` | Selective transport, preservation weight `0` | Does removing preservation help transport fit or reward? |
 | 2 / `reward-pres0` | Negative PickScore, preservation weight `0` | Can the same differentiable sampling path increase PickScore on these cases? |
+| 3 / `selective-pres1e-3` | Selective transport + preservation weight `0.001` | Does weaker preservation improve the matching/drift tradeoff? |
 
 Each subdirectory contains `report.json`, `diagnostic-config.json`,
 `train.jsonl`, and `fixed-evaluation.jsonl`; `amp-retries.jsonl` appears if
 precision retries occur. Full fixed-set evaluations include step 0 and every
 10 updates; component-gradient probes include steps 0, 25, 50, 75, and 100.
-The wrapper saves reports rather than another collection of checkpoints.
+The wrapper saves reports plus `initial-state.pt` and `final-state.pt`, containing
+the small adapter, optimizer, scaler, and RNG states. It does not save base-model
+weights or intermediate checkpoints. The new update records include same-batch
+before/after losses and actual parameter displacement.
 
 These are optimization diagnostics, not held-out quality comparisons. Inspect
 the initial/final fixed-case reward, transport, drift, and update logs. A lower

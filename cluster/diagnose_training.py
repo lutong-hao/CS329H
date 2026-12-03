@@ -127,21 +127,63 @@ def diagnose(root, window):
         unique.update(row.get('prompt_ids', []))
         cumulative.append(len(unique) if 'prompt_ids' in row else None)
     if 0 < known_prompt_rows < len(rows):
-        limitations.append('Prompt history is partial; reported unique prompts and coverage are lower bounds from observed IDs, and the expectation uses only observed draws.')
+        limitations.append('Prompt history is partial; reported unique prompts and coverage are lower bounds from observed IDs. Sampling-policy expectations may be unavailable.')
     valid_population = population is not None and all(prompt < population for prompt in unique)
     if population is not None and not valid_population:
         limitations.append('Observed prompt IDs exceed the geometry population; actual coverage is unavailable.')
-    expected_unique = (population * -math.expm1(len(observed) * math.log1p(-1 / population))
-                       if population and population > 1 and known_prompt_rows else
-                       (float(bool(observed)) if population == 1 and known_prompt_rows else None))
+    # A saved policy governs the expected coverage. Missing policy fields in
+    # historical configs mean the old replacement sampler; a missing config
+    # altogether cannot establish which sampler was used.
+    policy = config.get('prompt_sampling', 'with_replacement') if config else None
+    policy_source = ('configuration' if 'prompt_sampling' in config else
+                     'legacy_default' if config else 'unavailable')
+    accumulation = config.get('accumulation_steps')
+    valid_accumulation = type(accumulation) is int and accumulation >= 1
+    counts_match = (all('prompt_ids' in row and len(row['prompt_ids']) == accumulation for row in rows)
+                    if valid_accumulation else None)
+    contiguous_from_step_one = all(row['step'] == index for index, row in enumerate(rows, 1))
+    complete_prefix = bool(policy in ('with_replacement', 'shuffled_epochs')
+                           and contiguous_from_step_one and counts_match and valid_population)
+    expected_uniform, expected_shuffled = None, None
+    coverage_matches = None
+    if policy == 'with_replacement':
+        expected_uniform = (population * -math.expm1(len(observed) * math.log1p(-1 / population))
+                           if valid_population and population > 1 and known_prompt_rows else
+                           (float(bool(observed)) if valid_population and population == 1 and known_prompt_rows else None))
+        expectation = ('N * (1 - (1 - 1/N)^draws), assuming independent uniform draws with replacement; '
+                       'uses observed draws only and is an expectation, not the actual coverage.')
+    elif policy == 'shuffled_epochs':
+        if complete_prefix:
+            expected_shuffled = min(len(observed), population)
+            coverage_matches = len(unique) == expected_shuffled
+            expectation = ('min(observed draws, population) for a complete contiguous prefix beginning at step 1 '
+                           'with the configured number of prompt draws in every update. This is deterministic '
+                           'under shuffled epochs; compare it with actual observed unique IDs.')
+            if not coverage_matches:
+                limitations.append('Observed unique-prompt coverage contradicts the configured shuffled-epoch prefix; inspect the sampler and log provenance.')
+        else:
+            expectation = ('Shuffled-epoch expected coverage is unavailable: it requires a contiguous log beginning '
+                           'at step 1, complete prompt IDs, a known valid population, and exactly accumulation_steps '
+                           'draws per update. No with-replacement expectation is substituted.')
+            limitations.append('The observed log does not establish a complete shuffled-epoch prefix; deterministic expected coverage is unavailable.')
+    else:
+        expectation = 'Sampling policy is unavailable or unsupported; no expected unique-prompt coverage is inferred.'
+        limitations.append(f'Prompt sampling policy is unavailable or unsupported ({policy!r}); expected coverage is unavailable.')
     prompt_sampling = dict(
+        policy=policy, policy_source=policy_source,
         updates_with_prompt_ids=known_prompt_rows, total_updates=len(rows), population=population,
         complete_prompt_history=known_prompt_rows == len(rows),
+        contiguous_from_step_one=contiguous_from_step_one,
+        configured_accumulation_steps=accumulation if valid_accumulation else None,
+        draw_counts_match_accumulation=counts_match, complete_policy_prefix=complete_prefix,
         actual_draws=len(observed) if known_prompt_rows else None,
         actual_unique=len(unique) if known_prompt_rows else None,
         actual_coverage_fraction=len(unique) / population if valid_population and known_prompt_rows else None,
-        expected_unique_under_uniform_sampling=expected_unique,
-        expectation='N * (1 - (1 - 1/N)^draws), assuming independent uniform draws with replacement; this is an expectation, not the actual coverage.',
+        expected_unique_under_uniform_sampling=expected_uniform,
+        expected_unique_under_shuffled_epochs=expected_shuffled,
+        expected_unique_under_configured_policy=(expected_uniform if policy == 'with_replacement' else expected_shuffled),
+        coverage_matches_shuffled_prefix_expectation=coverage_matches,
+        expectation=expectation,
     )
     retries_path = root / 'amp-retries.jsonl'
     retry_summary = dict(events=None, distinct_step_labels=None,

@@ -15,6 +15,8 @@ import re
 import time
 
 from .config import Config, fingerprint, protocol, read_prompts, write_json
+from .integrity import verify_geometry_receipt, verify_receipt
+from .teacher_bank import counts as teacher_counts
 
 
 def digest(path):
@@ -73,6 +75,13 @@ def validate_inputs(source, adapter):
     if not config_path.exists():
         config_path = source / 'resolved-config.json'
     cfg = Config.load(config_path)
+    geometry_receipt = verify_geometry_receipt(source, cfg)
+    checkpoint_receipt = verify_receipt(adapter, 'checkpoint-integrity.json',
+                                        required=('pytorch_lora_weights.safetensors', 'config.json', 'training-state.pt'))
+    if checkpoint_receipt:
+        receipt = json.loads((adapter / 'checkpoint-integrity.json').read_text())
+        if receipt['geometry_sha256'] != digest(source / 'geometry.pt'):
+            raise ValueError('Checkpoint was trained with different geometry bytes')
     for key in ('student_revision', 'pickscore_revision', 'processor_revision'):
         if not re.fullmatch(r'[0-9a-f]{40}', getattr(cfg, key)):
             raise ValueError(f'{key} is not a pinned model revision')
@@ -82,6 +91,47 @@ def validate_inputs(source, adapter):
     if not weights.is_file():
         raise ValueError('Adapter must contain pytorch_lora_weights.safetensors')
     adapter_config = json.loads((adapter / 'config.json').read_text())
+    dpo_receipt = adapter / 'dpo-checkpoint.json'
+    dpo_files = []
+    if dpo_receipt.exists():
+        # DPO has its own training fingerprint in addition to the common
+        # checkpoint byte receipt. Historical DPO exports only had this one.
+        record_path = adapter.parent / 'dpo-config.json'
+        record = json.loads(record_path.read_text())
+        saved = json.loads(dpo_receipt.read_text())
+        schema = record.get('schema_version', 1)
+        step, updates = saved.get('step'), record['config']['updates']
+        if type(schema) is not int or schema not in (1, 2, 3):
+            raise ValueError('Unsupported DPO checkpoint schema')
+        if (type(step) is not int or type(updates) is not int
+                or not 1 <= step <= updates):
+            raise ValueError('DPO checkpoint step is outside its prepared training budget')
+        if schema == 1:
+            if step != updates:
+                raise ValueError('Historical DPO checkpoint must be the final update')
+        else:
+            if adapter.name != f'checkpoint-{step:06d}':
+                raise ValueError('DPO checkpoint directory and saved step differ')
+            if not checkpoint_receipt or 'training_state_sha256' not in saved:
+                raise ValueError('DPO checkpoint requires verified optimizer/RNG state')
+            common = json.loads((adapter / 'checkpoint-integrity.json').read_text())
+            if 'step' in common and (type(common['step']) is not int or common['step'] != step):
+                raise ValueError('DPO checkpoint integrity receipt and saved step differ')
+        if (saved.get('training_fingerprint') != fingerprint(record)
+                or saved.get('adapter_sha256') != digest(weights)
+                or adapter_config != record['config']):
+            raise ValueError('DPO checkpoint differs from its prepared training record')
+        if record['source_files']['geometry.pt'] != digest(source / 'geometry.pt'):
+            raise ValueError('DPO checkpoint evaluation geometry differs from its source')
+        if 'training_state_sha256' in saved:
+            state = adapter / 'training-state.pt'
+            if saved['training_state_sha256'] != digest(state):
+                raise ValueError('DPO checkpoint training state changed')
+            dpo_files.append(state)
+        dpo_files.extend((dpo_receipt, record_path))
+    adapter_policy = adapter_config.get('strict_numerics', False)
+    if type(adapter_policy) is not bool or adapter_policy != cfg.strict_numerics:
+        raise ValueError('Adapter and evaluation source have different strict_numerics policies')
     for key in ('student_model', 'student_revision', 'lora_rank', 'comparison_manifest_sha256'):
         if adapter_config.get(key) != getattr(cfg, key):
             raise ValueError(f'Adapter base model, LoRA configuration, or training split differs: {key}')
@@ -109,23 +159,46 @@ def validate_inputs(source, adapter):
         raise ValueError('Feature-bank length differs')
     if not torch.equal(bank['features'][mask], geometry['teacher_features']):
         raise ValueError('Feature bank and geometry do not match')
+    variable = getattr(cfg, 'variable_teacher_samples', False)
+    counts = teacher_counts(bank, required=variable)
+    train_counts = teacher_counts(geometry, feature_key='teacher_features', required=variable)
+    if not torch.equal(counts[mask], train_counts):
+        raise ValueError('Teacher counts differ between feature bank and geometry')
+    if variable:
+        if [len(row['images']) for row in comparisons] != counts.tolist():
+            raise ValueError('Teacher counts differ from the comparison manifest')
+        if bank['features'].shape[1] != cfg.teacher_samples:
+            raise ValueError('Teacher capacity differs from the source configuration')
     request = json.loads((source / 'request.json').read_text())
     samples = request['eval_samples']
     if type(samples) is not int or samples < 2:
         raise ValueError('Source evaluation sample count must be at least two')
     files = [config_path, manifest, source / 'geometry.pt', source / 'comparison-features.pt',
              source / 'request.json', source / 'train-prompts.jsonl', weights, adapter / 'config.json']
+    files.extend(dpo_files)
+    for receipt in (source / 'geometry-integrity.json', adapter / 'checkpoint-integrity.json'):
+        if receipt.exists():
+            files.append(receipt)
     contract = {
         'source': str(source), 'adapter': str(adapter),
         'source_sha256': {str(p): digest(p) for p in files},
         'heldout_prompts': int((~mask).sum()), 'samples_per_prompt': samples,
-        'generation': {k: getattr(cfg, k) for k in ('student_model', 'student_revision',
-                       'student_resolution', 'student_steps', 'student_guidance', 'precision', 'seed')},
+        'generation': {k: getattr(cfg, k) for k in ('student_model', 'student_revision', 'student_variant',
+                       'student_resolution', 'student_steps', 'student_guidance', 'precision', 'strict_numerics', 'seed')},
+        'numerical_policy_version': protocol(cfg, prompts).get('numerical_policy_version'),
         'sampler': 'DDIM-eta0', 'noise_seed_namespace': 'heldout-evaluation',
+        'noise_generation': 'CPU float32 normal, then cast to configured precision',
+        'vae_precision': 'float32', 'transport_epsilon': cfg.epsilon,
         'scorer': {k: getattr(cfg, k) for k in ('pickscore_model', 'pickscore_revision',
                     'pickscore_processor', 'processor_revision')},
         'preprocess': protocol(cfg, prompts)['preprocess'],
         'evaluation_implementation': 'distillation.experiment.evaluate',
+        'geometry_integrity_receipt_verified': geometry_receipt,
+        'checkpoint_integrity_receipt_verified': checkpoint_receipt,
+        'teacher_sample_counts': counts.tolist(),
+        'evaluation_ot': 'Fixed generated evaluation sample count versus every valid SDXL target; padding excluded',
+        'dpo_training_receipt_verified': dpo_receipt.exists(),
+        'integrity_note': 'Historical runs without receipts still undergo protocol/split/tensor consistency checks and input hashes are recorded; missing receipts are not claimed as verified.',
     }
     return cfg, samples, contract
 
@@ -139,6 +212,19 @@ def run(args):
     for name in ('HF_HUB_OFFLINE', 'HF_DATASETS_OFFLINE', 'TRANSFORMERS_OFFLINE'):
         os.environ[name] = '1'
     cfg, samples, contract = validate_inputs(source, adapter)
+    from .numerics import run_with_numerics
+    result = run_with_numerics(cfg, 'matched-evaluate', _run_evaluation,
+                              cfg, samples, contract, source, adapter, output, output=output)
+    if getattr(args, 'compare_source', None) is not None:
+        # Comparing is separate postprocessing: failure does not erase the
+        # completed GPU evaluation, which can be compared again later.
+        from .compare_evaluations import compare_evaluations
+        comparison = compare_evaluations(output, args.compare_source)
+        write_json(output / 'matched-comparison.json', comparison)
+    return result
+
+
+def _run_evaluation(cfg, samples, contract, source, adapter, output):
     from .models import require_cuda
     require_cuda(cfg)
     from .experiment import evaluate
@@ -169,6 +255,8 @@ def main():
     parser.add_argument('--source', type=Path, required=True)
     parser.add_argument('--adapter', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--compare-source', type=Path,
+                        help='Optional completed OT/DPO evaluation to compare after evaluation')
     run(parser.parse_args())
 
 

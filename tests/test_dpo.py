@@ -25,6 +25,41 @@ def pair(index, split="train"):
             "winner": None}
 
 
+def source_fixture(source, train_pairs=8, heldout_pairs=2):
+    (source / "data/images").mkdir(parents=True)
+    cfg = Config(student_resolution=256, student_steps=10, lora_rank=8,
+                 prompt_sampling="shuffled_epochs", student_revision="1" * 40,
+                 pickscore_revision="2" * 40, processor_revision="3" * 40)
+    rows = [pair(i, "heldout" if i < heldout_pairs else "train")
+            for i in range(train_pairs + heldout_pairs)]
+    for row in rows:
+        row["winner"] = 1 if row["split"] == "train" else "deliberately-invalid-heldout-label"
+        for index, name in enumerate(row["images"]):
+            (source / "data" / name).write_bytes(f'{row["prompt_id"]}-{index}'.encode())
+    manifest = source / "data/comparisons.jsonl"
+    manifest.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    cfg.comparison_manifest_sha256 = dpo.sha(manifest)
+    dpo.write_json(source / "resolved-config.json", cfg.to_dict())
+    request = {"train_pairs": train_pairs, "eval_pairs": heldout_pairs, "dataset": "public-fixture"}
+    dpo.write_json(source / "request.json", request)
+    dpo.write_json(source / "data/selection.json", {"manifest_sha256": cfg.comparison_manifest_sha256,
+                   "request": request, "counts": {"train": train_pairs, "heldout": heldout_pairs}})
+    dpo.write_json(source / "prepared-models.json", [
+        {"model": getattr(cfg, model), "revision": getattr(cfg, revision)} for model, revision in (
+            ("student_model", "student_revision"), ("pickscore_model", "pickscore_revision"),
+            ("pickscore_processor", "processor_revision"))])
+    train = [row for row in rows if row["split"] == "train"]
+    (source / "train-prompts.jsonl").write_text("".join(json.dumps({"prompt": row["prompt"]}) + "\n" for row in train))
+    spec = protocol(cfg, [row["prompt"] for row in train])
+    dpo.write_json(source / "protocol.json", spec)
+    scores = torch.tensor([[1., 0.]]).repeat(len(rows), 1)
+    mask = torch.tensor([row["split"] == "train" for row in rows])
+    scores[~mask] = float("nan")
+    torch.save({"scores": scores, "train_mask": mask}, source / "comparison-features.pt")
+    torch.save({"protocol": spec, "protocol_hash": fingerprint(spec), "teacher_scores": scores[mask]}, source / "geometry.pt")
+    return cfg, rows
+
+
 class DpoObjectiveTests(unittest.TestCase):
     def test_official_sign_scale_reference_identity_and_detached_reference(self):
         current = torch.tensor([[0.8, 1.2]], requires_grad=True)
@@ -279,12 +314,203 @@ class DpoDataTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "image hash"):
                 dpo.validate_source(source)
 
+    def test_dynamic_public_quotas_pickscore_labels_and_bound_prompt_order(self):
+        from distillation.prompt_sampling import PromptSampler
+        with tempfile.TemporaryDirectory() as directory:
+            source, output = Path(directory) / "source", Path(directory) / "output"
+            cfg, rows = source_fixture(source)
+            record = dpo.prepare(source, output, updates=1250, accumulation_steps=8, checkpoint_every=50)
+            self.assertEqual((record["train_pairs"], record["heldout_pairs"], record["eligible_pairs"]), (8, 2, 8))
+            self.assertEqual(record["schema_version"], 2)
+            self.assertEqual(record["preference_source"], "pickscore")
+            self.assertEqual(record["config"]["checkpoint_every"], 50)
+            self.assertEqual(record["config"]["student_resolution"], 256)
+            self.assertIn("request.json", record["source_files"])
+            self.assertIn("train-prompts.jsonl", record["source_files"])
+            preferences = dpo.read_rows(output / "preferences.jsonl")
+            self.assertEqual([p["prompt_id"] for p in preferences], list(range(2, 10)))
+            self.assertEqual([p["winner"] for p in preferences], [0] * 8)  # contrary to human labels
+            ot_sampler = PromptSampler(8, cfg.seed, cfg.prompt_sampling)
+            dpo_sampler = PromptSampler(len(preferences), cfg.seed, record["config"]["prompt_sampling"])
+            train = [row for row in rows if row["split"] == "train"]
+            self.assertEqual([preferences[dpo_sampler.draw(i)]["prompt_id"] for i in range(8)],
+                             [train[ot_sampler.draw(i)]["prompt_id"] for i in range(8)])
+            self.assertEqual(record, dpo.prepare(source, output, updates=1250, accumulation_steps=8,
+                                                checkpoint_every=50, resume=True))
+            changed = dpo.read_json(source / "request.json"); changed["train_pairs"] += 1
+            dpo.write_json(source / "request.json", changed)
+            with self.assertRaisesRegex(ValueError, "quotas disagree"):
+                dpo.validate_source(source)
+
+    def test_source_quotas_and_prompt_manifest_cannot_silently_change(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "source"
+            source_fixture(source)
+            selection = dpo.read_json(source / "data/selection.json")
+            selection["counts"]["train"] = 7
+            with self.assertRaisesRegex(ValueError, "selection counts"):
+                dpo.split_quotas(source, selection)
+            self.assertEqual(dpo.split_quotas(Path(directory) / "legacy", {}), (500, 50))
+            (source / "train-prompts.jsonl").write_text('{"prompt": "different prompt"}\n')
+            with self.assertRaisesRegex(ValueError, "prompt order"):
+                dpo.validate_source(source)
+
+    def test_human_mode_reads_training_labels_only_and_never_ai_scores(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source, output = Path(directory) / "source", Path(directory) / "human"
+            _, rows = source_fixture(source)
+            # Corrupt score tensors remain hash bound, but are never loaded to label human pairs.
+            (source / "comparison-features.pt").write_bytes(b"human mode does not load scores")
+            record = dpo.prepare(source, output, preference_source="human")
+            self.assertEqual(record["preference_source"], "human")
+            preferences = dpo.read_rows(output / "preferences.jsonl")
+            self.assertEqual([p["winner"] for p in preferences], [1] * 8)
+            self.assertTrue(all("scores" not in p for p in preferences))
+            self.assertNotIn("no human labels", record["label_source"])
+            with self.assertRaisesRegex(ValueError, "settings/preferences changed"):
+                dpo.prepare(source, output, preference_source="human", updates=101, resume=True)
+            for bad in (None, True, 2, -1):
+                bad_rows = copy.deepcopy(rows); bad_rows[2]["winner"] = bad
+                with self.assertRaisesRegex(ValueError, "explicit non-tied"):
+                    dpo.human_preferences(bad_rows)
+
+    def test_new_resume_hash_contract_does_not_allow_legacy_subset_verification(self):
+        actual = {"geometry.pt": "a", "request.json": "b"}
+        self.assertTrue(dpo.source_hashes_match(actual, {"geometry.pt": "a"}, 1))
+        self.assertFalse(dpo.source_hashes_match(actual, {"geometry.pt": "a"}, 2))
+        self.assertFalse(dpo.source_hashes_match(actual, {"geometry.pt": "changed"}, 1))
+
+    def test_legacy_preparation_resume_retains_final_only_record_without_migration(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source, output = Path(directory) / "source", Path(directory) / "legacy-output"
+            source_fixture(source, 500, 50)
+            # Emulate the exact schema-1 record produced before resumable DPO.
+            record = dpo.prepare(source, output, updates=100)
+            record["schema_version"] = 1
+            for name in ("preference_source", "prompt_sampling", "pairing"):
+                record.pop(name)
+            record["checkpoint_policy"] = "Final adapter only; pre-final interruption restarts from base and archives logs"
+            for name in ("request.json", "train-prompts.jsonl"):
+                record["source_files"].pop(name)
+            dpo.write_json(output / "dpo-config.json", record)
+            before = dpo.sha(output / "dpo-config.json")
+            self.assertEqual(dpo.prepare(source, output, updates=100, resume=True), record)
+            self.assertEqual(dpo.sha(output / "dpo-config.json"), before)
+            with self.assertRaisesRegex(ValueError, "final-only"):
+                dpo.prepare(source, output, updates=100, checkpoint_every=50, resume=True)
+            with self.assertRaisesRegex(ValueError, "Historical final-only"):
+                dpo._train(output, record, resume=True, stop_after_updates=20)
+
     def test_help_runs_without_importing_gpu_libraries(self):
         # -S disables site packages entirely: --help must need stdlib only.
         result = subprocess.run([sys.executable, "-S", "-m", "distillation.dpo", "--help"],
                                 capture_output=True, text=True, check=True)
         self.assertIn("prepare", result.stdout)
         self.assertIn("train", result.stdout)
+
+
+class DpoResumeTests(unittest.TestCase):
+    @staticmethod
+    def setup_run(root):
+        from peft import LoraConfig, get_peft_model
+        from distillation.prompt_sampling import PromptSampler
+        class TinyModel(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.linear = torch.nn.Linear(3, 2)
+            def forward(self, x):
+                return self.linear(x)
+        torch.manual_seed(329)
+        model = get_peft_model(TinyModel(), LoraConfig(r=2, lora_alpha=2, target_modules=["linear"]))
+        model.eval()
+        student = SimpleNamespace(pipe=SimpleNamespace(unet=model))
+        cfg = Config(output=str(root), updates=6, checkpoint_every=2, accumulation_steps=2,
+                     prompt_sampling="shuffled_epochs")
+        record = {"schema_version": 2, "config": cfg.to_dict(), "beta": 10,
+                  "source_files": {"geometry.pt": "frozen-geometry-hash"}}
+        optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=.01, weight_decay=0)
+        scaler = torch.amp.GradScaler("cpu", init_scale=8)
+        rng = torch.Generator().manual_seed(329)
+        sampler = PromptSampler(7, 329, "shuffled_epochs")
+        return student, optimizer, scaler, rng, sampler, record
+
+    @staticmethod
+    def update(parts, step):
+        student, optimizer, scaler, rng, sampler, record = parts
+        optimizer.zero_grad(set_to_none=True)
+        ids = [sampler.draw(step * 2 + j, rng) for j in range(2)]
+        x = torch.randn(2, 3, generator=rng) + torch.rand(2, 3)
+        loss = (student.pipe.unet(x) - torch.tensor(ids)[:, None]).square().mean()
+        scaler.scale(loss).backward()
+        scaler.unscale_(optimizer)
+        torch.nn.utils.clip_grad_norm_([p for p in student.pipe.unet.parameters() if p.requires_grad], 1)
+        scaler.step(optimizer); scaler.update()
+        return ids, float(loss.detach())
+
+    def test_saved_optimizer_scaler_rng_and_schedule_reproduce_uninterrupted_run(self):
+        from peft import get_peft_model_state_dict
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            whole = self.setup_run(root)
+            expected = [self.update(whole, step) for step in range(6)]
+            expected_adapter = {k: v.detach().clone() for k, v in get_peft_model_state_dict(whole[0].pipe.unet).items()}
+            expected_rng, expected_global = whole[3].get_state(), torch.get_rng_state()
+            parts = self.setup_run(root)
+            first = [self.update(parts, step) for step in range(2)]
+            state = dpo.capture_training_state(*parts[:5], parts[5], 2)
+            checkpoint = dpo.save_checkpoint(parts[0], root, parts[5], 2, state)
+            self.assertEqual(dpo.latest_training_checkpoint(root, parts[5]), checkpoint)
+            restored = self.setup_run(root)
+            loaded = torch.load(checkpoint / "training-state.pt", map_location="cpu", weights_only=True)
+            start = dpo.restore_training_state(loaded, *restored[:5], restored[5])
+            self.assertEqual(start, 2)
+            continued = [self.update(restored, step) for step in range(start, 6)]
+            self.assertEqual(expected, first + continued)
+            for name, value in get_peft_model_state_dict(restored[0].pipe.unet).items():
+                self.assertTrue(torch.equal(value, expected_adapter[name]), name)
+            self.assertTrue(torch.equal(restored[3].get_state(), expected_rng))
+            self.assertTrue(torch.equal(torch.get_rng_state(), expected_global))
+            self.assertEqual(restored[2].state_dict(), whole[2].state_dict())
+            # Optimizer moments themselves must match, not only exported weights.
+            for key, value in whole[1].state_dict()["state"].items():
+                actual = restored[1].state_dict()["state"][key]
+                for field in value:
+                    self.assertTrue(torch.equal(value[field], actual[field]), field)
+            (checkpoint / "training-state.pt").write_bytes(b"tampered")
+            with self.assertRaisesRegex(ValueError, "changed"):
+                dpo.latest_training_checkpoint(root, parts[5])
+
+    def test_resume_rejects_changed_prompt_position_or_configuration(self):
+        with tempfile.TemporaryDirectory() as directory:
+            parts = self.setup_run(Path(directory))
+            state = dpo.capture_training_state(*parts[:5], parts[5], 0)
+            changed = copy.deepcopy(state); changed["prompt_sampling_state"]["next_draw"] = 1
+            with self.assertRaisesRegex(ValueError, "prompt sampling state"):
+                dpo.restore_training_state(changed, *parts[:5], parts[5])
+            changed = copy.deepcopy(state); changed["config"]["updates"] += 1
+            with self.assertRaisesRegex(ValueError, "immutable prepared"):
+                dpo.restore_training_state(changed, *parts[:5], parts[5])
+
+    def test_benchmark_stop_keeps_configured_budget_and_logs_resume_without_duplicates(self):
+        cfg = Config(updates=1250)
+        self.assertEqual(dpo.execution_stop_step(cfg, 20), 20)
+        self.assertEqual(cfg.updates, 1250)
+        self.assertEqual(dpo.execution_stop_step(cfg, None), 1250)
+        for bad in (0, -1, 1251, True, 1.2):
+            with self.assertRaises(ValueError):
+                dpo.execution_stop_step(cfg, bad)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            log = root / "train.jsonl"
+            log.write_text(''.join(json.dumps({"step": step}) + '\n' for step in range(1, 5)) + '{"step":5')
+            dpo.reconcile_logs(root, 2)
+            self.assertEqual([row["step"] for row in dpo.read_rows(log)], [1, 2])
+            self.assertEqual(len(list(root.glob("train-interrupted-*.jsonl"))), 1)
+            dpo.reconcile_logs(root, 2)
+            self.assertEqual(len(list(root.glob("train-interrupted-*.jsonl"))), 1)
+            log.write_text('{"step":2}\n')
+            with self.assertRaisesRegex(ValueError, "every checkpointed update"):
+                dpo.reconcile_logs(root, 2)
 
 
 if __name__ == "__main__":

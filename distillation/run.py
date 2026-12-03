@@ -22,15 +22,17 @@ def main():
             subprocess.run([sys.executable, "-m", "distillation.run", stage,
                             "--config", args.config], check=True)
         return
-    from .models import require_cuda
-    require_cuda(cfg)
-    if args.stage == "train":
-        from .train import train
-        train(cfg, prompts, resume=args.resume)
-    else:
-        from .prepare import cache_teacher, cache_original, estimate_geometry
-        {"cache-teacher": cache_teacher, "cache-original": cache_original,
-         "geometry": estimate_geometry}[args.stage](cfg, prompts)
+    from .numerics import strict_numerics
+    with strict_numerics(enabled=cfg.strict_numerics):
+        from .models import require_cuda
+        require_cuda(cfg)
+        if args.stage == "train":
+            from .train import train
+            train(cfg, prompts, resume=args.resume)
+        else:
+            from .prepare import cache_teacher, cache_original, estimate_geometry
+            {"cache-teacher": cache_teacher, "cache-original": cache_original,
+             "geometry": estimate_geometry}[args.stage](cfg, prompts)
 
 
 if __name__ == "__main__":

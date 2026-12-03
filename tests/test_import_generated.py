@@ -8,7 +8,7 @@ import unittest
 import torch
 from PIL import Image
 
-from distillation.comparisons import data, preference_agreement, rows
+from distillation.comparisons import data, preference_agreement, rows, teacher_sample_count
 from distillation.import_generated import MODEL, digest, import_generated
 
 
@@ -21,23 +21,23 @@ class GeneratedImportTests(unittest.TestCase):
         self.validation = self.make_run('validation', 100)
         self.output = self.root / 'imported'
 
-    def make_run(self, split, color_start):
-        root = self.root / f'teacher_{split}'
+    def make_run(self, split, color_start, samples=3, tag=''):
+        root = self.root / f'teacher_{split}{tag}'
         root.mkdir()
         metadata = []
         for prompt in range(2):
-            for sample in range(3):
+            for sample in range(samples):
                 name = f'{split}-{prompt}-{sample}.png'
-                color = color_start + prompt * 3 + sample
+                color = color_start + prompt * samples + sample
                 Image.new('RGB', (4, 4), (color, color * 2 % 256, color * 3 % 256)).save(root / name)
                 metadata.append(dict(file_name=name, text=f'{split} prompt {prompt}',
                     prompt_id=f'{split}-{prompt}', split=split, seed=color, sample_index=sample,
                     model_role='teacher', model_id=MODEL, model_revision='a' * 40,
                     lora_sha256=None, image_sha256=digest(root / name), nsfw_content_detected=None))
-        run = dict(schema_version=1, status='complete', expected_samples=6, completed_samples=6,
+        run = dict(schema_version=1, status='complete', expected_samples=2*samples, completed_samples=2*samples,
             selected_prompts=2, split=split, model=dict(role='teacher', id=MODEL,
                 requested_revision='main', resolved_revision='a' * 40), lora=None,
-            generation=dict(samples_per_prompt=3, num_inference_steps=30, height=1024, width=1024))
+            generation=dict(samples_per_prompt=samples, num_inference_steps=30, height=1024, width=1024))
         (root / 'run.json').write_text(json.dumps(run))
         self.write_rows(root / 'metadata.jsonl', metadata)
         return root
@@ -76,6 +76,57 @@ class GeneratedImportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'SHA256 mismatch'):
             self.import_manifest()
         self.assertFalse(self.output.exists())
+
+    def test_four_and_eight_distinct_teacher_targets_round_trip_without_labels(self):
+        train = self.make_run('train', 10, samples=8, tag='-eight')
+        validation = self.make_run('validation', 100, samples=8, tag='-eight')
+        for count in (4, 8):
+            with self.subTest(count=count), contextlib.redirect_stdout(io.StringIO()):
+                manifest = import_generated(train, validation, self.root / f'import-{count}', count)
+                path = data(self.root / f'run-{count}', 2, 2, manifest, '/', allow_unlabeled=True)
+                self.assertEqual(teacher_sample_count(path), count)
+                self.assertEqual(len({h for r in rows(path) for h in r['image_sha256']}), 4*count)
+                for row in rows(path):
+                    self.assertEqual(row['provenance']['sample_indices'], list(range(count)))
+                    self.assertIsNone(row['winner'])
+                request = json.loads((path.parent / 'selection.json').read_text())['request']
+                self.assertEqual(request['teacher_samples'], count)
+                self.assertEqual(data(self.root / f'run-{count}', 2, 2, manifest, '/', allow_unlabeled=True), path)
+                with self.assertRaisesRegex(ValueError, 'must match'):
+                    data(self.root / 'wrong-count', 2, 2, manifest, '/', allow_unlabeled=True, teacher_samples=2)
+
+    def test_larger_banks_require_available_distinct_images_and_unlabeled_semantics(self):
+        for count in (True, 1, 2.5, 4):
+            with self.subTest(count=count), self.assertRaises(ValueError):
+                import_generated(self.train, self.validation, self.output, count)
+            self.assertFalse(self.output.exists())
+        with contextlib.redirect_stdout(io.StringIO()):
+            manifest = import_generated(self.train, self.validation, self.output, 3)
+        records = rows(manifest)
+        records[0]['label'] = 1
+        self.write_rows(manifest, records)
+        with self.assertRaisesRegex(ValueError, 'binary pair labels are ambiguous'):
+            data(self.root / 'ambiguous', 2, 2, manifest, '/', allow_unlabeled=True)
+
+    def test_duplicate_extra_image_cannot_inflate_anchor_count(self):
+        records = rows(self.train / 'metadata.jsonl')
+        first = self.train / records[0]['file_name']
+        third = self.train / records[2]['file_name']
+        third.write_bytes(first.read_bytes())
+        records[2]['image_sha256'] = digest(third)
+        self.write_rows(self.train / 'metadata.jsonl', records)
+        with self.assertRaisesRegex(ValueError, 'Duplicate selected image pixels'):
+            import_generated(self.train, self.validation, self.output, 3)
+        self.assertFalse(self.output.exists())
+
+    def test_ragged_teacher_bank_is_rejected(self):
+        manifest = self.import_manifest()
+        records = rows(manifest)
+        for name in ('images', 'generators', 'uids', 'image_sha256'):
+            records[0][name].append(records[0][name][0])
+        self.write_rows(manifest, records)
+        with self.assertRaisesRegex(ValueError, 'Repeated teacher'):
+            teacher_sample_count(manifest)
 
     def test_train_validation_normalized_prompt_overlap_is_rejected(self):
         records = rows(self.validation / 'metadata.jsonl')

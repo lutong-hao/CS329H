@@ -1,0 +1,10 @@
+{
+  "step": 10,
+  "geometry_sha256": "7da207607b8c899f345b083635d7e57ffaa72fd92bc41097024407c665fda5f7",
+  "geometry_note": "Binds matched evaluation geometry; DPO training does not optimize a geometry loss",
+  "sha256": {
+    "pytorch_lora_weights.safetensors": "afc89c0983f7056d6866cae7d0405f3d06d7b710ced96e86de0302942885875f",
+    "training-state.pt": "3087af24f353583255989804082b668f5c19e915e773591761e9b021bf075bab",
+    "config.json": "41e4c555e04e360306c5205b6ce153b429e9db888782c67d41f21dc23623ea35"
+  }
+}

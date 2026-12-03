@@ -45,6 +45,11 @@ def initialize_output(cfg, prompts):
 
 
 def cache_teacher(cfg, prompts):
+    from .numerics import run_with_numerics
+    return run_with_numerics(cfg, 'cache-teacher', _cache_teacher, cfg, prompts)
+
+
+def _cache_teacher(cfg, prompts):
     root = initialize_output(cfg, prompts)
     missing = [(i, j) for i in range(len(prompts)) for j in range(cfg.teacher_samples)
                if not cache_path(root, "teacher", i, j).exists()]
@@ -74,6 +79,11 @@ def cache_teacher(cfg, prompts):
 
 
 def cache_original(cfg, prompts):
+    from .numerics import run_with_numerics
+    return run_with_numerics(cfg, 'cache-original', _cache_original, cfg, prompts)
+
+
+def _cache_original(cfg, prompts):
     root = initialize_output(cfg, prompts)
     missing = [(i, j) for i in range(len(prompts)) for j in range(cfg.anchors_per_source)
                if not cache_path(root, "original", i, j).exists()]
@@ -93,6 +103,11 @@ def cache_original(cfg, prompts):
 
 
 def estimate_geometry(cfg, prompts):
+    from .numerics import run_with_numerics
+    return run_with_numerics(cfg, 'generated-geometry', _estimate_geometry, cfg, prompts)
+
+
+def _estimate_geometry(cfg, prompts):
     root = initialize_output(cfg, prompts)
     feature_model = PickScoreFeatures(cfg)
     teacher_features, original_features, gradients = [], [], []

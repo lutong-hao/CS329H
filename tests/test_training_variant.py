@@ -1,4 +1,5 @@
 import contextlib
+import errno
 import io
 import json
 from pathlib import Path
@@ -127,16 +128,38 @@ class TrainingVariantTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Frozen variant input changed'):
             variant.validate_variant(self.output)
 
+    def test_shared_inputs_link_only_immutable_banks_and_images(self):
+        before = self.snapshot()
+        variant.create_variant(self.source, self.output, link_inputs=True)
+        variant.validate_variant(self.output)
+        for name in ('geometry.pt', 'comparison-features.pt', 'data/images/0-0.jpg'):
+            self.assertEqual((self.source/name).stat().st_ino, (self.output/name).stat().st_ino)
+        for name in ('resolved-config.json', 'data/comparisons.jsonl'):
+            self.assertNotEqual((self.source/name).stat().st_ino, (self.output/name).stat().st_ino)
+        self.assertFalse((self.output/'checkpoint-000100').exists())
+        # Removing a variant's link must not remove or alter the source bank.
+        (self.output/'geometry.pt').unlink()
+        self.assertEqual(self.snapshot(), before)
+
+    def test_shared_inputs_copy_safely_across_filesystems(self):
+        with patch.object(variant.os, 'link', side_effect=OSError(errno.EXDEV, 'cross-device')):
+            variant.create_variant(self.source, self.output, link_inputs=True)
+        variant.validate_variant(self.output)
+        for name in ('geometry.pt', 'data/images/0-0.jpg'):
+            self.assertNotEqual((self.source/name).stat().st_ino, (self.output/name).stat().st_ino)
+            self.assertEqual(variant.digest(self.source/name), variant.digest(self.output/name))
+
     def test_create_runs_with_standard_library_only(self):
         result = subprocess.run([sys.executable, '-S', str(variant.REPO / 'cluster/fork_training.py'),
                                  'create', '--source', str(self.source), '--output', str(self.output),
                                  '--learning-rate', '0.00002', '--updates', '75',
-                                 '--preservation-weight', '0.01'],
+                                 '--preservation-weight', '0.01', '--gradient-steps', '30'],
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         cfg = Config.load(self.output / 'resolved-config.json')
         self.assertEqual((cfg.learning_rate, cfg.updates), (2e-5, 75))
         self.assertEqual(cfg.preservation_weight, .01)
+        self.assertEqual(cfg.gradient_steps, cfg.student_steps)
         self.assertEqual(variant.validate_variant(self.output)['request']['config']['preservation_weight'], .01)
 
     def test_preservation_ablation_changes_only_weight_and_preserves_geometry(self):
@@ -176,6 +199,66 @@ class TrainingVariantTests(unittest.TestCase):
         self.assertEqual(variant.validate_variant(self.output)['config'].preservation_weight, 0.)
         self.assertEqual(self.snapshot(), before)
 
+    def test_larger_student_problem_keeps_geometry_and_targets_fixed(self):
+        before = self.snapshot()
+        variant.create_variant(self.source, self.output, student_batch=4,
+                               teacher_batch=2, accumulation_steps=8)
+        bundle = variant.validate_variant(self.output)
+        variant.validate_tensor_banks(self.output, bundle)
+        self.assertEqual(bundle['config'].student_batch, 4)
+        self.assertEqual(bundle['config'].teacher_batch, 2)
+        self.assertEqual(bundle['config'].accumulation_steps, 8)
+        self.assertEqual(bundle['protocol'], protocol(self.cfg, self.prompts))
+        self.assertEqual(variant.digest(self.output/'geometry.pt'), before['geometry.pt'])
+        self.assertEqual(self.snapshot(), before)
+        with self.assertRaisesRegex(ValueError, 'exceeds the frozen'):
+            variant.create_variant(self.source, self.root/'invalid-bank', teacher_batch=4)
+        self.assertFalse((self.root/'invalid-bank').exists())
+
+    def test_full_gradient_variant_preserves_strict_geometry_and_receipts(self):
+        from distillation.numerics import run_with_numerics
+        self.cfg.strict_numerics = True
+        self.cfg.precision = 'fp32'
+        self.cfg.student_steps = 10
+        write_json(self.source / 'resolved-config.json', self.cfg.to_dict())
+        request = json.loads((self.source / 'request.json').read_text())
+        request['precision'] = 'fp32'
+        write_json(self.source / 'request.json', request)
+        spec = protocol(self.cfg, self.prompts)
+        write_json(self.source / 'protocol.json', spec)
+        bank = torch.load(self.source / 'geometry.pt', weights_only=True)
+        bank.update(protocol=spec, protocol_hash=fingerprint(spec))
+        torch.save(bank, self.source / 'geometry.pt')
+        write_json(self.source / 'geometry-integrity.json', dict(sha256={
+            name: variant.digest(self.source / name)
+            for name in ('geometry.pt', 'comparison-features.pt', 'data/comparisons.jsonl')}))
+        run_with_numerics(self.cfg, 'geometry', lambda: None)
+        before = self.snapshot()
+        variant.create_variant(self.source, self.output, gradient_steps=10,
+                               learning_rate=self.cfg.learning_rate)
+        bundle = variant.validate_variant(self.output)
+        variant.validate_tensor_banks(self.output, bundle)
+        self.assertTrue(bundle['config'].strict_numerics)
+        self.assertEqual(bundle['config'].gradient_steps, 10)
+        self.assertEqual(bundle['config'].precision, 'fp32')
+        self.assertEqual(bundle['protocol'], spec)
+        self.assertNotIn('gradient_steps', spec)
+        metadata = json.loads((self.output / 'training-variant.json').read_text())
+        self.assertEqual(metadata['changes'], {'gradient_steps': {'before': 8, 'after': 10}})
+        for name in ('geometry.pt', 'comparison-features.pt', 'geometry-integrity.json',
+                     'numerics-geometry.json', 'protocol.json'):
+            self.assertEqual(variant.digest(self.output / name), before[name])
+        self.assertEqual(self.snapshot(), before)
+        self.assertFalse((self.output / 'latest-checkpoint.txt').exists())
+
+    def test_invalid_gradient_cutoff_never_creates_variant(self):
+        before = self.snapshot()
+        for cutoff in (0, -1, 1.5, True, self.cfg.student_steps + 1):
+            with self.subTest(cutoff=cutoff), self.assertRaisesRegex(ValueError, 'gradient_steps'):
+                variant.create_variant(self.source, self.output, gradient_steps=cutoff)
+            self.assertFalse(self.output.exists())
+        self.assertEqual(self.snapshot(), before)
+
     def test_existing_output_and_invalid_settings_never_modify_inputs(self):
         before = self.snapshot()
         for rate, updates in [(0, 100), (float('nan'), 100), (float('inf'), 100),
@@ -207,6 +290,16 @@ class TrainingVariantTests(unittest.TestCase):
                 self.assertFalse(self.output.exists())
             finally:
                 path.write_bytes(original)
+
+    def test_balanced_fork_requires_receipt_before_creating_destination(self):
+        self.cfg.geometry_anchors = 'balanced'
+        write_json(self.source/'resolved-config.json', self.cfg.to_dict())
+        write_json(self.source/'protocol.json', protocol(self.cfg, self.prompts))
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError, 'Missing required integrity receipt'):
+            variant.create_variant(self.source, self.output)
+        self.assertFalse(self.output.exists())
+        self.assertEqual(self.snapshot(), before)
 
     def test_copy_failure_leaves_no_half_prepared_output(self):
         before = self.snapshot()
@@ -287,6 +380,37 @@ class TrainingVariantTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, 'already running'):
                     variant.run_variant(self.output)
             run.assert_not_called()
+
+    def test_runner_benchmark_cap_preserves_full_budget_and_frozen_inputs(self):
+        variant.create_variant(self.source, self.output, updates=1250, gradient_steps=10)
+        before = self.snapshot(self.output)
+        with contextlib.redirect_stdout(io.StringIO()), \
+                patch.object(variant.subprocess, 'call', return_value=0) as run:
+            self.assertEqual(variant.run_variant(self.output, stop_after_updates=20), 0)
+        command = run.call_args.args[0]
+        self.assertEqual(command[command.index('--updates') + 1], '1250')
+        self.assertEqual(command[command.index('--stop-after-updates') + 1], '20')
+        self.assertIn('--resume', command)
+        self.assertNotIn('--stage', command)
+        after = self.snapshot(self.output)
+        after.pop('.training-variant.lock')
+        self.assertEqual(after, before)
+        self.assertEqual(variant.validate_variant(self.output)['config'].updates, 1250)
+        with contextlib.redirect_stdout(io.StringIO()), \
+                patch.object(variant.subprocess, 'call', return_value=0) as run:
+            variant.run_variant(self.output)
+        self.assertNotIn('--stop-after-updates', run.call_args.args[0])
+
+    def test_benchmark_cap_rejects_invalid_values_before_execution(self):
+        variant.create_variant(self.source, self.output, updates=1250)
+        for cap in (0, -1, 1.5, True, 1251):
+            with self.subTest(cap=cap), \
+                    patch.object(variant, 'validate_tensor_banks') as tensors, \
+                    patch.object(variant.subprocess, 'call') as run:
+                with self.assertRaisesRegex(ValueError, 'stop_after_updates'):
+                    variant.run_variant(self.output, stop_after_updates=cap)
+                tensors.assert_not_called()
+                run.assert_not_called()
 
 
 def read_status(output):

@@ -1,0 +1,335 @@
+{
+  "status": "complete",
+  "evaluations": [
+    {
+      "step": 10,
+      "checkpoint": "input:repo/output/public1k64-pres5e-3-256-min14-dev200-fp32/checkpoint-000010",
+      "output": "input:repo/output/public1k64-pres5e-3-256-min14-dev200-fp32-benchmark-evaluation/checkpoint-000010",
+      "metrics": {
+        "original_pickscore": {
+          "mean": 17.291362442970275,
+          "ci95": [
+            17.09848682618141,
+            17.4739220713377
+          ]
+        },
+        "adapted_pickscore": {
+          "mean": 17.290497155189513,
+          "ci95": [
+            17.099005474328994,
+            17.472644344568252
+          ]
+        },
+        "teacher_pickscore": {
+          "mean": 20.69015558719635,
+          "ci95": [
+            20.489603883266447,
+            20.88597703921795
+          ]
+        },
+        "pickscore_gain": {
+          "mean": -0.0008651375770568848,
+          "ci95": [
+            -0.01016325154900551,
+            0.008363487213850022
+          ]
+        },
+        "pickscore_win_fraction": {
+          "mean": 0.5075,
+          "ci95": [
+            0.4775,
+            0.54
+          ]
+        },
+        "original_transport": {
+          "mean": 0.10139874521933961,
+          "ci95": [
+            0.08913325905500095,
+            0.11454476200090721
+          ]
+        },
+        "adapted_transport": {
+          "mean": 0.10123037041455973,
+          "ci95": [
+            0.08888976434891811,
+            0.11425559937029901
+          ]
+        },
+        "transport_improvement": {
+          "mean": 0.0001683748047798872,
+          "ci95": [
+            -0.000522510961338412,
+            0.0008814595598087168
+          ]
+        },
+        "preservation_squared": {
+          "mean": 4.877179676294327,
+          "ci95": [
+            4.2240421074237675,
+            5.508037917982787
+          ]
+        },
+        "projected_drift_squared": {
+          "mean": 0.8199371478520334,
+          "ci95": [
+            0.6907332562129013,
+            0.9531806575807276
+          ]
+        },
+        "adapted_diversity_squared": {
+          "mean": 138.8065923310995,
+          "ci95": [
+            134.24981617857375,
+            143.63744235314192
+          ]
+        },
+        "original_diversity_squared": {
+          "mean": 138.1910754668922,
+          "ci95": [
+            133.56712219143134,
+            142.95770553429222
+          ]
+        },
+        "teacher_diversity_squared": {
+          "mean": 196.35942238130025,
+          "ci95": [
+            188.79664908197182,
+            203.63112679303987
+          ]
+        },
+        "adapted_pixel_diversity": {
+          "mean": 0.2634146238490939,
+          "ci95": [
+            0.2566634502243251,
+            0.27004362432751805
+          ]
+        },
+        "original_pixel_diversity": {
+          "mean": 0.2637523956596851,
+          "ci95": [
+            0.2570754625480622,
+            0.2702755913883448
+          ]
+        }
+      },
+      "pairing_with_first": {
+        "prompts": 200,
+        "identical_prompt_ids_and_sample_seeds": true,
+        "original_score_max_abs_difference": 0.0,
+        "original_scores_within_tolerance": true,
+        "original_score_tolerance": 0.001,
+        "adapted_pickscore_difference_current_minus_source": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "per_prompt_differences": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "interpretation": "Paired difference between trained adapters on the same prompts/noises. Check original-score agreement before interpreting the method comparison. These reused development prompts and one training seed do not constitute a final test."
+      }
+    }
+  ],
+  "interpretation": "Development trajectory conditional on this training seed; checkpoint selection requires an untouched final test."
+}

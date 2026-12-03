@@ -24,9 +24,21 @@ export PYTHONUNBUFFERED=1
 pick_variant_options=(
   --source "${1:-$PICK_OUTPUT_ROOT/generated-pilot}"
   --output "${2:-$PICK_OUTPUT_ROOT/generated-pilot-lr1e-5}"
-  --learning-rate 1e-5 --updates "${4-100}"
+  --learning-rate "${PICK_TRAIN_LEARNING_RATE:-1e-5}" --updates "${4-100}"
 )
 if [[ $# -ge 3 ]]; then
   pick_variant_options+=(--preservation-weight "$3")
+fi
+if [[ -n "${PICK_TRAIN_GRADIENT_STEPS:-}" ]]; then
+  pick_variant_options+=(--gradient-steps "$PICK_TRAIN_GRADIENT_STEPS")
+fi
+if [[ -n "${PICK_TRAIN_STUDENT_BATCH:-}" ]]; then
+  pick_variant_options+=(--student-batch "$PICK_TRAIN_STUDENT_BATCH")
+fi
+if [[ -n "${PICK_TRAIN_ACCUMULATION_STEPS:-}" ]]; then
+  pick_variant_options+=(--accumulation-steps "$PICK_TRAIN_ACCUMULATION_STEPS")
+fi
+if [[ "${PICK_TRAIN_LINK_INPUTS:-0}" == 1 ]]; then
+  pick_variant_options+=(--link-inputs)
 fi
 "$PICK_VENV/bin/python" -u cluster/fork_training.py create "${pick_variant_options[@]}"

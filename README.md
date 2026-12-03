@@ -5,10 +5,24 @@ for the experiment table, plots, code pointers, known limitations, and runnable
 CPU analyses. The [artifact index](results/training-artifacts/README.md) lists
 what is included and what still needs collection.
 
+For the current 1,000-prompt comparison of preservation weights 0.01/0.005 and
+Diffusion DPO, start with the [public-data debugging handoff](docs/PUBLIC_1K_RESULTS.md).
+It separates completed evaluations from ongoing training, explains the remaining
+clipping concern, and links the compact evidence bundle. The pilot defaults
+described below differ from this campaign's full ten-step FP32 configuration.
+
 For compute-cluster setup and reuse of existing SDXL images, see the separate
 [cluster setup guide](docs/CLUSTER_SETUP.md).
 For the fixed-training diagnostic and matched DPO baseline, see
 [next experiment instructions](docs/NEXT_EXPERIMENTS.md).
+For gradient checks, two/four-image controls, and balanced geometry, see the
+[diagnostic plan](docs/DIAGNOSTIC_PLAN.md).
+For 10,000 public pairs, the 8/10-step gradient controls, and matching-only versus
+preservation-0.001 training, see the [current 10k run guide](docs/PUBLIC_10K_NEXT.md).
+For 5,000 prompts with 64 balanced geometry anchors and up to 32 images per
+side of OT, see the [5k experiment guide](docs/PUBLIC_5K_64_ANCHORS.md).
+For preservation weights 0.01/0.005 and a Diffusion DPO baseline using the same
+images and common 256px teacher inputs, see the [5k comparison guide](docs/PUBLIC_5K_DPO_COMPARISON.md).
 
 Run one command to **load cached image comparisons → build a 64-direction
 PickScore space → train SD1.5 → evaluate and save statistics**.
@@ -48,6 +62,8 @@ The defaults are 512 training comparisons, 128 held-out comparisons, two images
 per comparison, rank 64, 100 optimizer updates, and two generated evaluation
 samples per held-out prompt. These are pilot settings, not a converged training
 recipe. The launcher chooses bf16 when supported and fp16 otherwise.
+The default preset explicitly sets learning rate `1e-5`, preservation weight
+`0.01`, and gradient clipping at `1.0`. Historical runs keep their saved settings.
 
 Change the run size without editing Python:
 
@@ -123,8 +139,9 @@ Both cached images are equally weighted teacher targets, including the loser.
 
 Only training comparisons fit U. Held-out comparisons measure captured gradient
 energy in that fixed space. The report compares 64 and 128 directions when the
-fit matrix supports both, with 95% prompt-bootstrap intervals. Training itself
-always uses 64. The LoRA adapter rank is a separate parameter (8 by default).
+fit matrix supports both, with 95% prompt-bootstrap intervals. The default
+training rank is 64 and can be changed explicitly in the preset. The LoRA
+adapter rank is a separate parameter (8 by default).
 
 ## What happens immediately after geometry?
 
@@ -140,14 +157,17 @@ without another command. For each training prompt:
    individual student samples through the final eight denoising steps to
    accumulate LoRA gradients. The optimizer steps after all replay contributions.
 
-This uses **teacher-only cached-comparison geometry**, rather than the earlier
-balanced generated-teacher/original-student anchor population. H_c has at most
+The default retains **teacher-only cached-comparison geometry**. H_c has at most
 rank two with two cached images; it is a local metric inside the global 64D space.
+The new `comparison64-balanced2.json` and `comparison64-balanced4.json` presets
+use balanced teacher/original-student anchors (2+2 or 4+4 per prompt) with a
+separate four-image teacher target bank. These new GPU paths still need cluster
+validation. More anchors do not guarantee a higher effective rank or reward gain.
 
 The default student uses 10 deterministic DDIM steps, 256px images, and CFG 7.5.
 Edit `distillation/configs/comparison64.json` for resolution, sampling, optimizer,
-regularization, or checkpoint settings. The launcher fixes subspace rank to 64
-and gradient steps to 8. It pins model revisions and saves the resolved config.
+regularization, or checkpoint settings. Rank and gradient cutoff come from the
+preset. The launcher pins model revisions and prints/saves the resolved config.
 
 ### Mathematical scope of the pilot
 

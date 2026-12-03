@@ -11,4 +11,5 @@ safetensors>=0.4.3,<1
 Pillow>=10,<12
 numpy>=1.26,<3
 matplotlib>=3.8,<4
-datasets>=3,<5
+# fragment_scan_options disables Parquet pre-buffering on early-stopped streams.
+datasets>=4.2,<5

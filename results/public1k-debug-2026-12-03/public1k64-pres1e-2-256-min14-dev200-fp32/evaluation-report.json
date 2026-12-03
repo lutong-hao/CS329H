@@ -1,0 +1,115 @@
+{
+  "heldout_prompts": 200,
+  "samples_per_prompt": 4,
+  "metrics": {
+    "original_pickscore": {
+      "mean": 17.291362442970275,
+      "ci95": [
+        17.09848682618141,
+        17.4739220713377
+      ]
+    },
+    "adapted_pickscore": {
+      "mean": 17.303812408447264,
+      "ci95": [
+        17.112588052272798,
+        17.485591919541356
+      ]
+    },
+    "teacher_pickscore": {
+      "mean": 20.69015558719635,
+      "ci95": [
+        20.489603883266447,
+        20.88597703921795
+      ]
+    },
+    "pickscore_gain": {
+      "mean": 0.012449965476989747,
+      "ci95": [
+        -0.0011569823920726775,
+        0.025812999278306954
+      ]
+    },
+    "pickscore_win_fraction": {
+      "mean": 0.5125,
+      "ci95": [
+        0.48,
+        0.54375
+      ]
+    },
+    "original_transport": {
+      "mean": 0.10139874521933961,
+      "ci95": [
+        0.08913325905500095,
+        0.11454476200090721
+      ]
+    },
+    "adapted_transport": {
+      "mean": 0.10018215840274934,
+      "ci95": [
+        0.08793434113732657,
+        0.1132576047010516
+      ]
+    },
+    "transport_improvement": {
+      "mean": 0.0012165868165902793,
+      "ci95": [
+        0.0003852956774062477,
+        0.0020539492863463236
+      ]
+    },
+    "preservation_squared": {
+      "mean": 9.988674338757992,
+      "ci95": [
+        9.004648718595506,
+        10.968564297892152
+      ]
+    },
+    "projected_drift_squared": {
+      "mean": 1.7677605365589262,
+      "ci95": [
+        1.5487632627375425,
+        2.0005979489488523
+      ]
+    },
+    "adapted_diversity_squared": {
+      "mean": 139.37480473686065,
+      "ci95": [
+        134.63086393587682,
+        144.0541499487396
+      ]
+    },
+    "original_diversity_squared": {
+      "mean": 138.1910754668922,
+      "ci95": [
+        133.56712219143134,
+        142.95770553429222
+      ]
+    },
+    "teacher_diversity_squared": {
+      "mean": 196.35942238130025,
+      "ci95": [
+        188.79664908197182,
+        203.63112679303987
+      ]
+    },
+    "adapted_pixel_diversity": {
+      "mean": 0.2635573733225465,
+      "ci95": [
+        0.25699552094843237,
+        0.2700017349179834
+      ]
+    },
+    "original_pixel_diversity": {
+      "mean": 0.2637523956596851,
+      "ci95": [
+        0.2570754625480622,
+        0.2702755913883448
+      ]
+    }
+  },
+  "checkpoint": "input:repo/output/public1k64-pres1e-2-256-min14-dev200-fp32/checkpoint-000250",
+  "comparison": "Adapted and original SD1.5, identical prompt/noise/DDIM settings; held-out prompts were excluded from global subspace fitting and optimizer updates. Local held-out metrics use their own frozen anchors.",
+  "uncertainty": "2000 prompt-bootstrap replicates; paired differences; conditional on this trained adapter.",
+  "limitations": "PickScore win fraction is an automatic reward comparison, not human preference or independent reward evaluation. Feature/pixel spread is descriptive diversity, not independent quality. Evaluation OT uses held-out anchors to define its metric, with the training-fitted U fixed."
+}
