@@ -1,0 +1,1 @@
+/CLUSTER_STORAGE/cs329h-pickscore/output/public1k64-dpo-cover-beta5000-lr1e-5-256-min14-dev200-fp32/checkpoint-000250

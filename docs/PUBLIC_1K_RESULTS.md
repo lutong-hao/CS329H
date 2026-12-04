@@ -33,24 +33,42 @@ does not equalize computation, image appearances, or gradient evaluations.
 
 ## Results and interpretation
 
-The completed preservation-0.01 run has mean development PickScore gain
-**0.0124499655**, with 95% interval **[-0.0011569824, 0.0258129993]**. Its automatic
-win fraction is **0.5125**, with interval **[0.48, 0.54375]**. These estimates do
-not resolve a reward improvement over the original model.
+The [completed DPO inspection package](../results/dpo-final-2026-12-03/README.md)
+contains the final checkpoint-250 DPO evaluation and a new evaluation of the same
+OT-0.01 checkpoint on matching A6000 hardware. All 800 original-model scores,
+prompt IDs and sample seeds agree exactly between these two evaluations.
 
-Transport improvement is **0.0012165868**, with interval
-**[0.0003852957, 0.0020539493]**. The matching objective improved on development
-prompts without a clearly resolved PickScore gain. This does not establish
-that clipping caused the weak reward result. PickScore supplies both training
-geometry/labels and the principal evaluator; it is not an independent quality
-assessment. Intervals use prompt bootstrap and are conditional on one trained
-adapter, not multiple training seeds.
+| Final adapter | Mean PickScore gain | 95% prompt-bootstrap interval | Outside-subspace feature drift |
+|---|---:|---|---:|
+| Diffusion DPO | 0.0138199 | [0.0011883, 0.0258840] | 8.78397 |
+| Selective OT, preservation 0.01 | 0.0125414 | [-0.0010466, 0.0257848] | 9.98651 |
 
-The DPO optimizer completed 250 updates; its final matched evaluation is still
-pending in this snapshot. The preservation-0.005 run was still training when
-collection started. Inspect each captured status and the derived summary for
-its precise recorded update count. Do not compare a training-batch reward or
-DPO implicit accuracy with the completed development evaluation.
+The paired DPO-minus-OT reward difference is **0.00127845**, with interval
+**[-0.01260319, 0.01486596]**. This comparison does not resolve which method has
+higher reward. Both automatic win fractions are 0.51375. The exploratory paired
+outside-drift difference is -1.20255, with interval [-1.84921, -0.58240]; this is
+feature-space drift, not a direct measure of visual style.
+
+The earlier H200 OT evaluation remains unchanged in the historical bundle.
+Comparing DPO on A6000 against that older evaluation failed the original-score
+agreement check; the matching-hardware OT evaluation above supplies the valid
+comparison. No tolerance was relaxed and no adapter was retrained for this check.
+
+DPO used 29,773 unique SDXL-family images from 1,000 training prompts. Pairing
+within each prompt to cover every image, with one repeated image in odd-sized
+banks, produced 14,970 pairs. At four prompt groups per update, 250 updates is
+one pass through all prompts/pairs, with one posterior/noise/timestep draw per
+pair. Equal teacher-image coverage does not establish convergence. The
+[learning-signal audit](../results/dpo-final-2026-12-03/README.md) separates weak
+online preference learning from what still requires a fixed-bank checkpoint
+probe; [probe instructions](DPO_PROBE.md) explain that read-only diagnostic.
+
+The preservation-0.005 run was still training in the historical collection.
+Inspect its recorded status before treating it as a completed comparison.
+PickScore supplies both training geometry/labels and the principal evaluator;
+it is not an independent quality assessment. These are reused development
+prompts and one training seed. Intervals condition on a trained adapter and do
+not measure variation across training seeds.
 
 ## What to investigate
 
@@ -82,8 +100,9 @@ The current run schedule saves benchmark update 10, regular update 200, and
 final update 250. These are sparse, unevenly spaced snapshots. The intervening
 model weights cannot be reconstructed from scalar logs. Plot the actual
 optimizer-update coordinates; do not imply uniformly sampled checkpoints.
-Step-10 benchmark evaluations and the completed OT final evaluation are
-included where captured. Other checkpoint evaluations remain pending.
+Step-10 benchmark evaluations, the completed OT final evaluation, and the
+completed DPO checkpoint-250 evaluation are included in their linked bundles.
+These are not a dense evaluation trajectory across all 250 updates.
 
 Training metrics are logged every optimizer update. Final evaluation metrics
 are summary values; they are not yet a complete checkpoint history on Forge.

@@ -10,6 +10,9 @@ Diffusion DPO, start with the [public-data debugging handoff](docs/PUBLIC_1K_RES
 It separates completed evaluations from ongoing training, explains the remaining
 clipping concern, and links the compact evidence bundle. The pilot defaults
 described below differ from this campaign's full ten-step FP32 configuration.
+The [completed DPO evaluation and inspection package](results/dpo-final-2026-12-03/README.md)
+contains the final matched comparison, training records, learning-signal audit,
+and read-only diagnostic instructions.
 For the image dataset, geometry caches, checksum verification, and collaborator reuse,
 see the [data-sharing guide](docs/SHARING_EXPERIMENT_DATA.md).
 
