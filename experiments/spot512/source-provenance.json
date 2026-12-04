@@ -1,0 +1,156 @@
+{
+  "experiment_date": "2026-12-04",
+  "note": "Runtime files are exact snapshots. Experiment scripts have package-relative imports and portable input/output paths; CPU validation covers the packaged code. No new GPU training was run for publication.",
+  "files": [
+    {
+      "path": "experiments/spot512/spot_controls.py",
+      "source_snapshot": "spot512-20261204/spot_controls.py",
+      "source_sha256": "426ca45a4c3547eb7f9492d429fd5f194df15da4ce4fde6f13432c087f78ead8"
+    },
+    {
+      "path": "experiments/spot512/gated_sampling.py",
+      "source_snapshot": "spot512-20261204/gated_sampling.py",
+      "source_sha256": "cf347c165bd2e810f1ed132e68b0b2cbb51a8dfe0cc4d7eafe49c4d6de14c22c"
+    },
+    {
+      "path": "experiments/spot512/resume_utils.py",
+      "source_snapshot": "spot512-20261204/resume_utils.py",
+      "source_sha256": "5ff477ee6b29e509b8d5329884e8c1f7c79f1e5168597255fc7d06611ab84de9"
+    },
+    {
+      "path": "experiments/spot512/weighted_target_controls.py",
+      "source_snapshot": "spot512-20261204/weighted_target_controls.py",
+      "source_sha256": "3c0e74e3d1aa4fa6673c4caf33bb2441527586551766ea2246fe8354b32e7ac8"
+    },
+    {
+      "path": "experiments/spot512/gpu512_cache.py",
+      "source_snapshot": "spot512-20261204/gpu512_cache.py",
+      "source_sha256": "cb541ae69170db4974f1bcbbffdfdf6b710a6c7ae77659463f353e70f54f4a49"
+    },
+    {
+      "path": "experiments/spot512/gpu512_train.py",
+      "source_snapshot": "spot512-20261204/gpu512_train.py",
+      "source_sha256": "c63f470e85d48b19d9d250e4ef8ad522ed74b1113bdf5e75ecd610b5b8d21788"
+    },
+    {
+      "path": "experiments/spot512/gpu512_evaluate.py",
+      "source_snapshot": "spot512-20261204/gpu512_evaluate.py",
+      "source_sha256": "dbe10575991abc7ca68cc5eeec070ca77321a1c18aa5e767471d847911e2192b"
+    },
+    {
+      "path": "experiments/spot512/gpu512_roundtrip.py",
+      "source_snapshot": "spot512-20261204/gpu512_roundtrip.py",
+      "source_sha256": "cdf28132fd833e6cebf588585fc3fa2743326acb5e4c2e8dd16dbbd4650d62da"
+    },
+    {
+      "path": "experiments/spot512/gpu512_late_gradient.py",
+      "source_snapshot": "spot512-20261204/gpu512_late_gradient.py",
+      "source_sha256": "c0b05b261d440b14e3cd700983e74d0c96eb1d45f34371a9039f40dd3cd17a26"
+    },
+    {
+      "path": "experiments/spot512/gpu512_matched_vjp.py",
+      "source_snapshot": "spot512-20261204/gpu512_matched_vjp.py",
+      "source_sha256": "07fa165ac0acf1bc306ae3fcacddb578f02943d55d89d72fbb9c22fdef04bf41"
+    },
+    {
+      "path": "experiments/spot512/gpu512_target_probe.py",
+      "source_snapshot": "spot512-20261204/gpu512_target_probe.py",
+      "source_sha256": "f89229b0da79ae007931fcbe5bee46db9c3492db64c47610e064509ab5e96725"
+    },
+    {
+      "path": "experiments/spot512/analyze_evaluation.py",
+      "source_snapshot": "spot512-20261204/analyze_evaluation.py",
+      "source_sha256": "35607c0c85e488c7a10b9579d12a30de5e384ad9f5f06b3a4970af3316228b4e"
+    },
+    {
+      "path": "experiments/spot512/analyze_geometry_stability.py",
+      "source_snapshot": "spot512-20261204/analyze_geometry_stability.py",
+      "source_sha256": "355dff93454fed0b1a1fb5b9f3cf2bbfeb1e01bf0ae18d574b87c4f1891dc222"
+    },
+    {
+      "path": "experiments/spot512/analyze_drift.py",
+      "source_snapshot": "spot512-20261204/analyze_drift.py",
+      "source_sha256": "027c328183498bc55999cac9e94700a887989d22e8a2c3f2c57ad2e831377fc6"
+    },
+    {
+      "path": "experiments/spot512/analyze_optimizer_concentration.py",
+      "source_snapshot": "spot512-20261204/analyze_optimizer_concentration.py",
+      "source_sha256": "36cd3744d8aa46d3107b6724d8bdf5a2d236a529326cc8c4049680af283d22f6"
+    },
+    {
+      "path": "experiments/spot512/analyze_subspace_transfer.py",
+      "source_snapshot": "spot512-20261204/analyze_subspace_transfer.py",
+      "source_sha256": "73618a718d0957428a30be81e9d795760a84b325404c2fa0423575a73dd1b85a"
+    },
+    {
+      "path": "experiments/spot512/analyze_teacher_quality.py",
+      "source_snapshot": "spot512-20261204/analyze_teacher_quality.py",
+      "source_sha256": "adfe7c46f24531a4ffa6cf2e92a733a6709aed2889e6e1db5f13846cbe7d4ac4"
+    },
+    {
+      "path": "experiments/spot512/analyze_weighted_targets.py",
+      "source_snapshot": "spot512-20261204/analyze_weighted_targets.py",
+      "source_sha256": "a6dbe68625cc76398f925d86098300b159958cecd039fc3ffd20764cb90725e5"
+    },
+    {
+      "path": "experiments/spot512/analyze_target_probe.py",
+      "source_snapshot": "spot512-20261204/analyze_target_probe.py",
+      "source_sha256": "291b0fe5823ac3fb313bc58285929007cb05542d09e4bbc3b0813a784394959f"
+    },
+    {
+      "path": "experiments/spot512/audit_training_artifacts.py",
+      "source_snapshot": "spot512-20261204/audit_training_artifacts.py",
+      "source_sha256": "8e1f477c1ba4c2fa4aaf990cfec723bd3ad84964ce87c0a66856751b8d2a30ae"
+    },
+    {
+      "path": "experiments/spot512/analyze_learning_curve.py",
+      "source_snapshot": "spot512-20261204/analyze_learning_curve.py",
+      "source_sha256": "7d229321467d5efb8a73c7c2518d01c107bc4bd60cc425589c9c46df028d584f"
+    },
+    {
+      "path": "experiments/spot512/tests/test_spot_controls.py",
+      "source_snapshot": "spot512-20261204/test_spot_controls.py",
+      "source_sha256": "93cc663a292639efc76c6bf8a235ea3c1ea12aa89cccad1ba9bb095db77631d8"
+    },
+    {
+      "path": "experiments/spot512/tests/test_gated_sampling.py",
+      "source_snapshot": "spot512-20261204/test_gated_sampling.py",
+      "source_sha256": "ebdfa563aed6257c1d5bce89f7a57794fc366c51b68466afd49b029799f09ce3"
+    },
+    {
+      "path": "experiments/spot512/tests/test_resume.py",
+      "source_snapshot": "spot512-20261204/test_resume.py",
+      "source_sha256": "8a74880e31c162fdcd65032daa1eb87d0b77f120662e58ab2ef1dde0a9a188c9"
+    },
+    {
+      "path": "experiments/spot512/tests/test_evaluation.py",
+      "source_snapshot": "spot512-20261204/test_evaluation.py",
+      "source_sha256": "00b830b8aebdee35e343e8fe55436fd002c133b0ef4be54ff6724ec2a865fd49"
+    },
+    {
+      "path": "experiments/spot512/tests/test_weighted_targets.py",
+      "source_snapshot": "spot512-20261204/test_weighted_targets.py",
+      "source_sha256": "7a4d45f729081758d3172035d7e24941283906aa6b88563c9e6d157b2fa63cc9"
+    },
+    {
+      "path": "experiments/spot512/runtime/config.py",
+      "source_snapshot": "spot512-20261204/collected/runtime/code/distillation/config.py",
+      "source_sha256": "12070353354f571777456e383f5007d7905daf7d92b792182ad1874c86cacaf9"
+    },
+    {
+      "path": "experiments/spot512/runtime/models.py",
+      "source_snapshot": "spot512-20261204/collected/runtime/code/distillation/models.py",
+      "source_sha256": "74b0f8521ceb7cfd810cc1fb33565c2a94bd45d3b841f2b0f15f794036c6ed36"
+    },
+    {
+      "path": "experiments/spot512/runtime/numerics.py",
+      "source_snapshot": "spot512-20261204/collected/runtime/code/distillation/numerics.py",
+      "source_sha256": "f61044c2735400253166c3c7196c052f2291385595463e4b73a4be1c07d994c2"
+    },
+    {
+      "path": "experiments/spot512/runtime/image_preprocessing.py",
+      "source_snapshot": "spot512-20261204/collected/runtime/code/distillation/image_preprocessing.py",
+      "source_sha256": "329043421b69eb7a4125651a65e47370f63df7e2d89df3160ec02ac6583c75ab"
+    }
+  ]
+}

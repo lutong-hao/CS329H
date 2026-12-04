@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-04",
+  "cpu_tests": {
+    "command": "python -m pytest experiments/spot512/tests -q",
+    "passed": 25,
+    "failed": 0,
+    "pretrained_model_downloads": false
+  },
+  "gpu_cli_help_checks": 7,
+  "saved_training_artifact_audit": {
+    "passed": true,
+    "updates": 32,
+    "max_metric_error": 5.551115123125783e-17
+  },
+  "learning_curve_reconstruction_matches_original": true,
+  "credential_scan": {
+    "patterns": [
+      "private keys",
+      "Google API keys",
+      "GitHub tokens",
+      "Hugging Face tokens",
+      "AWS keys",
+      "OpenAI keys",
+      "literal credential assignments",
+      "private machine paths"
+    ],
+    "findings": 0,
+    "binary_files_reviewed": "Only the pre-existing scientific learning-curve PNG and PDF; no tensor/archive/image-bank binaries."
+  },
+  "python": "3.9.6",
+  "packages": {
+    "torch": "2.7.0",
+    "torchvision": "0.22.0",
+    "transformers": "4.57.1",
+    "diffusers": "0.35.1",
+    "peft": "0.17.1",
+    "accelerate": "1.10.1",
+    "geomloss": "0.2.6",
+    "numpy": "1.26.4",
+    "Pillow": "11.3.0"
+  },
+  "scope": "Validation of packaged code on CPU plus replay of saved pretrained-model GPU feature artifacts. No new GPU training or cloud resource creation during publication. Existing root pipeline was not modified."
+}

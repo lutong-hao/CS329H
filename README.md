@@ -1,5 +1,12 @@
 # PickScore distillation
 
+The validated **512×512 controlled OT experiment** is available in
+[experiments/spot512](experiments/spot512/README.md), with
+[the December 4 results](results/spot512-2026-12-04/README.md). It uses final-two-step
+LoRA activation, checked Adam proposals, full-feature drift limits, and resumable
+optimizer state. Use that experiment's entry points to reproduce those results;
+the older pipeline and defaults below remain a separate workflow.
+
 Train SD1.5 LoRA with selective Sinkhorn matching to cached SDXL images. The
 current workflow separates **teacher targets** from **balanced teacher/original
 student geometry anchors**, keeps the fitted geometry frozen, and uses the same

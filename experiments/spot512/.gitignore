@@ -1,0 +1,8 @@
+collected/
+data/
+cache/
+learning-curve/
+*.pt
+*.safetensors
+*.tgz
+*.tar
