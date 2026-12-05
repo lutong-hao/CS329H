@@ -10,9 +10,6 @@ if [[ -n "${SYNTHETIC_PYTHON:-}" ]]; then
   exec "$SYNTHETIC_PYTHON" "$@"
 elif [[ -x "$TASK_ROOT/.venv/bin/python" ]]; then
   exec "$TASK_ROOT/.venv/bin/python" "$@"
-elif [[ -x /Users/gabrielvisotsky/springResearchTransformer/bin/python ]]; then
-  # Read-only reuse of an existing Intel PyTorch environment on this Mac.
-  exec arch -x86_64 /Users/gabrielvisotsky/springResearchTransformer/bin/python "$@"
 else
   exec python3 "$@"
 fi

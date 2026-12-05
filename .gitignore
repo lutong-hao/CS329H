@@ -14,3 +14,19 @@ environment.freeze.txt
 *.safetensors
 *.tar
 *.tgz
+
+# Local environments, generated outputs, and editor/build caches.
+.pytest_cache/
+.mplconfig/
+.deps/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.env.*
+!.env.example
+/tmp/
+/restored-sources/
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz

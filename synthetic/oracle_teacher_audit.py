@@ -44,7 +44,7 @@ def one(task):
     archive, legacy, out, styles, seed, mode = task
     archive,legacy,out=map(Path,[archive,legacy,out])
     folder=out/f'styles{styles}_rank8'/f'seed{seed}'; folder.mkdir(parents=True,exist_ok=True)
-    archive_seed=ArchivedSeed(archive,legacy,styles,seed,folder,1)
+    archive_seed=ArchivedSeed(archive,legacy,styles,seed,folder,4 if styles==3 else 1)
     s=ExperimentSeed.__new__(ExperimentSeed)
     vars(s).update(vars(archive_seed))
     s.plan=dict(read(archive/'protocol.json')['plan'],save_outputs=True)
@@ -150,7 +150,7 @@ def main():
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     tasks=[(a.archive,a.legacy,str(a.out),styles,seed,a.mode) for styles in [3,8] for seed in range(4)]
     protocol=dict(styles=[3,8],seeds=list(range(4)),methods=['preference','projected_isotropic'],
-                  oracle_endpoints=304,replay_endpoints=16,updates=400,workers=8,threads_per_worker=1,
+                  oracle_endpoints=304,replay_endpoints=16,updates=400,workers=8,threads_per_worker_by_styles={'3':4,'8':1},
                   intervention='Replace only teacher train/validation/test draws with exact World.sample target draws; archived student, learned reward and geometry fixed.',
                   metric_policy='Common axes use the original learned-teacher denominators for both sources. Also retain raw endpoints and oracle-specific normalized metrics. Interpolate only within each seed measured support.',
                   seed_policy='Retain all four seeds; no filtering by gates or outcomes.',mkl_cbwr=os.environ.get('MKL_CBWR'))
