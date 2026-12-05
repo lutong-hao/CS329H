@@ -1,0 +1,110 @@
+{
+  "styles": 3,
+  "seed": 0,
+  "training_pairs": 200000,
+  "training_sha256": "9d2977383d6f817837d211b33383ae5ccafcadf9c4053220698e7eaf62ea2666",
+  "validation_sha256": "527c421aebf90b4747f360b97d56c940f3e217dbad5d60af2eff8433412808ea",
+  "references_sha256": "7b6f7bb6f946a43b2689289bcff153ae00c506c323a085de4b453417a7118546",
+  "original_model_hashes": {
+    "teacher": "26e4310fe7689b644d3b8676940089fb16bed176848e187feccd1d458049bc1c",
+    "student": "10111fedb6b7a7e134703d3cbc50876a44b2fb260ed0acbd5cbb30ce82d3f63b",
+    "reward": "e9c673ad80d38d8e5ec2f4b381361a6c28fec35b903e7d9f7e1cc9d1de010483",
+    "legacy_reused": true
+  },
+  "test_noise_sha256": "3f83e2100da9e3e4ae99050486946bfac41223c236230c1402e868f03e1684ba",
+  "test_prompt_count": 128,
+  "samples_per_prompt": 128,
+  "original_test_metrics": {
+    "true_utility": 0.1295928657054901,
+    "utility_std": 0.9384595155715942,
+    "style_frequencies": [
+      0.82305908203125,
+      0.093994140625,
+      0.08294677734375
+    ],
+    "style_distance_to_catalog": 0.6300037503242493,
+    "content_distance_to_catalog": 2.9736850261688232,
+    "content_variance": 0.8751360177993774,
+    "normalized_teacher_error": 1.0,
+    "normalized_preservation_error": 0.0,
+    "independent_preservation_error": 0.062114496336469,
+    "teacher_content_sw2_squared": 0.07383706420660019,
+    "original_other_sw2_squared": 0.0,
+    "true_complement_drift": 0.0,
+    "prompt_neutral_paired_drift": 0.0,
+    "learned_complement_drift": 0.0,
+    "utility_w2_squared": 2.6224493980407715,
+    "teacher_gap_closed": 0.0,
+    "content_variance_ratio_to_teacher": 1.229274873852009,
+    "style_tv_from_original": 0.0
+  },
+  "generator_readiness": {
+    "teacher": {
+      "generated": {
+        "true_utility": 1.4891239404678345,
+        "utility_std": 0.9096642732620239,
+        "style_frequencies": [
+          0.3314208984375,
+          0.343017578125,
+          0.3255615234375
+        ],
+        "style_distance_to_catalog": 1.676433801651001,
+        "content_distance_to_catalog": 0.6884969472885132,
+        "content_variance": 0.7348545789718628
+      },
+      "population_sample": {
+        "true_utility": 1.7215778827667236,
+        "utility_std": 0.9033203125,
+        "style_frequencies": [
+          0.333984375,
+          0.333251953125,
+          0.332763671875
+        ],
+        "style_distance_to_catalog": 0.8054646253585815,
+        "content_distance_to_catalog": 0.11654488742351532,
+        "content_variance": 0.7292127013206482
+      },
+      "style_tv": 0.009684248124999989,
+      "content_variance_ratio": 1.0077369437490553,
+      "style_distance_ratio": 2.081325174156067,
+      "passed": false
+    },
+    "student": {
+      "generated": {
+        "true_utility": 0.09635979682207108,
+        "utility_std": 0.9015830159187317,
+        "style_frequencies": [
+          0.818603515625,
+          0.0941162109375,
+          0.0872802734375
+        ],
+        "style_distance_to_catalog": 0.6363677382469177,
+        "content_distance_to_catalog": 2.970681667327881,
+        "content_variance": 0.8785958886146545
+      },
+      "population_sample": {
+        "true_utility": 0.3243110179901123,
+        "utility_std": 0.9629061222076416,
+        "style_frequencies": [
+          0.798095703125,
+          0.100341796875,
+          0.1015625
+        ],
+        "style_distance_to_catalog": 0.8025859594345093,
+        "content_distance_to_catalog": 0.11514504998922348,
+        "content_variance": 1.004262924194336
+      },
+      "style_tv": 0.018603515624999983,
+      "content_variance_ratio": 0.8748663994735273,
+      "style_distance_ratio": 0.7928966745135854,
+      "passed": true
+    },
+    "teacher_utility_gap": 1.3927641436457634,
+    "passed": false
+  },
+  "shared_world_factors": "Exact archived rank-8 rotation/content/context tensors reused across style counts",
+  "same_observed_pairs_as_original_reward_fit": true,
+  "mkl_cbwr": "AVX2",
+  "torch_version": "2.2.2+cpu",
+  "no_reward_or_geometry_in_dpo_training": true
+}

@@ -1,0 +1,12 @@
+{
+  "groups": 1471,
+  "pairs": 6000,
+  "normalized_caption_collisions_between_groups": 0,
+  "normalization": "strip, lowercase, collapse whitespace",
+  "raw_prompt_strings": 1472,
+  "normalized_groups": 1471,
+  "raw_string_groups_merged": 1,
+  "comparisons_in_merged_group": 8,
+  "normalized_groups_crossing_original_fit_eval": 1,
+  "remedy": "Repeated CV groups by audited prompt_key; original coverage control excludes the duplicated held raw caption."
+}

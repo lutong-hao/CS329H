@@ -1,0 +1,134 @@
+\subsection{Preference Subspaces and Their Semantic Interpretation}
+\label{sec:subspace-analysis}\label{sec:semantic-analysis}
+
+\paragraph{How many directions capture reward sensitivity?}
+We use the leading eigenvectors $U_k$ of the uncentered gradient second
+moment $H=\mathbb E[gg^\top]$ \citep{constantine2014active}.
+Using PickScore's 1,280 pooled coordinates and two images per prompt,
+we fit on 1,030 prompts and evaluate on 441 disjoint normalized prompts.
+We compare with centered feature PCA,
+directions fitted from prompt vectors $W^\top t(c)$ alone, and random
+orthonormal bases. Held-prompt gradient coverage is
+$\rho_k=\sum_i\|U_k^\top g_i\|^2/\sum_i\|g_i\|^2$.
+At rank 64, the gradient basis retains 78.0\% of this energy, versus
+14.6\% for PCA, 54.9\% for the prompt-derived basis, and 5\% expected
+at random (Figure~\ref{fig:subspace-controls}a). Conversely, it retains
+28.2\% of centered image-feature variance, versus 60.1\% for PCA.
+Sensitivity and ordinary visual variation therefore favor different directions.
+
+\paragraph{Can a small subspace predict human preferences?}
+For every basis at 16 ranks from $k=1$ to $512$, we train
+a linear Bradley--Terry head on human pair labels. With pooled image $v$,
+visual projection $W$, and unit prompt embedding $t$, define
+\[
+ a_k=U_k^\top v/\|Wv\|,\qquad b_k=U_k^\top W^\top t,\qquad
+ f_k(v,c)=\theta_k^\top[a_k;\,a_k\odot b_k].
+\]
+The $2k$ coefficients weight image coordinates and their prompt interactions;
+pair probability is $\sigma(f_k(v_A,c)-f_k(v_B,c))$.
+``Prompt-derived'' describes the basis; every head still uses images.
+Retaining $\|Wv\|$ tests feature information, not end-to-end encoder compression.
+Three repetitions of five-fold cross-validation cover 1,471 normalized prompt
+groups (6,000 comparisons). Three-fold inner validation selects L2 strength by
+log loss, refitting bases and scales within each training fold. We average
+each prompt's three held-out metrics, then weight prompts equally.
+
+Gradient-head accuracy rises from 59.1\% at $k=1$ to 71.1\% at $k=64$,
+while log loss falls from 0.670 to 0.569 (Figure~\ref{fig:subspace-controls}b--c).
+At $k=16$, gradient accuracy is 68.5\% versus PCA's 66.7\%; its 1.81-point
+gain has a symmetric normal-approximation 95\% paired interval $[0.16,3.46]$. However, bands adjusted
+jointly over all 16 ranks and both metrics include zero throughout.
+The localized advantage does not establish generally better compression
+than PCA for this head. The uncompressed trained head
+reaches 70.1\% accuracy and 0.5675 log loss, versus the fixed teacher's
+75.7\% and 0.515; this gap cannot be attributed to compression alone.
+Intervals condition on the computed fits; the validation archive was reused,
+and reward-pretraining overlap remains possible.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{plots/geometry_revision.pdf}
+\caption{\textbf{Sensitivity and preference prediction across dimensions.}
+(a) Gradient energy on 441 held prompts, excluding a duplicate fitting caption.
+(b--c) Repeated cross-validation accuracy and log loss. Lines connect means of
+2,500 prompt-bootstrap draws. Gradient/PCA shading is centered at those means
+with half-width $1.96$ bootstrap standard deviations: pointwise normal
+approximations, conditional on fitted models. Random uses 15 bases.
+Horizontal references show the teacher, trained uncompressed head, and
+training-selected fixed-side accuracy.}
+\label{fig:subspace-controls}
+\end{figure}
+
+\paragraph{Stability and transfer.}
+Two-image prompt means account for 99.8\% of held gradient trace; two anchors
+cannot estimate population within-prompt variance. Across ten repeated
+pairs of disjoint fitting subsets, increasing prompts from 128 to 512 raises
+rank-64 basis overlap from 0.30 to 0.49 (mean squared principal cosine;
+random expectation 0.05). Individual directions remain sample-dependent.
+With 128 fitting and 128 evaluation prompts per dataset, using the other
+dataset's basis reduces coverage from 74.5\% to 67.8\% on Pick-a-Pic and
+71.2\% to 61.8\% on HPDv3 \citep{ma2025hpsv3}. Prompt and image
+distributions change together in this transfer test.
+
+\paragraph{Giving directions natural-language meaning.}
+Inspired by text-difference directions \citep{patashnik2021styleclip}, we
+author 40 attribute probes. For each attribute, three alternative phrasings
+are crossed with eight scenes to form 24 positive/negative description pairs.
+For saturation, phrases such as ``highly saturated colors'' versus
+``desaturated colors'' and ``vivid, intense hues'' versus ``muted, subdued hues''
+are applied to the same portrait, landscape, bicycle, and other scenes.
+Only the attribute phrase changes within each pair. For unit text embeddings
+$e$, we average the differences and normalize once more:
+$t_a=\operatorname{normalize}(\frac1{24}\sum_{j=1}^{24}[e(d^+_j)-e(d^-_j)])$.
+Averaging reduces dependence on one wording or scene; it does not validate
+the attribute label.
+
+To compare text and image directions in the same coordinates, set
+$Q_k=\operatorname{orth}(WU_k)$. Alignment $\|Q_k^\top t_a\|^2$ measures
+how much of the concept direction lies in the mapped subspace.
+PCA tests whether alignment merely reflects common visual variation;
+random bases, mapped through the same $W$, provide a dimension-matched
+reference. Figure~\ref{fig:semantic-evidence} plots bootstrap means, calling
+values above 50\% ``high'': photorealism is high for both
+(gradient/PCA: 67.9/57.5\%), color warmth for PCA only (31.5/51.1\%),
+and contrast for neither (21.4/21.6\%). No probe's bootstrap mean is high
+for gradient alone; 3D rendering is borderline (49.97/39.25\%).
+These are descriptive categories: uncertainty spans can cross 50\%,
+and ``low'' can still exceed random alignment (about 10\%).
+Unsigned overlap does not show that increasing an attribute raises reward.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{plots/semantic_revision.pdf}
+\caption{\textbf{Concept alignment and illustrative image coordinates.}
+(a) Gradient/PCA dots average 200 prompt-bootstrap refits; random averages
+20 seeds. Whiskers are symmetric mean $\pm1.96$ standard deviations over
+refits or seeds: descriptive spreads, not calibrated population confidence
+intervals. Labels compare gradient/PCA with the dotted 50\% guide.
+(b) Unchanged same-prompt images ordered by PickScore projection
+$s_a(x)=e_{\rm img}(x)^\top t_a$; these are selected observations,
+not controlled edits or causal reward gains.}
+\label{fig:semantic-evidence}
+\end{figure}
+
+\paragraph{Do correlated concepts change the interpretation?}
+The 40 unit probes have median absolute pairwise cosine 0.093, but
+photorealism/cartoon style reaches $-0.827$. Each probe's alignment remains
+defined; averaging them gives repeated semantic directions more weight.
+Writing the probe matrix as $T=[t_1,\ldots,t_{40}]=L\Sigma R^\top$ gives
+an orthonormal basis $L$ for the same span. All 40 directions are linearly
+independent, but 26 capture 90\% of $\|T\|_F^2$.
+For the original fitted bases, the basis-invariant mean
+$\|Q_{64}^\top L\|_F^2/40$ is 26.1\% for gradient,
+21.7\% for PCA, and 10.2\% for random bases, versus named-probe means
+36.7\%, 29.4\%, and 10.4\%. Thus the descriptive advantage persists with
+less weight on redundant concepts. These orthogonal axes mix named attributes;
+they need not have uncorrelated scores across images. We retain named probes
+for interpretation and use their orthogonal span as a separate check.
+
+An earlier ridge-regression check found no reliable advantage of these 40 named
+concept scores over 40 random directions for explaining PickScore reward margins.
+Predicting human choices and explaining a judge through chosen words are
+different questions. Wording changes some probes substantially, and no concept
+reliably explains differences in judge correctness after multiple-comparison
+correction; the semantic labels remain exploratory.

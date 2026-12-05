@@ -1,0 +1,267 @@
+METHODS-COMPLETION AUDIT — RESEARCH REVISION, DECEMBER 5, 2026
+Reviewed against the supplied LaTeX and artifacts available in this workspace.
+No Methods, Abstract, Introduction, Conclusion, or disclosure prose was edited.
+“No completed artifact found” is not proof that a teammate has never run it.
+Image-diffusion performance results are deliberately excluded from the draft.
+
+1. PREFERENCE PREDICTION AND REPRESENTATION QUALITY
+
+Completed: linear/nonlinear preference judges, validation/test accuracy and
+log-loss reporting in saved reward-model experiments; extensive raw-gradient
+spectra; prompt-disjoint checks of subspace energy coverage; direct projected
+PickScore analyses and explanatory regressions.
+
+The latest user request explicitly authorizes prompt-conditioned linear-head
+retraining on human preferences, superseding the earlier exclusion. The new
+rank sweep compares gradient, PCA, prompt-derived and random bases. See
+linear_revision_notes.txt for the repeated nested prompt-CV protocol and scope.
+This evaluates frozen PickScore pooled features, not retraining the encoders
+or demonstrating image-distillation performance. Existing Methods prose is
+preserved and should eventually be reconciled with the executed protocol.
+
+Newly completed: dimension-matched H versus centered feature-PCA versus random
+subspace comparisons of held-prompt gradient energy; cumulative coverage;
+exact projected/complementary PickScore margin decomposition; and semantic
+alignment against PCA and transported random controls. Those archived checks
+used the fixed teacher score. The separate newly requested linear-head sweep
+now measures accuracy and log loss after fitting heads to human labels.
+
+No completed RichHF-18K evaluation of aesthetics, alignment, and artifact
+ratings was found. Text probes bearing those names are not human ratings.
+
+Implication: the abstract's “low-dimensional subspace retains most held-out
+preference-prediction accuracy” needs its own predictive evidence. The reported
+77.99% and 83.41% values are gradient-energy coverage, not choice accuracy.
+The new exact shared-space margin test gives prompt-balanced human agreement
+of 76.8% for the full score versus 68.2%/70.5% for the rank-64/128 retained
+term. Paired losses exclude zero. These archived frozen-score readouts are
+distinct from the new fitted-head sweep. The repeated experiment is still
+exploratory evaluation on the existing validation archive, not a newly
+collected independent preference benchmark.
+
+2. DATA, MODELS, AND GEOMETRY
+
+Completed: Pick-a-Pic judge training and SDXL-family/SD1.5 work. HPDv3 geometry
+analysis also exists: 256 prompts/512 images, including prompt-separated basis
+coverage checks. Archived bidirectional, size-matched cross-dataset transfer
+also exists and is now included: 256 fitting/256 evaluation images per dataset.
+The within-HPDv3 number was independently recomputed from the local Gram
+matrix. Cross-dataset values were checked against code and archived outputs;
+raw cross-dataset gradients/cross-Gram matrices are not in the local archive,
+so the cross-dataset multiplication was not rerun. No exact prompt strings
+are shared between the two archived samples. Do not describe HPDv3 as wholly
+unexamined or all reported HPDv3 geometry as within-dataset only.
+
+A completed small HPDv3 preference-generalization pilot is now present at
+output/preference/hpdv3-unseen-100/report.json: 50 pairs, 50 prompts and 100
+images, with multiple judge predictions and archived overlap checks. It was
+found during the final audit; do not describe HPDv3 preference prediction as
+wholly unexamined. This pilot does not complete reward-head training on HPDv3
+or the full proposed evaluation protocol. No completed artifact was found for
+distillation with Mo-Di-Diffusion, BK-SDM-Tiny, or SSD-1B.
+
+Implementation distinction: the proposal learns its own reward head and then
+uses its geometry; later image training uses frozen PickScore after the custom
+judge comparison. The Methods will eventually need to distinguish these.
+
+Anchor distinction: the semantic and initial subspace studies use observed
+comparison images. They are not the balanced generated teacher/original-student
+bank described in Methods. Early image pilots also used different anchor
+construction; later diagnostics include balanced geometry. Do not attach one
+anchor protocol to every number.
+
+3. NATURAL-LANGUAGE INTERPRETATION
+
+Completed: 40 concepts x 24 contrasting pairs; wording-family/context checks;
+reward-margin associations and ridge regressions; matched random-direction
+controls; prompt-bootstrap intervals; paired trained-judge/PickScore comparison;
+coordinate-consistent local sensitivity; top-64/top-128 subspace analyses;
+new squared projection-norm alignment for all 40 probes against gradient,
+PCA, and 20 random pooled bases transported through the same visual projection.
+The report shows four illustrative concepts and selected actual image pairs.
+The latest revision retains the kitchen pair and replaces the portrait example
+with a same-prompt mountain pair illustrating contrast. Both alignment and image concept
+projections use PickScore coordinates. The 200 prompt-bootstrap basis refits
+now appear as their mean +/- 1.96 SD: descriptive symmetric spreads, not
+calibrated population confidence intervals.
+They remain selected observational examples, not controlled image edits.
+
+Not established by these analyses: causal image edits that isolate each named
+attribute; a semantic decomposition of SDXL-versus-SD1.5 generated-image
+differences; tracking those attributes throughout distillation; improved
+distillation from a natural-language-selected geometry.
+
+The “teacher” in some semantic artifact names is PickScore, compared with the
+trained reward heads. It is not the SDXL image generator. Avoid conflating them.
+
+Mathematical correction needed later in Methods: t_a^T H t_a is meaningful only
+when t_a and H use the same coordinates. Shared text embeddings cannot be
+inserted directly into a pooled-feature or patch-token H. The drafted Results
+explain the executed mapped-readout and local-gradient alternatives. Squared
+sensitivity does not specify the preferred sign of a concept direction.
+
+4. DISTILLATION PERFORMANCE AND ABLATIONS
+
+Completed work exists for image-diffusion pilots, synthetic DPO/OT comparisons,
+image DPO comparisons, preservation-weight variations, gradient diagnostics,
+balanced/larger banks, and controlled numerical checks. Image-diffusion performance
+numbers have NOT been inserted into this report, following the latest request.
+
+No completed artifact found for the exact proposed four-images-per-prompt
+evaluation across 200 held-out Pick-a-Pic prompts, GenEval, and 100 TIFA prompts
+with the full stated metric suite. Some development evaluations use 200 prompts;
+that alone does not complete this protocol.
+
+No completed GenEval, TIFA, or HPSv3 generator-win-rate evaluation was found.
+D2-Align remains unimplemented in the available experiment inventory. No
+Mo-Di cartoon-style preservation study was found. SFT comparisons exist, but
+sampling/scoring conditions differ from several OT runs.
+
+Subspace energy sweeps are completed. They do not establish the proposed
+image-distillation ablation over k. The synthetic rank study changes the true
+problem rank and sets k=r, rather than varying k on a fixed data distribution.
+Preservation-weight studies exist, but not the complete proposed controlled
+benchmark across all models, metrics, and budgets.
+
+Development sets were reused during investigation. Prompt-bootstrap intervals
+for one trained model do not cover training-run variability or turn development
+data into an untouched final test. PickScore-based evaluation is not independent
+of a PickScore-based training objective.
+
+5. EXISTING CLAIMS TO REVISIT LATER (LEFT UNCHANGED)
+
+The abstract currently claims superiority over standard distillation/generic
+feature OT on external preference-model and vision-language-judge evaluations,
+with alignment and diversity preservation. The evidence reviewed does not
+support that full claim. Treat it as an unfinished placeholder until the final
+image evaluation section is written. The broad claim of results across model
+architectures/capacities also exceeds the completed benchmark.
+
+The disclosure says only Pick-a-Pic was used, but HPDv3 geometry artifacts
+exist. The blanket reproducibility statement should distinguish available code
+and compact reports from large caches/checkpoints not bundled with the report.
+
+The original reward-model table and caption are preserved verbatim, including
+its formatting and split labels. The new prose does not repair that table.
+It should be reconciled against the chosen validation/test protocol later.
+
+6. INTERPRETING THE TRAINING DIAGNOSIS
+
+Do not attribute all weak training to rank-one H_c, too few anchors, clipping,
+or low precision. The exact synthetic local metric can also be rank one; the
+metric is not inverted; later runs already used larger balanced banks; and
+latent-only FP64 checks support a correct but strongly amplified derivative.
+The drafted section reports these as separate diagnostic findings, not a
+single proven cause or a successful training remedy.
+
+KEY LOCAL EVIDENCE
+
+Subspace measurements and numerical audit:
+  output/preference/semantic-expanded/pickscore/subspace/analysis.json
+  output/preference/semantic-expanded/pickscore/subspace/verification.json
+  output/preference/attention-geometry/2048-anchors/report.json
+  output/preference/large-frozen-v1/geometry-step700/report.json
+  output/preference/pretrained-geometry/anchors-1024/*/report.json
+  output/preference/hpdv3-geometry/results/*/report.json
+
+Semantic design, statistics, and uncertainty:
+  preference/SEMANTIC_EXPANDED.md
+  preference/semantic_statistics.py
+  preference/analyze_pickscore_subspace.py
+  output/preference/semantic-expanded/uncertainty/confidence-bounds.json
+
+Synthetic values and caveats:
+  output/synthetic-compact-v2/matched-error-interpolation.json
+  output/dpo-beta-refinement-20261130/FINAL_RESULTS.txt
+  output/synthetic-compact-v2/README.txt
+  results/SYNTHETIC_REPORT.md
+
+Training diagnostics (performance outcomes intentionally not drafted):
+  publish-spot512-20261204/docs/RESULTS_REVIEW.md
+  output/ot-method-diagnosis-20261203/ot-method-report.html
+  output/gpu-root-cause-20261203/root-cause-report.html
+  publish-spot512-20261204/results/spot512-2026-12-04/matched-vjp-summary.json
+  output/spot512-20261204/spot512-report.html
+
+Cloud architecture and training history:
+  preference/attention_large.py
+  preference/README.md
+  preference/SEMANTIC_EXPANDED.md
+
+Paths above are relative to /Users/gabrielvisotsky/CS329H.
+
+NEW REPRODUCIBLE ANALYSIS
+
+  preference/analyze_subspace_interpretability.py
+  output/report-analysis-combined-20261205/evidence/interpretability_analysis.json
+  output/report-analysis-combined-20261205/evidence/concept_alignment.csv
+  output/preference/hpdv3-geometry/results/pickscore-pooled/dataset-comparison.json
+  preference/run_hpdv3_geometry.py (transfer procedure)
+
+RESEARCH MEMO FOLLOW-UP COMPLETED
+
+PCA/random/prompt-only retained-margin controls now include human agreement,
+full-model sign fidelity, raw log loss, Brier score, margin error, and descriptive
+calibration. Reciprocal held feature variance and empirical mean/within gradient
+decomposition are complete. Ten repeated disjoint fit pairs at each of 128,
+256, and 512 prompts quantify fitting-subset variation. These are frozen-score
+analyses and basis fits, not retrained reward-head benchmarks.
+
+In these archived FIXED-MARGIN controls, the gradient basis has no demonstrated
+human-choice advantage over PCA or mean random-control accuracy at either
+rank. This statement does not summarize the newly trained-head experiments.
+The latter have their own results and paired comparisons in the current evidence.
+Existing non-Results prose is left unchanged, as requested.
+
+All four synthetic seed differences and the pre-existing fidelity gates were
+recomputed from 1,824 archived endpoints. No extrapolation or seed deletion
+was used. No baseline seed qualifies under those gates, so a qualified-baseline
+robustness estimate is unavailable; passing style-count worlds are different
+experiments. Controlled edits, nonlinear response curves, curvature-aware OT,
+new image-distillation k sweeps, and matched-compute image-generator baselines
+remain unperformed. The new linear-head k sweep does not complete those tasks.
+See revision_decisions.txt for the complete disposition of the memo.
+
+CURRENT LINEAR-HEAD FOLLOW-UP
+
+See evidence/linear_heads.json for the original single-split benchmark and
+evidence/linear_heads_repeated.json for the completed repeated experiment.
+All 15 outer folds, 975 final heads and 32,175 inner tuning fits are complete.
+The gradient-minus-PCA simultaneous bands include zero across all 16 ranks
+and both metrics; the results do not establish a general compression advantage.
+preference/repeat_subspace_linear_heads.py defines its nested prompt partitions,
+regularization selection, equal-prompt scoring and paired uncertainty.
+Controlled image edits, independent human concept validation, RichHF, GenEval,
+TIFA, new nonlinear heads and encoder retraining remain outside completed work.
+
+PROMPT GROUPING CORRECTION
+The final repeated linear-head benchmark groups 1,472 raw caption strings into
+1,471 normalized prompt groups. One duplicated caption crossed the old fit/eval
+split. Final repeated CV keeps it in one fold, and the current fixed sensitivity
+curve removes its held copy (441 evaluation prompts / 882 images). Historical
+margin and ridge diagnostics retain their original raw-string grouping. See
+evidence/prompt_group_audit.json and coverage_prompt_clean.json.
+
+CURRENT SYNTHETIC DPO FOLLOW-UP
+The requested DPO extension to the style-count and reward-corruption tables is
+complete: 304 trajectories / 608 endpoints on a temporary VM, four seeds and
+four style worlds, reusing original comparisons and frozen generators. Both
+400- and 8000-update results are available. The first matches OT update counts,
+not compute. Reward corruption leaves native DPO inputs unchanged. This does
+not add image-diffusion performance, corrupt-label DPO, or a fixed-problem k
+compression sweep for the generator. See evidence/dpo_ablation/ and
+dpo_revision_notes.txt. Original Methods prose remains unchanged.
+
+CURRENT CONCEPT-BASIS FOLLOW-UP
+The named-probe cosine Gram matrix, SVD basis, symmetric orthogonal frame,
+and rotation-invariant span alignment have now been computed from frozen
+caches, without model training. All 40 probes are linearly independent but
+redundant in their directional weighting (participation ratio 17.45). Equal
+weight per orthogonal axis gives gradient/PCA/random means 26.1/21.7/10.2%.
+These are fixed-basis descriptive geometry checks, not predictive experiments,
+empirical score decorrelation, independent semantic validation or causal edits.
+The main figure now uses bootstrap means at a descriptive 50% cutoff. The
+previous gradient-only-high example (3D rendering) becomes borderline at
+49.97%; no bootstrap mean satisfies that strict quadrant. Spreads can cross
+the cutoff. See plot_provenance.txt
+and evidence/concept_basis_analysis.json. The original Methods remain intact.

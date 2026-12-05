@@ -1,0 +1,18 @@
+[Unit]
+Description=Bounded frozen SigLIP transformer experiment
+After=network-online.target time-sync.target
+Wants=network-online.target
+ConditionPathExists=/opt/siglip-attention/large-frozen-v1/smoke/success
+ConditionPathExists=!/opt/siglip-attention/large-frozen-v1/finished
+
+[Service]
+Type=simple
+ExecStart=/bin/bash /opt/siglip-attention/large-frozen-v1/code/run_large_frozen.sh
+WorkingDirectory=/opt/siglip-attention/large-frozen-v1
+RuntimeMaxSec=29000
+TimeoutStopSec=180
+StandardOutput=append:/opt/siglip-attention/large-frozen-v1/runner.log
+StandardError=append:/opt/siglip-attention/large-frozen-v1/runner.log
+
+[Install]
+WantedBy=multi-user.target

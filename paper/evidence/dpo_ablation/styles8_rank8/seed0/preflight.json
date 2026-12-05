@@ -1,0 +1,4 @@
+{
+  "initial_reference_logits_zero": true,
+  "reference_frozen": true
+}

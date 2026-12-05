@@ -1,0 +1,23 @@
+{
+  "source_directory": "results/focused",
+  "seeds": [0, 1, 2],
+  "preference_pool_size": 200000,
+  "broad_contexts": 1024,
+  "broad_item_noise": 0.5,
+  "reward_recipes": {
+    "baseline": {"kind": "mlp", "pairs": 20000, "hidden": 128, "steps": 1600, "pool": "catalog"},
+    "longer_training": {"kind": "mlp", "pairs": 20000, "hidden": 128, "steps": 6400, "pool": "catalog"},
+    "more_data": {"kind": "mlp", "pairs": 200000, "hidden": 128, "steps": 6400, "pool": "catalog"},
+    "larger": {"kind": "mlp", "pairs": 200000, "hidden": 256, "steps": 6400, "pool": "catalog"},
+    "broader_support": {"kind": "mlp", "pairs": 200000, "hidden": 256, "steps": 6400, "pool": "broad"}
+  },
+  "adapt_rewards": ["baseline", "larger", "broader_support"],
+  "modes": ["fixed", "refresh_original", "refresh_current"],
+  "adapt_steps": 1200,
+  "lambda": 0.1,
+  "refresh_every": 200,
+  "eval_samples": 256,
+  "eval_projections": 256,
+  "quality_samples": 64,
+  "selection": "Each reward checkpoint minimizes observed comparison NLL on the same validation contexts and catalog distribution. All predeclared adaptation conditions are reported; no test or oracle selection."
+}

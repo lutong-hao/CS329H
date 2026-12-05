@@ -1,0 +1,5 @@
+concept,gradient,pca,gradient_high,pca_high
+photorealism,0.7266202761198512,0.5794934610043825,True,True
+three_dimensional_render,0.5547395316343836,0.4086484828314033,True,False
+color_warmth,0.40281499857437086,0.559676148419533,False,True
+contrast,0.22264573134779095,0.2175631811549391,False,False

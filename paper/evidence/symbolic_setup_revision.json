@@ -1,0 +1,43 @@
+{
+  "primary_pdf": "analysis_preview.pdf",
+  "primary_sections": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4"
+  ],
+  "complete_section_4_1_byte_identical": true,
+  "numerical_synthetic_results_and_table_unchanged": true,
+  "subspace_and_training_sections_byte_identical": true,
+  "setup_configuration_values_replaced_by_symbols": true,
+  "evaluation_sample_and_projection_counts_replaced_by_symbols": true,
+  "remaining_setup_numerals": "Mathematical constants, original-student index, and citation key only.",
+  "symbolic_parameters": [
+    "d",
+    "r",
+    "N_cat",
+    "M",
+    "rho",
+    "sigma_x",
+    "kappa_T",
+    "kappa_0",
+    "p_0",
+    "N_train",
+    "N_val",
+    "N_test",
+    "N_pair",
+    "N_reward",
+    "sigma_pair",
+    "N_seed",
+    "lambda",
+    "sigma",
+    "T_OT",
+    "eta_OT",
+    "r_base",
+    "beta",
+    "eta_DPO",
+    "T_DPO",
+    "N_eval",
+    "L"
+  ]
+}

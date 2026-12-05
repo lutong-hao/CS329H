@@ -1,0 +1,308 @@
+\documentclass{article}
+\usepackage[preprint,nonatbib]{neurips_2025}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,amsmath,amssymb,booktabs}
+\begin{document}
+\setcounter{section}{3}
+\makeatletter
+\expandafter\def\csname previewcite@radford2021clip\endcsname{Radford et~al., 2021}
+\expandafter\def\csname previewcite@kirstain2023pickapic\endcsname{Kirstain et~al., 2023}
+\expandafter\def\csname previewcite@tschannen2025siglip\endcsname{Tschannen et~al., 2025}
+\expandafter\def\csname previewcite@constantine2014active\endcsname{Constantine et~al., 2014}
+\expandafter\def\csname previewcite@patashnik2021styleclip\endcsname{Patashnik et~al., 2021}
+\expandafter\def\csname previewcite@ma2025hpsv3\endcsname{Ma et~al., 2025}
+\expandafter\def\csname previewcite@wallace2024diffusion\endcsname{Wallace et~al., 2024}
+\newcommand{\citep}[1]{[\csname previewcite@#1\endcsname]}
+\makeatother
+\setcounter{section}{4}
+\setcounter{subsection}{1}
+\setcounter{table}{1}
+\subsection{Synthetic Experiments}
+\label{sec:synthetic}
+
+\paragraph{Setup and protocol.}
+For $d$-dimensional outputs, prompts are contexts $c\sim\mathcal N(0,I_d)$.
+A seeded random rotation defines a rank-$r$ content basis
+$U_\star\in\mathbb R^{d\times r}$, its complement $V_\star$, and a style
+basis $B$ within that complement. The catalog contains $N_{\rm cat}$ content
+vectors $v_j=U_\star a_j$, with Gaussian $a_j$ sharing a catalog-wide
+root-mean-square normalization. The $M$ styles are $s_m=\rho B u_m$:
+$\rho$ is their radius, and unit vectors $u_m$ are equally spaced around a circle.
+The target distributions for teacher ($T$) and original student ($0$) are
+\[
+x=v_J+s_S+\epsilon,\quad \epsilon\sim\mathcal N(0,\sigma_x^2I_d),\qquad
+\Pr_q(J=j\mid c)\propto e^{\kappa_q c^\top A v_j},\quad S\sim\pi_q,
+\]
+Here $A=r^{-1/2}U_\star U_\star^\top$, $\sigma_x$ controls item noise,
+and $\kappa_T>\kappa_0$ gives the teacher a stronger reward preference.
+Style probabilities are $\pi_T(m)=1/M$ and
+$\pi_0=(p_0,(1-p_0)/(M-1),\ldots)$, with student bias $p_0>1/M$.
+Content and style are independent conditional on $c$; oracle reward
+$r_\star(x,c)=c^\top Ax$ ignores style. Increasing $M$ adds modes, not dimensions.
+Conditional diffusion generators approximate these targets using disjoint
+training, validation, and test sets of $N_{\rm train}$, $N_{\rm val}$,
+and $N_{\rm test}$ contexts.
+
+Reward fitting uses $N_{\rm pair}$ comparisons with
+$y\sim\operatorname{Bernoulli}(\operatorname{sigmoid}[r_\star(x_A,c)-r_\star(x_B,c)])$.
+Pairs sample content/style uniformly from an enlarged pool of $N_{\rm reward}$
+training contexts, with item-noise standard deviation $\sigma_{\rm pair}>\sigma_x$.
+Isotropic OT replaces
+$H_c$ by $\operatorname{tr}(H_c)I_k/k$, otherwise sharing our subspace and
+preservation penalty. Across $N_{\rm seed}$ seeds, we sweep preservation
+weight $\lambda$, style count $M$, true rank $r$ (retaining $k=r$), and
+corruption $\sigma$. OT uses $T_{\rm OT}$ updates at learning rate $\eta_{\rm OT}$.
+Corruption uses $A_\sigma=(A+\sigma D)/\sqrt{1+\sigma^2}$, with a fixed Gaussian
+matrix orthogonalized and rescaled to give
+$\langle A,D\rangle_F=0$ and $\|D\|_F=\|A\|_F$; evaluation always uses clean $A$.
+At baseline rank $r_{\rm base}$, Diffusion-DPO \citep{wallace2024diffusion}
+reuses the comparisons and frozen-student reference, sweeping regularization
+$\beta$, learning rate $\eta_{\rm DPO}$, and update budget $T_{\rm DPO}$.
+
+\paragraph{Results and limitations.}
+Using $N_{\rm eval}$ samples on each of $N_{\rm test}$ held-out prompts,
+let $\bar r_q$ be mean
+oracle reward for generator $q$. Utility-gap closure is
+$G=(\bar r_\theta-\bar r_0)/(\bar r_T-\bar r_0)$.
+Preservation error is
+$E_\perp=D_\perp(P_\theta,P_0)/D_\perp(P_T,P_0)$, where
+$D_\perp(P,Q)=\mathbb E_c[\operatorname{SW}_2^2(V_\star^\top X_P,V_\star^\top X_Q\mid c)]$.
+Here $P_q$ denotes generator $q$'s distribution; squared sliced-Wasserstein
+distance averages sorted-sample squared differences along $L$ fixed random
+unit directions. At $E_\perp=0.10$, ours closes 72.9\% of
+the gap versus 64.4\% for isotropic OT (Table~\ref{tab:synthetic-ablation});
+all four paired gains are positive (4.3--13.2 pp).
+Gains persist across style counts and moderate corruption, but vanish at
+$\sigma=1$. Other true ranks show no consistent advantage; varying $r=k$
+is not a fixed-problem compression sweep.
+At the same error, DPO closes 37.5\% after 8,000 updates. Its 400-update
+curves do not bracket the target in every seed, so we do not extrapolate.
+All baseline and rank-16 teachers and 32-style students fail the archived
+fidelity gates; all seeds remain. The passing 8-/16-style settings also
+favor ours over isotropic OT in every seed, but do not validate the baseline.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.74\linewidth]{plots/synthetic_revision.pdf}
+    \caption{\textbf{Synthetic utility--preservation trade-off (zoomed view).}
+    Four-seed means; lines join nondominated settings. OT uses 400 updates;
+    this earlier DPO sweep uses 8,000 and learning rate $3\times10^{-4}$.
+    Table~\ref{tab:synthetic-ablation} also varies DPO's rate. These are not
+    compute-matched comparisons. The teacher is $(1,100\%)$; utility above
+    100\% does not establish generator fidelity.}
+    \label{fig:synthetic-pareto}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \caption{\textbf{Synthetic ablations at $E_\perp=0.10$.}
+    Four-seed mean utility-gap closure (\%); gain is ours minus isotropic OT (pp).
+    OT uses 400 updates and DPO 8,000; both sweep 19 settings. Per-seed
+    interpolation summarizes test curves, not validation-selected models.
+    DPO's labels and reference stay fixed across reward corruption, so its
+    values repeat on the right.}
+    \label{tab:synthetic-ablation}
+    \begin{minipage}[t]{0.49\linewidth}
+    \centering
+    \textbf{Style count ($r=8$)}\par\smallskip
+    \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        Styles & Ours & Iso. & DPO & Gain \\
+        \midrule
+        3 (base) & 72.9 & 64.4 & 37.5 & $+8.5$ \\
+        8 & 76.3 & 68.7 & 40.4 & $+7.6$ \\
+        16 & 75.9 & 67.1 & 45.6 & $+8.8$ \\
+        32 & 74.7 & 64.6 & 37.2 & $+10.1$ \\
+        \bottomrule
+    \end{tabular}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.49\linewidth}
+    \centering
+    \textbf{Reward corruption}\par\smallskip
+    \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        Reward & Ours & Iso. & DPO & Gain \\
+        \midrule
+        Exact reward & 81.3 & 67.4 & 37.5 & $+13.9$ \\
+        $\sigma=0.1$ & 80.9 & 67.4 & 37.5 & $+13.5$ \\
+        $\sigma=0.25$ & 79.3 & 66.7 & 37.5 & $+12.6$ \\
+        $\sigma=0.5$ & 74.5 & 64.0 & 37.5 & $+10.6$ \\
+        $\sigma=1$ & 43.3 & 43.9 & 37.5 & $-0.6$ \\
+        \bottomrule
+    \end{tabular}
+    \end{minipage}
+\end{table}
+
+\subsection{Preference Subspaces and Their Semantic Interpretation}
+\label{sec:subspace-analysis}\label{sec:semantic-analysis}
+
+\paragraph{How many directions capture reward sensitivity?}
+We use the leading eigenvectors $U_k$ of the uncentered gradient second
+moment $H=\mathbb E[gg^\top]$ \citep{constantine2014active}.
+Using PickScore's 1,280 pooled coordinates and two images per prompt,
+we fit on 1,030 prompts and evaluate on 441 disjoint normalized prompts.
+We compare with centered feature PCA,
+directions fitted from prompt vectors $W^\top t(c)$ alone, and random
+orthonormal bases. Held-prompt gradient coverage is
+$\rho_k=\sum_i\|U_k^\top g_i\|^2/\sum_i\|g_i\|^2$.
+At rank 64, the gradient basis retains 78.0\% of this energy, versus
+14.6\% for PCA, 54.9\% for the prompt-derived basis, and 5\% expected
+at random (Figure~\ref{fig:subspace-controls}a). Conversely, it retains
+28.2\% of centered image-feature variance, versus 60.1\% for PCA.
+Sensitivity and ordinary visual variation therefore favor different directions.
+
+\paragraph{Can a small subspace predict human preferences?}
+For every basis at 16 ranks from $k=1$ to $512$, we train
+a linear Bradley--Terry head on human pair labels. With pooled image $v$,
+visual projection $W$, and unit prompt embedding $t$, define
+\[
+ a_k=U_k^\top v/\|Wv\|,\qquad b_k=U_k^\top W^\top t,\qquad
+ f_k(v,c)=\theta_k^\top[a_k;\,a_k\odot b_k].
+\]
+The $2k$ coefficients weight image coordinates and their prompt interactions;
+pair probability is $\sigma(f_k(v_A,c)-f_k(v_B,c))$.
+``Prompt-derived'' describes the basis; every head still uses images.
+Retaining $\|Wv\|$ tests feature information, not end-to-end encoder compression.
+Three repetitions of five-fold cross-validation cover 1,471 normalized prompt
+groups (6,000 comparisons). Three-fold inner validation selects L2 strength by
+log loss, refitting bases and scales within each training fold. We average
+each prompt's three held-out metrics, then weight prompts equally.
+
+Gradient-head accuracy rises from 59.1\% at $k=1$ to 71.1\% at $k=64$,
+while log loss falls from 0.670 to 0.569 (Figure~\ref{fig:subspace-controls}b--c).
+At $k=16$, gradient accuracy is 68.5\% versus PCA's 66.7\%; its 1.81-point
+gain has a symmetric normal-approximation 95\% paired interval $[0.16,3.46]$. However, bands adjusted
+jointly over all 16 ranks and both metrics include zero throughout.
+The localized advantage does not establish generally better compression
+than PCA for this head. The uncompressed trained head
+reaches 70.1\% accuracy and 0.5675 log loss, versus the fixed teacher's
+75.7\% and 0.515; this gap cannot be attributed to compression alone.
+Intervals condition on the computed fits; the validation archive was reused,
+and reward-pretraining overlap remains possible.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{plots/geometry_revision.pdf}
+\caption{\textbf{Sensitivity and preference prediction across dimensions.}
+(a) Gradient energy on 441 held prompts, excluding a duplicate fitting caption.
+(b--c) Repeated cross-validation accuracy and log loss. Lines connect means of
+2,500 prompt-bootstrap draws. Gradient/PCA shading is centered at those means
+with half-width $1.96$ bootstrap standard deviations: pointwise normal
+approximations, conditional on fitted models. Random uses 15 bases.
+Horizontal references show the teacher, trained uncompressed head, and
+training-selected fixed-side accuracy.}
+\label{fig:subspace-controls}
+\end{figure}
+
+\paragraph{Stability and transfer.}
+Two-image prompt means account for 99.8\% of held gradient trace; two anchors
+cannot estimate population within-prompt variance. Across ten repeated
+pairs of disjoint fitting subsets, increasing prompts from 128 to 512 raises
+rank-64 basis overlap from 0.30 to 0.49 (mean squared principal cosine;
+random expectation 0.05). Individual directions remain sample-dependent.
+With 128 fitting and 128 evaluation prompts per dataset, using the other
+dataset's basis reduces coverage from 74.5\% to 67.8\% on Pick-a-Pic and
+71.2\% to 61.8\% on HPDv3 \citep{ma2025hpsv3}. Prompt and image
+distributions change together in this transfer test.
+
+\paragraph{Giving directions natural-language meaning.}
+Inspired by text-difference directions \citep{patashnik2021styleclip}, we
+author 40 attribute probes. For each attribute, three alternative phrasings
+are crossed with eight scenes to form 24 positive/negative description pairs.
+For saturation, phrases such as ``highly saturated colors'' versus
+``desaturated colors'' and ``vivid, intense hues'' versus ``muted, subdued hues''
+are applied to the same portrait, landscape, bicycle, and other scenes.
+Only the attribute phrase changes within each pair. For unit text embeddings
+$e$, we average the differences and normalize once more:
+$t_a=\operatorname{normalize}(\frac1{24}\sum_{j=1}^{24}[e(d^+_j)-e(d^-_j)])$.
+Averaging reduces dependence on one wording or scene; it does not validate
+the attribute label.
+
+To compare text and image directions in the same coordinates, set
+$Q_k=\operatorname{orth}(WU_k)$. Alignment $\|Q_k^\top t_a\|^2$ measures
+how much of the concept direction lies in the mapped subspace.
+PCA tests whether alignment merely reflects common visual variation;
+random bases, mapped through the same $W$, provide a dimension-matched
+reference. Figure~\ref{fig:semantic-evidence} plots bootstrap means, calling
+values above 50\% ``high'': photorealism is high for both
+(gradient/PCA: 67.9/57.5\%), color warmth for PCA only (31.5/51.1\%),
+and contrast for neither (21.4/21.6\%). No probe's bootstrap mean is high
+for gradient alone; 3D rendering is borderline (49.97/39.25\%).
+These are descriptive categories: uncertainty spans can cross 50\%,
+and ``low'' can still exceed random alignment (about 10\%).
+Unsigned overlap does not show that increasing an attribute raises reward.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{plots/semantic_revision.pdf}
+\caption{\textbf{Concept alignment and illustrative image coordinates.}
+(a) Gradient/PCA dots average 200 prompt-bootstrap refits; random averages
+20 seeds. Whiskers are symmetric mean $\pm1.96$ standard deviations over
+refits or seeds: descriptive spreads, not calibrated population confidence
+intervals. Labels compare gradient/PCA with the dotted 50\% guide.
+(b) Unchanged same-prompt images ordered by PickScore projection
+$s_a(x)=e_{\rm img}(x)^\top t_a$; these are selected observations,
+not controlled edits or causal reward gains.}
+\label{fig:semantic-evidence}
+\end{figure}
+
+\paragraph{Do correlated concepts change the interpretation?}
+The 40 unit probes have median absolute pairwise cosine 0.093, but
+photorealism/cartoon style reaches $-0.827$. Each probe's alignment remains
+defined; averaging them gives repeated semantic directions more weight.
+Writing the probe matrix as $T=[t_1,\ldots,t_{40}]=L\Sigma R^\top$ gives
+an orthonormal basis $L$ for the same span. All 40 directions are linearly
+independent, but 26 capture 90\% of $\|T\|_F^2$.
+For the original fitted bases, the basis-invariant mean
+$\|Q_{64}^\top L\|_F^2/40$ is 26.1\% for gradient,
+21.7\% for PCA, and 10.2\% for random bases, versus named-probe means
+36.7\%, 29.4\%, and 10.4\%. Thus the descriptive advantage persists with
+less weight on redundant concepts. These orthogonal axes mix named attributes;
+they need not have uncorrelated scores across images. We retain named probes
+for interpretation and use their orthogonal span as a separate check.
+
+An earlier ridge-regression check found no reliable advantage of these 40 named
+concept scores over 40 random directions for explaining PickScore reward margins.
+Predicting human choices and explaining a judge through chosen words are
+different questions. Wording changes some probes substantially, and no concept
+reliably explains differences in judge correctness after multiple-comparison
+correction; the semantic labels remain exploratory.
+
+\subsection{Diagnosed Issues in Image-Diffusion Training}
+\label{sec:training-issues}
+
+\paragraph{Geometry and targets.}
+For PickScore \citep{kirstain2023pickapic}, with $z=Wv/\|Wv\|$ and unit
+prompt embedding $t(c)$, the reward gradient is
+$g=\tau W^\top(I-zz^\top)t(c)/\|Wv\|$.
+Fixed-prompt gradients are nearly parallel: the leading eigenvalue holds
+a median 99.5\% of $H_c$'s trace in the 1,000-prompt, 64-anchor diagnostic.
+Matching therefore emphasizes a score-related discrepancy and weakly
+constrains other directions inside $U_k$. Rank one is not inherently a
+defect: the exact synthetic reward has rank-one local geometry too.
+Nor does sensitivity ensure a reward increase. The uniform SDXL target
+bank contains candidates, not exclusively human-preferred winners, and
+source labels do not compare them with our generated student images.
+
+\paragraph{Optimization and sampling.}
+Parameter gradients obey
+$\nabla_\theta\mathcal L=J_{f_\theta}^{\top}\nabla_f\mathcal L$;
+orthogonal feature directions can therefore interfere through the generator.
+An early run clipped 962 of 1,000 updates. At its final checkpoint,
+weighted preservation-to-matching gradient-norm ratios ranged from
+0.88 to 6.49 across four prompts. Clipping neither rebalances these terms
+nor bounds Adam's image-space displacement. Dividing matching by $k$
+while summing preservation over $d-k$ coordinates also changes their balance.
+On eight fixed images/four prompts with identical baseline outputs,
+full-ten-step gradients had a median 45.27 times the norm of gradients
+with adapters active only in the final two steps; median cosine was 0.057.
+This shows trajectory-dependent amplification and rotation; $H_c$ is
+never inverted. Latent-only FP64 finite differences supported the derivative.
+A separate GPU-resize backward-repeatability issue was repaired in a checked
+case, without resolving amplification. Later diagnostics already used
+four prompts/update, 17--32 images per side, and 64 balanced anchors, so
+the early two-image/teacher-only-bank explanation is insufficient.
+
+\end{document}

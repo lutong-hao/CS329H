@@ -1,0 +1,110 @@
+{
+  "preview_pages": 5,
+  "supporting_pages": 5,
+  "rendered_and_inspected_main": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rendered_and_inspected_support": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "standard_font_and_margins": true,
+  "protected_non_results_and_judge_prose_unchanged": true,
+  "entire_original_reward_model_table_and_caption_unchanged": true,
+  "side_by_side_synthetic_table_byte_identical": false,
+  "training_diagnostics_unchanged": true,
+  "image_diffusion_performance_results_added": false,
+  "linear_preference_heads_retrained": true,
+  "final_extended_fitting_execution": "remote GCP VM",
+  "completed_outer_folds": 15,
+  "final_head_fits": 975,
+  "inner_tuning_fits": 32175,
+  "normalized_prompt_groups": 1471,
+  "human_comparisons": 6000,
+  "corrected_sensitivity_evaluation_prompts": 441,
+  "final_metrics_independently_recomputed_from_saved_margins": true,
+  "only_completed_verified_results_used": true,
+  "temporary_vm_and_disk_deleted_and_verified": true,
+  "all_plots": "Python/Matplotlib with shared plot_style.py",
+  "curves": "Connected bootstrap means where resampling is used; synthetic curves retain four-seed means. No smoothing.",
+  "current_figures": [
+    "synthetic_revision",
+    "geometry_revision",
+    "semantic_revision",
+    "dpo_ablation_support",
+    "concept_basis_support"
+  ],
+  "seed_level_plot_in_deliverables": false,
+  "semantic_ranges": "Symmetric mean +/- 1.96 SD across 200 saved prompt-bootstrap refits; random uses 20-seed mean +/- 1.96 seed SD. Descriptive spreads, not calibrated population CIs.",
+  "example_image_bytes_unchanged": true,
+  "same_pickscore_coordinates_for_alignment_and_images": true,
+  "standalone_plot_redraw_pixel_identical": "Uncertainty plots and captions updated to centered symmetric summaries. Synthetic plot measurements and unmodified example image bytes preserved.",
+  "clean_tex_compile": true,
+  "scope": "Requested synthetic/subspace/semantic/training sections occupy less than four pages (four-page standalone PDF). Complete Results including the existing judge section is five pages. Both use available neurips_2025 style. Full original-template under-eight-page pagination remains unverified because neurips_2026 style and the complete bibliography are missing.",
+  "sha256": {
+    "analysis_preview.pdf": "3aa1873c2c17fcda7ab81b4923ccbe0d7cbc2e12f5c3f0fa8a7ed7ca45dddbbb",
+    "requested_sections.pdf": "b2f01794754db4d7a78c9b946e76bb2ef8592ae90ff3e1dc272edfa3c607fc82",
+    "supporting_analysis.pdf": "2621b14a493155d053fe04c21bc5b50053a187a13658bf87aeae5021a8c8ff7f",
+    "report_revised.tex": "fff0e30359050082aa6e0a7f86ed25f14b052740d4182eec2102e9f12f925cc9",
+    "results_sections.tex": "6eefc66ec32875862605a610378111606ca0de71d0b291f96fbdec942a7f6ca4",
+    "evidence/symbolic_setup_revision.json": "93fbb055c1e479fd0b768f38e98147ff81b3f91f768ba509026d05215d361a4f",
+    "evidence/centered_plot_statistics.json": "7b8e17e82b0fe3c527198bae11d51c98a471c1c940f7864f1bef40c924e96419",
+    "evidence/centered_plot_validation.json": "ff18d574f0c9548b02e040086712ee821216bd4be8da8e66e904f606bdd1cfe5"
+  },
+  "semantic_style": "All grouped vertical and horizontal Matplotlib error bars centered on resampling means.",
+  "synthetic_existing_ot_cells_unchanged": true,
+  "synthetic_dpo_columns_added": [
+    8000
+  ],
+  "synthetic_dpo_trajectories": 304,
+  "synthetic_dpo_endpoints": 608,
+  "synthetic_dpo_input_audits_passed": 16,
+  "synthetic_dpo_saved_sample_metrics_verified": true,
+  "synthetic_generator_adaptation_run": true,
+  "encoder_or_image_generator_retrained": false,
+  "raw_dpo_result_snapshot": "cs329h-dpo-results-20261205",
+  "requested_sections_pages": 4,
+  "rendered_and_inspected_requested": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "current_revision_model_training": false,
+  "current_revision_analysis": "Document-only revision: symbolic synthetic setup and evaluation counts; primary delivery is the complete Results PDF including section 4.1.",
+  "synthetic_plot_text_width_fraction": 0.74,
+  "synthetic_table_unchanged_from_prior_dpo_revision": true,
+  "orthogonal_basis_checks": {
+    "original_alignment_reproduced": true,
+    "orthonormal_to_1e_12": true,
+    "original_span_preserved": true,
+    "svd_and_symmetric_span_scores_agree": true
+  },
+  "image_examples": [
+    "color_saturation",
+    "contrast"
+  ],
+  "compile_note": "Both previews compile without overfull boxes, missing characters, undefined references or underfull warnings.",
+  "uncertainty_centering_check": "passed",
+  "uncertainty_intervals_checked": 1088,
+  "max_interval_midpoint_error": 5.551115123125783e-17,
+  "original_numerical_summaries_preserved": true,
+  "bootstrap_mean_3d_rendering_label": "Borderline: 49.968%; no strict gradient-high/PCA-low bootstrap-mean case exists at the 50% cutoff.",
+  "primary_pdf": "analysis_preview.pdf",
+  "primary_sections": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4"
+  ],
+  "complete_section_4_1_unchanged": true,
+  "synthetic_setup_symbolic": true,
+  "numerical_results_and_figures_unchanged": true
+}

@@ -1,0 +1,24 @@
+{
+  "source_files": {
+    "text": {
+      "path": "/Users/gabrielvisotsky/CS329H/output/preference/semantic-expanded/run/full/pickscore-text.npz",
+      "sha256": "b186d3ce01ed99622e5f411de517701e04e30c827ba2cb8b513b6d2b7732bd96"
+    },
+    "images": {
+      "path": "/Users/gabrielvisotsky/CS329H/output/preference/semantic-expanded/pickscore/teacher-scores.npz",
+      "sha256": "bea6c8331e527850c3c36b93085177faf467036f0c6d36640c9e0950424ea531"
+    },
+    "projection": {
+      "path": "/Users/gabrielvisotsky/CS329H/output/preference/semantic-expanded/pickscore/subspace/pooled-inputs.npz",
+      "sha256": "a99e027134cae55b934d8b8c0ec3a87ada2d6490c28a5f9f998b5e58603e1e9e"
+    },
+    "bases": {
+      "path": "/Users/gabrielvisotsky/CS329H/output/report-analysis-linear-20261205/evidence/interpretability_arrays.npz",
+      "sha256": "c97384dd81e063708d0362b6461489ec71f0747a0160d70b1a46a8be452900ce"
+    }
+  },
+  "compact_inputs_sha256": "258d370f5d17e1f2b112d5d5662b4bd328a35249d0c5e1a002827fed623fc62a",
+  "extraction": "Frozen 40 text differences and their projected Gram matrices. No encoder inference, reward fitting, basis refitting, or generator training.",
+  "random": "Original 20 Gaussian QR pooled bases, seeds 329..348, shape (1280,256), first 64 columns transported through W.",
+  "image_example": "Unmodified archived pair 23; coordinates independently recomputed from cached PickScore embeddings."
+}

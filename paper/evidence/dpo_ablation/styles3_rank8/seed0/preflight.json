@@ -1,0 +1,8 @@
+{
+  "initial_reference_logits_zero": true,
+  "reference_frozen": true,
+  "legacy_endpoint_absolute_differences": {
+    "normalized_preservation_error": 1.85024214144347e-08,
+    "teacher_gap_closed": 0.0
+  }
+}

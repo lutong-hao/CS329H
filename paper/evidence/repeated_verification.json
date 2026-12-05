@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "completed_outer_folds": 15,
+  "final_head_fits": 975,
+  "prompts": 1471,
+  "pairs": 6000,
+  "every_pair_evaluated_once_per_repetition": true,
+  "normalized_prompt_and_image_separation_verified": true,
+  "inner_selection_verified": true,
+  "prompt_metrics_recomputed_from_saved_margins": true,
+  "max_metric_error": 4.440892098500626e-16,
+  "max_final_optimization_gradient": 7.356891774588231e-06,
+  "simultaneous_contrasts_excluding_zero": [],
+  "code_sha256": {
+    "repeat_subspace_linear_heads.py": "895ba8790ce84772cb84e9d8fd36a251d1cbfd482c9edb817aa682d45f4b2b4a",
+    "clean_subspace_coverage.py": "3d1f1ddbdd732d1a3ed6d0acaf4455901466a3e71f7ec210855626e5ea2c1f7f"
+  }
+}

@@ -1,0 +1,11 @@
+In parallel, we trained reward models on Google Cloud using SigLIP~2
+So400m image and text features \citep{tschannen2025siglip}.
+Unlike the CLIP heads above, these models retain image-patch and text-token
+features, allowing attention layers to compare parts of an image with words
+in the prompt. The final score combines this learned comparison with a
+trainable multiple of SigLIP's original image--text similarity.
+We explored larger and smaller heads, more training pairs, stronger
+regularization, and a pilot with low-rank encoder adaptation.
+PickScore \citep{kirstain2023pickapic} performed best on the shared validation
+comparisons (Table~\ref{tab:judge-accuracy}), motivating its use as the frozen
+reward model for the subsequent geometry and distillation experiments.

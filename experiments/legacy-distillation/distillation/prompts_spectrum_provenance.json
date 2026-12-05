@@ -1,0 +1,6 @@
+{
+  "count": 256,
+  "source": "output/preference/pretrained-geometry/anchors-1024/pickscore-pooled/anchors.jsonl",
+  "selection": "SHA256 order with prefix 329-spectrum; text-screened and manually reviewed; 250 observed prompts plus 6 neutral supplemental prompts. This is a filtered prompt distribution.",
+  "sha256": "5bcaa3d01dbcc2642de34d5f2ee55d2255de064cce113278b4a945e886363e1f"
+}

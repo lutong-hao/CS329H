@@ -1,0 +1,201 @@
+CURRENT DISPLAY CONVENTION (DECEMBER 5, AFTERNOON)
+All uncertainty plots now use bootstrap means with symmetric normal-approximation
+bands, or symmetric paired joint bands. Random concept controls use centered
+seed spreads. See plot_provenance.txt and centered_plot_statistics.json.
+Original-fit estimates and percentile intervals below remain historical
+analysis records; they are no longer the plotted center/range convention.
+
+LINEAR COMPRESSION AND SEMANTIC REVISION - DECEMBER 5, 2026
+
+CURRENT SCOPE
+The latest user request explicitly authorizes prompt-conditioned linear heads
+trained on human preferences. It supersedes the earlier exclusion of reward-head
+retraining. No encoder or image generator is retrained. Image-diffusion outcome
+results remain excluded. Protected original prose and the reward-model table
+remain unchanged; the side-by-side synthetic table is also unchanged.
+
+WHAT THE PREFERENCE-MARGIN CONTROL MEANS
+The old control asks: if we keep only part of the ORIGINAL PickScore decision,
+does it still choose the image humans preferred? For shared image difference
+z_A-z_B and Q=orth(WU_k), it decomposes the original score margin exactly into
+  tau*t^T*Q*Q^T*(z_A-z_B) + tau*t^T*(I-Q*Q^T)*(z_A-z_B).
+No weights are fitted, and neither projected image is renormalized. Agreement
+of the retained term tests preservation of the fixed teacher's decision rule.
+It does not test everything a new predictor might learn from those features.
+That is why the requested trained-head curves replace it in the main figure.
+Its complete earlier measurements remain in evidence/revision_controls.json.
+The old control projects shared embeddings through Q; the new heads use pooled
+U coordinates with a retained scalar norm. Their scores are not a one-variable
+ablation that changes only whether weights are retrained.
+
+THE TRAINED MODEL
+Directions are eigenvectors ordered by eigenvalue; eigenvalues themselves are
+not image features. For each image v and prompt t, the head uses
+  a=U_k^T v / ||Wv||, b=U_k^T W^T t, phi=[a; a*b], f=theta^T phi.
+There are 2k trainable coefficients. The pair probability is sigmoid(f_A-f_B).
+This is linear in explicit features, including coordinatewise image-prompt
+products. It is prompt-conditioned, with no position intercept. Swapping A/B
+negates the margin exactly. The original norm is a fixed retained scalar: the
+experiment measures information in projected coordinates, not end-to-end
+computational or encoder compression.
+
+The prompt-derived baseline fits its basis using W^T t alone; its head still
+uses the two images. A genuinely image-free scalar score f(c) would assign
+both images the same score. The fixed-side baseline instead exposes position
+imbalance and chooses its side on training labels only.
+
+The uncompressed reference uses all 1,280 canonical pooled coordinates and
+2,560 fitted coefficients. The diagonal image-prompt interaction family depends
+on the chosen basis, so this reference is not an accuracy upper bound. It can
+represent original PickScore exactly by setting the image-only coefficients
+to zero and every interaction coefficient to tau. A fitted head's gap to the
+teacher therefore reflects fitting/regularization and generalization, rather
+than compression alone. The teacher has a different pretraining history.
+
+REPEATED EXPERIMENT DESIGN (FIXED BEFORE REPEATED RESULTS)
+Three independently shuffled five-fold partitions of the same 1,471 normalized prompt
+groups / 6,000 human comparisons. Each outer training fold uses three inner
+prompt folds to select L2 strength by equal-prompt log loss. Gradient, centered
+PCA, and prompt-derived bases are refitted inside each inner training fold;
+RMS feature scaling also uses only that fold. After selection, each basis and
+head are refitted on the entire outer training partition. No outer held prompt
+is used to fit its basis, scale, weights or regularization strength.
+
+Ranks: 1,2,4,8,12,16,24,32,48,64,96,128,192,256,384,512.
+L2 grid: 10^1 through 10^-4 in half-decade steps (11 candidates).
+Every method gets the same grid and 2k coefficients. One random orthonormal
+basis is drawn per outer fold, giving 15 random bases. An uncompressed head
+is also fitted in every outer fold. All optimization is deterministic convex
+L2 logistic regression. Repeating an identical random optimizer seed would
+not reduce noise; changing prompt partitions and averaging held-out metrics
+does. Extra ranks measure the curve more densely; there is no curve smoothing.
+
+The final summary averages accuracy and log loss across each prompt's three
+out-of-fold evaluations, then across prompts. It never averages predictions
+before scoring. Each prompt remains one observed unit, not three independent
+examples. Pointwise intervals use 2,500 paired prompt bootstraps of these
+averaged metrics. A simultaneous gradient-minus-PCA band uses the maximum
+standardized bootstrap deviation across all 16 ranks and both metrics.
+These intervals condition on the computed fits/partitions; they do not fully
+propagate training-population uncertainty. Repeated partitions reduce split
+noise without enlarging the observed dataset. This remains exploratory work
+on reused validation data, with possible encoder-pretraining overlap.
+
+The completed stronger investigation ran on a dedicated Google Cloud CPU VM.
+The initial repeated-run loader incorrectly accessed an NPZ array within a
+per-prompt comprehension, repeatedly decompressing full arrays and retaining
+those arrays through row views. It exhausted memory before any outer fold
+completed. This was corrected by loading the text array once per worker;
+remote execution also checks initialization memory and caps each process at
+4 GiB. The earlier single-split and concept-refit scripts already cached this
+array correctly and are unaffected. Only verified completed folds from the
+corrected run entered the report. The VM and its temporary boot disk were
+deleted after all results were downloaded and verified.
+
+NATURAL-LANGUAGE PROBES
+The 40 attributes and 24 pairs per attribute are assistant-authored, inspired
+by text-difference directions. They are not a protocol attributed to StyleCLIP.
+Each attribute has three wording families crossed with these eight contexts:
+1. A portrait of an adult in a garden.
+2. A mountain lake at sunrise.
+3. A red bicycle beside a brick wall.
+4. A bowl of fruit on a kitchen table.
+5. A quiet city street after rain.
+6. A dog resting on a rug.
+7. A ceramic teapot on a shelf.
+8. A sailboat near the coast.
+
+The three saturation contrasts are:
+- with highly saturated colors / with desaturated colors;
+- using vivid, intense hues / using muted, subdued hues;
+- with strong color saturation / with weak color saturation.
+Each contrast is applied to every scene, changing only the attribute phrase
+inside a pair. Text embeddings are unit-normalized individually. Their 24
+positive-minus-negative differences are averaged, then that mean is normalized.
+Averaging reduces dependence on one phrase or scene, but does not independently
+validate the resulting concept. Orientation is not a quality preference.
+
+Alignment is ||Q^T t_a||^2, Q=orth(WU_64). It measures the fraction of a unit
+concept direction retained in the mapped subspace. PCA controls for ordinary
+visual variance; random pooled bases passed through the same W control for
+rank and the anisotropy of the mapping. A larger value than PCA indicates
+extra overlap beyond that visual-variance reference, not a causal effect or
+a guarantee of better compression. The main plot now shows absolute gradient,
+PCA and random alignments rather than only their difference.
+
+For alignment variability, 200 prompt-bootstrap draws each refit gradient and
+PCA bases. Central 95% ranges are descriptive basis-refit ranges. Some omit
+the original full-fit point, showing appreciable refit bias; they are not
+presented as calibrated population confidence intervals. Text wording and the
+encoder stay fixed. Random lines show the central range over 20 random seeds.
+The supporting plot includes all 40 concepts rather than only favorable cases.
+
+The kitchen pair is retained and the sign pair is replaced by clearer portraits
+from one prompt. Each unchanged image is ordered and scored using PickScore
+concept coordinates, consistent with the alignment plot. These are selected
+observations, not random examples, controlled edits, or measured causal reward
+gains. Exact prompts, selection history, image ordering and hashes are saved
+in evidence/pickscore_image_provenance.json. A controlled saturation/reward
+experiment is not claimed; the user-authorized clearer-example fallback is used.
+
+WHAT THE SCREENSHOT PARAGRAPH WAS SAYING
+The earlier ridge test asks whether the chosen 40 semantic readouts explain
+a fixed reward model's score differences better than 40 random readouts.
+That is different from training compressed features to predict human labels.
+There was no reliable PickScore concept advantage; the scratch SigLIP head
+showed an exploratory Delta R^2 of 0.062 [0.005,0.119]. Wording-family agreement
+was substantially different across concepts. No judge-correctness association
+survived joint adjustment over 240 comparisons. These results restrict how
+confidently we attach semantic labels; they do not contradict useful predictive
+information in a small subspace. The main prose now makes that distinction
+without repeating every diagnostic number.
+
+SYNTHETIC PRESENTATION
+Only the original zoomed comparison is retained. It is regenerated from the
+same saved means, methods and display exclusions, with matching Python style.
+No seed-level plot appears in the current bundle's main or supporting figures.
+The explicit teacher reference is (preservation error 1, utility gap 100%).
+The four-seed matched-error ablation table and generator-fidelity qualifications
+are preserved. The older numerical seed audit remains available as evidence.
+Reward corruption uses A_sigma=(A+sigma*B)/sqrt(1+sigma^2), with Frobenius-
+orthogonal A,B and equal Frobenius norms. True-rank ablation gains at ranks
+2,4,16 were -0.1,+0.4,-5.7 percentage points; changing true rank is not a learned
+k sweep on one fixed world. Synthetic OT/DPO update budgets differ.
+
+PROMPT-GROUP AUDIT
+The cache has 1,472 raw prompt strings but 1,471 normalized captions. One
+caption appears under two raw strings (eight comparisons), and the original
+fit/evaluation split separated them. The final repeated experiment therefore
+groups by audited prompt_key, retaining the original text embedding for each
+row. Raw-ID repeat checkpoints are archived separately and excluded. The
+original sensitivity-control basis is retained, but its duplicated held raw
+caption is removed, leaving 441 evaluation prompts / 882 images. Earlier
+frozen-margin and split-stability numbers remain archived diagnostics using
+the original raw-string split; they are not the final clean-CV benchmark.
+
+FINAL REPEATED RESULTS (VERIFIED)
+All 15 normalized-prompt outer folds completed: 975 final heads and 32,175
+inner tuning fits across 16 ranks. Every comparison has one held prediction
+per repetition. Prompt/image separation, inner alpha selection, final optimizer
+convergence and saved-margin metric recomputation passed verification.
+
+Gradient accuracy is 59.12% at rank 1, 68.44% at rank 16 and 71.09% at rank 64.
+PCA reaches 60.40%, 66.65% and 69.90% at those ranks. Rank-16 gradient-minus-PCA
+accuracy is +1.79 pp: pointwise 95% interval [+0.16,+3.44], simultaneous interval
+[-0.85,+4.43]. Its log-loss difference is -0.00882, with pointwise interval
+[-0.02018,+0.00182]. No contrast excludes zero in the joint band across 16
+ranks and both metrics. The descriptive mean accuracy difference over ranks
+1,2,4,8,16,32 is -0.16 pp [-1.51,+1.28]; the mean log-loss reduction is
++0.00028 [-0.00764,+0.00859]. The data do not establish generally better
+compression than PCA. The favorable rank-16 signal is localized and exploratory.
+
+The uncompressed fitted head reaches 70.04% accuracy / 0.56769 log loss; the
+fixed PickScore teacher reaches 75.69% / 0.51505. The position-only accuracy
+baseline is 60.81%. Teacher/reference values differ from the old single-split
+figures because the final summary evaluates all 1,471 normalized prompt groups
+with equal prompt weights. The protected original judge table uses its own
+reported protocol and has not been altered.
+
+The cleaned rank-64 sensitivity result is 77.95% gradient energy for the gradient
+basis, 14.56% for PCA and 54.93% for prompt-derived directions. Centered image
+variance retention is 28.25% versus PCA 60.06%.

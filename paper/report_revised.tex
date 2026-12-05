@@ -1,0 +1,818 @@
+\documentclass{article}
+
+% [preprint] shows your names, removes the review line numbers, and puts
+% "Preprint." in the footer. Remove it for an anonymous, line-numbered copy;
+% use [final] for the camera-ready look.
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+% --- Handy placeholder macro (delete before submitting) ---------------------
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+% ===========================================================================
+\title{SPOT-Diffusion: Selective Preference Optimal Transport for Diffusion Model Distillation 
+% (Pre-Analysis Plan)
+}
+
+\author{%
+  Gabriel Visotsky \\
+  \texttt{gvisotsk@stanford.edu} \\
+  \And
+  Lutong Hao \\
+  \texttt{lhao@stanford.edu} \\
+  \And
+  Ruiyan Huang \\
+  \texttt{ruiyanh@stanford.edu} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+To avoid overwriting valuable student behavior when distilling stronger generators, we introduce preference-aware selective optimal-transport distillation, a framework for generative models implemented with image diffusion models. Using pairwise comparisons, we train a prompt-conditioned Bradley–Terry reward model on frozen image features and find that a low-dimensional subspace retains most held-out preference-prediction accuracy. We construct a preference-aware transport cost from leading eigendirections of aggregated reward gradients, then use it to couple normally sampled teacher and student outputs while anchoring the student to its original feature structure outside the learned preference-sensitive subspace. Across teacher–student pairs spanning architectures and capacities, we test whether the learned geometry transfers and whether teacher strengths underrepresented in the student, such as accurate object counts and spatial relationships, can be acquired without erasing student capabilities. [Post experiments...] At matched student capacity and inference budgets, our method outperforms standard distillation and generic feature-space optimal transport on external image-preference-model and vision-language-judge evaluations, while limiting feature drift and preserving prompt alignment and diversity.
+\end{abstract}
+\section{Introduction and Background}
+\label{sec:overview}
+% ~0.5--0.75 page. (6%)
+
+% Justification for why this problem matters
+
+Distillation can reduce image generation cost by transferring capabilities from larger teacher generative models to  smaller student models. However, traditional distillation typically uses objectives where human preferences are not explicitly accounted for.  The indiscriminate matching might overwrite desirable characteristics of the student, particularly when  the student has limited capacity. For example, a student specializing in stylized rendering may learn more accurate spatial relationships and prompt adherence from the teacher, but directly matching the teacher's photorealist output might replace the student's desirable artistic style. This motivates selective knowledge transfer, prioritizing a subset of desirable teacher capabilities while preserving student's existing strength. 
+
+% Clear problem statement and research question
+Our central research question is therefore: \textbf{can learned human preferences guide selective transfer of teacher knowledge while preserving valuable characteristics of the student?} 
+We investigate this in two stages. 
+First, we train a Bradley-Terry reward model on pairwise human preference data, using features extracted from pretrained CLIP encoders \citep{radford2021clip}. We then identify a low dimensional preference-sensitive subspace by analyzing the learned reward function's sensitivity to changes in the feature space.
+In the second stage, we use the learned geometry to guide optimal transport distillation by assigning greater weight to teacher–student differences along directions of higher predicted preference sensitivity. To preserve student's existing capabilities, we regularize deviations from the original student in the orthogonal complement of this subspace. 
+
+% Explicit connection to course topics (cite relevant lectures/chapters)
+
+
+This project directly connects to several concepts from
+CS 329H. We use the Bradley--Terry model (Lecture 2) to
+approximate population-level human preferences through a
+shared, prompt-conditioned scalar utility function, fitted
+by maximum likelihood estimation (Lecture 5).
+RLHF and DPO (Lectures 8--9) motivate our general use of preference-aligned
+optimization while controlling deviation from a reference
+model through KL regularization, which we also employ in
+our entropy-regularized OT objective to regularize the
+transport coupling rather than the model's output
+distribution. DPO based methods (Lecture 8-9), on diffusion models, directly serve as a baseline for our method. Additionally, our preference geometry
+$H=\mathbb{E}[gg^\top]$, where
+$g=\nabla_f r_\psi(f,c)$, shares the gradient outer-product
+structure of Fisher information studied in Lecture 7,
+although it measures reward sensitivity rather than
+parameter uncertainty. Finally, inspired by
+Erdem B{\i}y{\i}k's guest lecture on comparative
+natural-language feedback, we investigate whether verbal
+descriptions of preferences can be mapped to meaningful
+directions in CLIP feature space to interpret and
+potentially guide selective knowledge transfer.
+
+
+% Realistic scope for a 3 person team
+To keep the project computationally feasible and possible to complete by our team in the timeframe, we will focus on smaller student models during the diffusion training, as well as using frozen CLIP feature encoders and a frozen reward model during the distillation. We will also employ caching teacher samples to reduce training compute and will first test our ideas using smaller scale experiments. We look to explore additional model pairings and capacities as computational resources permit. 
+
+% ===========================================================================
+\section{Literature Review}
+\label{sec:litreview}
+% ~0.75--1 page. Cover at least 3 papers. (6%)
+% Group papers by theme rather than listing them one by one, and end with
+% the gap your project fills.
+
+\paragraph{Preference-Based Model Alignment}
+
+
+Diffusion models, like language models, can be aligned
+with human preferences through reward-based reinforcement
+learning or direct preference optimization.
+\citet{wallace2024diffusion} introduce Diffusion-DPO,
+which adapts DPO to diffusion models using a
+denoising-based approximation of image likelihoods,
+enabling fine-tuning from pairwise human comparisons
+without an explicit reward model or online generation. However, optimizing for learned preferences can lead to
+reward overoptimization and reduced generative diversity.
+\citet{chen2026taming} identify this phenomenon as
+Preference Mode Collapse (PMC) and introduce D$^2$-Align,
+which learns a directional correction in the reward model's
+embedding space to mitigate reward biases and preserve
+diversity during optimization.
+While D$^2$-Align demonstrates the importance of
+directional information for preference alignment, it
+focuses on correcting reward signals rather than
+identifying which teacher--student differences should be
+transferred. Our approach instead uses reward sensitivity
+to construct a preference-aware transport geometry,
+selectively transferring teacher capabilities while
+regularizing changes in preference-insensitive directions. We will build on these results by using Diffusion-DPO and $D^2$-Align as baselines to evaluate
+whether selective distillation offers advantages over standard
+DPO.
+
+
+\paragraph{Distribution Matching and Knowledge Distillation}
+\citet{wang2026rwtd} introduce Reward-Weighted Transport
+Distillation (RWTD), which aligns one-step generative models
+using scalar rewards and feature-space optimal transport.
+Its reward-tilting operator
+$T_{\beta,r}[p](x)\propto p(x)e^{\beta r(x)}$
+solves the KL-regularized reward maximization problem
+$T_{\beta,r}[p]=\arg\max_q
+\{\mathbb{E}_{x\sim q}[r(x)]
+-\frac{1}{\beta}D_{\mathrm{KL}}(q\|p)\}$,
+connecting RWTD to the objectives underlying RLHF and DPO
+(Lectures 8--9). RWTD constructs an adaptive target by
+mixing reward-weighted distributions from the current
+generator and a frozen reference model, balancing reward
+improvement with preservation of the original distribution.
+It then computes feature-space OT couplings and uses
+partial-step barycentric regression to iteratively update
+the generator toward this target. However, preference
+information determines which samples receive greater
+weight, while the transport geometry remains a generic
+feature-space distance. Similarly,
+\citet{huang2026reinforcingfewstepgeneratorsrewardtilted}
+introduce Reward-Tilted Distribution Matching Distillation
+(RTDMD), combining teacher distribution matching with
+reward maximization to align few-step generators.
+In a complementary direction, \citet{kim2025vip} introduce
+V.I.P., an iterative preference-based distillation framework
+for compressed video diffusion models that combines DPO
+and supervised fine-tuning to recover capabilities lost
+during pruning. By constructing preference pairs targeting
+underperforming attributes, V.I.P. selectively improves
+weaker student capabilities while seeking to preserve
+existing strengths. However, this selectivity operates
+through training data and objectives rather than a learned
+transport geometry. Building on these approaches, we
+investigate whether human preferences can identify which
+directions of the teacher--student discrepancy are worth
+transferring. Rather than reweighting samples, we use
+reward sensitivity to define a preference-aware OT cost
+with uniform sample weights, while explicitly penalizing
+changes in complementary feature directions. This allows
+us to test whether selectively matching preference-relevant
+features can recover the teacher's advantages while
+preserving desirable behavior of the original student.
+
+
+% \paragraph{Representation Learning and Geometric Alignment}
+% \cite{wang2026geometryawarepreferenceoptimizationtexttoimage} propose Anisotropic Geometry-Aware
+% Preference Optimization (APO), which uses the frozen reference model's
+% Jacobian to weight denoising errors during preference optimization.
+% Their results suggest that accounting for local geometry can improve
+% alignment while limiting degradation in image quality and diversity.
+% Our project explores a related idea, but derives geometry from learned
+% reward gradients in CLIP feature space and applies it to teacher--student
+% optimal transport.
+
+% ===========================================================================
+\section{Proposed Methods and Analysis}
+\label{sec:methods}
+% Detailed description of your approach
+% Connection to course material
+% Expected experimental setup or analysis plan
+% Data sources or simulation approach
+% Evaluation metrics you plan to use
+\subsection{Methods}
+
+\paragraph{Learning a preference reward model}
+We will first learn a reward model that predicts human preferences
+conditioned on a text prompt. Let
+$\mathcal{D}=\{(c,x_a,x_b,y)\}$ denote the pairwise comparison
+data, where $c$ is the prompt embedding given by a CLIP text embedding and
+$y=1$ indicates that image $x_a$ is preferred to $x_b$.
+Let $f(x)\in\mathbb{R}^d$ be CLIP image encoder \citep{radford2021clip}.
+We train a nonlinear reward head $h_\psi$ on the full
+image-feature space:
+$r_\psi(x,c)=h_\psi(f(x),c)$.
+Then we fit $\psi$ using a Bradley--Terry model:
+\begin{align*}
+    p_\psi(x_a\succ x_b\mid c)
+    &=\sigma\!\left(r_\psi(x_a,c)-r_\psi(x_b,c)\right),\quad
+    \label{eq:paot-bt}
+    \mathcal{L}_{\mathrm{pref}}(\psi)
+    =\mathbb{E}_{\mathcal{D}}\!\left[
+        -y\log p_\psi-(1-y)\log(1-p_\psi)
+    \right],
+\end{align*}
+where $\sigma$ is the logistic sigmoid. The image and text
+encoders remain frozen. Unlike jointly learning a
+low-dimensional projection, we first train the reward model
+on the full feature space and subsequently identify its
+most preference-sensitive directions.
+
+\textbf{Preference-aware geometry.}
+For each training prompt $c\sim\mathcal D_c$, we will construct a fixed bank
+of $L$ anchor images, sampled equally from the teacher and original
+student. This allows us to estimate reward sensitivity near both
+distributions. We define the reward gradient with respect to the full
+image-feature representation as
+    $g(c,x)=
+    \left.\nabla_v h_\psi(v,c)\right|_{v=f(x)}$.  
+We can then estimate
+\begin{equation}
+    H=
+    \frac{1}{NL}
+    \sum_{i=1}^N\sum_{\ell=1}^L
+    g(c_i,x_\ell^{c_i})
+    g(c_i,x_\ell^{c_i})^\top.
+\end{equation}
+% Intuitively, for a small feature displacement $\Delta f$, the
+% predicted reward changes approximately by
+% $g^\top\Delta f$, whose square is
+% $\Delta f^\top gg^\top\Delta f$. Thus, $H$ captures directions of greatest average squared
+% reward sensitivity across teacher and student outputs,
+% following the gradient-based active subspace framework
+% of \cite{constantine2014active}.
+The leading $k$ eigenvectors of $H$, collected in $U_k$, identify
+directions of greatest average squared local reward sensitivity. These define the projected representation $z(x)=U_k^\top f(x)$ and $\Pi_k=U_kU_k^\top$
+where $\Pi_k$ is the orthogonal projector onto the
+learned preference-sensitive subspace, and $z(x)$
+gives the corresponding low-dimensional coordinates.
+
+% \textbf{Prompt-specific preference weighting.} 
+% For a small, $\Delta z \in \mathbb{R}^k$ and with a fixed prompt, the change in
+% predicted reward is approximately
+% $\left(U_k^\top g(x, c)\right)^\top \Delta z(x)$.
+% Consequently, the average squared reward sensitivity
+% for a displacement $\delta z$ is
+% \[
+% \begin{aligned}
+%     \text{Avg. squared linearized reward change}(\Delta z)
+%     &= \frac{1}{L}\sum_{\ell=1}^{L}
+%     \left((U_k^\top g(c,x_\ell^c))^\top\Delta z\right)^2
+%     =\Delta z^\top H_c\Delta z
+% \end{aligned}
+% \]
+% where $H_c
+%     =\frac{1}{L}\sum_{\ell=1}^{L}
+%     (U_k^\top g(c,x_\ell^c))
+%     (U_k^\top g(c,x_\ell^c))^\top$. 
+Within this subspace, we will compute a prompt-specific matrix
+ by averaging the outer products of projected reward gradients
+$U_k^\top g(c,x)$ over that prompt's anchor bank, defined as $H_c = \frac{1}{L} \sum_{\ell=1}^{L}
+    (U_k^\top g(c,x_\ell^c))
+    (U_k^\top g(c,x_\ell^c))^\top$.
+This naturally motivates a \textbf{preference-aware transport cost}
+that penalizes teacher--student discrepancies more strongly
+along directions of high predicted reward sensitivity:
+$C_c(z,z')=\frac{1}{k}
+    (z-z')^\top H_c(z-z')$. 
+Thus, $U_k$ selects the preference-sensitive subspace,
+while $H_c$ determines the relative importance of
+discrepancies within that subspace for each prompt.
+
+\textbf{Selective transport and student optimization.}
+Using our preference-aware cost $C_c$, we compute the
+entropy-regularized optimal transport objective
+\citep{cuturi2013sinkhorn} between empirical teacher and student
+feature distributions.
+We solve this problem using Sinkhorn iterations and use the
+debiased Sinkhorn divergence \citep{feydy2019interpolating},
+$S_{\varepsilon,c}$, as our student alignment loss.
+% This measures the discrepancy between teacher and student
+% feature distributions under our learned preference-aware geometry,
+% emphasizing differences along directions most relevant to
+% predicted human preference.
+
+% To preserve the original student's behavior outside the
+% learned preference-sensitive subspace, we define the
+% complementary projector $Q_k=I_d-\Pi_k$. Suppose we have a current student generator, $G_\theta(c, \zeta)$ and the original student generator, $G_0(c, \zeta)$, for prompt $c$ and fixed randomness $\zeta$. This gives a regularizer $
+%     \mathcal R_\perp(\theta)
+%     =
+%     \frac{1}{d-k}\mathbb E_{c\sim\mathcal D_c} \mathbb{E}_\zeta\left[
+%     \left[
+%         \|Q(f(G_\theta(c, \zeta))-f(G_0(c, \zeta))\|_2^2
+%     \right]\right]$. 
+
+At distillation iteration $t$, for each sampled prompt $c$, let
+$\widehat\mu_{\theta_t}^c$ and $\widehat\nu_T^c$ denote the empirical distributions of projected features from student
+and teacher samples respectively. The distillation objective is
+\begin{equation}
+    \mathcal L(\theta_t)
+    = \mathbb E_{c\sim\mathcal D_c}\left[
+        S_{\varepsilon,c}
+        \bigl(\widehat\mu_{\theta_t}^c,\widehat\nu_T^c\bigr)
+    \right]
+    + \lambda\mathcal R_\perp(\theta_t).
+    \label{eq:paot-objective}
+\end{equation}
+Here, minimizing the Sinkhorn divergence encourages the student
+to match the teacher's distribution along preference-sensitive
+directions. The second term $\mathcal{R}_{\perp}$ is a regularization term that penalizes feature differences
+in the orthogonal complement of the selected subspace, between
+adapted and original student outputs.
+% This encourages keeping complementary
+% student features while the transport term promotes teacher matching
+% within the selected subspace. 
+We optimize iteratively, taking stochastic gradient steps
+% $    \theta_{t+1}
+%     =\theta_t-\eta_t
+%     \widehat{\nabla}_\theta\mathcal L(\theta_t)$, 
+then resampling from the updated student and recomputing
+the OT couplings. During distillation, the teacher, original student, reward
+head, encoders, anchor bank, and preference geometry remain
+fixed.
+
+
+\subsection{Data, Models, and Compute}
+We will use human preference comparisons from Pick-a-Pic v2
+\citep{kirstain2023pickapic} and HPDv3
+\citep{ma2025hpsv3}. Pick-a-Pic v2 contains over one million
+preference examples, while HPDv3 includes images from SDXL
+and other generative models, alongside additional Pick-a-Pic
+and ImageRewardDB comparisons. 
+%We will remove duplicate
+%comparisons and enforce disjoint prompts and images across
+%training, validation, and test sets. 
+Our primary teacher and student models are SDXL
+\citep{podell2024sdxl} and SD 1.5 \citep{rombach2022ldm},
+respectively. Additional candidate pairs include SDXL with
+Mo-Di-Diffusion \citep{nitrosockeModi} to study cartoon-style
+preservation, and SDXL with BK-SDM-Tiny \citep{kim2024bksdm}
+or SSD-1B \citep{gupta2024progressive} to study highly
+compressed students. We plan to conduct larger-scale experiments on NVIDIA A6000
+and H200 GPUs, utilizing NVIDIA TITAN GPUs for smaller-scale
+experiments and LoRA \citep{hu2022lora} where applicable to reduce computational
+and memory requirements.
+
+
+
+\subsection{Experiments and Analysis}
+
+\paragraph{Preference prediction and representation quality.}
+For held-out comparisons, we predict human choices using
+$p=\sigma(r_\psi(x_a,c)-r_\psi(x_b,c))$ and report
+prediction accuracy and log loss. We will compare linear
+reward heads against nonlinear MLPs of varying sizes to
+assess whether modeling complex preference interactions
+improves prediction. To evaluate the quality of our
+preference-sensitive subspace, we will retrain reward heads
+on features projected onto its leading eigenvectors and
+compare against dimension-matched PCA and random projections.
+This tests whether reward-sensitive directions preserve
+more preference information than directions selected by
+feature variance alone. We additionally use RichHF-18K \citep{liang2024richhf}
+to measure correlations with human ratings of aesthetics,
+alignment, and artifact quality.
+
+\paragraph{Semantic interpretation and natural-language-guided preference geometry.}
+We will investigate whether learned preference-sensitive
+directions correspond to interpretable visual concepts,
+such as photorealism, composition, or color. For each concept
+$a$, we prompt an LLM to generate $K$
+diverse pairs of contrasting descriptions
+$\{(d_{a,k}^+,d_{a,k}^-)\}_{k=1}^K$, varying contextual
+details while isolating the attribute of interest.
+Inspired by \citet{patashnik2021styleclip}, we construct
+semantic directions by averaging CLIP embedding differences
+and normalizing, and then we measure the reward model's sensitivity to each concept
+through $
+t_a = \frac{1}{K}\sum_{k=1}^K
+\left(e(d_{a,k}^+)-e(d_{a,k}^-)\right)$ and $I(a)=\frac{t_a^\top Ht_a}{||t_a||^2} $. 
+% Larger $I(a)$ values indicate greater average squared reward
+% sensitivity along that semantic direction. 
+By projecting
+teacher--student feature differences onto these directions,
+we aim to identify interpretable attributes that contribute
+to the teacher's preference advantage. We will additionally
+track these projections throughout distillation to determine
+which attributes converge toward the teacher.
+
+
+\paragraph{Distillation performance and ablations.}
+We will generate four images per prompt on 200 held-out
+Pick-a-Pic prompts \citep{kirstain2023pickapic},
+GenEval \citep{ghosh2023geneval}, and 100 TIFA prompts
+\citep{hu2023tifa}.
+Evaluation metrics include PickScore \citep{kirstain2023pickapic}
+and HPSv3 \citep{ma2025hpsv3} win rates against
+the original student, GenEval for compositional alignment,
+TIFA for scene correctness, and complementary-feature
+drift for student preservation.
+Baselines include the original student, Euclidean OT with
+the same preservation penalty, Diffusion-DPO, and $D^2$-Align.
+We will do ablations on subspace dimension $k$ and
+preservation strength $\lambda$.
+For Mo-Di-Diffusion, we will measure cartoon-style
+preservation by comparing original and adapted images
+using CLIP similarity \citep{radford2021clip} to contrasting
+style descriptions.
+Combined with prompt-alignment metrics, this will assess
+whether distillation improves preferences while preserving
+the student's original style.
+
+\section{Results}
+
+\subsection{Learning Preference Judge}
+\label{subsec:judge}
+
+Before adopting PickScore \citep{kirstain2023pickapic}, we tried to train our own judge. We fit Bradley-Terry judges on 100k Pick-a-Pic v2 pairs. Ties and identical-image pairs are dropped. We also randomized A/B orders to guard against position bias. Each judge assigns a score
+$r(v, c)$ to an image, where $v$ and $c$ are the image and its prompt embeddings from the frozen OpenAI CLIP ViT-L/14 \citep{radford2021clip} (768-d), and models $P(A \succ B) = \sigma(r(v_A, c) - r(v_B, c))$.
+
+We compare (a) a linear head on $[v, v\odot c]$ (1.5k parameters), (b) a GELU MLP on $[v, c, v\odot c]$ (1.3M), and (c) a bilinear head that adds a rank-64 term $(A^\top c)\cdot(B^\top v)$, which allows  preferred direction $w(c)=w+BA^\top c$ to rotate with the prompt (100k).
+Each head is trained with AdamW with early-stopping on validation log loss. 
+
+In parallel, we trained reward models on Google Cloud using SigLIP~2
+So400m image and text features \citep{tschannen2025siglip}.
+Unlike the CLIP heads above, these models retain image-patch and text-token
+features, allowing attention layers to compare parts of an image with words
+in the prompt. The final score combines this learned comparison with a
+trainable multiple of SigLIP's original image--text similarity.
+We explored larger and smaller heads, more training pairs, stronger
+regularization, and a pilot with low-rank encoder adaptation.
+PickScore \citep{kirstain2023pickapic} performed best on the shared validation
+comparisons (Table~\ref{tab:judge-accuracy}), motivating its use as the frozen
+reward model for the subsequent geometry and distillation experiments.
+
+\begin{table}[!ht]
+  \caption{Pairwise accuracy (\%). The CLIP-L heads trained on 80k pairs report
+  three-seed means on 318 official \emph{validation\_unique} and 10,006
+  prompt-disjoint test pairs. The 24.3k-pair pilot ($^\dagger$) uses 3,157
+  validation and 3,076 test pairs. SigLIP 2 uses 6,000 validation pairs
+  (1,500 for $^\ddagger$) and a shared 2,000-pair test. SigLIP 2 checkpoints
+  were selected on validation. PickScore training overlap remains possible.}
+  \label{tab:judge-accuracy}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{minipage}[t]{0.47\linewidth}
+    \centering
+    \begin{tabular}[t]{@{}lrrr@{}}
+      \multicolumn{4}{@{}l}{\textbf{Frozen CLIP ViT-L/14}} \\
+      \toprule
+      Judge & Params & Val. & Test \\
+      \midrule
+      Similarity & 0 & 58.2 & 62.3 \\
+      Linear & 1.54k & 64.9 & 66.8 \\
+      Small MLP$^\dagger$ & 590k & 64.5 & 63.8 \\
+      GELU MLP & 1.31M & 63.5 & 67.0 \\
+      Rank-64 bilinear & 99.8k & 64.9 & 67.2 \\
+      PickScore & -- & \textbf{73.6} & -- \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.52\linewidth}
+    \centering
+    \begin{tabular}[t]{@{}lrrrr@{}}
+      \multicolumn{5}{@{}l}{\textbf{SigLIP 2 So400m}} \\
+      \toprule
+      Judge & Params & Pairs & Acc.\\
+      \midrule
+      Similarity & 0 & 0 & 58.43 &  \\
+      Fusion & 55.77M & 18k & 68.33 & \\
+      \quad continued & 55.77M & 60k & 66.03 & \\
+      \quad with LoRA & 56.36M & 60k & 64.55 &  \\
+      Fusion, warm & 9.93M & 360k & 66.58 & \\
+      \quad scratch & 9.93M & 360k & 68.03 &  \\
+      \quad stronger reg. & 9.93M & 360k & 67.58 & \\
+      PickScore & -- & -- & \textbf{75.77} &  \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}
+\end{table}
+
+\paragraph{Effect of data scale and model capacity.}
+The experiments do not show a consistent benefit from additional capacity or
+data. On the shared 6,000-pair validation set, the 360k-pair scratch head
+reached 68.03\% accuracy, versus 66.58\% for continuation and 67.58\% with
+stronger regularization. The paired regularized-minus-scratch difference was
+$-0.45$ percentage points (95\% prompt-bootstrap interval
+$[-0.98,0.06]$). These checkpoint-selected validation results do not isolate
+a data-scaling effect or establish performance on an untouched test set.
+
+\subsection{Synthetic Experiments}
+\label{sec:synthetic}
+
+\paragraph{Setup and protocol.}
+For $d$-dimensional outputs, prompts are contexts $c\sim\mathcal N(0,I_d)$.
+A seeded random rotation defines a rank-$r$ content basis
+$U_\star\in\mathbb R^{d\times r}$, its complement $V_\star$, and a style
+basis $B$ within that complement. The catalog contains $N_{\rm cat}$ content
+vectors $v_j=U_\star a_j$, with Gaussian $a_j$ sharing a catalog-wide
+root-mean-square normalization. The $M$ styles are $s_m=\rho B u_m$:
+$\rho$ is their radius, and unit vectors $u_m$ are equally spaced around a circle.
+The target distributions for teacher ($T$) and original student ($0$) are
+\[
+x=v_J+s_S+\epsilon,\quad \epsilon\sim\mathcal N(0,\sigma_x^2I_d),\qquad
+\Pr_q(J=j\mid c)\propto e^{\kappa_q c^\top A v_j},\quad S\sim\pi_q,
+\]
+Here $A=r^{-1/2}U_\star U_\star^\top$, $\sigma_x$ controls item noise,
+and $\kappa_T>\kappa_0$ gives the teacher a stronger reward preference.
+Style probabilities are $\pi_T(m)=1/M$ and
+$\pi_0=(p_0,(1-p_0)/(M-1),\ldots)$, with student bias $p_0>1/M$.
+Content and style are independent conditional on $c$; oracle reward
+$r_\star(x,c)=c^\top Ax$ ignores style. Increasing $M$ adds modes, not dimensions.
+Conditional diffusion generators approximate these targets using disjoint
+training, validation, and test sets of $N_{\rm train}$, $N_{\rm val}$,
+and $N_{\rm test}$ contexts.
+
+Reward fitting uses $N_{\rm pair}$ comparisons with
+$y\sim\operatorname{Bernoulli}(\operatorname{sigmoid}[r_\star(x_A,c)-r_\star(x_B,c)])$.
+Pairs sample content/style uniformly from an enlarged pool of $N_{\rm reward}$
+training contexts, with item-noise standard deviation $\sigma_{\rm pair}>\sigma_x$.
+Isotropic OT replaces
+$H_c$ by $\operatorname{tr}(H_c)I_k/k$, otherwise sharing our subspace and
+preservation penalty. Across $N_{\rm seed}$ seeds, we sweep preservation
+weight $\lambda$, style count $M$, true rank $r$ (retaining $k=r$), and
+corruption $\sigma$. OT uses $T_{\rm OT}$ updates at learning rate $\eta_{\rm OT}$.
+Corruption uses $A_\sigma=(A+\sigma D)/\sqrt{1+\sigma^2}$, with a fixed Gaussian
+matrix orthogonalized and rescaled to give
+$\langle A,D\rangle_F=0$ and $\|D\|_F=\|A\|_F$; evaluation always uses clean $A$.
+At baseline rank $r_{\rm base}$, Diffusion-DPO \citep{wallace2024diffusion}
+reuses the comparisons and frozen-student reference, sweeping regularization
+$\beta$, learning rate $\eta_{\rm DPO}$, and update budget $T_{\rm DPO}$.
+
+\paragraph{Results and limitations.}
+Using $N_{\rm eval}$ samples on each of $N_{\rm test}$ held-out prompts,
+let $\bar r_q$ be mean
+oracle reward for generator $q$. Utility-gap closure is
+$G=(\bar r_\theta-\bar r_0)/(\bar r_T-\bar r_0)$.
+Preservation error is
+$E_\perp=D_\perp(P_\theta,P_0)/D_\perp(P_T,P_0)$, where
+$D_\perp(P,Q)=\mathbb E_c[\operatorname{SW}_2^2(V_\star^\top X_P,V_\star^\top X_Q\mid c)]$.
+Here $P_q$ denotes generator $q$'s distribution; squared sliced-Wasserstein
+distance averages sorted-sample squared differences along $L$ fixed random
+unit directions. At $E_\perp=0.10$, ours closes 72.9\% of
+the gap versus 64.4\% for isotropic OT (Table~\ref{tab:synthetic-ablation});
+all four paired gains are positive (4.3--13.2 pp).
+Gains persist across style counts and moderate corruption, but vanish at
+$\sigma=1$. Other true ranks show no consistent advantage; varying $r=k$
+is not a fixed-problem compression sweep.
+At the same error, DPO closes 37.5\% after 8,000 updates. Its 400-update
+curves do not bracket the target in every seed, so we do not extrapolate.
+All baseline and rank-16 teachers and 32-style students fail the archived
+fidelity gates; all seeds remain. The passing 8-/16-style settings also
+favor ours over isotropic OT in every seed, but do not validate the baseline.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.74\linewidth]{plots/synthetic_revision.pdf}
+    \caption{\textbf{Synthetic utility--preservation trade-off (zoomed view).}
+    Four-seed means; lines join nondominated settings. OT uses 400 updates;
+    this earlier DPO sweep uses 8,000 and learning rate $3\times10^{-4}$.
+    Table~\ref{tab:synthetic-ablation} also varies DPO's rate. These are not
+    compute-matched comparisons. The teacher is $(1,100\%)$; utility above
+    100\% does not establish generator fidelity.}
+    \label{fig:synthetic-pareto}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \caption{\textbf{Synthetic ablations at $E_\perp=0.10$.}
+    Four-seed mean utility-gap closure (\%); gain is ours minus isotropic OT (pp).
+    OT uses 400 updates and DPO 8,000; both sweep 19 settings. Per-seed
+    interpolation summarizes test curves, not validation-selected models.
+    DPO's labels and reference stay fixed across reward corruption, so its
+    values repeat on the right.}
+    \label{tab:synthetic-ablation}
+    \begin{minipage}[t]{0.49\linewidth}
+    \centering
+    \textbf{Style count ($r=8$)}\par\smallskip
+    \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        Styles & Ours & Iso. & DPO & Gain \\
+        \midrule
+        3 (base) & 72.9 & 64.4 & 37.5 & $+8.5$ \\
+        8 & 76.3 & 68.7 & 40.4 & $+7.6$ \\
+        16 & 75.9 & 67.1 & 45.6 & $+8.8$ \\
+        32 & 74.7 & 64.6 & 37.2 & $+10.1$ \\
+        \bottomrule
+    \end{tabular}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.49\linewidth}
+    \centering
+    \textbf{Reward corruption}\par\smallskip
+    \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        Reward & Ours & Iso. & DPO & Gain \\
+        \midrule
+        Exact reward & 81.3 & 67.4 & 37.5 & $+13.9$ \\
+        $\sigma=0.1$ & 80.9 & 67.4 & 37.5 & $+13.5$ \\
+        $\sigma=0.25$ & 79.3 & 66.7 & 37.5 & $+12.6$ \\
+        $\sigma=0.5$ & 74.5 & 64.0 & 37.5 & $+10.6$ \\
+        $\sigma=1$ & 43.3 & 43.9 & 37.5 & $-0.6$ \\
+        \bottomrule
+    \end{tabular}
+    \end{minipage}
+\end{table}
+
+\subsection{Preference Subspaces and Their Semantic Interpretation}
+\label{sec:subspace-analysis}\label{sec:semantic-analysis}
+
+\paragraph{How many directions capture reward sensitivity?}
+We use the leading eigenvectors $U_k$ of the uncentered gradient second
+moment $H=\mathbb E[gg^\top]$ \citep{constantine2014active}.
+Using PickScore's 1,280 pooled coordinates and two images per prompt,
+we fit on 1,030 prompts and evaluate on 441 disjoint normalized prompts.
+We compare with centered feature PCA,
+directions fitted from prompt vectors $W^\top t(c)$ alone, and random
+orthonormal bases. Held-prompt gradient coverage is
+$\rho_k=\sum_i\|U_k^\top g_i\|^2/\sum_i\|g_i\|^2$.
+At rank 64, the gradient basis retains 78.0\% of this energy, versus
+14.6\% for PCA, 54.9\% for the prompt-derived basis, and 5\% expected
+at random (Figure~\ref{fig:subspace-controls}a). Conversely, it retains
+28.2\% of centered image-feature variance, versus 60.1\% for PCA.
+Sensitivity and ordinary visual variation therefore favor different directions.
+
+\paragraph{Can a small subspace predict human preferences?}
+For every basis at 16 ranks from $k=1$ to $512$, we train
+a linear Bradley--Terry head on human pair labels. With pooled image $v$,
+visual projection $W$, and unit prompt embedding $t$, define
+\[
+ a_k=U_k^\top v/\|Wv\|,\qquad b_k=U_k^\top W^\top t,\qquad
+ f_k(v,c)=\theta_k^\top[a_k;\,a_k\odot b_k].
+\]
+The $2k$ coefficients weight image coordinates and their prompt interactions;
+pair probability is $\sigma(f_k(v_A,c)-f_k(v_B,c))$.
+``Prompt-derived'' describes the basis; every head still uses images.
+Retaining $\|Wv\|$ tests feature information, not end-to-end encoder compression.
+Three repetitions of five-fold cross-validation cover 1,471 normalized prompt
+groups (6,000 comparisons). Three-fold inner validation selects L2 strength by
+log loss, refitting bases and scales within each training fold. We average
+each prompt's three held-out metrics, then weight prompts equally.
+
+Gradient-head accuracy rises from 59.1\% at $k=1$ to 71.1\% at $k=64$,
+while log loss falls from 0.670 to 0.569 (Figure~\ref{fig:subspace-controls}b--c).
+At $k=16$, gradient accuracy is 68.5\% versus PCA's 66.7\%; its 1.81-point
+gain has a symmetric normal-approximation 95\% paired interval $[0.16,3.46]$. However, bands adjusted
+jointly over all 16 ranks and both metrics include zero throughout.
+The localized advantage does not establish generally better compression
+than PCA for this head. The uncompressed trained head
+reaches 70.1\% accuracy and 0.5675 log loss, versus the fixed teacher's
+75.7\% and 0.515; this gap cannot be attributed to compression alone.
+Intervals condition on the computed fits; the validation archive was reused,
+and reward-pretraining overlap remains possible.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{plots/geometry_revision.pdf}
+\caption{\textbf{Sensitivity and preference prediction across dimensions.}
+(a) Gradient energy on 441 held prompts, excluding a duplicate fitting caption.
+(b--c) Repeated cross-validation accuracy and log loss. Lines connect means of
+2,500 prompt-bootstrap draws. Gradient/PCA shading is centered at those means
+with half-width $1.96$ bootstrap standard deviations: pointwise normal
+approximations, conditional on fitted models. Random uses 15 bases.
+Horizontal references show the teacher, trained uncompressed head, and
+training-selected fixed-side accuracy.}
+\label{fig:subspace-controls}
+\end{figure}
+
+\paragraph{Stability and transfer.}
+Two-image prompt means account for 99.8\% of held gradient trace; two anchors
+cannot estimate population within-prompt variance. Across ten repeated
+pairs of disjoint fitting subsets, increasing prompts from 128 to 512 raises
+rank-64 basis overlap from 0.30 to 0.49 (mean squared principal cosine;
+random expectation 0.05). Individual directions remain sample-dependent.
+With 128 fitting and 128 evaluation prompts per dataset, using the other
+dataset's basis reduces coverage from 74.5\% to 67.8\% on Pick-a-Pic and
+71.2\% to 61.8\% on HPDv3 \citep{ma2025hpsv3}. Prompt and image
+distributions change together in this transfer test.
+
+\paragraph{Giving directions natural-language meaning.}
+Inspired by text-difference directions \citep{patashnik2021styleclip}, we
+author 40 attribute probes. For each attribute, three alternative phrasings
+are crossed with eight scenes to form 24 positive/negative description pairs.
+For saturation, phrases such as ``highly saturated colors'' versus
+``desaturated colors'' and ``vivid, intense hues'' versus ``muted, subdued hues''
+are applied to the same portrait, landscape, bicycle, and other scenes.
+Only the attribute phrase changes within each pair. For unit text embeddings
+$e$, we average the differences and normalize once more:
+$t_a=\operatorname{normalize}(\frac1{24}\sum_{j=1}^{24}[e(d^+_j)-e(d^-_j)])$.
+Averaging reduces dependence on one wording or scene; it does not validate
+the attribute label.
+
+To compare text and image directions in the same coordinates, set
+$Q_k=\operatorname{orth}(WU_k)$. Alignment $\|Q_k^\top t_a\|^2$ measures
+how much of the concept direction lies in the mapped subspace.
+PCA tests whether alignment merely reflects common visual variation;
+random bases, mapped through the same $W$, provide a dimension-matched
+reference. Figure~\ref{fig:semantic-evidence} plots bootstrap means, calling
+values above 50\% ``high'': photorealism is high for both
+(gradient/PCA: 67.9/57.5\%), color warmth for PCA only (31.5/51.1\%),
+and contrast for neither (21.4/21.6\%). No probe's bootstrap mean is high
+for gradient alone; 3D rendering is borderline (49.97/39.25\%).
+These are descriptive categories: uncertainty spans can cross 50\%,
+and ``low'' can still exceed random alignment (about 10\%).
+Unsigned overlap does not show that increasing an attribute raises reward.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{plots/semantic_revision.pdf}
+\caption{\textbf{Concept alignment and illustrative image coordinates.}
+(a) Gradient/PCA dots average 200 prompt-bootstrap refits; random averages
+20 seeds. Whiskers are symmetric mean $\pm1.96$ standard deviations over
+refits or seeds: descriptive spreads, not calibrated population confidence
+intervals. Labels compare gradient/PCA with the dotted 50\% guide.
+(b) Unchanged same-prompt images ordered by PickScore projection
+$s_a(x)=e_{\rm img}(x)^\top t_a$; these are selected observations,
+not controlled edits or causal reward gains.}
+\label{fig:semantic-evidence}
+\end{figure}
+
+\paragraph{Do correlated concepts change the interpretation?}
+The 40 unit probes have median absolute pairwise cosine 0.093, but
+photorealism/cartoon style reaches $-0.827$. Each probe's alignment remains
+defined; averaging them gives repeated semantic directions more weight.
+Writing the probe matrix as $T=[t_1,\ldots,t_{40}]=L\Sigma R^\top$ gives
+an orthonormal basis $L$ for the same span. All 40 directions are linearly
+independent, but 26 capture 90\% of $\|T\|_F^2$.
+For the original fitted bases, the basis-invariant mean
+$\|Q_{64}^\top L\|_F^2/40$ is 26.1\% for gradient,
+21.7\% for PCA, and 10.2\% for random bases, versus named-probe means
+36.7\%, 29.4\%, and 10.4\%. Thus the descriptive advantage persists with
+less weight on redundant concepts. These orthogonal axes mix named attributes;
+they need not have uncorrelated scores across images. We retain named probes
+for interpretation and use their orthogonal span as a separate check.
+
+An earlier ridge-regression check found no reliable advantage of these 40 named
+concept scores over 40 random directions for explaining PickScore reward margins.
+Predicting human choices and explaining a judge through chosen words are
+different questions. Wording changes some probes substantially, and no concept
+reliably explains differences in judge correctness after multiple-comparison
+correction; the semantic labels remain exploratory.
+
+\subsection{Diagnosed Issues in Image-Diffusion Training}
+\label{sec:training-issues}
+
+\paragraph{Geometry and targets.}
+For PickScore \citep{kirstain2023pickapic}, with $z=Wv/\|Wv\|$ and unit
+prompt embedding $t(c)$, the reward gradient is
+$g=\tau W^\top(I-zz^\top)t(c)/\|Wv\|$.
+Fixed-prompt gradients are nearly parallel: the leading eigenvalue holds
+a median 99.5\% of $H_c$'s trace in the 1,000-prompt, 64-anchor diagnostic.
+Matching therefore emphasizes a score-related discrepancy and weakly
+constrains other directions inside $U_k$. Rank one is not inherently a
+defect: the exact synthetic reward has rank-one local geometry too.
+Nor does sensitivity ensure a reward increase. The uniform SDXL target
+bank contains candidates, not exclusively human-preferred winners, and
+source labels do not compare them with our generated student images.
+
+\paragraph{Optimization and sampling.}
+Parameter gradients obey
+$\nabla_\theta\mathcal L=J_{f_\theta}^{\top}\nabla_f\mathcal L$;
+orthogonal feature directions can therefore interfere through the generator.
+An early run clipped 962 of 1,000 updates. At its final checkpoint,
+weighted preservation-to-matching gradient-norm ratios ranged from
+0.88 to 6.49 across four prompts. Clipping neither rebalances these terms
+nor bounds Adam's image-space displacement. Dividing matching by $k$
+while summing preservation over $d-k$ coordinates also changes their balance.
+On eight fixed images/four prompts with identical baseline outputs,
+full-ten-step gradients had a median 45.27 times the norm of gradients
+with adapters active only in the final two steps; median cosine was 0.057.
+This shows trajectory-dependent amplification and rotation; $H_c$ is
+never inverted. Latent-only FP64 finite differences supported the derivative.
+A separate GPU-resize backward-repeatability issue was repaired in a checked
+case, without resolving amplification. Later diagnostics already used
+four prompts/update, 17--32 images per side, and 64 balanced anchors, so
+the early two-image/teacher-only-bank explanation is insufficient.
+
+
+\section{Conclusion \& Future Work}
+
+\paragraph{Summary of contributions.} \todo{Rae}
+
+
+
+\section*{AI Use Disclosure Statement.}
+
+\paragraph{Impact statement.} 
+
+% What potential social, ethical, or environmental impacts could arise from this work?
+% How might the methods, data, or findings be misused, and what steps (if any) could mitigate those risks?
+% How have you ensured responsible attribution, data handling, and compliance with Stanford’s standards of academic integrity?
+% If your work involves human participants, sensitive data, or societal applications, what ethical considerations guided your approach?
+
+Preference-aligned distillation could make smaller, cheaper, more accessible image generators more helpful. It could potentially help lower compute and thus energy usage. On the other side, this could also mean that harmful, malicious images will be easier to produce.
+
+Also, our rewards model are trained on Pick-a-Pic, which is a dataset collected from a self-selected group of online users. The preference may not be representative of all cultures and communities. Optimizing against such dataset has risks of strong biases and might invite reward hacking. 
+
+\todo{mitigation}
+
+To ensure responsible attribution, data handling, and compliance, we used only the public Pick-a-Pic dataset and model under their licenses. We cited methods we referenced and built upon. 
+All results are reproducible from our repository.
+No human participants were recruited in our research. 
+
+% ===========================================================================
+% References do not count toward the 3--4 page limit.
+\newpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

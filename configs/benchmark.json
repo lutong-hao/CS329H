@@ -1,0 +1,25 @@
+{
+  "source_directory": "results/focused",
+  "seeds": [0, 1, 2],
+  "preference_pool_size": 80000,
+  "preference_pairs": 20000,
+  "eval_samples": 256,
+  "eval_projections": 256,
+  "spot_conditions": [
+    {"name": "spot_mlp_l0_s400", "geometry": "preference", "lambda": 0.0, "steps": 400},
+    {"name": "spot_mlp_l01_s400", "geometry": "preference", "lambda": 0.1, "steps": 400},
+    {"name": "spot_mlp_l1_s400", "geometry": "preference", "lambda": 1.0, "steps": 400},
+    {"name": "spot_mlp_l01_s1200", "geometry": "preference", "lambda": 0.1, "steps": 1200},
+    {"name": "euclidean_l1_s400", "geometry": "euclidean", "lambda": 1.0, "steps": 400},
+    {"name": "euclidean_l1_s1200", "geometry": "euclidean", "lambda": 1.0, "steps": 1200}
+  ],
+  "dpo": {
+    "betas": [1.0, 10.0, 100.0],
+    "learning_rates": [0.0001, 0.0003],
+    "steps": [400, 1200],
+    "batch_pairs": 64,
+    "timesteps": 1000,
+    "validation_draws": 4,
+    "selection": "Minimum expected noisy DPO validation loss across beta and learning rate separately at each fixed endpoint; no test selection"
+  }
+}

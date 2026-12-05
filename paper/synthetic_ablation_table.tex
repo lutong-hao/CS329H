@@ -1,0 +1,41 @@
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \caption{\textbf{Synthetic ablations at $E_\perp=0.10$.}
+    Four-seed mean utility-gap closure (\%); gain is ours minus isotropic OT (pp).
+    OT uses 400 updates and DPO 8,000; both sweep 19 settings. Per-seed
+    interpolation summarizes test curves, not validation-selected models.
+    DPO's labels and reference stay fixed across reward corruption, so its
+    values repeat on the right.}
+    \label{tab:synthetic-ablation}
+    \begin{minipage}[t]{0.49\linewidth}
+    \centering
+    \textbf{Style count ($r=8$)}\par\smallskip
+    \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        Styles & Ours & Iso. & DPO & Gain \\
+        \midrule
+        3 (base) & 72.9 & 64.4 & 37.5 & $+8.5$ \\
+        8 & 76.3 & 68.7 & 40.4 & $+7.6$ \\
+        16 & 75.9 & 67.1 & 45.6 & $+8.8$ \\
+        32 & 74.7 & 64.6 & 37.2 & $+10.1$ \\
+        \bottomrule
+    \end{tabular}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.49\linewidth}
+    \centering
+    \textbf{Reward corruption}\par\smallskip
+    \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        Reward & Ours & Iso. & DPO & Gain \\
+        \midrule
+        Exact reward & 81.3 & 67.4 & 37.5 & $+13.9$ \\
+        $\sigma=0.1$ & 80.9 & 67.4 & 37.5 & $+13.5$ \\
+        $\sigma=0.25$ & 79.3 & 66.7 & 37.5 & $+12.6$ \\
+        $\sigma=0.5$ & 74.5 & 64.0 & 37.5 & $+10.6$ \\
+        $\sigma=1$ & 43.3 & 43.9 & 37.5 & $-0.6$ \\
+        \bottomrule
+    \end{tabular}
+    \end{minipage}
+\end{table}

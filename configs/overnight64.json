@@ -1,0 +1,101 @@
+{
+  "design": "paired 64D rank-eight distillation, fixed refined MLP; one protocol across seeds",
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "ot_penalties": [
+    0.1,
+    1.0,
+    0.01,
+    10.0,
+    0.0,
+    0.03,
+    0.3,
+    3.0,
+    30.0
+  ],
+  "ot_learning_rates": [
+    0.0001,
+    3e-05,
+    0.0003
+  ],
+  "ot_steps": [
+    100,
+    200,
+    400,
+    800,
+    1200
+  ],
+  "ot_central_extensions": [
+    1600
+  ],
+  "dpo_betas": [
+    10.0,
+    1.0,
+    30.0,
+    100.0
+  ],
+  "dpo_learning_rates": [
+    0.0001,
+    0.0003
+  ],
+  "dpo_steps": [
+    100,
+    200,
+    400,
+    800,
+    1200,
+    1600,
+    2400,
+    4000,
+    8000,
+    12000
+  ],
+  "sft_learning_rates": [
+    3e-05,
+    0.0001,
+    0.0003
+  ],
+  "sft_steps": [
+    100,
+    200,
+    400,
+    800,
+    1200,
+    1600,
+    2400,
+    3200
+  ],
+  "routing_probabilities": [
+    0,
+    0.01,
+    0.03,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    1.0
+  ],
+  "validation_style_caps": [
+    0.005,
+    0.02,
+    0.05,
+    0.1
+  ],
+  "validation_samples": 64,
+  "selection": "For each method, seed, and update budget, maximize mean learned reward on validation prompts among settings within the learned-complement style cap. Mark an empty feasible set. Evaluate the locked selection on the paired test bank. All test-grid frontiers are descriptive.",
+  "step_size": "Adam learning rate for the combined Sinkhorn divergence and preservation penalty; epsilon=0.05 and 24 DDIM reverse steps stay fixed.",
+  "ot_long_penalties": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "ot_long_steps": [
+    2400,
+    3200
+  ]
+}

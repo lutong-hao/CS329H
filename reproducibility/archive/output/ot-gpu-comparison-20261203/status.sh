@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euo pipefail
+/private/tmp/cs329h-gcloud compute ssh cs329h-dpo-diag-20261203 --project=project-d7740101-852d-4c59-87c --zone=us-central1-c --tunnel-through-iap --ssh-key-file=/private/tmp/cs329h-diagnostic-key --quiet --command='sudo tail -4 /opt/cs329h/results/ot-comparison/progress.jsonl 2>/dev/null || sudo tail -8 /opt/cs329h/results/ot-comparison.log; sudo test ! -f /opt/cs329h/results/ot-comparison/partial.json || sudo cat /opt/cs329h/results/ot-comparison/partial.json; sudo test ! -f /opt/cs329h/results/ot-comparison/complete.json || sudo cat /opt/cs329h/results/ot-comparison/complete.json; nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader'

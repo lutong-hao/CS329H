@@ -1,0 +1,21 @@
+{
+  "seed": 0, "dim": 8, "rank": 2, "k": 2, "spectrum_power": 0,
+  "catalog_size": 12, "style_radius": 1.5, "item_noise": 0.12,
+  "student_style": [0.8, 0.1, 0.1], "teacher_style": [0.33333334, 0.33333333, 0.33333333],
+  "beta_student": 0.35, "beta_teacher": 2.5,
+  "train_contexts": 64, "val_contexts": 16, "test_contexts": 32,
+  "preference_pairs": 20000, "eval_pairs": 4096, "reward_hidden": 128,
+  "reward_steps": 1600, "reward_lr": 0.001,
+  "teacher_hidden": 128, "teacher_depth": 3, "teacher_steps": 3000,
+  "student_hidden": 96, "student_depth": 2, "student_steps": 3000,
+  "pretrain_batch": 256, "pretrain_lr": 0.001,
+  "sample_steps": 16, "anchors": 128, "teacher_bank": 256,
+  "epsilon": 0.05, "adapt_steps": 400, "adapt_lr": 0.0001,
+  "prompts_per_step": 2, "samples_per_prompt": 32, "eval_samples": 128,
+  "log_every": 200, "adapt_log_every": 100, "threads": 2, "require_ready": true,
+  "methods": [
+    {"name": "spot_lambda0", "geometry": "preference", "lambda": 0.0},
+    {"name": "spot_lambda1", "geometry": "preference", "lambda": 1.0},
+    {"name": "euclidean_lambda0", "geometry": "euclidean", "lambda": 0.0}
+  ]
+}

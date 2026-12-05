@@ -1,0 +1,7 @@
+{
+  "old_per_seed_table_values_recomputed": 72,
+  "maximum_absolute_difference": 1.1102230246251565e-16,
+  "status": "passed",
+  "source": "Original 1824-endpoint OT archive and matched-error-interpolation.json",
+  "method": "The same adjacent-point interpolation function used for new DPO summaries reproduces the old OT statistic."
+}

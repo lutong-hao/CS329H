@@ -1,0 +1,122 @@
+HISTORICAL MEMO DISPOSITION - SUPERSEDED PRESENTATION / TRAINING SCOPE
+
+This preserves the earlier memo review. The current revision is described in
+linear_revision_notes.txt and README.txt. In particular, the user subsequently
+authorized linear-head retraining, requested removal of the seed-level plot,
+and requested absolute semantic alignments with basis-refit ranges. Claims
+below that these are excluded or unperformed refer only to the prior draft.
+The current images include a new same-prompt portrait example.
+
+RESEARCH MEMO REVIEW — DECEMBER 5, 2026
+Source: /Users/gabrielvisotsky/Desktop/Preference_Geometry_Research_Revision_Report.pdf
+Reviewed all 14 pages, including the distinction between reported findings,
+proposals, and schematic nonlinear-response curves. Those schematic curves
+were not treated as evidence or reproduced as measured results.
+
+COMPLETED HIGH-PRIORITY WORK
+
+1. PCA/random preference-margin controls (memo pp. 5, 13).
+Same W mapping, orthogonalization, fixed original scale, and exact retained
+margin for every basis. Human agreement, full-model sign agreement, raw
+Bradley–Terry log loss, Brier score, margin MSE, and descriptive probability
+calibration are saved. Added prompt-only, mean-gradient, and within-prompt
+bases. All evaluation weights are equal by prompt. Random results average
+20 separate metrics, not the predictions of an ensemble. An always-same-side
+control chosen on fitting labels reaches 62.0% on evaluation prompts; 50%
+should not be treated as the strongest trivial predictor for these pairs.
+
+Main conclusion changes: gradient coverage greatly exceeds PCA, but its
+human-choice agreement does not. At rank 64, gradient-minus-PCA is -1.68 pp
+(95% paired interval -5.11 to +1.74); gradient-minus-random is +2.28 pp
+(-0.15 to +4.70). At rank 128, PCA is 73.46% versus 70.47% for the gradient
+basis; the exploratory paired gradient-minus-PCA interval is -6.04 to
+-0.09 pp. These pointwise intervals are not adjusted for selecting among
+many comparisons. The report does not claim superior compressed prediction.
+No reward model, head, or calibration temperature was fitted or retrained.
+
+2. Reciprocal feature-variance retention (memo p. 4).
+Centered held-image covariance, with mean recentered on each prompt-bootstrap
+draw. At rank 64: gradient basis 28.25%, PCA 60.09%, prompt-only 30.79%,
+random mean 5.01%. All bases were fitted on the original fitting prompts.
+The opposing variance/sensitivity results strengthen the distinction between
+feature variance and reward sensitivity, not between preference accuracy.
+
+3. Prompt-only geometry and exact second-moment decomposition (memo p. 6).
+Prompt-only W^T t(c) coverage is 54.99%/61.80% at ranks 64/128, lower than
+77.99%/83.41% for full gradients. Empirical two-image prompt means account
+for 99.80% of held raw-gradient trace; median within-pair cosine is 0.99691.
+The fit trace splits into 56.53% overall mean, 43.28% variation in prompt
+means, and 0.193% within-prompt residual. The matrix identity was verified.
+This uses only two observed images per prompt and is not an unbiased
+population decomposition; it is distinct from the earlier 64-anchor test.
+
+4. Repeated-fit stability (memo pp. 5, 13).
+Ten paired disjoint fitting subsets at each of 128, 256, and 512 prompts;
+60 fitted bases, all evaluated on the same 442 untouched-by-basis-fit prompts.
+Rank-64 average coverage rises 73.44% -> 75.20% -> 76.78%; overlap rises
+0.299 -> 0.377 -> 0.489, versus independent random expectation 0.05.
+Supporting plots show all fit replicates. These are fit-subset sensitivity
+ranges, not confidence intervals over training seeds or independent datasets.
+They do not make reused validation data an untouched reward-model test set.
+
+5. Synthetic seed differences and fidelity strata (memo p. 3).
+Recomputed the 48 seed-by-condition matched-error pairs from all 1,824 raw
+endpoints, verifying exact agreement with archived interpolation. Every
+interpolation is bracketed by measured errors; none extrapolates.
+Baseline differences: +13.18, +4.30, +11.45, +4.97 pp; mean +8.48, sample SD
+4.50. All four are shown rather than implying precise uncertainty from n=4.
+Reused the existing validation gates: style total variation <= .15, content
+variance ratio between .5 and 1.5, style-distance ratio <= 2, and positive
+teacher utility gap. Thresholds were not changed after examining gains.
+No baseline seed passes. Passing 8-/16-style settings remain positive for
+all seeds, but do not validate the failed baseline or justify exclusions.
+The main estimate retains every seed. Qualification is a descriptive
+sensitivity stratum, not a newly preregistered study.
+
+6. Semantic enrichment and consistent example coordinates (memo p. 7).
+All 40 gradient-minus-PCA alignment contrasts are saved and plotted in the
+supporting PDF. Main text shows the same four illustrative probes. Three
+wording-family ranges are explicit sensitivity ranges, not confidence
+intervals or uncertainty across fitted bases. Image examples are the same
+archived pairs, newly scored with PickScore. Thus alignment and examples now
+share encoder coordinates. Their original selection was based on large
+SigLIP gaps; they remain selected observations, not controlled visual edits.
+
+7. Compact presentation (memo pp. 3, 12).
+Replaced duplicated synthetic wide/cropped plots with one frontier and four
+paired seed differences. Added original/teacher references and a symlog axis.
+Kept the requested side-by-side ablation tables exactly intact. Replaced the
+geometry heatmap panel with actual margin-control intervals; cross-dataset
+numbers remain in prose and archived supporting evidence. Main text still
+combines subspace and semantic interpretation. All requested content fits
+inside four pages in the available preview style.
+
+DEFERRED OR OUTSIDE THE USER'S CURRENT SCOPE
+
+- End-to-end image-distillation outcome (memo priority 1), new target-selection
+  ablations, optimizer leakage and adapter-step sweeps: the user explicitly
+  excluded image-diffusion performance results for now. Existing diagnostic
+  prose remains unchanged; this memo does not override that request.
+- Reward-head retraining and larger nonlinear preference heads: expressly
+  excluded. Small quadratic probes are also not presented as completed.
+- Controlled saturation/blur/contrast sweeps: worthwhile next observational
+  step, but require new transformed-image encoder/evaluator passes and a
+  declared sampling/edit protocol. Rescoring existing images does not perform
+  this test. No inverted-U response or human preferred saturation is claimed.
+- Curvature-aware OT and quadratic synthetic worlds: follow-up method changes,
+  contingent on nonlinear-response evidence; not needed for these controls.
+- Learned-k sweep at fixed true rank and new matched-budget scalar-utility/1D
+  baselines: require new adaptation runs. Historical scalar-reward benchmarks
+  exist, but do not silently stand in for these proposed matched conditions.
+- Cut/reorder the protected judge text or move/replace its reward-model table:
+  conflicts with the user's preservation instructions. Both remain unchanged.
+  The memo's 100k/80k split wording, accuracy-column, and annotation concerns
+  remain flagged for the later table reconciliation.
+- Full semantic uncertainty across newly refitted bases, independent evaluators,
+  and human-labelled controlled edits remain unperformed. Wording-family
+  ranges alone must not be described as that validation.
+
+The new controls narrow the central claim to structured local reward
+sensitivity and conditional synthetic benefits. They do not establish intrinsic
+human-preference dimension, superior compressed reward prediction, controlled
+semantic effects, or successful real-image distillation.

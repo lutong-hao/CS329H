@@ -1,0 +1,9 @@
+world,steps,target,mean_percent,sample_sd_percent,all_four_seeds_bracketed
+styles3_rank8,400,0.1,,,False
+styles3_rank8,8000,0.1,37.5212222879862,9.870462925100387,True
+styles8_rank8,400,0.1,,,False
+styles8_rank8,8000,0.1,40.418036820829215,6.715088139837648,True
+styles16_rank8,400,0.1,,,False
+styles16_rank8,8000,0.1,45.57053504732791,2.586937621170664,True
+styles32_rank8,400,0.1,,,False
+styles32_rank8,8000,0.1,37.19868988160175,7.398247381846377,True

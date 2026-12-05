@@ -1,0 +1,36 @@
+DPO ABLATION ADDITION - COMPLETED ON VM
+
+304 trajectories / 608 endpoints: 4 style worlds x 4 seeds x 19 settings x 2 budgets.
+All 16 training/validation input hashes match the original archive. Original models and test draws are reused.
+The original DPO loss and optimizer loop are unchanged. Nine original DPO/ablation tests passed.
+All displayed scalar metrics recomputed from saved samples; maximum absolute difference 3.62e-05 (tolerance is relative plus absolute).
+
+MATCHED PRESERVATION E = 0.10 (utility-gap closure, percent)
+styles3_rank8, 400 updates: mean=None; seed SD=None; nondominated-envelope sensitivity=None
+styles3_rank8, 8000 updates: mean=37.5212222879862; seed SD=9.870462925100387; nondominated-envelope sensitivity=38.14313782150363
+styles8_rank8, 400 updates: mean=None; seed SD=None; nondominated-envelope sensitivity=None
+styles8_rank8, 8000 updates: mean=40.418036820829215; seed SD=6.715088139837648; nondominated-envelope sensitivity=42.4267782433746
+styles16_rank8, 400 updates: mean=None; seed SD=None; nondominated-envelope sensitivity=None
+styles16_rank8, 8000 updates: mean=45.57053504732791; seed SD=2.586937621170664; nondominated-envelope sensitivity=47.790596541642905
+styles32_rank8, 400 updates: mean=None; seed SD=None; nondominated-envelope sensitivity=None
+styles32_rank8, 8000 updates: mean=37.19868988160175; seed SD=7.398247381846377; nondominated-envelope sensitivity=39.77076018857883
+
+These are descriptive interpolations of test curves, not validation-selected policies.
+Four seeds are retained; no missing target is extrapolated and no seed is dropped.
+The fixed-learning-rate and nondominated-envelope checks are retained in matched-preservation.json.
+The 400-update comparison matches update counts. The 8,000-update comparison is longer; neither matches wall-clock compute.
+DPO uses observed comparisons and the original student as reference. The teacher is only an evaluation reference for DPO.
+Reward corruption affects the explicit OT reward and geometry, not DPO labels or reference. The repeated DPO values on the right are therefore the same experiment, not robustness to corrupt labels.
+Original generator-fidelity failures remain; all seeds and settings are included.
+
+PRESENTATION
+Original OT table cells are unchanged. Both tables remain side by side, with the 8000-update DPO column.
+400-update curves fail to bracket E=0.10 in every seed. Exact matched-error means are missing, not extrapolated. The supporting figure gives best measured feasible G and its actual mean error.
+The main zoomed figure preserves the earlier fixed-rate DPO sweep; its caption distinguishes that sweep from the new table grid.
+All four new style-count curves appear on the fourth supporting page. Every chart is Python/Matplotlib using plot_style.py.
+The semantic figure uses grouped standard Matplotlib markers and capped ranges; estimates and refit bounds are unchanged.
+
+RAW ARTIFACTS
+Google Cloud result snapshot: cs329h-dpo-results-20261205.
+It retains all new model/optimizer states, generated samples, and traces. Original inputs remain on the original research archive disk.
+Compact data, code, audit records and input fingerprints are bundled under evidence/dpo_ablation/.

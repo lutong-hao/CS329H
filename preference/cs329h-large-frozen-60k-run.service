@@ -1,0 +1,16 @@
+[Unit]
+Description=Bounded expanded Pick-a-Pic frozen SigLIP experiment
+After=network-online.target time-sync.target
+Wants=network-online.target
+ConditionPathExists=/opt/siglip-attention/large-frozen-60k-v1/smoke/success
+ConditionPathExists=/opt/siglip-attention/large-frozen-60k-v1/storage-approved
+ConditionPathExists=!/opt/siglip-attention/large-frozen-60k-v1/finished
+
+[Service]
+Type=simple
+ExecStart=/bin/bash /opt/siglip-attention/large-frozen-60k-v1/code/run_large_frozen_60k.sh
+WorkingDirectory=/opt/siglip-attention/large-frozen-60k-v1
+RuntimeMaxSec=86400
+TimeoutStopSec=180
+StandardOutput=append:/opt/siglip-attention/large-frozen-60k-v1/runner.log
+StandardError=append:/opt/siglip-attention/large-frozen-60k-v1/runner.log

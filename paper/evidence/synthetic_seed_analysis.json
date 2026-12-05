@@ -1,0 +1,1647 @@
+{
+  "status": "completed",
+  "source": "output/synthetic-paper/data/final-results.json",
+  "source_sha256": "c2c9b9cbe0ca27117381dee396a6cee4e552b88e21c166b59f3c9fec271f3469",
+  "rows_verified": 1824,
+  "seed_count": 4,
+  "matched_target": 0.1,
+  "generator_gate": {
+    "max_style_tv": 0.15,
+    "content_variance_ratio": [
+      0.5,
+      1.5
+    ],
+    "max_style_distance_ratio": 2.0
+  },
+  "conditions": [
+    {
+      "world": "styles3_rank8",
+      "condition": "learned",
+      "target": 0.1,
+      "per_seed_percent": [
+        [
+          75.28636684336233,
+          62.10567886225331
+        ],
+        [
+          71.19007708824387,
+          66.89124005900587
+        ],
+        [
+          66.27572476770811,
+          54.828642833331166
+        ],
+        [
+          78.78687779443403,
+          73.81292982412819
+        ]
+      ],
+      "paired_gain_pp": [
+        13.180687981109019,
+        4.298837029238012,
+        11.447081934376946,
+        4.9739479703058365
+      ],
+      "mean_gain_pp": 8.475138728757454,
+      "sd_gain_pp": 4.497201826180743,
+      "min_gain_pp": 4.298837029238012,
+      "max_gain_pp": 13.180687981109019,
+      "positive_seeds": 4,
+      "generator_gate_pass": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "qualified_count": 0,
+      "qualified_mean_gain_pp": null,
+      "interpolation_brackets": [
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09366848064406189,
+            "upper_error": 0.11736767715790966,
+            "lower_lambda": 0.03,
+            "upper_lambda": 0.0158489319246,
+            "interpolation_weight": 0.2671617728575112
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.08175298601327956,
+            "upper_error": 0.10491181005858237,
+            "lower_lambda": 0.00794328234724,
+            "upper_lambda": 0.00398107170553,
+            "interpolation_weight": 0.787907622210265
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.08983276861435305,
+            "upper_error": 0.10052968493457617,
+            "lower_lambda": 0.063095734448,
+            "upper_lambda": 0.0316227766017,
+            "interpolation_weight": 0.9504824644112837
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09890180853996822,
+            "upper_error": 0.11482482893468864,
+            "lower_lambda": 0.00398107170553,
+            "upper_lambda": 0.00199526231497,
+            "interpolation_weight": 0.06896879064451335
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09125205354891458,
+            "upper_error": 0.10936948407210154,
+            "lower_lambda": 1.0,
+            "upper_lambda": 0.501187233627,
+            "interpolation_weight": 0.4828469710365205
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.0842556888080629,
+            "upper_error": 0.11116576628894102,
+            "lower_lambda": 0.03,
+            "upper_lambda": 0.0158489319246,
+            "interpolation_weight": 0.5850711950987418
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.08612481022383328,
+            "upper_error": 0.11905922993819859,
+            "lower_lambda": 0.063095734448,
+            "upper_lambda": 0.03,
+            "interpolation_weight": 0.4212975329914392
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09011905474343784,
+            "upper_error": 0.10478853043813464,
+            "lower_lambda": 0.01,
+            "upper_lambda": 0.00794328234724,
+            "interpolation_weight": 0.6735718073505687
+          }
+        ]
+      ]
+    },
+    {
+      "world": "styles8_rank8",
+      "condition": "learned",
+      "target": 0.1,
+      "per_seed_percent": [
+        [
+          72.89311810384397,
+          66.14086837868652
+        ],
+        [
+          73.7007971021242,
+          64.89812507438793
+        ],
+        [
+          75.12183232120798,
+          69.23202639749213
+        ],
+        [
+          83.3815269360633,
+          74.38318834631121
+        ]
+      ],
+      "paired_gain_pp": [
+        6.752249725157444,
+        8.802672027736257,
+        5.889805923715841,
+        8.998338589752075
+      ],
+      "mean_gain_pp": 7.610766566590405,
+      "sd_gain_pp": 1.532400235917229,
+      "min_gain_pp": 5.889805923715841,
+      "max_gain_pp": 8.998338589752075,
+      "positive_seeds": 4,
+      "generator_gate_pass": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "qualified_count": 4,
+      "qualified_mean_gain_pp": 7.610766566590405,
+      "interpolation_brackets": [
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09602822754078771,
+            "upper_error": 0.12348882683395367,
+            "lower_lambda": 0.03,
+            "upper_lambda": 0.0158489319246,
+            "interpolation_weight": 0.144635316105455
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.08246515363278906,
+            "upper_error": 0.10183318775411422,
+            "lower_lambda": 0.00794328234724,
+            "upper_lambda": 0.00398107170553,
+            "interpolation_weight": 0.9053498283496008
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.08922689809684803,
+            "upper_error": 0.10701055509273114,
+            "lower_lambda": 0.063095734448,
+            "upper_lambda": 0.0316227766017,
+            "interpolation_weight": 0.6057866447629943
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.07940005014680071,
+            "upper_error": 0.10010899649781214,
+            "lower_lambda": 0.00794328234724,
+            "upper_lambda": 0.00398107170553,
+            "interpolation_weight": 0.9947367434361616
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.08909807731047205,
+            "upper_error": 0.10733303888565013,
+            "lower_lambda": 0.063095734448,
+            "upper_lambda": 0.0316227766017,
+            "interpolation_weight": 0.5978582759597337
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09213573713355513,
+            "upper_error": 0.11098734177553155,
+            "lower_lambda": 0.00794328234724,
+            "upper_lambda": 0.00398107170553,
+            "interpolation_weight": 0.417166761970687
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.08330643623411581,
+            "upper_error": 0.10733882659803579,
+            "lower_lambda": 0.03,
+            "upper_lambda": 0.0158489319246,
+            "interpolation_weight": 0.694627688427797
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09269984857541724,
+            "upper_error": 0.11136593491541286,
+            "lower_lambda": 0.00398107170553,
+            "upper_lambda": 0.00199526231497,
+            "interpolation_weight": 0.391091699224642
+          }
+        ]
+      ]
+    },
+    {
+      "world": "styles16_rank8",
+      "condition": "learned",
+      "target": 0.1,
+      "per_seed_percent": [
+        [
+          71.29782082309207,
+          61.29882036265465
+        ],
+        [
+          73.5231881663531,
+          60.49084375566751
+        ],
+        [
+          73.22701173712662,
+          66.79199896920284
+        ],
+        [
+          85.41722829417576,
+          79.7554306779284
+        ]
+      ],
+      "paired_gain_pp": [
+        9.999000460437413,
+        13.032344410685582,
+        6.435012767923787,
+        5.661797616247344
+      ],
+      "mean_gain_pp": 8.782038813823531,
+      "sd_gain_pp": 3.4054138127022346,
+      "min_gain_pp": 5.661797616247344,
+      "max_gain_pp": 13.032344410685582,
+      "positive_seeds": 4,
+      "generator_gate_pass": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "qualified_count": 4,
+      "qualified_mean_gain_pp": 8.782038813823531,
+      "interpolation_brackets": [
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.07824110164157334,
+            "upper_error": 0.10223114704425858,
+            "lower_lambda": 0.063095734448,
+            "upper_lambda": 0.0316227766017,
+            "interpolation_weight": 0.9069969644989152
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.08036180310306618,
+            "upper_error": 0.10165025205843642,
+            "lower_lambda": 0.00794328234724,
+            "upper_lambda": 0.00398107170553,
+            "interpolation_weight": 0.9224813389695016
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.08278524776451861,
+            "upper_error": 0.10003938775883017,
+            "lower_lambda": 0.063095734448,
+            "upper_lambda": 0.0316227766017,
+            "interpolation_weight": 0.9977171995333785
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09337524844563073,
+            "upper_error": 0.1043104553252746,
+            "lower_lambda": 0.00398107170553,
+            "upper_lambda": 0.00199526231497,
+            "interpolation_weight": 0.6058185846215126
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.08938339190082106,
+            "upper_error": 0.10285041249849644,
+            "lower_lambda": 0.063095734448,
+            "upper_lambda": 0.0316227766017,
+            "interpolation_weight": 0.7883412683731648
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09643023449676086,
+            "upper_error": 0.11058487620530406,
+            "lower_lambda": 0.00398107170553,
+            "upper_lambda": 0.00199526231497,
+            "interpolation_weight": 0.25219751772908333
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.08388958336457873,
+            "upper_error": 0.10198275902154921,
+            "lower_lambda": 0.03,
+            "upper_lambda": 0.0158489319246,
+            "interpolation_weight": 0.8904139848559233
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.08505122466805594,
+            "upper_error": 0.10146144653519212,
+            "lower_lambda": 0.00398107170553,
+            "upper_lambda": 0.00199526231497,
+            "interpolation_weight": 0.9109429142991129
+          }
+        ]
+      ]
+    },
+    {
+      "world": "styles32_rank8",
+      "condition": "learned",
+      "target": 0.1,
+      "per_seed_percent": [
+        [
+          70.37775339102575,
+          57.990462881464985
+        ],
+        [
+          69.43403347407153,
+          60.255979466407474
+        ],
+        [
+          75.67568373537486,
+          63.68418709515359
+        ],
+        [
+          83.43292748340258,
+          76.54519248902083
+        ]
+      ],
+      "paired_gain_pp": [
+        12.387290509560756,
+        9.178054007664048,
+        11.991496640221266,
+        6.887734994381745
+      ],
+      "mean_gain_pp": 10.111144037956954,
+      "sd_gain_pp": 2.5805420319428416,
+      "min_gain_pp": 6.887734994381745,
+      "max_gain_pp": 12.387290509560756,
+      "positive_seeds": 4,
+      "generator_gate_pass": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "qualified_count": 0,
+      "qualified_mean_gain_pp": null,
+      "interpolation_brackets": [
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09949050205207641,
+            "upper_error": 0.10106026895176085,
+            "lower_lambda": 0.0316227766017,
+            "upper_lambda": 0.03,
+            "interpolation_weight": 0.32456917522341694
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09982851664283324,
+            "upper_error": 0.11113677122185932,
+            "lower_lambda": 0.00199526231497,
+            "upper_lambda": 0.001,
+            "interpolation_weight": 0.015164440804580593
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09546516257926155,
+            "upper_error": 0.1128854269172745,
+            "lower_lambda": 0.03,
+            "upper_lambda": 0.0158489319246,
+            "interpolation_weight": 0.2603196675289788
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09052559094081293,
+            "upper_error": 0.10602116590804551,
+            "lower_lambda": 0.00398107170553,
+            "upper_lambda": 0.00199526231497,
+            "interpolation_weight": 0.611426751135208
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09407976401074906,
+            "upper_error": 0.10929035489873468,
+            "lower_lambda": 0.063095734448,
+            "upper_lambda": 0.0316227766017,
+            "interpolation_weight": 0.38921801479304513
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09976298803108075,
+            "upper_error": 0.1123502082017304,
+            "lower_lambda": 0.00398107170553,
+            "upper_lambda": 0.00199526231497,
+            "interpolation_weight": 0.018829572034650983
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09528376207801752,
+            "upper_error": 0.11129512724242065,
+            "lower_lambda": 0.0158489319246,
+            "upper_lambda": 0.01,
+            "interpolation_weight": 0.2945556405438649
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09670176003522539,
+            "upper_error": 0.11261132145944777,
+            "lower_lambda": 0.00199526231497,
+            "upper_lambda": 0.001,
+            "interpolation_weight": 0.20731180934711563
+          }
+        ]
+      ]
+    },
+    {
+      "world": "styles3_rank2",
+      "condition": "learned",
+      "target": 0.1,
+      "per_seed_percent": [
+        [
+          78.84394787658431,
+          79.31017377205663
+        ],
+        [
+          77.80538526545011,
+          78.27819812256472
+        ],
+        [
+          80.15589155404024,
+          81.43567367982993
+        ],
+        [
+          85.97191481785636,
+          84.14704951944294
+        ]
+      ],
+      "paired_gain_pp": [
+        -0.4662258954723164,
+        -0.47281285711461285,
+        -1.2797821257896969,
+        1.824865298413414
+      ],
+      "mean_gain_pp": -0.09848889499080304,
+      "sd_gain_pp": 1.3379205233695166,
+      "min_gain_pp": -1.2797821257896969,
+      "max_gain_pp": 1.824865298413414,
+      "positive_seeds": 1,
+      "generator_gate_pass": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "qualified_count": 4,
+      "qualified_mean_gain_pp": -0.09848889499080304,
+      "interpolation_brackets": [
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.07526038242552424,
+            "upper_error": 0.12801834635551426,
+            "lower_lambda": 0.00794328234724,
+            "upper_lambda": 0.00398107170553,
+            "interpolation_weight": 0.4689266933671912
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.06419334642894599,
+            "upper_error": 0.1022834416292928,
+            "lower_lambda": 0.00794328234724,
+            "upper_lambda": 0.00398107170553,
+            "interpolation_weight": 0.9400515641328193
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09012799860213533,
+            "upper_error": 0.10325332193486775,
+            "lower_lambda": 0.01,
+            "upper_lambda": 0.00794328234724,
+            "interpolation_weight": 0.7521339587304119
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.08189387786405683,
+            "upper_error": 0.12244321526412619,
+            "lower_lambda": 0.00794328234724,
+            "upper_lambda": 0.00398107170553,
+            "interpolation_weight": 0.4465207891636771
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09956346056852436,
+            "upper_error": 0.1327887225953241,
+            "lower_lambda": 0.00794328234724,
+            "upper_lambda": 0.00398107170553,
+            "interpolation_weight": 0.013138780700165154
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.0818031157745934,
+            "upper_error": 0.11102188811023696,
+            "lower_lambda": 0.00794328234724,
+            "upper_lambda": 0.00398107170553,
+            "interpolation_weight": 0.6227805883277474
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.08196860886962926,
+            "upper_error": 0.10869889944081168,
+            "lower_lambda": 0.00794328234724,
+            "upper_lambda": 0.00398107170553,
+            "interpolation_weight": 0.6745677186842913
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.0858784644399258,
+            "upper_error": 0.10786921935290888,
+            "lower_lambda": 0.00398107170553,
+            "upper_lambda": 0.00199526231497,
+            "interpolation_weight": 0.6421578347788786
+          }
+        ]
+      ]
+    },
+    {
+      "world": "styles3_rank4",
+      "condition": "learned",
+      "target": 0.1,
+      "per_seed_percent": [
+        [
+          55.310824206043584,
+          58.37853313620324
+        ],
+        [
+          74.81492071151746,
+          74.80127404186491
+        ],
+        [
+          70.49256411769404,
+          64.26211009198683
+        ],
+        [
+          83.01960562966725,
+          84.54200704465012
+        ]
+      ],
+      "paired_gain_pp": [
+        -3.0677089301596516,
+        0.013646669652533916,
+        6.230454025707221,
+        -1.5224014149828657
+      ],
+      "mean_gain_pp": 0.41349758755430943,
+      "sd_gain_pp": 4.076901058684733,
+      "min_gain_pp": -3.0677089301596516,
+      "max_gain_pp": 6.230454025707221,
+      "positive_seeds": 2,
+      "generator_gate_pass": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "qualified_count": 4,
+      "qualified_mean_gain_pp": 0.41349758755430943,
+      "interpolation_brackets": [
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.08200742379788248,
+            "upper_error": 0.10260299925329182,
+            "lower_lambda": 0.1,
+            "upper_lambda": 0.063095734448,
+            "interpolation_weight": 0.8736136672205415
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.07803983089997236,
+            "upper_error": 0.11171371244551265,
+            "lower_lambda": 0.063095734448,
+            "upper_lambda": 0.0316227766017,
+            "interpolation_weight": 0.652142494185854
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09678015958091031,
+            "upper_error": 0.11159613325075031,
+            "lower_lambda": 0.0158489319246,
+            "upper_lambda": 0.01,
+            "interpolation_weight": 0.2173222287539653
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.08180650284650157,
+            "upper_error": 0.10342136661655045,
+            "lower_lambda": 0.00794328234724,
+            "upper_lambda": 0.00398107170553,
+            "interpolation_weight": 0.8417123210699419
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09845958637605663,
+            "upper_error": 0.11976173878653265,
+            "lower_lambda": 0.1,
+            "upper_lambda": 0.063095734448,
+            "interpolation_weight": 0.07231258110733568
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.08667954331186782,
+            "upper_error": 0.12040265815503108,
+            "lower_lambda": 0.063095734448,
+            "upper_lambda": 0.0316227766017,
+            "interpolation_weight": 0.3949948499740279
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09558693348195767,
+            "upper_error": 0.107212504393511,
+            "lower_lambda": 0.0158489319246,
+            "upper_lambda": 0.01,
+            "interpolation_weight": 0.37959998279797963
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.08680379889938979,
+            "upper_error": 0.10419086872915582,
+            "lower_lambda": 0.00398107170553,
+            "upper_lambda": 0.00199526231497,
+            "interpolation_weight": 0.7589663600487069
+          }
+        ]
+      ]
+    },
+    {
+      "world": "styles3_rank16",
+      "condition": "learned",
+      "target": 0.1,
+      "per_seed_percent": [
+        [
+          55.91557371721056,
+          56.584815608197616
+        ],
+        [
+          57.41330876876489,
+          57.54804390511505
+        ],
+        [
+          53.677999552356106,
+          65.58238698708575
+        ],
+        [
+          48.3647021252417,
+          58.25783541707958
+        ]
+      ],
+      "paired_gain_pp": [
+        -0.669241890987049,
+        -0.13473513635016143,
+        -11.904387434729657,
+        -9.893133291837886
+      ],
+      "mean_gain_pp": -5.650374438476188,
+      "sd_gain_pp": 6.119576227482295,
+      "min_gain_pp": -11.904387434729657,
+      "max_gain_pp": -0.13473513635016143,
+      "positive_seeds": 0,
+      "generator_gate_pass": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "qualified_count": 0,
+      "qualified_mean_gain_pp": null,
+      "interpolation_brackets": [
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09850816639143041,
+            "upper_error": 0.1195387786042079,
+            "lower_lambda": 0.501187233627,
+            "upper_lambda": 0.3,
+            "interpolation_weight": 0.07093629008399514
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.08873554157142916,
+            "upper_error": 0.10493309175236895,
+            "lower_lambda": 0.03,
+            "upper_lambda": 0.0158489319246,
+            "interpolation_weight": 0.695442107154335
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.08954998039730802,
+            "upper_error": 0.10325085405450478,
+            "lower_lambda": 0.501187233627,
+            "upper_lambda": 0.3,
+            "interpolation_weight": 0.7627265139550299
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.08642582490790125,
+            "upper_error": 0.10569202337454629,
+            "lower_lambda": 0.00398107170553,
+            "upper_lambda": 0.00199526231497,
+            "interpolation_weight": 0.7045590813153562
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.08043310666910262,
+            "upper_error": 0.11510021344364776,
+            "lower_lambda": 1.0,
+            "upper_lambda": 0.501187233627,
+            "interpolation_weight": 0.5644224497345327
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09198789771481543,
+            "upper_error": 0.11284812988535078,
+            "lower_lambda": 0.00199526231497,
+            "upper_lambda": 0.001,
+            "interpolation_weight": 0.3840850005735557
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.08878064330119025,
+            "upper_error": 0.10806867316630651,
+            "lower_lambda": 0.501187233627,
+            "upper_lambda": 0.3,
+            "interpolation_weight": 0.5816745814512004
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09115436495652855,
+            "upper_error": 0.11519509970414755,
+            "lower_lambda": 0.00199526231497,
+            "upper_lambda": 0.001,
+            "interpolation_weight": 0.3679436230353786
+          }
+        ]
+      ]
+    },
+    {
+      "world": "styles3_rank8",
+      "condition": "oracle_noise0",
+      "target": 0.1,
+      "per_seed_percent": [
+        [
+          80.97017007294448,
+          63.855745354487524
+        ],
+        [
+          74.68165556122875,
+          66.42649016328197
+        ],
+        [
+          85.98872169957366,
+          61.69270396788684
+        ],
+        [
+          83.61461167089834,
+          77.75503668076449
+        ]
+      ],
+      "paired_gain_pp": [
+        17.114424718456956,
+        8.255165397946785,
+        24.296017731686813,
+        5.859574990133853
+      ],
+      "mean_gain_pp": 13.881295709556102,
+      "sd_gain_pp": 8.464059380109681,
+      "min_gain_pp": 5.859574990133853,
+      "max_gain_pp": 24.296017731686813,
+      "positive_seeds": 4,
+      "generator_gate_pass": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "qualified_count": 0,
+      "qualified_mean_gain_pp": null,
+      "interpolation_brackets": [
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.08659546749883157,
+            "upper_error": 0.10376083918102362,
+            "lower_lambda": 0.00794328234724,
+            "upper_lambda": 0.00398107170553,
+            "interpolation_weight": 0.7809054618418056
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.0944362756253911,
+            "upper_error": 0.11375190621196596,
+            "lower_lambda": 0.00199526231497,
+            "upper_lambda": 0.001,
+            "interpolation_weight": 0.28804259584856207
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09090195370628837,
+            "upper_error": 0.10137237040248079,
+            "lower_lambda": 0.01,
+            "upper_lambda": 0.00794328234724,
+            "interpolation_weight": 0.868928769283858
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09192350609942401,
+            "upper_error": 0.10946567964088262,
+            "lower_lambda": 0.00199526231497,
+            "upper_lambda": 0.001,
+            "interpolation_weight": 0.46040440094200796
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.08008208942393655,
+            "upper_error": 0.10259923894522087,
+            "lower_lambda": 0.0158489319246,
+            "upper_lambda": 0.01,
+            "interpolation_weight": 0.884566252812598
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09762674694928594,
+            "upper_error": 0.1165116985428399,
+            "lower_lambda": 0.00199526231497,
+            "upper_lambda": 0.001,
+            "interpolation_weight": 0.12566900364860517
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09466695765803264,
+            "upper_error": 0.12358239647246531,
+            "lower_lambda": 0.0158489319246,
+            "upper_lambda": 0.01,
+            "interpolation_weight": 0.1844358087107938
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.07867844153192739,
+            "upper_error": 0.11237485742069771,
+            "lower_lambda": 0.00398107170553,
+            "upper_lambda": 0.00199526231497,
+            "interpolation_weight": 0.6327544905207039
+          }
+        ]
+      ]
+    },
+    {
+      "world": "styles3_rank8",
+      "condition": "oracle_noise0.1",
+      "target": 0.1,
+      "per_seed_percent": [
+        [
+          80.1208360751257,
+          63.71547498642125
+        ],
+        [
+          74.38174391365355,
+          66.44257517420577
+        ],
+        [
+          85.54218074283024,
+          61.56992791016502
+        ],
+        [
+          83.36315932776547,
+          77.72399401852104
+        ]
+      ],
+      "paired_gain_pp": [
+        16.405361088704453,
+        7.939168739447789,
+        23.97225283266522,
+        5.639165309244443
+      ],
+      "mean_gain_pp": 13.488986992515475,
+      "sd_gain_pp": 8.383004307235918,
+      "min_gain_pp": 5.639165309244443,
+      "max_gain_pp": 23.97225283266522,
+      "positive_seeds": 4,
+      "generator_gate_pass": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "qualified_count": 0,
+      "qualified_mean_gain_pp": null,
+      "interpolation_brackets": [
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.08913893061184917,
+            "upper_error": 0.10263977746767719,
+            "lower_lambda": 0.00794328234724,
+            "upper_lambda": 0.00398107170553,
+            "interpolation_weight": 0.8044731937287585
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09260275042194772,
+            "upper_error": 0.11011744782039626,
+            "lower_lambda": 0.00199526231497,
+            "upper_lambda": 0.001,
+            "interpolation_weight": 0.4223452686489197
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09128453043429115,
+            "upper_error": 0.10120093572029606,
+            "lower_lambda": 0.01,
+            "upper_lambda": 0.00794328234724,
+            "interpolation_weight": 0.8788940462134048
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09208428999181503,
+            "upper_error": 0.10440827582863145,
+            "lower_lambda": 0.00199526231497,
+            "upper_lambda": 0.001,
+            "interpolation_weight": 0.6423011283036164
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.0902516409288536,
+            "upper_error": 0.10235308051439967,
+            "lower_lambda": 0.0158489319246,
+            "upper_lambda": 0.01,
+            "interpolation_weight": 0.8055536700600331
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.0846124809927333,
+            "upper_error": 0.10226826416853237,
+            "lower_lambda": 0.00398107170553,
+            "upper_lambda": 0.00199526231497,
+            "interpolation_weight": 0.8715285441632807
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.057306591353653825,
+            "upper_error": 0.10164651578195989,
+            "lower_lambda": 0.03,
+            "upper_lambda": 0.0158489319246,
+            "interpolation_weight": 0.9628660670222349
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.07748254201043271,
+            "upper_error": 0.1113791061831698,
+            "lower_lambda": 0.00398107170553,
+            "upper_lambda": 0.00199526231497,
+            "interpolation_weight": 0.6642991270388997
+          }
+        ]
+      ]
+    },
+    {
+      "world": "styles3_rank8",
+      "condition": "oracle_noise0.25",
+      "target": 0.1,
+      "per_seed_percent": [
+        [
+          78.25157658560032,
+          63.06371462582663
+        ],
+        [
+          73.28518677655272,
+          66.13575139534946
+        ],
+        [
+          83.65641157250367,
+          60.76905509476054
+        ],
+        [
+          82.05877863750776,
+          76.91994252213696
+        ]
+      ],
+      "paired_gain_pp": [
+        15.187861959773684,
+        7.149435381203261,
+        22.887356477743136,
+        5.138836115370793
+      ],
+      "mean_gain_pp": 12.59087248352272,
+      "sd_gain_pp": 8.122069127871157,
+      "min_gain_pp": 5.138836115370793,
+      "max_gain_pp": 22.887356477743136,
+      "positive_seeds": 4,
+      "generator_gate_pass": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "qualified_count": 0,
+      "qualified_mean_gain_pp": null,
+      "interpolation_brackets": [
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09800005476716737,
+            "upper_error": 0.10721797036578178,
+            "lower_lambda": 0.00794328234724,
+            "upper_lambda": 0.00398107170553,
+            "interpolation_weight": 0.21696284929461218
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.0925863757789982,
+            "upper_error": 0.10986773914102138,
+            "lower_lambda": 0.00199526231497,
+            "upper_lambda": 0.001,
+            "interpolation_weight": 0.4289953324685994
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09871933755960498,
+            "upper_error": 0.10668288288262442,
+            "lower_lambda": 0.01,
+            "upper_lambda": 0.00794328234724,
+            "interpolation_weight": 0.16081561521262916
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09475075287097956,
+            "upper_error": 0.1082003335382684,
+            "lower_lambda": 0.00199526231497,
+            "upper_lambda": 0.001,
+            "interpolation_weight": 0.39029076510818733
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.07373279317037389,
+            "upper_error": 0.10081476224679264,
+            "lower_lambda": 0.03,
+            "upper_lambda": 0.0158489319246,
+            "interpolation_weight": 0.9699149554268534
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09357393922259324,
+            "upper_error": 0.10570808276852779,
+            "lower_lambda": 0.00398107170553,
+            "upper_lambda": 0.00199526231497,
+            "interpolation_weight": 0.5295850302974011
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.06211971079850827,
+            "upper_error": 0.10116410972834455,
+            "lower_lambda": 0.03,
+            "upper_lambda": 0.0158489319246,
+            "interpolation_weight": 0.9701849750475995
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.08401127680464766,
+            "upper_error": 0.11513307575660119,
+            "lower_lambda": 0.00398107170553,
+            "upper_lambda": 0.00199526231497,
+            "interpolation_weight": 0.5137467541653381
+          }
+        ]
+      ]
+    },
+    {
+      "world": "styles3_rank8",
+      "condition": "oracle_noise0.5",
+      "target": 0.1,
+      "per_seed_percent": [
+        [
+          73.52682435576394,
+          60.90903845596778
+        ],
+        [
+          69.85989279394498,
+          64.60130182141592
+        ],
+        [
+          77.43184932383339,
+          56.27510319518547
+        ],
+        [
+          77.35005964011145,
+          74.03802794315804
+        ]
+      ],
+      "paired_gain_pp": [
+        12.617785899796152,
+        5.258590972529065,
+        21.156746128647917,
+        3.3120316969534103
+      ],
+      "mean_gain_pp": 10.586288674481636,
+      "sd_gain_pp": 8.106802270219516,
+      "min_gain_pp": 3.3120316969534103,
+      "max_gain_pp": 21.156746128647917,
+      "positive_seeds": 4,
+      "generator_gate_pass": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "qualified_count": 0,
+      "qualified_mean_gain_pp": null,
+      "interpolation_brackets": [
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09248771161681929,
+            "upper_error": 0.10857251413492484,
+            "lower_lambda": 0.0158489319246,
+            "upper_lambda": 0.01,
+            "interpolation_weight": 0.46704262453484585
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.08208672343949652,
+            "upper_error": 0.10500160230969427,
+            "lower_lambda": 0.00398107170553,
+            "upper_lambda": 0.00199526231497,
+            "interpolation_weight": 0.7817312350623348
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.08546702063628177,
+            "upper_error": 0.10207783281602292,
+            "lower_lambda": 0.0316227766017,
+            "upper_lambda": 0.0158489319246,
+            "interpolation_weight": 0.8749108235323327
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.08816184976031778,
+            "upper_error": 0.10609052683611726,
+            "lower_lambda": 0.00398107170553,
+            "upper_lambda": 0.00199526231497,
+            "interpolation_weight": 0.6602913416105651
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09967023824987965,
+            "upper_error": 0.1230363869764883,
+            "lower_lambda": 0.063095734448,
+            "upper_lambda": 0.0316227766017,
+            "interpolation_weight": 0.014112798560801337
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09642756989707421,
+            "upper_error": 0.12175346333412292,
+            "lower_lambda": 0.00794328234724,
+            "upper_lambda": 0.00398107170553,
+            "interpolation_weight": 0.14105840379553058
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.08198068301362091,
+            "upper_error": 0.1232596482703114,
+            "lower_lambda": 0.03,
+            "upper_lambda": 0.0158489319246,
+            "interpolation_weight": 0.4365254040242331
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09911765928326133,
+            "upper_error": 0.1341153654783404,
+            "lower_lambda": 0.00398107170553,
+            "upper_lambda": 0.00199526231497,
+            "interpolation_weight": 0.02521138704978159
+          }
+        ]
+      ]
+    },
+    {
+      "world": "styles3_rank8",
+      "condition": "oracle_noise1",
+      "target": 0.1,
+      "per_seed_percent": [
+        [
+          55.98669073975713,
+          48.06042451543795
+        ],
+        [
+          41.53760946300669,
+          40.69126222010495
+        ],
+        [
+          20.234105919780088,
+          36.22354787760823
+        ],
+        [
+          55.3175697211147,
+          50.57948280691743
+        ]
+      ],
+      "paired_gain_pp": [
+        7.926266224319178,
+        0.8463472429017349,
+        -15.989441957828143,
+        4.73808691419727
+      ],
+      "mean_gain_pp": -0.6196853941024898,
+      "sd_gain_pp": 10.647655167421245,
+      "min_gain_pp": -15.989441957828143,
+      "max_gain_pp": 7.926266224319178,
+      "positive_seeds": 3,
+      "generator_gate_pass": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "qualified_count": 0,
+      "qualified_mean_gain_pp": null,
+      "interpolation_brackets": [
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.09335674259690366,
+            "upper_error": 0.1060985461167303,
+            "lower_lambda": 0.251188643151,
+            "upper_lambda": 0.125892541179,
+            "interpolation_weight": 0.5213749680537167
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.09963873097072214,
+            "upper_error": 0.10940142261417751,
+            "lower_lambda": 0.03,
+            "upper_lambda": 0.0158489319246,
+            "interpolation_weight": 0.037005064020438815
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.07733014895039873,
+            "upper_error": 0.11196691183326414,
+            "lower_lambda": 1.0,
+            "upper_lambda": 0.501187233627,
+            "interpolation_weight": 0.654502590968624
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.08745332121031989,
+            "upper_error": 0.11248308962987466,
+            "lower_lambda": 0.063095734448,
+            "upper_lambda": 0.0316227766017,
+            "interpolation_weight": 0.5012702706381371
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.05799307142147611,
+            "upper_error": 0.1355751942752787,
+            "lower_lambda": 3.0,
+            "upper_lambda": 1.0,
+            "interpolation_weight": 0.5414511363356562
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.08049298545896341,
+            "upper_error": 0.11189043027103025,
+            "lower_lambda": 0.063095734448,
+            "upper_lambda": 0.0316227766017,
+            "interpolation_weight": 0.6212930592854979
+          }
+        ],
+        [
+          {
+            "method": "preference",
+            "lower_error": 0.0980938417680535,
+            "upper_error": 0.10235313492393358,
+            "lower_lambda": 0.3,
+            "upper_lambda": 0.251188643151,
+            "interpolation_weight": 0.44752924069455025
+          },
+          {
+            "method": "projected_isotropic",
+            "lower_error": 0.07124356425049067,
+            "upper_error": 0.1130699944796458,
+            "lower_lambda": 0.063095734448,
+            "upper_lambda": 0.0316227766017,
+            "interpolation_weight": 0.6875182890808752
+          }
+        ]
+      ]
+    }
+  ],
+  "baseline_means": [
+    {
+      "method": "preference",
+      "penalty": 0.0,
+      "error": 0.33167121255554555,
+      "gap_percent": 77.57737219793957
+    },
+    {
+      "method": "preference",
+      "penalty": 0.001,
+      "error": 0.2464718179532688,
+      "gap_percent": 77.47948434798455
+    },
+    {
+      "method": "preference",
+      "penalty": 0.00199526231497,
+      "error": 0.21868125668518418,
+      "gap_percent": 77.40758702146834
+    },
+    {
+      "method": "preference",
+      "penalty": 0.00398107170553,
+      "error": 0.19707065804984575,
+      "gap_percent": 77.31376202161113
+    },
+    {
+      "method": "preference",
+      "penalty": 0.00794328234724,
+      "error": 0.17535524099237876,
+      "gap_percent": 77.1199114949427
+    },
+    {
+      "method": "preference",
+      "penalty": 0.01,
+      "error": 0.16689890141663072,
+      "gap_percent": 77.0259741220244
+    },
+    {
+      "method": "preference",
+      "penalty": 0.0158489319246,
+      "error": 0.15218065106834994,
+      "gap_percent": 76.82633168888681
+    },
+    {
+      "method": "preference",
+      "penalty": 0.03,
+      "error": 0.12427481058472142,
+      "gap_percent": 76.44284911756296
+    },
+    {
+      "method": "preference",
+      "penalty": 0.0316227766017,
+      "error": 0.12331673279795591,
+      "gap_percent": 76.39533866371659
+    },
+    {
+      "method": "preference",
+      "penalty": 0.063095734448,
+      "error": 0.09987986784204163,
+      "gap_percent": 75.84699866808506
+    },
+    {
+      "method": "preference",
+      "penalty": 0.1,
+      "error": 0.09204046138567785,
+      "gap_percent": 75.55994111293798
+    },
+    {
+      "method": "preference",
+      "penalty": 0.125892541179,
+      "error": 0.08926115534874823,
+      "gap_percent": 75.37912432786874
+    },
+    {
+      "method": "preference",
+      "penalty": 0.251188643151,
+      "error": 0.08464989537413145,
+      "gap_percent": 73.96364323503205
+    },
+    {
+      "method": "preference",
+      "penalty": 0.3,
+      "error": 0.0806861098254258,
+      "gap_percent": 73.18631791234124
+    },
+    {
+      "method": "preference",
+      "penalty": 0.501187233627,
+      "error": 0.0743450858186139,
+      "gap_percent": 69.57962467086156
+    },
+    {
+      "method": "preference",
+      "penalty": 1.0,
+      "error": 0.06253915580105743,
+      "gap_percent": 60.797437977459104
+    },
+    {
+      "method": "preference",
+      "penalty": 3.0,
+      "error": 0.034704988684374105,
+      "gap_percent": 35.30853701359287
+    },
+    {
+      "method": "preference",
+      "penalty": 10.0,
+      "error": 0.013796330705173984,
+      "gap_percent": 12.030998414694157
+    },
+    {
+      "method": "preference",
+      "penalty": 30.0,
+      "error": 0.007565460136099,
+      "gap_percent": 3.8764379414655536
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 0.0,
+      "error": 0.2983594295478267,
+      "gap_percent": 67.92952208745615
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 0.001,
+      "error": 0.16656182267865238,
+      "gap_percent": 67.32879935926293
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 0.00199526231497,
+      "error": 0.14866603405085754,
+      "gap_percent": 66.88583397635236
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 0.00398107170553,
+      "error": 0.12668785020055726,
+      "gap_percent": 66.13097873704686
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 0.00794328234724,
+      "error": 0.10111380279937865,
+      "gap_percent": 64.83050910435244
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 0.01,
+      "error": 0.09351315654076855,
+      "gap_percent": 64.29305436567319
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 0.0158489319246,
+      "error": 0.0819260503553152,
+      "gap_percent": 62.91015211494259
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 0.03,
+      "error": 0.06901644886991774,
+      "gap_percent": 59.97567516106771
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 0.0316227766017,
+      "error": 0.06807163175348949,
+      "gap_percent": 59.65209609598955
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 0.063095734448,
+      "error": 0.05750887169633921,
+      "gap_percent": 53.805615586797224
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 0.1,
+      "error": 0.045731283262699575,
+      "gap_percent": 46.87477197867152
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 0.125892541179,
+      "error": 0.04018697613633617,
+      "gap_percent": 42.68318866720727
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 0.251188643151,
+      "error": 0.026218513346315364,
+      "gap_percent": 29.051108067788043
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 0.3,
+      "error": 0.02223008768261677,
+      "gap_percent": 25.927690609827614
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 0.501187233627,
+      "error": 0.015187599996954081,
+      "gap_percent": 16.993195980997495
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 1.0,
+      "error": 0.010591658235384091,
+      "gap_percent": 9.864250738423118
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 3.0,
+      "error": 0.007588122821206478,
+      "gap_percent": 3.841976983665784
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 10.0,
+      "error": 0.006197961944288036,
+      "gap_percent": 1.097995519871235
+    },
+    {
+      "method": "projected_isotropic",
+      "penalty": 30.0,
+      "error": 0.0074892068005484105,
+      "gap_percent": 0.25305592531851395
+    }
+  ],
+  "uncertainty": "All four paired seed differences and their sample SD/range; no normal approximation, significance claim, or narrow bootstrap interval from n=4.",
+  "fidelity_rule": "Reuse archived validation generator gates without changing thresholds; all seeds remain in main estimates. Qualified summaries are descriptive strata, not a new preregistered experiment.",
+  "limitations": [
+    "No fidelity-qualified baseline seeds exist; this sensitivity analysis cannot validate the baseline gain on passing generators.",
+    "Passing 8/16-style worlds test different distributions, not corrected versions of the baseline.",
+    "Interpolated test curves are descriptive, not achievable models or independent model-selection estimates."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "styles": 3,
+  "seed": 1,
+  "training_pairs": 200000,
+  "training_sha256": "6e7045e0148c6efe36721c409839d352b56ae569f16040ea6f6693ef9e0bfd87",
+  "validation_sha256": "4f4878cebbfc3487510956cc838405f2bc4ec82ca671e1e8b656d9972ceb31ac",
+  "references_sha256": "8b1bbb9373f5fc3e6122face2f61ca578dd65e46ab061fdf3a809ffb97b4beb1",
+  "original_model_hashes": {
+    "teacher": "656dbd18bcf1ba48575e13a0c439c59a952b37ebbc1080c30f1cd3d6fa16a514",
+    "student": "a033366321137df3d98fb61aa6001b92627ec701f3f7e45712c407bf22ae713e",
+    "reward": "5b4f99439f2544e3b48b035051588e096eab5e3a135f18c02f6bd1a42dc6b0d0",
+    "legacy_reused": true
+  },
+  "test_noise_sha256": "a30d8f94adfab102fcb26ca9cb9d3c211e3f779806ad7c97f56abc557e2f0b5b",
+  "test_prompt_count": 128,
+  "samples_per_prompt": 128,
+  "original_test_metrics": {
+    "true_utility": 0.12544704973697662,
+    "utility_std": 0.9008972644805908,
+    "style_frequencies": [
+      0.82257080078125,
+      0.09375,
+      0.08367919921875
+    ],
+    "style_distance_to_catalog": 0.6143445372581482,
+    "content_distance_to_catalog": 2.909938335418701,
+    "content_variance": 0.8550429344177246,
+    "normalized_teacher_error": 1.0,
+    "normalized_preservation_error": 0.0,
+    "independent_preservation_error": 0.05999726869226545,
+    "teacher_content_sw2_squared": 0.08380573242902756,
+    "original_other_sw2_squared": 0.0,
+    "true_complement_drift": 0.0,
+    "prompt_neutral_paired_drift": 0.0,
+    "learned_complement_drift": 0.0,
+    "utility_w2_squared": 3.0244076251983643,
+    "teacher_gap_closed": 0.0,
+    "content_variance_ratio_to_teacher": 1.1538196421457485,
+    "style_tv_from_original": 0.0
+  },
+  "generator_readiness": {
+    "teacher": {
+      "generated": {
+        "true_utility": 1.6526962518692017,
+        "utility_std": 1.1051697731018066,
+        "style_frequencies": [
+          0.3306884765625,
+          0.3321533203125,
+          0.337158203125
+        ],
+        "style_distance_to_catalog": 1.6620302200317383,
+        "content_distance_to_catalog": 0.6385498642921448,
+        "content_variance": 0.7182145714759827
+      },
+      "population_sample": {
+        "true_utility": 1.8709934949874878,
+        "utility_std": 1.0993719100952148,
+        "style_frequencies": [
+          0.32666015625,
+          0.336669921875,
+          0.336669921875
+        ],
+        "style_distance_to_catalog": 0.8037646412849426,
+        "content_distance_to_catalog": 0.11466991901397705,
+        "content_variance": 0.704852819442749
+      },
+      "style_tv": 0.003824873124999989,
+      "content_variance_ratio": 1.018956797312377,
+      "style_distance_ratio": 2.0678070851371677,
+      "passed": false
+    },
+    "student": {
+      "generated": {
+        "true_utility": 0.10259246081113815,
+        "utility_std": 0.9075291156768799,
+        "style_frequencies": [
+          0.83056640625,
+          0.090576171875,
+          0.078857421875
+        ],
+        "style_distance_to_catalog": 0.6093292236328125,
+        "content_distance_to_catalog": 2.8735768795013428,
+        "content_variance": 0.8449571132659912
+      },
+      "population_sample": {
+        "true_utility": 0.316763699054718,
+        "utility_std": 1.0041292905807495,
+        "style_frequencies": [
+          0.807373046875,
+          0.0972900390625,
+          0.0953369140625
+        ],
+        "style_distance_to_catalog": 0.8044952750205994,
+        "content_distance_to_catalog": 0.1143154576420784,
+        "content_variance": 0.998615026473999
+      },
+      "style_tv": 0.030566406249999983,
+      "content_variance_ratio": 0.8461289795021839,
+      "style_distance_ratio": 0.7574055964681836,
+      "passed": true
+    },
+    "teacher_utility_gap": 1.5501037910580635,
+    "passed": false
+  },
+  "shared_world_factors": "Exact archived rank-8 rotation/content/context tensors reused across style counts",
+  "same_observed_pairs_as_original_reward_fit": true,
+  "mkl_cbwr": "AVX2",
+  "torch_version": "2.2.2+cpu",
+  "no_reward_or_geometry_in_dpo_training": true
+}

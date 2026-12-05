@@ -1,0 +1,436 @@
+{
+  "version": 1,
+  "provenance": "LLM-authored starter bank drafted by the assistant in this session; not externally generated or visually validated.",
+  "generation_instruction": "For each named visual attribute, write context-matched contrasting descriptions. Keep subject and scene identical within each pair. Vary scenes and phrasing across pairs; change only the named attribute. Avoid generic quality/preference labels. Positive is an axis orientation, not necessarily better.",
+  "limitations": [
+    "Composition and photorealism remain broad concepts; validate with image retrieval.",
+    "Eight contexts and four wording families per concept are exploratory; use held-out wording families and larger banks for confirmatory analysis.",
+    "Sharpness and background blur may correlate; inspect cosine overlap."
+  ],
+  "concepts": [
+    {
+      "name": "photorealism",
+      "pairs": [
+        {
+          "context_id": "context-01",
+          "wording_id": "wording-01",
+          "positive": "An image of a portrait of an adult in a garden, rendered as a realistic photograph.",
+          "negative": "An image of a portrait of an adult in a garden, rendered as a stylized illustration."
+        },
+        {
+          "context_id": "context-02",
+          "wording_id": "wording-02",
+          "positive": "An image of a mountain lake at sunrise, with photographic realism.",
+          "negative": "An image of a mountain lake at sunrise, with a visibly hand-drawn style."
+        },
+        {
+          "context_id": "context-03",
+          "wording_id": "wording-03",
+          "positive": "An image of a red bicycle beside a brick wall, depicted with lifelike photographic textures.",
+          "negative": "An image of a red bicycle beside a brick wall, depicted with simplified illustrated textures."
+        },
+        {
+          "context_id": "context-04",
+          "wording_id": "wording-04",
+          "positive": "An image of a bowl of fruit on a kitchen table, shown in a camera-like photographic style.",
+          "negative": "An image of a bowl of fruit on a kitchen table, shown in a nonphotographic cartoon style."
+        },
+        {
+          "context_id": "context-05",
+          "wording_id": "wording-01",
+          "positive": "An image of a quiet city street after rain, rendered as a realistic photograph.",
+          "negative": "An image of a quiet city street after rain, rendered as a stylized illustration."
+        },
+        {
+          "context_id": "context-06",
+          "wording_id": "wording-02",
+          "positive": "An image of a dog resting on a rug, with photographic realism.",
+          "negative": "An image of a dog resting on a rug, with a visibly hand-drawn style."
+        },
+        {
+          "context_id": "context-07",
+          "wording_id": "wording-03",
+          "positive": "An image of a ceramic teapot on a shelf, depicted with lifelike photographic textures.",
+          "negative": "An image of a ceramic teapot on a shelf, depicted with simplified illustrated textures."
+        },
+        {
+          "context_id": "context-08",
+          "wording_id": "wording-04",
+          "positive": "An image of a sailboat near the coast, shown in a camera-like photographic style.",
+          "negative": "An image of a sailboat near the coast, shown in a nonphotographic cartoon style."
+        }
+      ]
+    },
+    {
+      "name": "balanced_composition",
+      "pairs": [
+        {
+          "context_id": "context-01",
+          "wording_id": "wording-01",
+          "positive": "An image of a portrait of an adult in a garden, with a balanced arrangement of visual elements.",
+          "negative": "An image of a portrait of an adult in a garden, with an unbalanced arrangement of visual elements."
+        },
+        {
+          "context_id": "context-02",
+          "wording_id": "wording-02",
+          "positive": "An image of a mountain lake at sunrise, framed with a clear and deliberate focal point.",
+          "negative": "An image of a mountain lake at sunrise, framed with competing and unclear focal points."
+        },
+        {
+          "context_id": "context-03",
+          "wording_id": "wording-03",
+          "positive": "An image of a red bicycle beside a brick wall, with harmonious spacing around the main subject.",
+          "negative": "An image of a red bicycle beside a brick wall, with awkward spacing around the main subject."
+        },
+        {
+          "context_id": "context-04",
+          "wording_id": "wording-04",
+          "positive": "An image of a bowl of fruit on a kitchen table, with a cohesive visual arrangement.",
+          "negative": "An image of a bowl of fruit on a kitchen table, with a disjointed visual arrangement."
+        },
+        {
+          "context_id": "context-05",
+          "wording_id": "wording-01",
+          "positive": "An image of a quiet city street after rain, with a balanced arrangement of visual elements.",
+          "negative": "An image of a quiet city street after rain, with an unbalanced arrangement of visual elements."
+        },
+        {
+          "context_id": "context-06",
+          "wording_id": "wording-02",
+          "positive": "An image of a dog resting on a rug, framed with a clear and deliberate focal point.",
+          "negative": "An image of a dog resting on a rug, framed with competing and unclear focal points."
+        },
+        {
+          "context_id": "context-07",
+          "wording_id": "wording-03",
+          "positive": "An image of a ceramic teapot on a shelf, with harmonious spacing around the main subject.",
+          "negative": "An image of a ceramic teapot on a shelf, with awkward spacing around the main subject."
+        },
+        {
+          "context_id": "context-08",
+          "wording_id": "wording-04",
+          "positive": "An image of a sailboat near the coast, with a cohesive visual arrangement.",
+          "negative": "An image of a sailboat near the coast, with a disjointed visual arrangement."
+        }
+      ]
+    },
+    {
+      "name": "color_saturation",
+      "pairs": [
+        {
+          "context_id": "context-01",
+          "wording_id": "wording-01",
+          "positive": "An image of a portrait of an adult in a garden, with highly saturated colors.",
+          "negative": "An image of a portrait of an adult in a garden, with desaturated colors."
+        },
+        {
+          "context_id": "context-02",
+          "wording_id": "wording-02",
+          "positive": "An image of a mountain lake at sunrise, using vivid, intense hues.",
+          "negative": "An image of a mountain lake at sunrise, using muted, subdued hues."
+        },
+        {
+          "context_id": "context-03",
+          "wording_id": "wording-03",
+          "positive": "An image of a red bicycle beside a brick wall, with strong color saturation.",
+          "negative": "An image of a red bicycle beside a brick wall, with weak color saturation."
+        },
+        {
+          "context_id": "context-04",
+          "wording_id": "wording-04",
+          "positive": "An image of a bowl of fruit on a kitchen table, with rich, vivid colors.",
+          "negative": "An image of a bowl of fruit on a kitchen table, with washed-out colors."
+        },
+        {
+          "context_id": "context-05",
+          "wording_id": "wording-01",
+          "positive": "An image of a quiet city street after rain, with highly saturated colors.",
+          "negative": "An image of a quiet city street after rain, with desaturated colors."
+        },
+        {
+          "context_id": "context-06",
+          "wording_id": "wording-02",
+          "positive": "An image of a dog resting on a rug, using vivid, intense hues.",
+          "negative": "An image of a dog resting on a rug, using muted, subdued hues."
+        },
+        {
+          "context_id": "context-07",
+          "wording_id": "wording-03",
+          "positive": "An image of a ceramic teapot on a shelf, with strong color saturation.",
+          "negative": "An image of a ceramic teapot on a shelf, with weak color saturation."
+        },
+        {
+          "context_id": "context-08",
+          "wording_id": "wording-04",
+          "positive": "An image of a sailboat near the coast, with rich, vivid colors.",
+          "negative": "An image of a sailboat near the coast, with washed-out colors."
+        }
+      ]
+    },
+    {
+      "name": "color_warmth",
+      "pairs": [
+        {
+          "context_id": "context-01",
+          "wording_id": "wording-01",
+          "positive": "An image of a portrait of an adult in a garden, with a warm color balance.",
+          "negative": "An image of a portrait of an adult in a garden, with a cool color balance."
+        },
+        {
+          "context_id": "context-02",
+          "wording_id": "wording-02",
+          "positive": "An image of a mountain lake at sunrise, with a golden-orange color cast.",
+          "negative": "An image of a mountain lake at sunrise, with a blue-cyan color cast."
+        },
+        {
+          "context_id": "context-03",
+          "wording_id": "wording-03",
+          "positive": "An image of a red bicycle beside a brick wall, using warm-toned colors.",
+          "negative": "An image of a red bicycle beside a brick wall, using cool-toned colors."
+        },
+        {
+          "context_id": "context-04",
+          "wording_id": "wording-04",
+          "positive": "An image of a bowl of fruit on a kitchen table, with warmer overall hues.",
+          "negative": "An image of a bowl of fruit on a kitchen table, with cooler overall hues."
+        },
+        {
+          "context_id": "context-05",
+          "wording_id": "wording-01",
+          "positive": "An image of a quiet city street after rain, with a warm color balance.",
+          "negative": "An image of a quiet city street after rain, with a cool color balance."
+        },
+        {
+          "context_id": "context-06",
+          "wording_id": "wording-02",
+          "positive": "An image of a dog resting on a rug, with a golden-orange color cast.",
+          "negative": "An image of a dog resting on a rug, with a blue-cyan color cast."
+        },
+        {
+          "context_id": "context-07",
+          "wording_id": "wording-03",
+          "positive": "An image of a ceramic teapot on a shelf, using warm-toned colors.",
+          "negative": "An image of a ceramic teapot on a shelf, using cool-toned colors."
+        },
+        {
+          "context_id": "context-08",
+          "wording_id": "wording-04",
+          "positive": "An image of a sailboat near the coast, with warmer overall hues.",
+          "negative": "An image of a sailboat near the coast, with cooler overall hues."
+        }
+      ]
+    },
+    {
+      "name": "sharpness",
+      "pairs": [
+        {
+          "context_id": "context-01",
+          "wording_id": "wording-01",
+          "positive": "An image of a portrait of an adult in a garden, with sharply resolved details.",
+          "negative": "An image of a portrait of an adult in a garden, with blurred details."
+        },
+        {
+          "context_id": "context-02",
+          "wording_id": "wording-02",
+          "positive": "An image of a mountain lake at sunrise, with crisp edges throughout.",
+          "negative": "An image of a mountain lake at sunrise, with soft, blurred edges throughout."
+        },
+        {
+          "context_id": "context-03",
+          "wording_id": "wording-03",
+          "positive": "An image of a red bicycle beside a brick wall, with clear fine detail.",
+          "negative": "An image of a red bicycle beside a brick wall, with indistinct fine detail."
+        },
+        {
+          "context_id": "context-04",
+          "wording_id": "wording-04",
+          "positive": "An image of a bowl of fruit on a kitchen table, rendered in sharp focus.",
+          "negative": "An image of a bowl of fruit on a kitchen table, rendered out of focus."
+        },
+        {
+          "context_id": "context-05",
+          "wording_id": "wording-01",
+          "positive": "An image of a quiet city street after rain, with sharply resolved details.",
+          "negative": "An image of a quiet city street after rain, with blurred details."
+        },
+        {
+          "context_id": "context-06",
+          "wording_id": "wording-02",
+          "positive": "An image of a dog resting on a rug, with crisp edges throughout.",
+          "negative": "An image of a dog resting on a rug, with soft, blurred edges throughout."
+        },
+        {
+          "context_id": "context-07",
+          "wording_id": "wording-03",
+          "positive": "An image of a ceramic teapot on a shelf, with clear fine detail.",
+          "negative": "An image of a ceramic teapot on a shelf, with indistinct fine detail."
+        },
+        {
+          "context_id": "context-08",
+          "wording_id": "wording-04",
+          "positive": "An image of a sailboat near the coast, rendered in sharp focus.",
+          "negative": "An image of a sailboat near the coast, rendered out of focus."
+        }
+      ]
+    },
+    {
+      "name": "lighting_softness",
+      "pairs": [
+        {
+          "context_id": "context-01",
+          "wording_id": "wording-01",
+          "positive": "An image of a portrait of an adult in a garden, under soft, diffuse lighting.",
+          "negative": "An image of a portrait of an adult in a garden, under hard, directional lighting."
+        },
+        {
+          "context_id": "context-02",
+          "wording_id": "wording-02",
+          "positive": "An image of a mountain lake at sunrise, lit with gentle shadow transitions.",
+          "negative": "An image of a mountain lake at sunrise, lit with abrupt shadow transitions."
+        },
+        {
+          "context_id": "context-03",
+          "wording_id": "wording-03",
+          "positive": "An image of a red bicycle beside a brick wall, illuminated by broad diffuse light.",
+          "negative": "An image of a red bicycle beside a brick wall, illuminated by a small hard light source."
+        },
+        {
+          "context_id": "context-04",
+          "wording_id": "wording-04",
+          "positive": "An image of a bowl of fruit on a kitchen table, with soft-edged shadows.",
+          "negative": "An image of a bowl of fruit on a kitchen table, with hard-edged shadows."
+        },
+        {
+          "context_id": "context-05",
+          "wording_id": "wording-01",
+          "positive": "An image of a quiet city street after rain, under soft, diffuse lighting.",
+          "negative": "An image of a quiet city street after rain, under hard, directional lighting."
+        },
+        {
+          "context_id": "context-06",
+          "wording_id": "wording-02",
+          "positive": "An image of a dog resting on a rug, lit with gentle shadow transitions.",
+          "negative": "An image of a dog resting on a rug, lit with abrupt shadow transitions."
+        },
+        {
+          "context_id": "context-07",
+          "wording_id": "wording-03",
+          "positive": "An image of a ceramic teapot on a shelf, illuminated by broad diffuse light.",
+          "negative": "An image of a ceramic teapot on a shelf, illuminated by a small hard light source."
+        },
+        {
+          "context_id": "context-08",
+          "wording_id": "wording-04",
+          "positive": "An image of a sailboat near the coast, with soft-edged shadows.",
+          "negative": "An image of a sailboat near the coast, with hard-edged shadows."
+        }
+      ]
+    },
+    {
+      "name": "background_blur",
+      "pairs": [
+        {
+          "context_id": "context-01",
+          "wording_id": "wording-01",
+          "positive": "An image of a portrait of an adult in a garden, with the subject in focus and the background blurred.",
+          "negative": "An image of a portrait of an adult in a garden, with both the subject and background in focus."
+        },
+        {
+          "context_id": "context-02",
+          "wording_id": "wording-02",
+          "positive": "An image of a mountain lake at sunrise, with a sharp subject against a defocused background.",
+          "negative": "An image of a mountain lake at sunrise, with a sharp subject against a sharply resolved background."
+        },
+        {
+          "context_id": "context-03",
+          "wording_id": "wording-03",
+          "positive": "An image of a red bicycle beside a brick wall, with shallow depth of field around the subject.",
+          "negative": "An image of a red bicycle beside a brick wall, with deep depth of field throughout the scene."
+        },
+        {
+          "context_id": "context-04",
+          "wording_id": "wording-04",
+          "positive": "An image of a bowl of fruit on a kitchen table, with background details softened by defocus.",
+          "negative": "An image of a bowl of fruit on a kitchen table, with background details kept in focus."
+        },
+        {
+          "context_id": "context-05",
+          "wording_id": "wording-01",
+          "positive": "An image of a quiet city street after rain, with the subject in focus and the background blurred.",
+          "negative": "An image of a quiet city street after rain, with both the subject and background in focus."
+        },
+        {
+          "context_id": "context-06",
+          "wording_id": "wording-02",
+          "positive": "An image of a dog resting on a rug, with a sharp subject against a defocused background.",
+          "negative": "An image of a dog resting on a rug, with a sharp subject against a sharply resolved background."
+        },
+        {
+          "context_id": "context-07",
+          "wording_id": "wording-03",
+          "positive": "An image of a ceramic teapot on a shelf, with shallow depth of field around the subject.",
+          "negative": "An image of a ceramic teapot on a shelf, with deep depth of field throughout the scene."
+        },
+        {
+          "context_id": "context-08",
+          "wording_id": "wording-04",
+          "positive": "An image of a sailboat near the coast, with background details softened by defocus.",
+          "negative": "An image of a sailboat near the coast, with background details kept in focus."
+        }
+      ]
+    },
+    {
+      "name": "contrast",
+      "pairs": [
+        {
+          "context_id": "context-01",
+          "wording_id": "wording-01",
+          "positive": "An image of a portrait of an adult in a garden, with high tonal contrast.",
+          "negative": "An image of a portrait of an adult in a garden, with low tonal contrast."
+        },
+        {
+          "context_id": "context-02",
+          "wording_id": "wording-02",
+          "positive": "An image of a mountain lake at sunrise, with a wide separation between light and dark tones.",
+          "negative": "An image of a mountain lake at sunrise, with a narrow separation between light and dark tones."
+        },
+        {
+          "context_id": "context-03",
+          "wording_id": "wording-03",
+          "positive": "An image of a red bicycle beside a brick wall, with strong light-dark differences.",
+          "negative": "An image of a red bicycle beside a brick wall, with subtle light-dark differences."
+        },
+        {
+          "context_id": "context-04",
+          "wording_id": "wording-04",
+          "positive": "An image of a bowl of fruit on a kitchen table, with punchy tonal contrast.",
+          "negative": "An image of a bowl of fruit on a kitchen table, with flat tonal contrast."
+        },
+        {
+          "context_id": "context-05",
+          "wording_id": "wording-01",
+          "positive": "An image of a quiet city street after rain, with high tonal contrast.",
+          "negative": "An image of a quiet city street after rain, with low tonal contrast."
+        },
+        {
+          "context_id": "context-06",
+          "wording_id": "wording-02",
+          "positive": "An image of a dog resting on a rug, with a wide separation between light and dark tones.",
+          "negative": "An image of a dog resting on a rug, with a narrow separation between light and dark tones."
+        },
+        {
+          "context_id": "context-07",
+          "wording_id": "wording-03",
+          "positive": "An image of a ceramic teapot on a shelf, with strong light-dark differences.",
+          "negative": "An image of a ceramic teapot on a shelf, with subtle light-dark differences."
+        },
+        {
+          "context_id": "context-08",
+          "wording_id": "wording-04",
+          "positive": "An image of a sailboat near the coast, with punchy tonal contrast.",
+          "negative": "An image of a sailboat near the coast, with flat tonal contrast."
+        }
+      ]
+    }
+  ]
+}

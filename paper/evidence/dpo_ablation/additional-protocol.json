@@ -1,0 +1,43 @@
+{
+  "name": "dpo-style-ablation-original-learning-rate-20261205",
+  "steps": [
+    400,
+    8000
+  ],
+  "styles": [
+    3,
+    8,
+    16,
+    32
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "workers": 8,
+  "rationale": "Include the previously used DPO learning rates and beta=1 weak-reference setting, including the historically unstable long-run case. Added from the November protocol before analysis of new ablation measurement values. All 19 settings per world/seed are retained, matching the number of OT penalties.",
+  "settings": [
+    {
+      "lr": 0.0001,
+      "beta": 1
+    },
+    {
+      "lr": 0.0001,
+      "beta": 10
+    },
+    {
+      "lr": 0.0001,
+      "beta": 30
+    },
+    {
+      "lr": 0.0001,
+      "beta": 100
+    },
+    {
+      "lr": 0.0003,
+      "beta": 1
+    }
+  ]
+}

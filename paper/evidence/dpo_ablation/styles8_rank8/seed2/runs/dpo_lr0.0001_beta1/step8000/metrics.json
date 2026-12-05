@@ -1,0 +1,45 @@
+{
+  "validation": {
+    "teacher_error": 12.389720916748047,
+    "preservation_error": 2.3006813526153564,
+    "utility_error": 1.7021477222442627,
+    "learned_utility": 1.3517290353775024
+  },
+  "test": {
+    "true_utility": 0.5150185823440552,
+    "utility_std": 2.65238356590271,
+    "style_frequencies": [
+      0.91473388671875,
+      0.00787353515625,
+      0.005126953125,
+      0.01153564453125,
+      0.0169677734375,
+      0.018310546875,
+      0.01483154296875,
+      0.0106201171875
+    ],
+    "style_distance_to_catalog": 2.896958827972412,
+    "content_distance_to_catalog": 36.53776168823242,
+    "content_variance": 1.3719433546066284,
+    "normalized_teacher_error": 13.453434395318649,
+    "normalized_preservation_error": 1.477716513495578,
+    "independent_preservation_error": 1.4768715538688721,
+    "teacher_content_sw2_squared": 0.7919862270355225,
+    "original_other_sw2_squared": 0.04123661294579506,
+    "true_complement_drift": 3.2667858600616455,
+    "prompt_neutral_paired_drift": 55.00161814689636,
+    "learned_complement_drift": 6.124309539794922,
+    "utility_w2_squared": 7.1671295166015625,
+    "teacher_gap_closed": 0.3155556394900853,
+    "content_variance_ratio_to_teacher": 1.9214105721118622,
+    "style_tv_from_original": 0.13153076171875
+  },
+  "step": 8000,
+  "seed": 2,
+  "spec": {
+    "method": "dpo",
+    "lr": 0.0001,
+    "beta": 1
+  },
+  "train_seconds": 59.158150902000216
+}

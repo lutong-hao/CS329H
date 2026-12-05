@@ -1,0 +1,42 @@
+{
+  "name": "dpo-style-ablation64-20261205",
+  "styles": [
+    3,
+    8,
+    16,
+    32
+  ],
+  "rank": 8,
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "betas": [
+    10,
+    30,
+    100,
+    300,
+    1000,
+    3000,
+    10000
+  ],
+  "learning_rates": [
+    3e-05,
+    0.0003
+  ],
+  "steps": [
+    400,
+    8000
+  ],
+  "workers": 8,
+  "threads_per_worker": 1,
+  "training_pairs": 200000,
+  "batch_pairs": 64,
+  "timesteps": 1000,
+  "matched_error": 0.1,
+  "protocol": "Reuse each original style/rank ablation's frozen student, teacher, clean observed comparison data, geometry for evaluation only, and validation/test draws. Reuse synthetic.overnight.train_to and Seed.loss for unchanged Diffusion-DPO. Two learning rates and seven beta values give 14 settings per world/seed, versus 19 penalties per OT method. Save equal-update (400) and earlier long-DPO (8000) endpoints; neither implies equal wall-clock compute.",
+  "corruption": "The existing reward-corruption experiment changes only the explicit OT reward model and its geometry. Native DPO uses the unchanged observed preference labels and no reward model, so one baseline-world DPO result applies to every corruption row. Do not create corrupted labels or call this DPO robustness to corrupted labels.",
+  "reporting": "Keep every setting and seed. At each update budget, use the original table's per-seed linear interpolation between adjacent measured preservation errors, only where 0.1 is bracketed. Average all four seeds; no extrapolation or favorable-seed deletion. These are descriptive test-curve summaries, not validation-selected policies. Preserve original generator-fidelity flags."
+}

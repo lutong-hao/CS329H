@@ -1,0 +1,17 @@
+{
+  "seed": 0, "dim": 8, "rank": 2, "k": 2, "spectrum_power": 0,
+  "catalog_size": 12, "style_radius": 1.5, "item_noise": 0.12,
+  "student_style": [0.8, 0.1, 0.1], "teacher_style": [0.33333334, 0.33333333, 0.33333333],
+  "beta_student": 0.35, "beta_teacher": 2.5,
+  "train_contexts": 32, "val_contexts": 8, "test_contexts": 8,
+  "preference_pairs": 2048, "eval_pairs": 512, "reward_hidden": 48,
+  "reward_steps": 60, "reward_lr": 0.002,
+  "teacher_hidden": 64, "teacher_depth": 2, "teacher_steps": 60,
+  "student_hidden": 48, "student_depth": 2, "student_steps": 60,
+  "pretrain_batch": 128, "pretrain_lr": 0.002,
+  "sample_steps": 6, "anchors": 32, "teacher_bank": 64,
+  "epsilon": 0.05, "adapt_steps": 8, "adapt_lr": 0.0001,
+  "prompts_per_step": 2, "samples_per_prompt": 16, "eval_samples": 32,
+  "log_every": 30, "adapt_log_every": 4, "threads": 2, "require_ready": false,
+  "methods": [{"name": "spot_lambda1", "geometry": "preference", "lambda": 1.0}]
+}

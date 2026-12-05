@@ -1,0 +1,5 @@
+COMPLETED AND VERIFIED
+304 DPO trajectories, 608 endpoints, four style worlds and four seeds.
+All fitting occurred on a temporary Google Cloud VM. Input hashes match all original ablation datasets.
+Displayed metrics were recomputed from saved samples. Temporary compute and input copies were removed.
+Raw trained states and samples remain in the result snapshot recorded in cloud-execution.json.

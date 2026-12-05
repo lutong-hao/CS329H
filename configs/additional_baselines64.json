@@ -1,0 +1,37 @@
+{
+  "name": "additional-baselines-20261118",
+  "after_supplement": "dense64-20261118",
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "lr": 0.0003,
+  "lambdas": [
+    0.0,
+    0.001,
+    0.00199526231497,
+    0.00398107170553,
+    0.00794328234724,
+    0.0158489319246,
+    0.0316227766017,
+    0.063095734448,
+    0.125892541179,
+    0.251188643151,
+    0.501187233627,
+    1.0
+  ],
+  "methods": [
+    "euclidean_full",
+    "projected_isotropic",
+    "reward_full"
+  ],
+  "definitions": {
+    "euclidean_full": "Dimension-normalized full Euclidean Sinkhorn divergence to teacher plus lambda times full-space paired sample drift squared (sum over coordinates). No learned projector in the training loss.",
+    "projected_isotropic": "Same learned U and complement penalty as preference OT, but each per-context Hc is replaced by trace(Hc)/k times the identity. Preserves mean metric scale while removing directional weighting within U.",
+    "reward_full": "Negative mean refined MLP reward plus lambda times full-space paired sample drift squared. No OT or learned projector in loss; teacher outputs are not used."
+  },
+  "shared": "Frozen original student, reward model, training contexts, paired RNG stream, Adam, gradient clipping, diffusion sampler, validation/test draws, and 100/200/400 checkpoints match the existing campaign.",
+  "reuse": "euclidean_full lambda=0 reuses the existing euclidean lambda=0 checkpoints after exact loss/gradient equivalence verification."
+}

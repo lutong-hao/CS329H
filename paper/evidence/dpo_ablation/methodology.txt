@@ -1,0 +1,93 @@
+DPO ADDITION TO THE SYNTHETIC ABLATIONS
+
+SCOPE AND ORIGINAL CODE
+The requested extension adds native Diffusion-DPO to the existing 64-dimensional,
+rank-eight worlds with 3, 8, 16 and 32 styles. It uses the four original seeds,
+frozen generators, observed comparison data and evaluation reference samples.
+synthetic/style_reward_rank.py and configs/style_reward_rank64.json define
+the original OT ablations. synthetic/overnight.py:Seed.loss and train_to define
+the DPO loss and optimizer loop reused by synthetic/dpo_style_ablation.py.
+No generator pretraining, reward fitting or image-diffusion experiment is added.
+
+OBJECTIVE
+For a comparison (c,a,b,y), the same timestep and Gaussian noise are used for
+both candidates and for the trainable model and frozen original-student reference.
+Velocity predictions are converted to epsilon before calculating mean squared
+error across the 64 coordinates. With e_theta and e_ref denoting these errors,
+  logit = -beta/2 * [(e_theta(a)-e_ref(a))-(e_theta(b)-e_ref(b))].
+Binary cross-entropy with observed label y gives the denoising DPO objective.
+Swapping candidates negates the logit. At initialization, model and reference
+are identical and the logit is zero. The existing tests check these properties,
+the velocity-to-epsilon conversion, reference freezing and gradient direction.
+
+Reference: Wallace et al., Diffusion Model Alignment Using Direct Preference
+Optimization, CVPR 2024, pp. 8228-8238.
+https://openaccess.thecvf.com/content/CVPR2024/html/Wallace_Diffusion_Model_Alignment_Using_Direct_Preference_Optimization_CVPR_2024_paper.html
+
+DESIGN FIXED BEFORE THE NEW RESULTS
+Four worlds x four seeds x seven beta values x two learning rates = 224
+trajectories. Beta: 10,30,100,300,1000,3000,10000. Learning rates: 0.00003,
+0.0003. The additional pre-analysis settings use learning rate 0.0001 with beta
+1,10,30,100, plus beta=1 at learning rate 0.0003, from the previous DPO study.
+This gives 19 settings per world/seed, 304 trajectories and 608 endpoints at
+400 and 8000 updates. The historically unstable beta=1 case is retained. Adam, batch size 64 observed comparisons, gradient clipping
+at norm 5, shared pair corruption and the 24-step inference sampler match
+the existing implementation. Each world supplies the same 200,000 observed
+comparisons used to fit its original learned reward. Data/model hashes are
+checked against the archive. All adaptation runs occur on the temporary VM.
+
+The 400-update comparison matches update counts with OT. The 8000-update
+comparison matches the earlier longer-DPO figure. Neither is called a match
+of wall-clock compute. There are 19 DPO settings per world/seed, versus 19
+penalties per OT method. All settings and all four seeds are retained.
+
+WHAT THE CORRUPTION ROWS MEAN
+The existing corruption experiment replaces the explicit OT reward by
+A_sigma=(A+sigma B)/sqrt(1+sigma^2), changing the resulting transport geometry
+and preservation subspace. It does not change observed preference labels or
+the true evaluation reward. Native DPO uses neither that explicit reward model
+nor its geometry. Therefore each baseline-world DPO measurement is the same
+for the exact-reward row and every sigma row. Repeating that value is an
+invariance of the experimental design, not evidence of robustness to corrupted
+human labels. Relabeling DPO pairs would define a different experiment and is
+not silently substituted here.
+
+TABLE STATISTIC
+At each budget, sort all measured settings within each seed by true normalized
+preservation error. Interpolate utility-gap closure between adjacent settings
+bracketing 0.10, exactly as in the original table, then average the four values.
+The two brackets can have different beta and learning-rate values. This is a
+descriptive summary of test curves; no interpolated generator was trained.
+If a seed does not bracket the target, report the missing coverage explicitly
+instead of extrapolating or dropping that seed. Keep sample standard deviations
+and the exact per-seed brackets in the numerical evidence. Four seeds do not
+justify narrow population confidence intervals.
+
+LIMITATIONS
+The original generator-readiness failures remain, with unchanged thresholds
+and no excluded seeds. Utility above the teacher is not distributional fidelity.
+The preference data and teacher sample access differ across objectives: DPO
+fits observed comparisons directly and receives no teacher targets in its loss.
+The frozen original student is DPO's reference. Geometry is used only to retain
+the same diagnostic evaluation fields; it does not enter DPO optimization.
+
+EXACT ARCHIVE REPLAY
+The original code hashes match the recorded 44-file source inventory. On the
+Intel VM, MKL_CBWR=AVX2 reproduces all 16 archived training and validation
+data hashes exactly. Native CPU dispatch gave different floating-point values
+and was rejected during preflight; those failed diagnostics are retained.
+The archived three-style DPO endpoint is also replayed before the sweep.
+
+INTERPOLATION SENSITIVITY
+The numerical report also computes each fixed-learning-rate curve separately
+and repeats the matched-error calculation on the nondominated measured
+envelope for both OT and DPO. These remain descriptive test-curve summaries,
+not validation-selected trained policies or confidence intervals. They check
+whether pooling learning-rate settings changes the comparison.
+
+RAW RESULT RETENTION
+After completion and verification, all model states, generated evaluation
+samples and optimizer traces are retained in a result snapshot in the
+same Google Cloud project. The report bundle contains numerical summaries,
+input hashes, code and verification records. This avoids copying several GB
+of checkpoints onto the laptop.

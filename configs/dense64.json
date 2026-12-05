@@ -1,0 +1,91 @@
+{
+  "name": "dense64-20261118",
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "lr": 0.0003,
+  "ot_lambdas": [
+    0.0,
+    0.001,
+    0.00199526231497,
+    0.00398107170553,
+    0.00794328234724,
+    0.0158489319246,
+    0.0316227766017,
+    0.063095734448,
+    0.125892541179,
+    0.251188643151,
+    0.501187233627,
+    1.0
+  ],
+  "include_sft": true,
+  "routing_probabilities": [
+    0,
+    0.01,
+    0.03,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    1
+  ],
+  "reuse_results": [
+    "results",
+    "supplements/dpo-style-pilot-20261118/results"
+  ],
+  "wait_for_campaign": true,
+  "make_report": true,
+  "purpose": "Denser descriptive reward-style curves with the same frozen 64D models, learned geometry, paired draws and four seeds. Zero plus eleven positive log-spaced lambdas; only missing settings are trained. DPO beta range selected using existing validation results and a seed0 validation calibration.",
+  "dpo_families": [
+    {
+      "lr": 0.0001,
+      "betas": [
+        1.0,
+        1.51991108295,
+        2.31012970008,
+        3.51119173422,
+        5.33669923121,
+        8.1113083079,
+        12.3284673944,
+        18.7381742286,
+        28.4803586844,
+        43.2876128108,
+        65.7933224658,
+        100.0
+      ]
+    },
+    {
+      "lr": 0.0003,
+      "betas": [
+        10.0,
+        15.1991108295,
+        23.1012970008,
+        35.1119173422,
+        53.3669923121,
+        81.113083079,
+        123.284673944,
+        187.381742286,
+        284.803586844,
+        432.876128108,
+        657.933224658,
+        1000.0
+      ]
+    }
+  ],
+  "calibration": {
+    "target_validation_style_range": [
+      0.02,
+      0.5
+    ],
+    "basis": "Existing four-seed validation results at 4000 updates, plus two new seed0 pilots. New seed0 validation style: beta1000=0.20251725614070892; beta10000=0.20425480604171753 at LR0.0003. No guarantee of monotone style response. Exclude beta1 at LR0.0003 due to large style drift. User authorized both DPO learning rates after this finding.",
+    "pilot": "supplements/dpo-style-pilot-20261118",
+    "user_authorized_dpo_lrs": [
+      0.0001,
+      0.0003
+    ]
+  }
+}

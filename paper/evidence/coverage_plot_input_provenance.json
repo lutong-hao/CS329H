@@ -1,0 +1,31 @@
+{
+  "source_files": {
+    "features": {
+      "path": "/Users/gabrielvisotsky/CS329H/output/preference/semantic-expanded/pickscore/subspace/pooled-inputs.npz",
+      "sha256": "a99e027134cae55b934d8b8c0ec3a87ada2d6490c28a5f9f998b5e58603e1e9e"
+    },
+    "scores": {
+      "path": "/Users/gabrielvisotsky/CS329H/output/preference/semantic-expanded/pickscore/teacher-scores.npz",
+      "sha256": "bea6c8331e527850c3c36b93085177faf467036f0c6d36640c9e0950424ea531"
+    },
+    "texts": {
+      "path": "/Users/gabrielvisotsky/CS329H/output/preference/semantic-expanded/run/full/pickscore-text.npz",
+      "sha256": "b186d3ce01ed99622e5f411de517701e04e30c827ba2cb8b513b6d2b7732bd96"
+    },
+    "groups": {
+      "path": "/Users/gabrielvisotsky/CS329H/output/preference/semantic-expanded/run/full/cv-prompt-groups.json",
+      "sha256": "2626990bebade216c64291d1b30f1775b75c45ff2bc35893dd168fbabe229bbe"
+    },
+    "bases": {
+      "path": "/Users/gabrielvisotsky/CS329H/output/report-analysis-linear-20261205/evidence/interpretability_arrays.npz",
+      "sha256": "c97384dd81e063708d0362b6461489ec71f0747a0160d70b1a46a8be452900ce"
+    },
+    "prompt_basis": {
+      "path": "/Users/gabrielvisotsky/CS329H/output/report-analysis-linear-20261205/evidence/revision_bases.npz",
+      "sha256": "90247e619dc2b38384a0470ccecdf5434c1567c168fe5c89e2d6d6b606a8110d"
+    }
+  },
+  "compact_sha256": "a9f9c2b4bcf97bf1874665e7eeb2f3c82bef2e8011c0f0fb0aa6dcce2718581c",
+  "method": "Recomputed analytic held-image gradients and projected them onto stored bases. No model inference, model fitting or basis fitting.",
+  "checked": "Reproduces all 256 original coverage means per basis to 1e-10."
+}

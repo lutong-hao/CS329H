@@ -1,0 +1,12 @@
+{
+  "before_results_unchanged": true,
+  "after_results_unchanged": true,
+  "judge_intro_and_clip_head_description_unchanged": true,
+  "entire_reward_model_table_and_caption_unchanged": true,
+  "synthetic_table_values_unchanged": true,
+  "synthetic_existing_ot_cells_unchanged": true,
+  "synthetic_dpo_columns": [
+    8000
+  ],
+  "image_diffusion_performance_results_added": false
+}
