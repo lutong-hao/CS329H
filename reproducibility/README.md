@@ -28,3 +28,15 @@ raw datasets, model tensors, and unresolved merge-marker files are excluded.
 Merge-marker exclusions are listed explicitly; valid historical source versions
 are retained from the corresponding completed source snapshots. The unrelated
 unfinished merge in the original local checkout was not modified.
+
+The second submission review removes another 64 files from the working tree.
+It drops retired VM wrappers and services, stale results/planning pages,
+superseded figures and draft bookkeeping, and the unused 40 MB parameter archive
+from the original single-split head benchmark. The repeated-CV fold predictions,
+prompt-level statistics, 608 DPO endpoint records, and current figure inputs
+remain. File-level reasons are recorded under `cleanup_reviews` in the inventory.
+
+Data-dependent `preference/smoke_*` checks and the validation-selected test-set
+evaluator are retained: they exercise resume and evaluation behavior rather than
+temporary experiments. Scientific training, geometry, and ablation implementations
+remain in their original module locations.

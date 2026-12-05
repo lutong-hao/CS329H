@@ -3,8 +3,7 @@
   "branch": "pickscore-distillation",
   "baseline_commit": "16f5ae0093ed2f8d99643e020d0bba05e131bce6",
   "preservation_commits": [
-    "ff11ae68fe88e95aed338d339bf09f03c84ab0ca",
-    "e98f38f466b4f06eee022a48dbe77fd53351c412"
+    "ff11ae68fe88e95aed338d339bf09f03c84ab0ca"
   ],
   "tests": {
     "command": "python -m pytest -q",
@@ -26,13 +25,17 @@
     ],
     "all_completed": true,
     "supporting_pdf_pages": 5,
-    "execution": "Separate copy of committed paper inputs; no training or external data required"
+    "execution": "Separate copy of committed paper inputs; no training or external data required",
+    "dpo_endpoint_analysis": {
+      "endpoints_verified": 608,
+      "matched_tables_and_means_reproduced": true
+    }
   },
   "source_inventory": {
-    "verified": 2415,
+    "verified": 2405,
     "restored": 0,
     "excluded_merge_files": 30,
-    "unique_sources": 1584,
+    "unique_sources": 1574,
     "failures": []
   },
   "restored_source_check": {
@@ -41,11 +44,17 @@
     "hashes_verified": true
   },
   "static_checks": {
-    "python_sources_parsed": 277,
-    "shell_scripts_checked": 36,
+    "python_sources_parsed": 258,
+    "shell_scripts_checked": 20,
     "new_documentation_links_valid": true,
     "pip_check": "No broken requirements found"
   },
   "exclusions": "Raw image/model/optimizer artifacts, downloaded dependencies, caches, and unresolved merge-marker files.",
-  "limits": "No GPU retraining performed. The concurrently running teacher-fidelity audit is represented by its latest captured source, not an assertion of completed results."
+  "limits": "No GPU retraining performed. The current paper figures are reproduced from committed compact evidence.",
+  "second_cleanup_review": {
+    "base_commit": "98b45457af84516ae8cdfe68d588c0d6425b8fd2",
+    "files_removed": 64,
+    "bytes_removed": 43842053,
+    "retained": "Model implementations, regression/integration checks, repeated-CV fold evidence, and all compact DPO endpoint records."
+  }
 }

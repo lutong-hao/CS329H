@@ -208,16 +208,6 @@
       "availability": "working_tree"
     },
     {
-      "source": "synthetic/oracle_teacher_audit.py",
-      "path": "synthetic/oracle_teacher_audit.py",
-      "sha256": "b8dceeba96c36eb413faeae9c20ac30801e2e44c0c89e4a087a9c79dd40ae4ed",
-      "disposition": "current",
-      "availability": "working_tree_adapted",
-      "git_ref": "e98f38f466b4f06eee022a48dbe77fd53351c412",
-      "git_path": "reproducibility/supplemental_snapshot/synthetic/oracle_teacher_audit.py",
-      "published_sha256": "b8dceeba96c36eb413faeae9c20ac30801e2e44c0c89e4a087a9c79dd40ae4ed"
-    },
-    {
       "source": "synthetic/overnight.py",
       "path": "synthetic/overnight.py",
       "sha256": "22cdd99241f8e7c1eefc3ddaa77b41a367786eac0566881344f8dcf5e9253019",
@@ -334,7 +324,10 @@
       "path": "preference/README.md",
       "sha256": "e11d6b0b2f2a15d5d2cdca9e8314714cdc7460c2fb2cf300adcd6a0421172e81",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "working_tree_adapted",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2",
+      "git_path": "preference/README.md",
+      "published_sha256": "b199aa629a476e0538d3bb4510a08e458e2c0e9f8e4d83d629436b34157a5305"
     },
     {
       "source": "preference/SEMANTIC_EXPANDED.md",
@@ -348,7 +341,10 @@
       "path": "preference/SEMANTIC_GEOMETRY.md",
       "sha256": "5c60a9cce1b31c42280c2224943e1c4abb2437f15d8e9d5047edda802b2f6822",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "working_tree_adapted",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2",
+      "git_path": "preference/SEMANTIC_GEOMETRY.md",
+      "published_sha256": "16ffc01bbb0a4463a1a1d59251d68d0d95a4298788a2ea467a94877beadd450b"
     },
     {
       "source": "preference/analyze_pickscore_pairs.py",
@@ -411,7 +407,8 @@
       "path": "preference/attention_startup.sh",
       "sha256": "f0a218aa792dc45aae7119ced9cab293990ed6070e4f01fd4f49a320e19d48db",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/audit_frozen_checkpoints.py",
@@ -446,7 +443,8 @@
       "path": "preference/benchmark_expansion_parallel.py",
       "sha256": "53bc38a06d8905a2f279b8274a1e45b60bef4256eb3bff5caf7ed5d0aec39c9d",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/benchmark_frozen_sweep.py",
@@ -460,7 +458,8 @@
       "path": "preference/benchmark_gpu_extraction.py",
       "sha256": "8ce21c69316546fccb26c68cb154b94de0188b25bcc1b1ebe3d25b829252c9df",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/benchmark_metrics.py",
@@ -530,7 +529,8 @@
       "path": "preference/cpu_full.sh",
       "sha256": "d1d0176d4d90cb561c2f5a17af82924721d94d657f42e3db44d256b56a456c5b",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/cpu_overnight.py",
@@ -544,7 +544,8 @@
       "path": "preference/cpu_overnight.sh",
       "sha256": "5c8f4678ce1b1186010c0aecbf9a97eb5095957e2c8db7fd0bd7096c66d3df29",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/cpu_pilot.py",
@@ -565,35 +566,40 @@
       "path": "preference/cpu_scaled.sh",
       "sha256": "83130cf6a58ffe1f95c825fc384892f03e5779ab7a4bb0d6789b91c32e68410b",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/cpu_startup.sh",
       "path": "preference/cpu_startup.sh",
       "sha256": "303b9977046a57501ca6eed83c55b395726b741d4e29be4baa594c188a5b3057",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/cs329h-frozen-10m-sweep.service",
       "path": "preference/cs329h-frozen-10m-sweep.service",
       "sha256": "41bf08f91a9324ddcd1f15ef5191ddf1fcc123d2ba74133f427169d036e92e52",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/cs329h-large-frozen-60k-run.service",
       "path": "preference/cs329h-large-frozen-60k-run.service",
       "sha256": "692908aa807cdb67747c18ee7b969a89b1be5c460d0165f12e681844187c42a8",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/cs329h-large-frozen-run.service",
       "path": "preference/cs329h-large-frozen-run.service",
       "sha256": "39597b35dbec77765960fd496709e987eda0068da127c30710355a6404d6cf48",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/diagnose_large_overfit.py",
@@ -635,7 +641,8 @@
       "path": "preference/experimental-plan.md",
       "sha256": "1b8bd136ff4eb7129662e16d96e11338283e596e76343c00603bf2eded4adcf8",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/export_pickscore_examples.py",
@@ -831,21 +838,24 @@
       "path": "preference/progress_report.py",
       "sha256": "143d345b0b635a4ab87e23ba221c550b2c3b96db97c40f7e462f72b81d2deeae",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/queue_large_lora.sh",
       "path": "preference/queue_large_lora.sh",
       "sha256": "d4eb0e19f3a8c56a739dd7a2058cdd07bc72867c1a030f4da6805f53e0831808",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/queue_large_overfit.sh",
       "path": "preference/queue_large_overfit.sh",
       "sha256": "c6dae00b7068b786d154428dbb462d23d19d6d0369eeb5f2b479655c24a0e282",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/qwen.py",
@@ -908,7 +918,8 @@
       "path": "preference/run_all_benchmarks.sh",
       "sha256": "54a8b621da67b32889e9e8b78600f5c0838ccfedc1bec9fd2d326292e9090e0d",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/run_checkpoint_benchmarks.py",
@@ -922,14 +933,16 @@
       "path": "preference/run_expanded_training.sh",
       "sha256": "f0fcc6e12b48a2031e90aaf8d610f35d3195307b4409913aba2701b795c1d714",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/run_expansion_session.sh",
       "path": "preference/run_expansion_session.sh",
       "sha256": "14bec2aab0131d9ef695547c0ddc171d8225dd8b23a19c2b593e4a7ef5dfda02",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/run_frozen_sweep.py",
@@ -943,7 +956,8 @@
       "path": "preference/run_frozen_sweep.sh",
       "sha256": "1500c665c64e87eafa024be89ac150f167a95c090c1af8605cda3f78968c6e2e",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/run_hpdv3_geometry.py",
@@ -957,28 +971,32 @@
       "path": "preference/run_hpdv3_geometry.sh",
       "sha256": "24990a6102e95ca27e4a98e4a1573fec31725c9448ede7b39105adf07c2b9ac4",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/run_large_frozen.sh",
       "path": "preference/run_large_frozen.sh",
       "sha256": "157a3cfe8d0d8feef01803d142ede24d0d7e30d79a60eeacfd28f36902a83846",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/run_large_frozen_60k.sh",
       "path": "preference/run_large_frozen_60k.sh",
       "sha256": "213dfa693947f9521989fa8d4a5d752e6396a144f9de869f88cf5ad29d72ec8e",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/run_large_lora.sh",
       "path": "preference/run_large_lora.sh",
       "sha256": "95f6baf8c446cfec3e921732a6536d7b22e985975afba51b6e84426e7170227a",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/run_pick_benchmark_references.py",
@@ -992,14 +1010,16 @@
       "path": "preference/run_pretrained_geometry.sh",
       "sha256": "e66f1ccb916b9788f4ef0ac263414d127397abe6f51761f5abab934049255e4d",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/run_random_expansion.sh",
       "path": "preference/run_random_expansion.sh",
       "sha256": "d06abe0b13b944bfaa82c67d66ccf5a80178f9f401af34eabe4c6999d42aeeaa",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/run_semantic_cloud.sh",
@@ -1097,7 +1117,8 @@
       "path": "preference/setup_pretrained_geometry.sh",
       "sha256": "56116d035424a5bceefbcfbb3ae2200c9555e496edfdb01188905217ee788b7c",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "preference/siglip.py",
@@ -1384,28 +1405,32 @@
       "path": "scripts/build_cloud_bundle.py",
       "sha256": "ba42d41e12d40bf684eed71d5efddf36a94b55db575bd648287a3b6ade625707",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "scripts/build_local_html.py",
       "path": "scripts/build_local_html.py",
       "sha256": "d8835a6ddc3de5a5c26a6f998b338f555c998a0431949e9402e656d95a63504e",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "scripts/build_synthetic_report.py",
       "path": "scripts/build_synthetic_report.py",
       "sha256": "77f101b344b8f195cf4959e96618df8492815c7abc5aeb6c5121fa12812396e1",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "scripts/cloud_startup_tail.sh",
       "path": "scripts/cloud_startup_tail.sh",
       "sha256": "f1da10372862d58db056c4cd8c13b4ea0de19026d4e262f3f82d49b99e1f5741",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "scripts/package_final_synthetic.py",
@@ -1433,28 +1458,32 @@
       "path": "scripts/plot_dense_zoom.py",
       "sha256": "464d45ab2a911bbf7bc9d5c724b7459e8581b1a233008e85bef633ba244fc983",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "scripts/plot_local_pareto.py",
       "path": "scripts/plot_local_pareto.py",
       "sha256": "ed64053bece76a905bb798a6d022b1a5d4773d64f14e8d298862ab15c78178a5",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "scripts/plot_overnight_cutoffs.py",
       "path": "scripts/plot_overnight_cutoffs.py",
       "sha256": "04ea807cb0c448c4c11f0b9188ffeef90b347c65ff02f78c6ab9f1036a9b07f9",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "scripts/plot_overnight_lines.py",
       "path": "scripts/plot_overnight_lines.py",
       "sha256": "e0e3cfc5e9f44d01c6d608157753bad7eea05c575bf89682848c2a7f5cd0d2bf",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "scripts/plot_overnight_recovery.py",
@@ -1468,7 +1497,8 @@
       "path": "scripts/plot_prompt_count.py",
       "sha256": "26eebcd4201caceb508d459e3b2ea22acca4c6d9c7f893e9ae3df1b5c1261696",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "scripts/plot_refined_baselines.py",
@@ -1482,21 +1512,24 @@
       "path": "scripts/plot_single_lr_points.py",
       "sha256": "4a6051e1d2deb74e8f2c6b459968970121a00d5ad4bbd192d659eb903ac3ac02",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "scripts/plot_vm_pareto.py",
       "path": "scripts/plot_vm_pareto.py",
       "sha256": "fdd54edd11f0793317a51bafcd8aa25f202510ae881eaf5cf47ebd00a4502d28",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "scripts/plot_vm_updates.py",
       "path": "scripts/plot_vm_updates.py",
       "sha256": "dbef3bbe08ff475d1c5e291cfe8b37fc6956f85b548f093e62532b94dc657931",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "scripts/python.sh",
@@ -1520,7 +1553,8 @@
       "path": "scripts/run_geometry_followup.sh",
       "sha256": "d9d7782eef69a4620b1eb8a6d5690f8d750f55e9aaf913693fccac3e41b3f80c",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "scripts/summarize_high_lambda.py",
@@ -1916,7 +1950,8 @@
       "path": "paper/README.txt",
       "sha256": "26abc4448a15149c63459b62fb916c21f23af5d05050bc475e3b9161ca613bf4",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "output/report-analysis-linear-20261205/analysis_preview.pdf",
@@ -6820,7 +6855,8 @@
       "path": "paper/evidence/linear_head_parameters.npz",
       "sha256": "f68dc112abf714d831629158720123dd787968251ccb14153e448df146a0f24a",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "output/report-analysis-linear-20261205/evidence/linear_heads.json",
@@ -7163,14 +7199,16 @@
       "path": "paper/examples/photorealism-0.jpg",
       "sha256": "c8dc89814007744bf8464e0616b0992867d255dbcb8fb1abd08675db78e60299",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "output/report-analysis-linear-20261205/examples/photorealism-1.jpg",
       "path": "paper/examples/photorealism-1.jpg",
       "sha256": "e763ab345963501b6b992050fca2b9141fac9c3d18d3b65a5a753b912b4ba546",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "output/report-analysis-linear-20261205/linear_revision_notes.txt",
@@ -7191,7 +7229,10 @@
       "path": "paper/methods_audit.txt",
       "sha256": "cf12f184f48150aa6b3c356b69ba075397db5c184cf18c619cc562d65d7fd983",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "working_tree_adapted",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2",
+      "git_path": "paper/methods_audit.txt",
+      "published_sha256": "60c266f09c78b5a5d0270d1f0c14de3b48374667e10fc006a16347cd08134795"
     },
     {
       "source": "output/report-analysis-linear-20261205/neurips_2025.sty",
@@ -7205,7 +7246,8 @@
       "path": "paper/original_report.tex",
       "sha256": "411046b5515cb2ac4dbd4ae6477903de0a4fd41d44b711dacdf38417261d5eb3",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "output/report-analysis-linear-20261205/plot_provenance.txt",
@@ -7268,28 +7310,32 @@
       "path": "paper/plots/semantic_alignment.pdf",
       "sha256": "1dcea57ef6235c4b449ee644fe8285adcf9a807eeca7d4f8ba0fd21ffba71387",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "output/report-analysis-linear-20261205/plots/semantic_alignment.png",
       "path": "paper/plots/semantic_alignment.png",
       "sha256": "452e6f428e80907a976881936f7ee2f8950b8312b646beefffce748c7ff20498",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "output/report-analysis-linear-20261205/plots/semantic_evidence.pdf",
       "path": "paper/plots/semantic_evidence.pdf",
       "sha256": "b807875b823b519852aaca604b9d7f9cac635cc9063a9a1c873933ea7d1066fe",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "output/report-analysis-linear-20261205/plots/semantic_evidence.png",
       "path": "paper/plots/semantic_evidence.png",
       "sha256": "f4fd8837a8ccd587ae1a8a34e6c46d2d47b0727d215d37d6b7dde2048c36bcae",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "output/report-analysis-linear-20261205/plots/semantic_revision.pdf",
@@ -7310,21 +7356,24 @@
       "path": "paper/plots/subspace_controls.pdf",
       "sha256": "532d0c7477cd5fe2b33da2fa559cb5f6a1b8374fd6cf99ae500bb8eade2e2d88",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "output/report-analysis-linear-20261205/plots/subspace_controls.png",
       "path": "paper/plots/subspace_controls.png",
       "sha256": "f1fbea80e6d3ab0e8bc0be883ffa42490b108824331fbab1c0648997af3c79b1",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "output/report-analysis-linear-20261205/plots/synthetic.png",
       "path": "paper/plots/synthetic.png",
       "sha256": "b6fd219dceaaf003c249afe8116ce6bccd609b3145434c9ec5c0ec167366af68",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "output/report-analysis-linear-20261205/plots/synthetic_revision.pdf",
@@ -7345,7 +7394,8 @@
       "path": "paper/preservation_check.json",
       "sha256": "7dfa1db3bc6740c57d0ad2670891fb667ed5402961d401f4ed2019db844a14ba",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "output/report-analysis-linear-20261205/report_revised.tex",
@@ -7380,14 +7430,16 @@
       "path": "paper/revision_decisions.txt",
       "sha256": "bc875434f85aaf65324d468b5fb5baf9d28b872870fe34d64bb9b4f044181648",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "output/report-analysis-linear-20261205/semantic_analysis.tex",
       "path": "paper/semantic_analysis.tex",
       "sha256": "4fbacf354541a5f57bb93748b4d8f51b48efebd766d3d046dcdabc3eb3c2f671",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "output/report-analysis-linear-20261205/subspace_analysis.tex",
@@ -7401,7 +7453,8 @@
       "path": "paper/subspace_table.tex",
       "sha256": "5eb62f74259ba8ed8041183123fe1bd1d9ee004ee977456bfa36f98434d589cb",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "output/report-analysis-linear-20261205/supporting_analysis.pdf",
@@ -7436,14 +7489,16 @@
       "path": "paper/visual_evidence.json",
       "sha256": "53ccab4d7af5afab8e33702d0adcd0d0dd55edb0fe8b4269b51054f4453a8ca9",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "output/report-analysis-linear-20261205/visual_validation.json",
       "path": "paper/visual_validation.json",
       "sha256": "e41198b657fd81a55462fe5121fa22f568681868a31aa725824026ea4383401e",
       "disposition": "paper_snapshot",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2"
     },
     {
       "source": "output/cloud/startup.sh",
@@ -11941,36 +11996,6 @@
       "availability": "working_tree"
     },
     {
-      "source": "output/synthetic-fidelity-20261205/analyze_oracle.py",
-      "path": "analysis/synthetic_fidelity/analyze_oracle.py",
-      "sha256": "122d69ac183c92a2f3b16c6b076283b62a89594a646cc71cba88848154a517f4",
-      "disposition": "current_analysis",
-      "availability": "working_tree_adapted",
-      "git_ref": "e98f38f466b4f06eee022a48dbe77fd53351c412",
-      "git_path": "reproducibility/supplemental_snapshot/output/synthetic-fidelity-20261205/analyze_oracle.py",
-      "published_sha256": "4cff1d5496c166df33610b076c761d8445e9ff9fd38d9a0e82318fce70de97e5"
-    },
-    {
-      "source": "output/synthetic-fidelity-20261205/audit_archived.py",
-      "path": "analysis/synthetic_fidelity/audit_archived.py",
-      "sha256": "62923fb0b7e315e4e7c232aa8f9f8d2231e0ca9b8b82ce0fc18d95f16c4a3df8",
-      "disposition": "current_analysis",
-      "availability": "working_tree_adapted",
-      "git_ref": "e98f38f466b4f06eee022a48dbe77fd53351c412",
-      "git_path": "reproducibility/supplemental_snapshot/output/synthetic-fidelity-20261205/audit_archived.py",
-      "published_sha256": "966569659a4c5ce8fd2365fabb0f24f04c8d69641fc428ee4bf0026d389a108f"
-    },
-    {
-      "source": "output/synthetic-fidelity-20261205/build_figures.py",
-      "path": "analysis/synthetic_fidelity/build_figures.py",
-      "sha256": "b6e2d9c5cb49e407fa6663603b584536d45784f7e5a078de0bb1f8a4f08de612",
-      "disposition": "current_analysis",
-      "availability": "working_tree_adapted",
-      "git_ref": "e98f38f466b4f06eee022a48dbe77fd53351c412",
-      "git_path": "reproducibility/supplemental_snapshot/output/synthetic-fidelity-20261205/build_figures.py",
-      "published_sha256": "46d23a18270b378a1864d7b261615fe821b6600f832667d7f8a634d2cdf44c8b"
-    },
-    {
       "source": "output/synthetic-log-dpo/plot_log_dpo.py",
       "path": "reproducibility/archive/output/synthetic-log-dpo/plot_log_dpo.py",
       "sha256": "5f4e3b34e3cf421b2fb00926fde6d4fde45d7190ab05c5ca3a39b20107587719",
@@ -13546,46 +13571,6 @@
       "path": "reproducibility/archive/output/report-analysis-linear-20261205/evidence/dpo_ablation/run_record/verify_outputs.py",
       "sha256": "f1dd436c4bc5a2bccb12c57abf7fcb43c05c7d03613701621d52f336eaa04da1",
       "disposition": "identical_copy",
-      "git_ref": "ff11ae68fe88e95aed338d339bf09f03c84ab0ca",
-      "availability": "git_history"
-    },
-    {
-      "source": "tmp/synthetic-fidelity-cloud/cloud.py",
-      "path": "reproducibility/archive/tmp/synthetic-fidelity-cloud/cloud.py",
-      "sha256": "e53ab186715d7a0364679b4c6afc7404f893d9e8c9742e51c69454af553e6e5c",
-      "disposition": "historical_source",
-      "git_ref": "ff11ae68fe88e95aed338d339bf09f03c84ab0ca",
-      "availability": "git_history"
-    },
-    {
-      "source": "tmp/synthetic-fidelity-cloud/collect.py",
-      "path": "reproducibility/archive/tmp/synthetic-fidelity-cloud/collect.py",
-      "sha256": "3935fb7a9dde635654c60f7bcd01fe8b6df87744a7fbf32fe41702bd912196e4",
-      "disposition": "historical_source",
-      "git_ref": "ff11ae68fe88e95aed338d339bf09f03c84ab0ca",
-      "availability": "git_history"
-    },
-    {
-      "source": "tmp/synthetic-fidelity-cloud/launch.py",
-      "path": "reproducibility/archive/tmp/synthetic-fidelity-cloud/launch.py",
-      "sha256": "060537821d22a7f10ea004f449f5b999a6d3ad48128830f263dff13957b2f20d",
-      "disposition": "historical_source",
-      "git_ref": "ff11ae68fe88e95aed338d339bf09f03c84ab0ca",
-      "availability": "git_history"
-    },
-    {
-      "source": "tmp/synthetic-fidelity-cloud/run.sh",
-      "path": "reproducibility/archive/tmp/synthetic-fidelity-cloud/run.sh",
-      "sha256": "b57209c70b3411126ce5be0831b7f9da9582b63768ea3b04f1388e175cc01c73",
-      "disposition": "historical_source",
-      "git_ref": "ff11ae68fe88e95aed338d339bf09f03c84ab0ca",
-      "availability": "git_history"
-    },
-    {
-      "source": "tmp/synthetic-fidelity-cloud/status.py",
-      "path": "reproducibility/archive/tmp/synthetic-fidelity-cloud/status.py",
-      "sha256": "04677d27bb17a257172737e30511996511cf5e1670fdc20b2fc092cd40dddfa4",
-      "disposition": "historical_source",
       "git_ref": "ff11ae68fe88e95aed338d339bf09f03c84ab0ca",
       "availability": "git_history"
     },
@@ -18163,16 +18148,6 @@
       "disposition": "historical_support",
       "git_ref": "ff11ae68fe88e95aed338d339bf09f03c84ab0ca",
       "availability": "git_history"
-    },
-    {
-      "source": "output/synthetic-fidelity-20261205/build_audit.py",
-      "sha256": "bfbef55f2b6bc1badcbb5db6328722d28244af7a3c2a0aee9f494a4c60ec27fb",
-      "path": "analysis/synthetic_fidelity/build_audit.py",
-      "disposition": "current_analysis",
-      "availability": "working_tree_adapted",
-      "git_ref": "e98f38f466b4f06eee022a48dbe77fd53351c412",
-      "git_path": "reproducibility/supplemental_snapshot/output/synthetic-fidelity-20261205/build_audit.py",
-      "published_sha256": "a31ed9b1907587aeb89488d1e5eae4ef8558ade3c2a9f348c826b177bfd7b3b6"
     }
   ],
   "preservation_commit": "ff11ae68fe88e95aed338d339bf09f03c84ab0ca",
@@ -18180,5 +18155,268 @@
     "removed_files": 510,
     "rationale": "Deduplicated source copies, obsolete report builders, historical runtimes, and one-off deployment/retry/cleanup helpers remain in the preservation commit. Current scientific code and meaningful regression tests remain in the working tree."
   },
-  "supplemental_preservation_commit": "e98f38f466b4f06eee022a48dbe77fd53351c412"
+  "cleanup_reviews": [
+    {
+      "base_commit": "98b45457af84516ae8cdfe68d588c0d6425b8fd2",
+      "removed_files": [
+        {
+          "path": "analysis/synthetic_fidelity/README.md",
+          "reason": "Remove the teacher-fidelity audit from the submission as requested."
+        },
+        {
+          "path": "analysis/synthetic_fidelity/analyze_oracle.py",
+          "reason": "Remove the teacher-fidelity audit from the submission as requested."
+        },
+        {
+          "path": "analysis/synthetic_fidelity/audit_archived.py",
+          "reason": "Remove the teacher-fidelity audit from the submission as requested."
+        },
+        {
+          "path": "analysis/synthetic_fidelity/build_audit.py",
+          "reason": "Remove the teacher-fidelity audit from the submission as requested."
+        },
+        {
+          "path": "analysis/synthetic_fidelity/build_figures.py",
+          "reason": "Remove the teacher-fidelity audit from the submission as requested."
+        },
+        {
+          "path": "docs/NEXT_EXPERIMENTS.md",
+          "reason": "Historical planning/results guide with stale status or links to absent artifacts."
+        },
+        {
+          "path": "docs/RESULTS_REVIEW.md",
+          "reason": "Historical planning/results guide with stale status or links to absent artifacts."
+        },
+        {
+          "path": "paper/README.txt",
+          "reason": "Superseded draft/presentation/export bookkeeping; current paper source, provenance, and validation retained."
+        },
+        {
+          "path": "paper/evidence/linear_head_parameters.npz",
+          "reason": "40 MB parameter archive for the superseded single-split benchmark; repeated-CV evidence and summaries retained."
+        },
+        {
+          "path": "paper/examples/photorealism-0.jpg",
+          "reason": "Superseded portrait example; current figure and image provenance use saturation and contrast pairs."
+        },
+        {
+          "path": "paper/examples/photorealism-1.jpg",
+          "reason": "Superseded portrait example; current figure and image provenance use saturation and contrast pairs."
+        },
+        {
+          "path": "paper/original_report.tex",
+          "reason": "Superseded draft/presentation/export bookkeeping; current paper source, provenance, and validation retained."
+        },
+        {
+          "path": "paper/plots/semantic_alignment.pdf",
+          "reason": "Superseded figure; current paper uses the revision figures."
+        },
+        {
+          "path": "paper/plots/semantic_alignment.png",
+          "reason": "Superseded figure; current paper uses the revision figures."
+        },
+        {
+          "path": "paper/plots/semantic_evidence.pdf",
+          "reason": "Superseded figure; current paper uses the revision figures."
+        },
+        {
+          "path": "paper/plots/semantic_evidence.png",
+          "reason": "Superseded figure; current paper uses the revision figures."
+        },
+        {
+          "path": "paper/plots/subspace_controls.pdf",
+          "reason": "Superseded figure; current paper uses the revision figures."
+        },
+        {
+          "path": "paper/plots/subspace_controls.png",
+          "reason": "Superseded figure; current paper uses the revision figures."
+        },
+        {
+          "path": "paper/plots/synthetic.png",
+          "reason": "Superseded raster figure from the original draft."
+        },
+        {
+          "path": "paper/preservation_check.json",
+          "reason": "Superseded draft/presentation/export bookkeeping; current paper source, provenance, and validation retained."
+        },
+        {
+          "path": "paper/revision_decisions.txt",
+          "reason": "Superseded draft/presentation/export bookkeeping; current paper source, provenance, and validation retained."
+        },
+        {
+          "path": "paper/semantic_analysis.tex",
+          "reason": "Superseded draft/presentation/export bookkeeping; current paper source, provenance, and validation retained."
+        },
+        {
+          "path": "paper/subspace_table.tex",
+          "reason": "Superseded draft/presentation/export bookkeeping; current paper source, provenance, and validation retained."
+        },
+        {
+          "path": "paper/visual_evidence.json",
+          "reason": "Superseded draft/presentation/export bookkeeping; current paper source, provenance, and validation retained."
+        },
+        {
+          "path": "paper/visual_validation.json",
+          "reason": "Superseded draft/presentation/export bookkeeping; current paper source, provenance, and validation retained."
+        },
+        {
+          "path": "preference/attention_startup.sh",
+          "reason": "Retired machine-specific cloud wrapper; Python experiment implementation retained."
+        },
+        {
+          "path": "preference/benchmark_expansion_parallel.py",
+          "reason": "Historical machine-sizing/progress tooling or superseded experiment plan; scientific training and evaluation retained."
+        },
+        {
+          "path": "preference/benchmark_gpu_extraction.py",
+          "reason": "Historical machine-sizing/progress tooling or superseded experiment plan; scientific training and evaluation retained."
+        },
+        {
+          "path": "preference/cpu_full.sh",
+          "reason": "Retired machine-specific cloud wrapper; Python experiment implementation retained."
+        },
+        {
+          "path": "preference/cpu_overnight.sh",
+          "reason": "Retired machine-specific cloud wrapper; Python experiment implementation retained."
+        },
+        {
+          "path": "preference/cpu_scaled.sh",
+          "reason": "Retired machine-specific cloud wrapper; Python experiment implementation retained."
+        },
+        {
+          "path": "preference/cpu_startup.sh",
+          "reason": "Retired machine-specific cloud wrapper; Python experiment implementation retained."
+        },
+        {
+          "path": "preference/cs329h-frozen-10m-sweep.service",
+          "reason": "Retired systemd job tied to historical VM paths and run names."
+        },
+        {
+          "path": "preference/cs329h-large-frozen-60k-run.service",
+          "reason": "Retired systemd job tied to historical VM paths and run names."
+        },
+        {
+          "path": "preference/cs329h-large-frozen-run.service",
+          "reason": "Retired systemd job tied to historical VM paths and run names."
+        },
+        {
+          "path": "preference/experimental-plan.md",
+          "reason": "Historical machine-sizing/progress tooling or superseded experiment plan; scientific training and evaluation retained."
+        },
+        {
+          "path": "preference/progress_report.py",
+          "reason": "Historical machine-sizing/progress tooling or superseded experiment plan; scientific training and evaluation retained."
+        },
+        {
+          "path": "preference/queue_large_lora.sh",
+          "reason": "Retired machine-specific cloud wrapper; Python experiment implementation retained."
+        },
+        {
+          "path": "preference/queue_large_overfit.sh",
+          "reason": "Retired machine-specific cloud wrapper; Python experiment implementation retained."
+        },
+        {
+          "path": "preference/run_all_benchmarks.sh",
+          "reason": "Retired machine-specific cloud wrapper; Python experiment implementation retained."
+        },
+        {
+          "path": "preference/run_expanded_training.sh",
+          "reason": "Retired machine-specific cloud wrapper; Python experiment implementation retained."
+        },
+        {
+          "path": "preference/run_expansion_session.sh",
+          "reason": "Retired machine-specific cloud wrapper; Python experiment implementation retained."
+        },
+        {
+          "path": "preference/run_frozen_sweep.sh",
+          "reason": "Retired machine-specific cloud wrapper; Python experiment implementation retained."
+        },
+        {
+          "path": "preference/run_hpdv3_geometry.sh",
+          "reason": "Retired machine-specific cloud wrapper; Python experiment implementation retained."
+        },
+        {
+          "path": "preference/run_large_frozen.sh",
+          "reason": "Retired machine-specific cloud wrapper; Python experiment implementation retained."
+        },
+        {
+          "path": "preference/run_large_frozen_60k.sh",
+          "reason": "Retired machine-specific cloud wrapper; Python experiment implementation retained."
+        },
+        {
+          "path": "preference/run_large_lora.sh",
+          "reason": "Retired machine-specific cloud wrapper; Python experiment implementation retained."
+        },
+        {
+          "path": "preference/run_pretrained_geometry.sh",
+          "reason": "Retired machine-specific cloud wrapper; Python experiment implementation retained."
+        },
+        {
+          "path": "preference/run_random_expansion.sh",
+          "reason": "Retired machine-specific cloud wrapper; Python experiment implementation retained."
+        },
+        {
+          "path": "preference/setup_pretrained_geometry.sh",
+          "reason": "Retired machine-specific cloud wrapper; Python experiment implementation retained."
+        },
+        {
+          "path": "scripts/build_cloud_bundle.py",
+          "reason": "Superseded snapshot-specific presentation or deployment helper; current paper builders and general analysis retained."
+        },
+        {
+          "path": "scripts/build_local_html.py",
+          "reason": "Superseded snapshot-specific presentation or deployment helper; current paper builders and general analysis retained."
+        },
+        {
+          "path": "scripts/build_synthetic_report.py",
+          "reason": "Superseded snapshot-specific presentation or deployment helper; current paper builders and general analysis retained."
+        },
+        {
+          "path": "scripts/cloud_startup_tail.sh",
+          "reason": "Superseded snapshot-specific presentation or deployment helper; current paper builders and general analysis retained."
+        },
+        {
+          "path": "scripts/plot_dense_zoom.py",
+          "reason": "Superseded snapshot-specific presentation or deployment helper; current paper builders and general analysis retained."
+        },
+        {
+          "path": "scripts/plot_local_pareto.py",
+          "reason": "Superseded snapshot-specific presentation or deployment helper; current paper builders and general analysis retained."
+        },
+        {
+          "path": "scripts/plot_overnight_cutoffs.py",
+          "reason": "Superseded snapshot-specific presentation or deployment helper; current paper builders and general analysis retained."
+        },
+        {
+          "path": "scripts/plot_overnight_lines.py",
+          "reason": "Superseded snapshot-specific presentation or deployment helper; current paper builders and general analysis retained."
+        },
+        {
+          "path": "scripts/plot_prompt_count.py",
+          "reason": "Superseded snapshot-specific presentation or deployment helper; current paper builders and general analysis retained."
+        },
+        {
+          "path": "scripts/plot_single_lr_points.py",
+          "reason": "Superseded snapshot-specific presentation or deployment helper; current paper builders and general analysis retained."
+        },
+        {
+          "path": "scripts/plot_vm_pareto.py",
+          "reason": "Superseded snapshot-specific presentation or deployment helper; current paper builders and general analysis retained."
+        },
+        {
+          "path": "scripts/plot_vm_updates.py",
+          "reason": "Superseded snapshot-specific presentation or deployment helper; current paper builders and general analysis retained."
+        },
+        {
+          "path": "scripts/run_geometry_followup.sh",
+          "reason": "Superseded snapshot-specific presentation or deployment helper; current paper builders and general analysis retained."
+        },
+        {
+          "path": "synthetic/oracle_teacher_audit.py",
+          "reason": "Remove the teacher-fidelity audit from the submission as requested."
+        }
+      ],
+      "removed_bytes": 43842053
+    }
+  ]
 }

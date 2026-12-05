@@ -15,7 +15,6 @@ SDXL-to-SD1.5 distillation. This submission snapshot lives on
 | Validated 512px diffusion experiment | [experiments/spot512/](experiments/spot512/README.md), [measured results](results/spot512-2026-12-04/README.md) |
 | Earlier diffusion pipeline and diagnostics | [distillation/](distillation/), [training guide](docs/DIFFUSION_TRAINING.md) |
 | Matched SD1.5/SDXL generation comparison | [experiments/sd15_sdxl_comparison/](experiments/sd15_sdxl_comparison/README.md) |
-| New synthetic teacher-fidelity audit | [analysis/synthetic_fidelity/](analysis/synthetic_fidelity/README.md) |
 
 ## Install and verify
 

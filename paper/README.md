@@ -3,7 +3,8 @@
 This directory contains the December 5 report source, figures, and compact
 evidence. [analysis_preview.pdf](analysis_preview.pdf) is the complete Results
 excerpt; [report_revised.tex](report_revised.tex) is the integrated report source.
-[README.txt](README.txt) records the scientific scope and interpretation limits.
+[methods_audit.txt](methods_audit.txt) and [plot_provenance.txt](plot_provenance.txt)
+record the scientific scope and interpretation limits.
 
 ## Reproduce the current figures
 
@@ -44,6 +45,7 @@ referenced in its source.
 - [../synthetic/](../synthetic/): canonical synthetic training and ablation code.
 
 Older report builders and duplicated research-code exports are recoverable via
-[the source inventory](../reproducibility/README.md). Historical validation
-records describe their original bundle; `submission_manifest.json` describes
-the files actually included here.
+[the source inventory](../reproducibility/README.md). `submission_manifest.json` describes the files actually included here.
+The repeated-CV fold predictions and prompt-level metrics are retained. The
+superseded single-split parameter archive and earlier figures remain in Git
+history; the small single-split summaries remain for the methods audit.

@@ -1,13 +1,10 @@
 # Semantic geometry pilot
 
-Status: the PickScore prompt-only control completed on Google Compute Engine on
-November 28, 2026. Real embeddings, reports and a figure are in
-[the results directory](../output/preference/semantic-cloud-pilot/RESULTS.md).
-It covers eight concepts and 512 prompts; no images or trained SigLIP heads were
-evaluated. All seven numerical tests passed locally and on the VM, and the
-downloaded results passed an independent local recomputation. The VM was stopped
-and provider-side status verified afterward. Visual validation and the main
-trained-head/teacher–student experiment remain pending.
+This is the historical eight-concept, 512-prompt PickScore shared-space control
+completed on November 28, 2026. It used real text embeddings and numerical
+checks, without images or trained SigLIP heads. Its original raw outputs are
+external run artifacts. The later image-sensitive analysis is documented in
+[the expanded study](SEMANTIC_EXPANDED.md) and [the current paper](../paper/README.md).
 
 ## Definitions
 

@@ -177,7 +177,7 @@ Synthetic values and caveats:
   results/SYNTHETIC_REPORT.md
 
 Training diagnostics (performance outcomes intentionally not drafted):
-  publish-spot512-20261204/docs/RESULTS_REVIEW.md
+  Historical results review: git show 98b4545:docs/RESULTS_REVIEW.md
   output/ot-method-diagnosis-20261203/ot-method-report.html
   output/gpu-root-cause-20261203/root-cause-report.html
   publish-spot512-20261204/results/spot512-2026-12-04/matched-vjp-summary.json
@@ -220,7 +220,7 @@ robustness estimate is unavailable; passing style-count worlds are different
 experiments. Controlled edits, nonlinear response curves, curvature-aware OT,
 new image-distillation k sweeps, and matched-compute image-generator baselines
 remain unperformed. The new linear-head k sweep does not complete those tasks.
-See revision_decisions.txt for the complete disposition of the memo.
+The historical memo disposition is preserved in Git: git show 98b4545:paper/revision_decisions.txt.
 
 CURRENT LINEAR-HEAD FOLLOW-UP
 
