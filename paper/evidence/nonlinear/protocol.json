@@ -1,0 +1,53 @@
+{
+  "concepts": [
+    "cartoon_style",
+    "photorealism",
+    "visual_clutter"
+  ],
+  "rank": 64,
+  "anchors": 128,
+  "prompts": 64,
+  "steps": 101,
+  "step_range": [
+    -0.25,
+    0.25
+  ],
+  "random_seeds": [
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340,
+    341,
+    342,
+    343,
+    344,
+    345,
+    346,
+    347,
+    348
+  ],
+  "bootstrap_draws": 2500,
+  "bootstrap_seed": 3292026,
+  "unit": "prompt cluster of two anchors",
+  "band": "bootstrap mean +/- 1.96 bootstrap standard deviation; Random additionally resamples bases",
+  "fixed": [
+    "fitted subspaces",
+    "model",
+    "wording"
+  ],
+  "selection": "Exploratory. Concept/image selection is not included in uncertainty. Example images are separate observations.",
+  "sources": {
+    "output/nonlinear-cartoon-preview-20261205/scan.npz": "c650593be0b04572c97b2831ac75d847bd389ee3ab910b302e96ddc9710f6eeb",
+    "output/semantic-followup-20261205/curves.npz": "e50be31985c78300a6ac0a697158713cded4cc13c53d15709b553679c8814a3d",
+    "output/nonlinear-visual-clutter-20261205/scan.npz": "e45a1c75593fac3e1e653191b4a80b6d438c549bf5a6e2a2f8bf5a549b5e083d",
+    "output/nonlinear-visual-clutter-20261205/plotted_statistics.npz": "b141c70bbd826f005fea37753e08f52de336a47f3f57fcbabbf541b68feb95d4"
+  }
+}

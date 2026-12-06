@@ -121,20 +121,11 @@ def main():
     h=np.array(concept['gradient']['estimate']);p=np.array(concept['pca']['estimate'])
     result=dict(status='completed',linear=r,coverage=coverage,concept=concept,
         method='Bootstrap means with symmetric normal-approximation intervals; symmetric max-deviation joint bands; symmetric random-seed spread. Original result files preserved.',
-        concept_threshold=dict(threshold=.5,gradient_high_pca_low=[n for n,a,b in zip(concept['concepts'],h,p) if a>.5 and b<=.5],
-            borderline_concept='three_dimensional_render',borderline_mean=float(h[concept['concepts'].index('three_dimensional_render')])),
         checks=dict(original_head_percentiles_reproduced=True,original_coverage_percentiles_reproduced=True,
             concept_bootstrap_means_reproduced=True,all_pointwise_bounds_symmetric_to_1e_14=True,
             jointly_adjusted_contrasts_excluding_zero=[(k,m) for k,rr in r['paired_gradient_minus_pca'].items() for m,v in rr.items() if not v['simultaneous95'][0]<=0<=v['simultaneous95'][1]],
             model_or_basis_refitting=False))
     (E/'centered_plot_statistics.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
-    with (E/'centered_selected_concept_cases.csv').open('w') as stream:
-        writer=csv.writer(stream)
-        writer.writerow(['concept','gradient_bootstrap_mean','pca_bootstrap_mean','gradient_lower','gradient_upper','pca_lower','pca_upper','gradient_high','pca_high'])
-        for name in ['photorealism','three_dimensional_render','color_warmth','contrast']:
-            i=concept['concepts'].index(name)
-            writer.writerow([name,h[i],p[i],*concept['gradient']['refit_range95'][i],
-                *concept['pca']['refit_range95'][i],h[i]>.5,p[i]>.5])
-    print(json.dumps(dict(rank16=r['paired_gradient_minus_pca']['16'],concept_threshold=result['concept_threshold'],checks=result['checks']),indent=2))
+    print(json.dumps(dict(rank16=r['paired_gradient_minus_pca']['16'],checks=result['checks']),indent=2))
 
 if __name__=='__main__':main()

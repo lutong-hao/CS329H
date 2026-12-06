@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-05",
+  "scope": "Repository cleanup and saved-data packaging, not new research experiments.",
+  "core_tests": {
+    "passed": 155,
+    "subtests_passed": 29,
+    "command": "python -m pytest -q",
+    "runtime": "Python 3.12.16; existing submission environment; offline model settings"
+  },
+  "clip_judge_tests": {
+    "passed": 17,
+    "command": "cd reward_model && python -m pytest tests -q"
+  },
+  "figure_reproduction": {
+    "figures": 3,
+    "pixel_identical_to_current_assets": true,
+    "semantic_curve_points": 1212,
+    "semantic_bootstrap_maximum_mean_error": 0.0,
+    "nine_images_unchanged": true
+  },
+  "other_checks": [
+    "paired and simultaneous dimension intervals reproduced",
+    "orthogonal concept-span statistics reproduced",
+    "clipping and matched derivative values verified",
+    "local import closure checked",
+    "documentation links checked"
+  ],
+  "pdf_changed": false,
+  "training_or_new_model_inference": false
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "concept": "cartoon_style",
+    "level": "low",
+    "score": -0.0435369831820171,
+    "key": "c4acf838d25503b53de06e3041d9211c6ad1ed0b9134cc56cf938d3d5152b0b4",
+    "prompt": "award winning closeup photo of a beautiful young woman with white hair, wearing leggings and a crop top, standing in a moderninterior style <lora:moderninterior:0.9> by lee jeffries nikon d850 film stock photograph 4 kodak portra 400 camera f1.6 lens rich colors hyper realistic lifelike texture dramatic lighting unrealengine trending on artstation cinestill 800",
+    "pair_id": "bcf7a7d235e3da30e1dbeec7b8a304d092b35464c935d6e78d8d1b1a06a8e10b",
+    "original_path": "output/preference/semantic-expanded/pickscore/examples/20-0.jpg",
+    "file": "examples/cartoon_style_low.jpg",
+    "sha256": "63b5d97f4b799220e113cdfc92ffe61e2d3c55cf0ae4889df5386af1c0f2aa31",
+    "selection": "Illustrative score-ordered originals. Visual-clutter examples are the user-selected two clocks and kitchen; separate images, not controlled edits or decoded feature interventions."
+  },
+  {
+    "concept": "cartoon_style",
+    "level": "middle",
+    "score": 0.02478988404860733,
+    "key": "96c4bda95c82859b96d193014fac9b974ba5a60cefb51c397ee46024455f8fe2",
+    "prompt": "Cammy from Street Fighter, hyper realstic",
+    "pair_id": "a61e164a68c5fba56f996f205b47f15eaa3bb99af1f163c35d2e970e7761b325",
+    "original_path": "output/preference/semantic-expanded/run/full/examples/05-0.jpg",
+    "file": "examples/cartoon_style_middle.jpg",
+    "sha256": "ba881a6d7c8593b275207d8d4ab5959a4a0e4a5c228bad7c4aef531bf6203de5",
+    "selection": "Illustrative score-ordered originals. Visual-clutter examples are the user-selected two clocks and kitchen; separate images, not controlled edits or decoded feature interventions."
+  },
+  {
+    "concept": "cartoon_style",
+    "level": "high",
+    "score": 0.09358191574031856,
+    "key": "db0ebc5f890cdac41e375ddf444243d8a20f290d5cc3260f8e4f3ee21aead1b8",
+    "prompt": "Cartoon; African american female teen superhero; not disfigured; not uglymarching in 1913",
+    "pair_id": "9d7424e4757e7c2c44a9e60389905f561e4d2bc14fdd9ba1e66c1d842c8240eb",
+    "original_path": "output/preference/semantic-expanded/run/full/examples/08-0.jpg",
+    "file": "examples/cartoon_style_high.jpg",
+    "sha256": "adc4f35fc41e89524c247f36884dedfee3015342e95ab60d0090b9a77de9f5f7",
+    "selection": "Illustrative score-ordered originals. Visual-clutter examples are the user-selected two clocks and kitchen; separate images, not controlled edits or decoded feature interventions."
+  },
+  {
+    "concept": "photorealism",
+    "level": "low",
+    "score": -0.08003395763855595,
+    "key": "b2039de1a12987a0a39fc901bbb3f8384f143ee0b9fe23aa9a27dde93bf8ccea",
+    "prompt": "404 error page artwork, an elegant and humorous depiction of a 404 error message combined with an interior design scene suited for single men, presented on a pure white background, reflecting a lighthearted and engaging ambiance, digital painting, using a blend of soft brush strokes and vibrant colors",
+    "pair_id": "7757fc50115d02236c5869578743d7c6819aa4b7f5448b3d5205557910b7b0b4",
+    "original_path": "output/preference/semantic-expanded/run/full/examples/18-0.jpg",
+    "file": "examples/photorealism_low.jpg",
+    "sha256": "50c92616085eda4aba88da7420d42f5a32380671aea06b62865dbab597b885a0",
+    "selection": "Illustrative score-ordered originals. Visual-clutter examples are the user-selected two clocks and kitchen; separate images, not controlled edits or decoded feature interventions."
+  },
+  {
+    "concept": "photorealism",
+    "level": "middle",
+    "score": -0.021401025935907914,
+    "key": "943e4f439473e23529c87a8543f23dfb8b29c03a2f35c28c3fe463356beb6385",
+    "prompt": "cursed image of house",
+    "pair_id": "2482c42cbc7a5839f1319cd6c6472c45cf9479fa46e6315c0d9861898ee4d99f",
+    "original_path": "output/preference/semantic-expanded/run/full/examples/16-1.jpg",
+    "file": "examples/photorealism_middle.jpg",
+    "sha256": "d31a16c602def44593413108d0e17743f3402e17a8bd0c5a593b0e9d7fe3a06e",
+    "selection": "Illustrative score-ordered originals. Visual-clutter examples are the user-selected two clocks and kitchen; separate images, not controlled edits or decoded feature interventions."
+  },
+  {
+    "concept": "photorealism",
+    "level": "high",
+    "score": 0.020757710855968878,
+    "key": "c343f81963cb646487a6c863164f7df98bd4d793603bcd7fec0c8b5241deb5dd",
+    "prompt": "cursed image of house",
+    "pair_id": "eb557d4d49e9dcc41cd29135fa3ef6496c69b41d5d8c81758c29a2d16bf74db1",
+    "original_path": "output/preference/semantic-expanded/run/full/examples/22-1.jpg",
+    "file": "examples/photorealism_high.jpg",
+    "sha256": "c8ef4cd3e10be1bab43693c16e014802aad9b226302cbe8c5a0a48551c05e1d1",
+    "selection": "Illustrative score-ordered originals. Visual-clutter examples are the user-selected two clocks and kitchen; separate images, not controlled edits or decoded feature interventions."
+  },
+  {
+    "concept": "visual_clutter",
+    "level": "low",
+    "score": -0.014335471996454926,
+    "key": "240b1f20361a3ca1546d495d81a2caf6092fe703cb753e6914ba36735552bae2",
+    "prompt": "Antique clock square icon sheet, modern, detailed, mixed media. render",
+    "pair_id": "b0a6c41af4f7f414c1248f8afe111952f049ce378c1c144790b513b6a99a6029",
+    "original_path": "output/preference/semantic-expanded/pickscore/examples/17-1.jpg",
+    "file": "examples/visual_clutter_low.jpg",
+    "sha256": "b808e34cfac3cc3d09f8f34af5221fc888526bfa9fe521bed280a759fb8282eb",
+    "selection": "Illustrative score-ordered originals. Visual-clutter examples are the user-selected two clocks and kitchen; separate images, not controlled edits or decoded feature interventions."
+  },
+  {
+    "concept": "visual_clutter",
+    "level": "middle",
+    "score": 0.0031592136002645474,
+    "key": "d7531c7d84e1452594f22c54780984a81bea665fa33fb072bcf6052d483885b8",
+    "prompt": "Antique clock square icon sheet, modern, detailed, mixed media. render",
+    "pair_id": "b0a6c41af4f7f414c1248f8afe111952f049ce378c1c144790b513b6a99a6029",
+    "original_path": "output/preference/semantic-expanded/pickscore/examples/17-0.jpg",
+    "file": "examples/visual_clutter_middle.jpg",
+    "sha256": "7867c67ebc3463767a198b56462a0b96f3eecfa9567031e0a4aade68b0d67a61",
+    "selection": "Illustrative score-ordered originals. Visual-clutter examples are the user-selected two clocks and kitchen; separate images, not controlled edits or decoded feature interventions."
+  },
+  {
+    "concept": "visual_clutter",
+    "level": "high",
+    "score": 0.01710705738849274,
+    "key": "f1d7c5c2f8d7545124b80c76a7979cc7e397a27db2920fc7bb8952c3bd24dd9c",
+    "prompt": "curved perspective digital art of a vibrant dark kitchen from Tim Burtons Nightmare Before Christmas by Petros Afshar",
+    "pair_id": "bda767367d6822a66696bfba72dfcae294509ce852e1335a09a0d437387fd2d9",
+    "original_path": "output/preference/semantic-expanded/run/full/examples/15-0.jpg",
+    "file": "examples/visual_clutter_high.jpg",
+    "sha256": "184f0f43c21d917bdc49c32cdcad349316fd7b055ebb623e89d7fb537a318ca5",
+    "selection": "Illustrative score-ordered originals. Visual-clutter examples are the user-selected two clocks and kitchen; separate images, not controlled edits or decoded feature interventions."
+  }
+]

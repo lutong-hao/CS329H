@@ -1,0 +1,55 @@
+Review of CS329H_Project (20).pdf -- 5 December 2026
+The supplied nine-page PDF is preserved unchanged. This is a review, not an edit.
+
+PRIORITY FIXES
+
+1. Abstract, page 1: remove [Post experiments...] and the unsupported claim of
+outperforming baselines across teacher/student architectures on external
+preference and vision-language-judge evaluations. The Results support synthetic
+comparisons, frozen-feature analyses, and image-training diagnostics. Explain
+that custom judges were evaluated, then PickScore was selected for geometry.
+
+2. Throughout: citations render as '?' and no bibliography appears. Repair the
+bibliography, keys, and compilation before a final export.
+
+3. Figure 2, page 7: TWO panels are shown, sensitivity and accuracy. The caption
+still describes panels (b-c), log loss, accuracy shading, and horizontal teacher,
+uncompressed-head, and fixed-side references. Remove those descriptions and
+change the prose's Figure 2b-c reference. Log loss may remain as an unplotted
+result. Distinguish the displayed maximum rank 256 from the tested rank 512.
+
+4. Section 3.3, page 4: t_a^T H t_a mixes shared text coordinates with pooled
+image coordinates for PickScore (1024 versus 1280). Use the mapped-subspace
+alignment or image-local pulled-back concept direction in Section 4.3. The
+method also says probes are normalized but omits the final normalization in
+its displayed t_a expression.
+
+5. Sections 3.1-3.3: distinguish completed work from the proposal. Results use
+frozen PickScore after custom-head comparisons. Initial subspace/semantic
+anchors are comparison images, not the generated balanced distillation bank.
+RichHF-18K rating correlations, the stated GenEval/TIFA protocol, D2-Align
+comparisons, Mo-Di/BK-SDM/SSD-1B distillation, and tracking concepts through
+training have no reported results in this PDF. Do not imply completion.
+
+6. Length: nine pages of body text before references, versus the earlier
+under-eight-page total. Sections 4.2-4.4 exceed the four-page allocation.
+Reconcile proposal material and shorten repeated protocol/caveat text before
+shrinking figure labels further.
+
+OTHER SPECIFIC FIXES
+
+- Section 4.1 says 100k training pairs; Table 1 says 80k. Clarify '100k selected,
+  80k for training' if that is the intended protocol.
+- State Figure 3's evaluation size and rank: 128 images from 64 prompts, rank 64,
+  and 20 random bases. These are absent from the current paragraph/caption.
+- Define the synthetic fidelity gates or link their supporting evidence.
+  Failures are already disclosed; retain the baseline's exploratory status.
+- Define R_perp mathematically, including how adapted and original-student
+  samples are paired. The verbal description is underspecified.
+- Add a short conclusion connecting synthetic findings, representation results,
+  and the unresolved image-training outcome.
+
+The latest semantic figure and interpretation are broadly consistent. Good
+limits already present include energy versus accuracy, joint intervals for
+compression comparisons, feature perturbations versus actual image edits,
+and conditional uncertainty with exploratory concept selection.

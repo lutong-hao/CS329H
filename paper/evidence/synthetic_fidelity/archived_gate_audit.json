@@ -1,0 +1,2012 @@
+{
+  "gates": {
+    "max_style_tv": 0.15,
+    "content_variance_ratio": [
+      0.5,
+      1.5
+    ],
+    "max_style_distance_ratio": 2.0
+  },
+  "summary": [
+    {
+      "world": "styles16_rank8",
+      "teacher_pass": 4,
+      "student_pass": 4,
+      "joint_pass": 4,
+      "seeds": 4,
+      "teacher": {
+        "style_tv": {
+          "min": 0.0137939453125,
+          "max": 0.0179443359375,
+          "mean": 0.016876220703125
+        },
+        "content_variance_ratio": {
+          "min": 0.9812471571750624,
+          "max": 1.022987420032763,
+          "mean": 1.0077340774461319
+        },
+        "style_distance_ratio": {
+          "min": 1.3322276086303413,
+          "max": 1.3439627214262135,
+          "mean": 1.3367488382771708
+        },
+        "reward": {
+          "min": 1.4845272302627563,
+          "max": 1.648813247680664,
+          "mean": 1.5425018966197968
+        },
+        "target_reward": {
+          "min": 1.7215778827667236,
+          "max": 1.8709934949874878,
+          "mean": 1.7668682932853699
+        },
+        "content_distance": {
+          "min": 0.6267386078834534,
+          "max": 0.7061193585395813,
+          "mean": 0.675629511475563
+        },
+        "target_content_distance": {
+          "min": 0.11466990411281586,
+          "max": 0.11654490232467651,
+          "mean": 0.11539978347718716
+        },
+        "exact_sample_style_tv_to_latent": {
+          "min": 0.0096435546875,
+          "max": 0.021240234375,
+          "mean": 0.01763916015625
+        },
+        "observable_style_tv": {
+          "min": 0.0184326171875,
+          "max": 0.026123046875,
+          "mean": 0.0220947265625
+        }
+      },
+      "student": {
+        "style_tv": {
+          "min": 0.05773437500000002,
+          "max": 0.10726725260416668,
+          "mean": 0.07854451497395835
+        },
+        "content_variance_ratio": {
+          "min": 0.8647788896776067,
+          "max": 0.8950057676330462,
+          "mean": 0.8749415655232549
+        },
+        "style_distance_ratio": {
+          "min": 0.7600895510877239,
+          "max": 0.8087432992532829,
+          "mean": 0.782017001045098
+        },
+        "reward": {
+          "min": 0.09741343557834625,
+          "max": 0.10416634380817413,
+          "mean": 0.10086805187165737
+        },
+        "target_reward": {
+          "min": 0.316763699054718,
+          "max": 0.3243110179901123,
+          "mean": 0.3196859061717987
+        },
+        "content_distance": {
+          "min": 2.7448668479919434,
+          "max": 3.2151591777801514,
+          "mean": 2.9544097781181335
+        },
+        "target_content_distance": {
+          "min": 0.1143154576420784,
+          "max": 0.11600309610366821,
+          "mean": 0.11515052989125252
+        },
+        "exact_sample_style_tv_to_latent": {
+          "min": 0.013411458333333362,
+          "max": 0.01940429687500002,
+          "mean": 0.015628255208333358
+        },
+        "observable_style_tv": {
+          "min": 0.044189453125,
+          "max": 0.0975341796875,
+          "mean": 0.068878173828125
+        }
+      }
+    },
+    {
+      "world": "styles32_rank8",
+      "teacher_pass": 4,
+      "student_pass": 0,
+      "joint_pass": 0,
+      "seeds": 4,
+      "teacher": {
+        "style_tv": {
+          "min": 0.0225830078125,
+          "max": 0.0303955078125,
+          "mean": 0.026031494140625
+        },
+        "content_variance_ratio": {
+          "min": 0.9811449178837921,
+          "max": 1.019147149186823,
+          "mean": 1.005426279195277
+        },
+        "style_distance_ratio": {
+          "min": 1.3220227860722122,
+          "max": 1.3283364724314954,
+          "mean": 1.3250695613588472
+        },
+        "reward": {
+          "min": 1.4892007112503052,
+          "max": 1.6536118984222412,
+          "mean": 1.5460235178470612
+        },
+        "target_reward": {
+          "min": 1.7215778827667236,
+          "max": 1.8709934949874878,
+          "mean": 1.7668682932853699
+        },
+        "content_distance": {
+          "min": 0.6176599264144897,
+          "max": 0.7139256596565247,
+          "mean": 0.6727613657712936
+        },
+        "target_content_distance": {
+          "min": 0.11466989666223526,
+          "max": 0.11654487252235413,
+          "mean": 0.11539977416396141
+        },
+        "exact_sample_style_tv_to_latent": {
+          "min": 0.0174560546875,
+          "max": 0.0291748046875,
+          "mean": 0.02447509765625
+        },
+        "observable_style_tv": {
+          "min": 0.0245361328125,
+          "max": 0.0372314453125,
+          "mean": 0.030975341796875
+        }
+      },
+      "student": {
+        "style_tv": {
+          "min": 0.20681467363911293,
+          "max": 0.24392404863911293,
+          "mean": 0.22498739919354838
+        },
+        "content_variance_ratio": {
+          "min": 0.8428630689543619,
+          "max": 0.899429556107126,
+          "mean": 0.8700692564017486
+        },
+        "style_distance_ratio": {
+          "min": 0.7533194752769831,
+          "max": 0.7755620344578315,
+          "mean": 0.7616297793929545
+        },
+        "reward": {
+          "min": 0.07775572687387466,
+          "max": 0.10469724982976913,
+          "mean": 0.09464518167078495
+        },
+        "target_reward": {
+          "min": 0.316763699054718,
+          "max": 0.3243109881877899,
+          "mean": 0.3196858987212181
+        },
+        "content_distance": {
+          "min": 2.6987826824188232,
+          "max": 3.236295700073242,
+          "mean": 2.966744065284729
+        },
+        "target_content_distance": {
+          "min": 0.1143154576420784,
+          "max": 0.11600308865308762,
+          "mean": 0.11515052989125252
+        },
+        "exact_sample_style_tv_to_latent": {
+          "min": 0.1787566154233871,
+          "max": 0.18660534274193546,
+          "mean": 0.1818174300655242
+        },
+        "observable_style_tv": {
+          "min": 0.042724609375,
+          "max": 0.0797119140625,
+          "mean": 0.06024169921875
+        }
+      }
+    },
+    {
+      "world": "styles3_rank16",
+      "teacher_pass": 0,
+      "student_pass": 4,
+      "joint_pass": 0,
+      "seeds": 4,
+      "teacher": {
+        "style_tv": {
+          "min": 0.002237959062499989,
+          "max": 0.013387040937500011,
+          "mean": 0.006622314453125
+        },
+        "content_variance_ratio": {
+          "min": 0.9868358606883949,
+          "max": 1.011087376542515,
+          "mean": 0.9956643621797827
+        },
+        "style_distance_ratio": {
+          "min": 2.3000463062290692,
+          "max": 2.326632184086583,
+          "mean": 2.3121980763242655
+        },
+        "reward": {
+          "min": 1.369397521018982,
+          "max": 1.5387321710586548,
+          "mean": 1.468507558107376
+        },
+        "target_reward": {
+          "min": 1.677059292793274,
+          "max": 1.854448676109314,
+          "mean": 1.7878707349300385
+        },
+        "content_distance": {
+          "min": 1.1167192459106445,
+          "max": 1.1559479236602783,
+          "mean": 1.1382039189338684
+        },
+        "target_content_distance": {
+          "min": 0.2296517938375473,
+          "max": 0.23128360509872437,
+          "mean": 0.2304406240582466
+        },
+        "exact_sample_style_tv_to_latent": {
+          "min": 0.0006510416666666574,
+          "max": 0.010091145833333343,
+          "mean": 0.006388346354166671
+        },
+        "observable_style_tv": {
+          "min": 0.005615234375,
+          "max": 0.016845703125,
+          "mean": 0.0089111328125
+        }
+      },
+      "student": {
+        "style_tv": {
+          "min": 0.009204101562499983,
+          "max": 0.027392578124999983,
+          "mean": 0.015917968749999983
+        },
+        "content_variance_ratio": {
+          "min": 0.6977189760656801,
+          "max": 0.7263454995452758,
+          "mean": 0.7131627544083684
+        },
+        "style_distance_ratio": {
+          "min": 0.8164989998772537,
+          "max": 0.92929597908509,
+          "mean": 0.890404539019825
+        },
+        "reward": {
+          "min": 0.0854407548904419,
+          "max": 0.10960797965526581,
+          "mean": 0.09538642689585686
+        },
+        "target_reward": {
+          "min": 0.28690987825393677,
+          "max": 0.33463096618652344,
+          "mean": 0.31638937443494797
+        },
+        "content_distance": {
+          "min": 2.4865822792053223,
+          "max": 2.7411012649536133,
+          "mean": 2.5862650275230408
+        },
+        "target_content_distance": {
+          "min": 0.22970949113368988,
+          "max": 0.23011243343353271,
+          "mean": 0.2299095317721367
+        },
+        "exact_sample_style_tv_to_latent": {
+          "min": 0.0019042968750000167,
+          "max": 0.007373046874999983,
+          "mean": 0.00506591796875
+        },
+        "observable_style_tv": {
+          "min": 0.009765625,
+          "max": 0.0225830078125,
+          "mean": 0.014892578125
+        }
+      }
+    },
+    {
+      "world": "styles3_rank2",
+      "teacher_pass": 4,
+      "student_pass": 4,
+      "joint_pass": 4,
+      "seeds": 4,
+      "teacher": {
+        "style_tv": {
+          "min": 0.002970380937499989,
+          "max": 0.009562177812499989,
+          "mean": 0.006164553281249999
+        },
+        "content_variance_ratio": {
+          "min": 0.9386896963778383,
+          "max": 0.9624124117716798,
+          "mean": 0.9503915341765841
+        },
+        "style_distance_ratio": {
+          "min": 1.905917797632956,
+          "max": 1.913334632215053,
+          "mean": 1.9109810064740955
+        },
+        "reward": {
+          "min": 1.3141891956329346,
+          "max": 1.7728877067565918,
+          "mean": 1.5648569762706757
+        },
+        "target_reward": {
+          "min": 1.339586615562439,
+          "max": 1.8203073740005493,
+          "mean": 1.597632348537445
+        },
+        "content_distance": {
+          "min": 0.07537676393985748,
+          "max": 0.09690188616514206,
+          "mean": 0.0843193531036377
+        },
+        "target_content_distance": {
+          "min": 0.024274492636322975,
+          "max": 0.02544361539185047,
+          "mean": 0.02498096600174904
+        },
+        "exact_sample_style_tv_to_latent": {
+          "min": 0.0006510416666666574,
+          "max": 0.010091145833333343,
+          "mean": 0.006388346354166671
+        },
+        "observable_style_tv": {
+          "min": 0.004150390625,
+          "max": 0.01123046875,
+          "mean": 0.007781982421875
+        }
+      },
+      "student": {
+        "style_tv": {
+          "min": 0.008959960937499983,
+          "max": 0.018359374999999983,
+          "mean": 0.014025878906249983
+        },
+        "content_variance_ratio": {
+          "min": 0.8602414655407121,
+          "max": 0.9081330888347705,
+          "mean": 0.8886526512875323
+        },
+        "style_distance_ratio": {
+          "min": 0.7551616004226175,
+          "max": 0.7765477035790689,
+          "mean": 0.7666531595188393
+        },
+        "reward": {
+          "min": 0.21058471500873566,
+          "max": 0.3088407814502716,
+          "mean": 0.2443840131163597
+        },
+        "target_reward": {
+          "min": 0.2769232392311096,
+          "max": 0.3675629198551178,
+          "mean": 0.3113510087132454
+        },
+        "content_distance": {
+          "min": 0.09844300150871277,
+          "max": 0.11387857794761658,
+          "mean": 0.10417299345135689
+        },
+        "target_content_distance": {
+          "min": 0.020590169355273247,
+          "max": 0.022468309849500656,
+          "mean": 0.02125912858173251
+        },
+        "exact_sample_style_tv_to_latent": {
+          "min": 0.0019042968750000167,
+          "max": 0.007373046874999983,
+          "mean": 0.00506591796875
+        },
+        "observable_style_tv": {
+          "min": 0.0015869140625,
+          "max": 0.0245361328125,
+          "mean": 0.013031005859375
+        }
+      }
+    },
+    {
+      "world": "styles3_rank4",
+      "teacher_pass": 4,
+      "student_pass": 4,
+      "joint_pass": 4,
+      "seeds": 4,
+      "teacher": {
+        "style_tv": {
+          "min": 0.001871748124999989,
+          "max": 0.012980136562499994,
+          "mean": 0.0063985205468749945
+        },
+        "content_variance_ratio": {
+          "min": 0.9615803552655957,
+          "max": 1.0184723139567347,
+          "mean": 0.9962309092917518
+        },
+        "style_distance_ratio": {
+          "min": 1.9474011657015073,
+          "max": 1.9636685685074924,
+          "mean": 1.9569227282644794
+        },
+        "reward": {
+          "min": 1.3416807651519775,
+          "max": 1.8020684719085693,
+          "mean": 1.5151816010475159
+        },
+        "target_reward": {
+          "min": 1.4315767288208008,
+          "max": 1.9209010601043701,
+          "mean": 1.6132545173168182
+        },
+        "content_distance": {
+          "min": 0.27689170837402344,
+          "max": 0.3982168138027191,
+          "mean": 0.3341773971915245
+        },
+        "target_content_distance": {
+          "min": 0.05715099722146988,
+          "max": 0.058263927698135376,
+          "mean": 0.05760934855788946
+        },
+        "exact_sample_style_tv_to_latent": {
+          "min": 0.0006510416666666574,
+          "max": 0.010091145833333343,
+          "mean": 0.006388346354166671
+        },
+        "observable_style_tv": {
+          "min": 0.0057373046875,
+          "max": 0.0126953125,
+          "mean": 0.0084228515625
+        }
+      },
+      "student": {
+        "style_tv": {
+          "min": 0.003955078124999983,
+          "max": 0.015307617187499983,
+          "mean": 0.008929443359374983
+        },
+        "content_variance_ratio": {
+          "min": 0.913430138098138,
+          "max": 0.9495084709776761,
+          "mean": 0.9326549282227864
+        },
+        "style_distance_ratio": {
+          "min": 0.7412738483525864,
+          "max": 0.8059524724999626,
+          "mean": 0.7714659611848713
+        },
+        "reward": {
+          "min": 0.07266446948051453,
+          "max": 0.22954250872135162,
+          "mean": 0.1338158566504717
+        },
+        "target_reward": {
+          "min": 0.26618701219558716,
+          "max": 0.37750548124313354,
+          "mean": 0.3026769906282425
+        },
+        "content_distance": {
+          "min": 0.7806729674339294,
+          "max": 0.8722677826881409,
+          "mean": 0.8313163369894028
+        },
+        "target_content_distance": {
+          "min": 0.056414149701595306,
+          "max": 0.05820513144135475,
+          "mean": 0.05724274553358555
+        },
+        "exact_sample_style_tv_to_latent": {
+          "min": 0.0019042968750000167,
+          "max": 0.007373046874999983,
+          "mean": 0.00506591796875
+        },
+        "observable_style_tv": {
+          "min": 0.0008544921875,
+          "max": 0.021484375,
+          "mean": 0.008697509765625
+        }
+      }
+    },
+    {
+      "world": "styles3_rank8",
+      "teacher_pass": 0,
+      "student_pass": 4,
+      "joint_pass": 0,
+      "seeds": 4,
+      "teacher": {
+        "style_tv": {
+          "min": 0.003824873124999989,
+          "max": 0.013346357499999989,
+          "mean": 0.008717858984374993
+        },
+        "content_variance_ratio": {
+          "min": 0.9723114598374721,
+          "max": 1.018956797312377,
+          "mean": 1.0041194432471157
+        },
+        "style_distance_ratio": {
+          "min": 2.0678070851371677,
+          "max": 2.094985608967234,
+          "mean": 2.078868992606938
+        },
+        "reward": {
+          "min": 1.4891239404678345,
+          "max": 1.6526962518692017,
+          "mean": 1.5481354296207428
+        },
+        "target_reward": {
+          "min": 1.7215778827667236,
+          "max": 1.8709934949874878,
+          "mean": 1.7668682932853699
+        },
+        "content_distance": {
+          "min": 0.6385498642921448,
+          "max": 0.7020920515060425,
+          "mean": 0.6786685585975647
+        },
+        "target_content_distance": {
+          "min": 0.11466991901397705,
+          "max": 0.11654488742351532,
+          "mean": 0.11539977975189686
+        },
+        "exact_sample_style_tv_to_latent": {
+          "min": 0.0006510416666666574,
+          "max": 0.010091145833333343,
+          "mean": 0.006388346354166671
+        },
+        "observable_style_tv": {
+          "min": 0.0045166015625,
+          "max": 0.0177001953125,
+          "mean": 0.00946044921875
+        }
+      },
+      "student": {
+        "style_tv": {
+          "min": 0.012133789062499983,
+          "max": 0.030566406249999983,
+          "mean": 0.019055175781249982
+        },
+        "content_variance_ratio": {
+          "min": 0.8461289795021839,
+          "max": 0.9149387289874601,
+          "mean": 0.875720417802422
+        },
+        "style_distance_ratio": {
+          "min": 0.7574055964681836,
+          "max": 0.7972791757274516,
+          "mean": 0.7821393263807513
+        },
+        "reward": {
+          "min": 0.07282551378011703,
+          "max": 0.10259246081113815,
+          "mean": 0.09095354378223419
+        },
+        "target_reward": {
+          "min": 0.316763699054718,
+          "max": 0.3243110179901123,
+          "mean": 0.3196859061717987
+        },
+        "content_distance": {
+          "min": 2.736147165298462,
+          "max": 3.3215131759643555,
+          "mean": 2.9754797220230103
+        },
+        "target_content_distance": {
+          "min": 0.1143154576420784,
+          "max": 0.11600308865308762,
+          "mean": 0.11515052616596222
+        },
+        "exact_sample_style_tv_to_latent": {
+          "min": 0.0019042968750000167,
+          "max": 0.007373046874999983,
+          "mean": 0.00506591796875
+        },
+        "observable_style_tv": {
+          "min": 0.01220703125,
+          "max": 0.023193359375,
+          "mean": 0.0185546875
+        }
+      }
+    },
+    {
+      "world": "styles8_rank8",
+      "teacher_pass": 4,
+      "student_pass": 4,
+      "joint_pass": 4,
+      "seeds": 4,
+      "teacher": {
+        "style_tv": {
+          "min": 0.0086669921875,
+          "max": 0.016357421875,
+          "mean": 0.011932373046875
+        },
+        "content_variance_ratio": {
+          "min": 0.9819430196938957,
+          "max": 1.0240137641909817,
+          "mean": 1.0067041276352524
+        },
+        "style_distance_ratio": {
+          "min": 1.4156508457681622,
+          "max": 1.42829888665352,
+          "mean": 1.4198355228723476
+        },
+        "reward": {
+          "min": 1.4829856157302856,
+          "max": 1.658912181854248,
+          "mean": 1.5481121838092804
+        },
+        "target_reward": {
+          "min": 1.7215778827667236,
+          "max": 1.8709934949874878,
+          "mean": 1.7668683230876923
+        },
+        "content_distance": {
+          "min": 0.6056081056594849,
+          "max": 0.7004464268684387,
+          "mean": 0.6732194125652313
+        },
+        "target_content_distance": {
+          "min": 0.11466990411281586,
+          "max": 0.11654487252235413,
+          "mean": 0.11539977975189686
+        },
+        "exact_sample_style_tv_to_latent": {
+          "min": 0.0079345703125,
+          "max": 0.016845703125,
+          "mean": 0.01397705078125
+        },
+        "observable_style_tv": {
+          "min": 0.006103515625,
+          "max": 0.01904296875,
+          "mean": 0.014923095703125
+        }
+      },
+      "student": {
+        "style_tv": {
+          "min": 0.01430315290178569,
+          "max": 0.04183523995535715,
+          "mean": 0.024310302734375008
+        },
+        "content_variance_ratio": {
+          "min": 0.8517937827310287,
+          "max": 0.8813370661572582,
+          "mean": 0.8659864022731091
+        },
+        "style_distance_ratio": {
+          "min": 0.7786412907218034,
+          "max": 0.8463044571665261,
+          "mean": 0.8103183268339224
+        },
+        "reward": {
+          "min": 0.0907142236828804,
+          "max": 0.11604983359575272,
+          "mean": 0.09794563613831997
+        },
+        "target_reward": {
+          "min": 0.316763699054718,
+          "max": 0.3243109881877899,
+          "mean": 0.3196858987212181
+        },
+        "content_distance": {
+          "min": 2.583690881729126,
+          "max": 3.0373246669769287,
+          "mean": 2.8455023169517517
+        },
+        "target_content_distance": {
+          "min": 0.1143154501914978,
+          "max": 0.11600308865308762,
+          "mean": 0.11515052616596222
+        },
+        "exact_sample_style_tv_to_latent": {
+          "min": 0.004732840401785735,
+          "max": 0.008939034598214265,
+          "mean": 0.007229178292410713
+        },
+        "observable_style_tv": {
+          "min": 0.0126953125,
+          "max": 0.044189453125,
+          "mean": 0.025115966796875
+        }
+      }
+    }
+  ],
+  "per_seed": [
+    {
+      "world": "styles16_rank8",
+      "seed": 0,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.0096435546875,
+      "observable_style_tv": 0.0184326171875,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.0179443359375,
+      "content_variance_ratio": 1.010298378499086,
+      "style_distance_ratio": 1.3322276086303413,
+      "reward": 1.4845272302627563,
+      "target_reward": 1.7215778827667236,
+      "style_distance": 1.0720453262329102,
+      "target_style_distance": 0.8047013282775879,
+      "content_distance": 0.7061193585395813,
+      "target_content_distance": 0.11654490232467651,
+      "content_variance": 0.7367224097251892,
+      "target_content_variance": 0.7292127013206482,
+      "utility_gap": 1.3867359533905983,
+      "joint_pass": true
+    },
+    {
+      "world": "styles16_rank8",
+      "seed": 0,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.01543131510416669,
+      "observable_style_tv": 0.044189453125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.05773437500000002,
+      "content_variance_ratio": 0.870108416441447,
+      "style_distance_ratio": 0.763424419494807,
+      "reward": 0.09779127687215805,
+      "target_reward": 0.3243110179901123,
+      "style_distance": 0.6122360229492188,
+      "target_style_distance": 0.8019602298736572,
+      "content_distance": 2.8901448249816895,
+      "target_content_distance": 0.11514506489038467,
+      "content_variance": 0.8738176226615906,
+      "target_content_variance": 1.004262924194336,
+      "utility_gap": 1.3867359533905983,
+      "joint_pass": true
+    },
+    {
+      "world": "styles16_rank8",
+      "seed": 1,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.0201416015625,
+      "observable_style_tv": 0.026123046875,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.017822265625,
+      "content_variance_ratio": 1.022987420032763,
+      "style_distance_ratio": 1.3337765463008007,
+      "reward": 1.648813247680664,
+      "target_reward": 1.8709934949874878,
+      "style_distance": 1.071199893951416,
+      "target_style_distance": 0.803132951259613,
+      "content_distance": 0.6267386078834534,
+      "target_content_distance": 0.11466990411281586,
+      "content_variance": 0.7210555672645569,
+      "target_content_variance": 0.704852819442749,
+      "utility_gap": 1.54464690387249,
+      "joint_pass": true
+    },
+    {
+      "world": "styles16_rank8",
+      "seed": 1,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.013411458333333362,
+      "observable_style_tv": 0.06298828125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.06648437500000003,
+      "content_variance_ratio": 0.8698731883409196,
+      "style_distance_ratio": 0.7600895510877239,
+      "reward": 0.10416634380817413,
+      "target_reward": 0.316763699054718,
+      "style_distance": 0.6109379529953003,
+      "target_style_distance": 0.8037710189819336,
+      "content_distance": 2.96746826171875,
+      "target_content_distance": 0.1143154576420784,
+      "content_variance": 0.8686684370040894,
+      "target_content_variance": 0.998615026473999,
+      "utility_gap": 1.54464690387249,
+      "joint_pass": true
+    },
+    {
+      "world": "styles16_rank8",
+      "seed": 2,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.01953125,
+      "observable_style_tv": 0.023193359375,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.0179443359375,
+      "content_variance_ratio": 0.9812471571750624,
+      "style_distance_ratio": 1.3370284767513276,
+      "reward": 1.5441412925720215,
+      "target_reward": 1.7512050867080688,
+      "style_distance": 1.0772278308868408,
+      "target_style_distance": 0.8056880235671997,
+      "content_distance": 0.6932064294815063,
+      "target_content_distance": 0.11499271541833878,
+      "content_variance": 0.6996279358863831,
+      "target_content_variance": 0.7129986882209778,
+      "utility_gap": 1.4400401413440704,
+      "joint_pass": true
+    },
+    {
+      "world": "styles16_rank8",
+      "seed": 2,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.01940429687500002,
+      "observable_style_tv": 0.07080078125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.08269205729166669,
+      "content_variance_ratio": 0.8950057676330462,
+      "style_distance_ratio": 0.7958107343445783,
+      "reward": 0.10410115122795105,
+      "target_reward": 0.31734001636505127,
+      "style_distance": 0.6389361023902893,
+      "target_style_distance": 0.8028744459152222,
+      "content_distance": 3.2151591777801514,
+      "target_content_distance": 0.11600309610366821,
+      "content_variance": 0.878774881362915,
+      "target_content_variance": 0.9818650484085083,
+      "utility_gap": 1.4400401413440704,
+      "joint_pass": true
+    },
+    {
+      "world": "styles16_rank8",
+      "seed": 3,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.021240234375,
+      "observable_style_tv": 0.0206298828125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.0137939453125,
+      "content_variance_ratio": 1.0164033540776163,
+      "style_distance_ratio": 1.3439627214262135,
+      "reward": 1.4925258159637451,
+      "target_reward": 1.7236967086791992,
+      "style_distance": 1.085500717163086,
+      "target_style_distance": 0.8076866269111633,
+      "content_distance": 0.6764536499977112,
+      "target_content_distance": 0.11539161205291748,
+      "content_variance": 0.6915982961654663,
+      "target_content_variance": 0.6804368495941162,
+      "utility_gap": 1.3951123803853989,
+      "joint_pass": true
+    },
+    {
+      "world": "styles16_rank8",
+      "seed": 3,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.014265950520833359,
+      "observable_style_tv": 0.0975341796875,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.10726725260416668,
+      "content_variance_ratio": 0.8647788896776067,
+      "style_distance_ratio": 0.8087432992532829,
+      "reward": 0.09741343557834625,
+      "target_reward": 0.32032889127731323,
+      "style_distance": 0.6511606574058533,
+      "target_style_distance": 0.8051512241363525,
+      "content_distance": 2.7448668479919434,
+      "target_content_distance": 0.11513850092887878,
+      "content_variance": 0.8574273586273193,
+      "target_content_variance": 0.9914989471435547,
+      "utility_gap": 1.3951123803853989,
+      "joint_pass": true
+    },
+    {
+      "world": "styles32_rank8",
+      "seed": 0,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.0174560546875,
+      "observable_style_tv": 0.0245361328125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.0242919921875,
+      "content_variance_ratio": 1.0085298057676053,
+      "style_distance_ratio": 1.3262869190746436,
+      "reward": 1.4892007112503052,
+      "target_reward": 1.7215778827667236,
+      "style_distance": 1.058097243309021,
+      "target_style_distance": 0.7977890968322754,
+      "content_distance": 0.6821988821029663,
+      "target_content_distance": 0.11654487252235413,
+      "content_variance": 0.7354327440261841,
+      "target_content_variance": 0.7292127013206482,
+      "utility_gap": 1.384503461420536,
+      "joint_pass": false
+    },
+    {
+      "world": "styles32_rank8",
+      "seed": 0,
+      "generator": "student",
+      "passed": false,
+      "failed_gates": "style frequency TV",
+      "exact_sample_style_tv_to_latent": 0.18050182711693546,
+      "observable_style_tv": 0.059326171875,
+      "exact_sample_fails_frequency_gate": true,
+      "style_tv": 0.2343167212701613,
+      "content_variance_ratio": 0.8713136700580981,
+      "style_distance_ratio": 0.7533194752769831,
+      "reward": 0.10469724982976913,
+      "target_reward": 0.3243109881877899,
+      "style_distance": 0.5989629030227661,
+      "target_style_distance": 0.7950981259346008,
+      "content_distance": 3.229954481124878,
+      "target_content_distance": 0.11514505743980408,
+      "content_variance": 0.8750280141830444,
+      "target_content_variance": 1.004262924194336,
+      "utility_gap": 1.384503461420536,
+      "joint_pass": false
+    },
+    {
+      "world": "styles32_rank8",
+      "seed": 1,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.0291748046875,
+      "observable_style_tv": 0.0372314453125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.0303955078125,
+      "content_variance_ratio": 1.019147149186823,
+      "style_distance_ratio": 1.3220227860722122,
+      "reward": 1.6536118984222412,
+      "target_reward": 1.8709934949874878,
+      "style_distance": 1.0533387660980225,
+      "target_style_distance": 0.7967629432678223,
+      "content_distance": 0.6176599264144897,
+      "target_content_distance": 0.11466989666223526,
+      "content_variance": 0.7183487415313721,
+      "target_content_variance": 0.704852819442749,
+      "utility_gap": 1.5758561715483665,
+      "joint_pass": false
+    },
+    {
+      "world": "styles32_rank8",
+      "seed": 1,
+      "generator": "student",
+      "passed": false,
+      "failed_gates": "style frequency TV",
+      "exact_sample_style_tv_to_latent": 0.18140593497983876,
+      "observable_style_tv": 0.0592041015625,
+      "exact_sample_fails_frequency_gate": true,
+      "style_tv": 0.20681467363911293,
+      "content_variance_ratio": 0.8428630689543619,
+      "style_distance_ratio": 0.7610998789197279,
+      "reward": 0.07775572687387466,
+      "target_reward": 0.316763699054718,
+      "style_distance": 0.6064775586128235,
+      "target_style_distance": 0.7968435883522034,
+      "content_distance": 2.6987826824188232,
+      "target_content_distance": 0.1143154576420784,
+      "content_variance": 0.8416957259178162,
+      "target_content_variance": 0.998615026473999,
+      "utility_gap": 1.5758561715483665,
+      "joint_pass": false
+    },
+    {
+      "world": "styles32_rank8",
+      "seed": 2,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.026611328125,
+      "observable_style_tv": 0.036376953125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.02685546875,
+      "content_variance_ratio": 0.9811449178837921,
+      "style_distance_ratio": 1.3236320678570375,
+      "reward": 1.5464926958084106,
+      "target_reward": 1.7512050867080688,
+      "style_distance": 1.0575921535491943,
+      "target_style_distance": 0.7990076541900635,
+      "content_distance": 0.6772609949111938,
+      "target_content_distance": 0.11499270796775818,
+      "content_variance": 0.6995550394058228,
+      "target_content_variance": 0.7129986882209778,
+      "utility_gap": 1.4539700374007225,
+      "joint_pass": false
+    },
+    {
+      "world": "styles32_rank8",
+      "seed": 2,
+      "generator": "student",
+      "passed": false,
+      "failed_gates": "style frequency TV",
+      "exact_sample_style_tv_to_latent": 0.18660534274193546,
+      "observable_style_tv": 0.042724609375,
+      "exact_sample_fails_frequency_gate": true,
+      "style_tv": 0.21489415322580635,
+      "content_variance_ratio": 0.899429556107126,
+      "style_distance_ratio": 0.7755620344578315,
+      "reward": 0.09252265840768814,
+      "target_reward": 0.31734001636505127,
+      "style_distance": 0.6174805164337158,
+      "target_style_distance": 0.7961716651916504,
+      "content_distance": 3.236295700073242,
+      "target_content_distance": 0.11600308865308762,
+      "content_variance": 0.8831183910369873,
+      "target_content_variance": 0.9818649888038635,
+      "utility_gap": 1.4539700374007225,
+      "joint_pass": false
+    },
+    {
+      "world": "styles32_rank8",
+      "seed": 3,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.024658203125,
+      "observable_style_tv": 0.0257568359375,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.0225830078125,
+      "content_variance_ratio": 1.0128832439428879,
+      "style_distance_ratio": 1.3283364724314954,
+      "reward": 1.4947887659072876,
+      "target_reward": 1.7236967086791992,
+      "style_distance": 1.0640413761138916,
+      "target_style_distance": 0.8010330200195312,
+      "content_distance": 0.7139256596565247,
+      "target_content_distance": 0.11539161950349808,
+      "content_variance": 0.6892030835151672,
+      "target_content_variance": 0.6804368495941162,
+      "utility_gap": 1.3911836743354797,
+      "joint_pass": false
+    },
+    {
+      "world": "styles32_rank8",
+      "seed": 3,
+      "generator": "student",
+      "passed": false,
+      "failed_gates": "style frequency TV",
+      "exact_sample_style_tv_to_latent": 0.1787566154233871,
+      "observable_style_tv": 0.0797119140625,
+      "exact_sample_fails_frequency_gate": true,
+      "style_tv": 0.24392404863911293,
+      "content_variance_ratio": 0.8666707304874084,
+      "style_distance_ratio": 0.7565377289172757,
+      "reward": 0.10360509157180786,
+      "target_reward": 0.32032889127731323,
+      "style_distance": 0.6040703058242798,
+      "target_style_distance": 0.7984668612480164,
+      "content_distance": 2.7019433975219727,
+      "target_content_distance": 0.11513851583003998,
+      "content_variance": 0.8593031167984009,
+      "target_content_variance": 0.9914989471435547,
+      "utility_gap": 1.3911836743354797,
+      "joint_pass": false
+    },
+    {
+      "world": "styles3_rank16",
+      "seed": 0,
+      "generator": "teacher",
+      "passed": false,
+      "failed_gates": "style distance ratio",
+      "exact_sample_style_tv_to_latent": 0.0006510416666666574,
+      "observable_style_tv": 0.006103515625,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.006673173750000011,
+      "content_variance_ratio": 1.011087376542515,
+      "style_distance_ratio": 2.326632184086583,
+      "reward": 1.5387321710586548,
+      "target_reward": 1.852391004562378,
+      "style_distance": 1.6070654392242432,
+      "target_style_distance": 0.6907260417938232,
+      "content_distance": 1.1459429264068604,
+      "target_content_distance": 0.23128360509872437,
+      "content_variance": 0.7467624545097351,
+      "target_content_variance": 0.7385736107826233,
+      "utility_gap": 1.429124191403389,
+      "joint_pass": false
+    },
+    {
+      "world": "styles3_rank16",
+      "seed": 0,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.0019042968750000167,
+      "observable_style_tv": 0.0118408203125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.009936523437499983,
+      "content_variance_ratio": 0.7249452152686205,
+      "style_distance_ratio": 0.9140291351921952,
+      "reward": 0.10960797965526581,
+      "target_reward": 0.3282008469104767,
+      "style_distance": 0.6288716793060303,
+      "target_style_distance": 0.6880214810371399,
+      "content_distance": 2.4865822792053223,
+      "target_content_distance": 0.22970949113368988,
+      "content_variance": 0.7268103361129761,
+      "target_content_variance": 1.002572774887085,
+      "utility_gap": 1.429124191403389,
+      "joint_pass": false
+    },
+    {
+      "world": "styles3_rank16",
+      "seed": 1,
+      "generator": "teacher",
+      "passed": false,
+      "failed_gates": "style distance ratio",
+      "exact_sample_style_tv_to_latent": 0.006673177083333343,
+      "observable_style_tv": 0.005615234375,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.002237959062499989,
+      "content_variance_ratio": 0.9873579652052052,
+      "style_distance_ratio": 2.306765331793681,
+      "reward": 1.369397521018982,
+      "target_reward": 1.677059292793274,
+      "style_distance": 1.588860034942627,
+      "target_style_distance": 0.6887826919555664,
+      "content_distance": 1.1167192459106445,
+      "target_content_distance": 0.2296517938375473,
+      "content_variance": 0.7583357095718384,
+      "target_content_variance": 0.7680453658103943,
+      "utility_gap": 1.28395676612854,
+      "joint_pass": false
+    },
+    {
+      "world": "styles3_rank16",
+      "seed": 1,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.007373046874999983,
+      "observable_style_tv": 0.009765625,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.017138671874999983,
+      "content_variance_ratio": 0.7263454995452758,
+      "style_distance_ratio": 0.9017940419247612,
+      "reward": 0.0854407548904419,
+      "target_reward": 0.28690987825393677,
+      "style_distance": 0.6213651299476624,
+      "target_style_distance": 0.6890321969985962,
+      "content_distance": 2.4890429973602295,
+      "target_content_distance": 0.22977854311466217,
+      "content_variance": 0.7245360016822815,
+      "target_content_variance": 0.9975087642669678,
+      "utility_gap": 1.28395676612854,
+      "joint_pass": false
+    },
+    {
+      "world": "styles3_rank16",
+      "seed": 2,
+      "generator": "teacher",
+      "passed": false,
+      "failed_gates": "style distance ratio",
+      "exact_sample_style_tv_to_latent": 0.008138020833333343,
+      "observable_style_tv": 0.007080078125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.004191084062499989,
+      "content_variance_ratio": 0.9868358606883949,
+      "style_distance_ratio": 2.3153484831877287,
+      "reward": 1.4526673555374146,
+      "target_reward": 1.767583966255188,
+      "style_distance": 1.6002660989761353,
+      "target_style_distance": 0.6911556124687195,
+      "content_distance": 1.1342055797576904,
+      "target_content_distance": 0.2302103489637375,
+      "content_variance": 0.7366943955421448,
+      "target_content_variance": 0.7465217113494873,
+      "utility_gap": 1.3613761439919472,
+      "joint_pass": false
+    },
+    {
+      "world": "styles3_rank16",
+      "seed": 2,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.006176757812500017,
+      "observable_style_tv": 0.015380859375,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.009204101562499983,
+      "content_variance_ratio": 0.7036413267538972,
+      "style_distance_ratio": 0.8164989998772537,
+      "reward": 0.09129121154546738,
+      "target_reward": 0.33463096618652344,
+      "style_distance": 0.5630096197128296,
+      "target_style_distance": 0.6895411014556885,
+      "content_distance": 2.7411012649536133,
+      "target_content_distance": 0.23011243343353271,
+      "content_variance": 0.6944071650505066,
+      "target_content_variance": 0.9868766069412231,
+      "utility_gap": 1.3613761439919472,
+      "joint_pass": false
+    },
+    {
+      "world": "styles3_rank16",
+      "seed": 3,
+      "generator": "teacher",
+      "passed": false,
+      "failed_gates": "style distance ratio",
+      "exact_sample_style_tv_to_latent": 0.010091145833333343,
+      "observable_style_tv": 0.016845703125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.013387040937500011,
+      "content_variance_ratio": 0.9973762462830156,
+      "style_distance_ratio": 2.3000463062290692,
+      "reward": 1.5132331848144531,
+      "target_reward": 1.854448676109314,
+      "style_distance": 1.5942740440368652,
+      "target_style_distance": 0.693148672580719,
+      "content_distance": 1.1559479236602783,
+      "target_content_distance": 0.2306167483329773,
+      "content_variance": 0.7313909530639648,
+      "target_content_variance": 0.7333149909973145,
+      "utility_gap": 1.4180274233222008,
+      "joint_pass": false
+    },
+    {
+      "world": "styles3_rank16",
+      "seed": 3,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.004809570312499983,
+      "observable_style_tv": 0.0225830078125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.027392578124999983,
+      "content_variance_ratio": 0.6977189760656801,
+      "style_distance_ratio": 0.92929597908509,
+      "reward": 0.09520576149225235,
+      "target_reward": 0.315815806388855,
+      "style_distance": 0.6420912742614746,
+      "target_style_distance": 0.6909437775611877,
+      "content_distance": 2.628333568572998,
+      "target_content_distance": 0.230037659406662,
+      "content_variance": 0.7005698680877686,
+      "target_content_variance": 1.0040860176086426,
+      "utility_gap": 1.4180274233222008,
+      "joint_pass": false
+    },
+    {
+      "world": "styles3_rank2",
+      "seed": 0,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.0006510416666666574,
+      "observable_style_tv": 0.00537109375,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.004720058750000006,
+      "content_variance_ratio": 0.9547504019315768,
+      "style_distance_ratio": 1.913334632215053,
+      "reward": 1.5236765146255493,
+      "target_reward": 1.5490282773971558,
+      "style_distance": 1.708029866218567,
+      "target_style_distance": 0.8926979303359985,
+      "content_distance": 0.07537676393985748,
+      "target_content_distance": 0.02544361539185047,
+      "content_variance": 0.5825876593589783,
+      "target_content_variance": 0.6101989150047302,
+      "utility_gap": 1.2881777882575989,
+      "joint_pass": true
+    },
+    {
+      "world": "styles3_rank2",
+      "seed": 0,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.0019042968750000167,
+      "observable_style_tv": 0.0167236328125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.014819335937499983,
+      "content_variance_ratio": 0.8981247865272293,
+      "style_distance_ratio": 0.7669986704830614,
+      "reward": 0.23549872636795044,
+      "target_reward": 0.2769232392311096,
+      "style_distance": 0.6819418668746948,
+      "target_style_distance": 0.8891043663024902,
+      "content_distance": 0.10223349928855896,
+      "target_content_distance": 0.020931662991642952,
+      "content_variance": 0.8733039498329163,
+      "target_content_variance": 0.9723637104034424,
+      "utility_gap": 1.2881777882575989,
+      "joint_pass": true
+    },
+    {
+      "world": "styles3_rank2",
+      "seed": 1,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.006673177083333343,
+      "observable_style_tv": 0.004150390625,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.002970380937499989,
+      "content_variance_ratio": 0.9457136266252415,
+      "style_distance_ratio": 1.905917797632956,
+      "reward": 1.7728877067565918,
+      "target_reward": 1.8203073740005493,
+      "style_distance": 1.6958039999008179,
+      "target_style_distance": 0.8897571563720703,
+      "content_distance": 0.07554659992456436,
+      "target_content_distance": 0.025149203836917877,
+      "content_variance": 0.6324000358581543,
+      "target_content_variance": 0.6687014102935791,
+      "utility_gap": 1.4640469253063202,
+      "joint_pass": true
+    },
+    {
+      "world": "styles3_rank2",
+      "seed": 1,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.007373046874999983,
+      "observable_style_tv": 0.0015869140625,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.008959960937499983,
+      "content_variance_ratio": 0.8881112642474176,
+      "style_distance_ratio": 0.7765477035790689,
+      "reward": 0.3088407814502716,
+      "target_reward": 0.3675629198551178,
+      "style_distance": 0.6913568377494812,
+      "target_style_distance": 0.8902953863143921,
+      "content_distance": 0.11387857794761658,
+      "target_content_distance": 0.02104637213051319,
+      "content_variance": 0.8805521726608276,
+      "target_content_variance": 0.9914885759353638,
+      "utility_gap": 1.4640469253063202,
+      "joint_pass": true
+    },
+    {
+      "world": "styles3_rank2",
+      "seed": 2,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.008138020833333343,
+      "observable_style_tv": 0.0103759765625,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.007405595625000011,
+      "content_variance_ratio": 0.9386896963778383,
+      "style_distance_ratio": 1.913263184084649,
+      "reward": 1.648674488067627,
+      "target_reward": 1.6816071271896362,
+      "style_distance": 1.708728551864624,
+      "target_style_distance": 0.8930964469909668,
+      "content_distance": 0.09690188616514206,
+      "target_content_distance": 0.02505655214190483,
+      "content_variance": 0.6507318615913391,
+      "target_content_variance": 0.6932342648506165,
+      "utility_gap": 1.4260626584291458,
+      "joint_pass": true
+    },
+    {
+      "world": "styles3_rank2",
+      "seed": 2,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.006176757812500017,
+      "observable_style_tv": 0.0245361328125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.018359374999999983,
+      "content_variance_ratio": 0.8602414655407121,
+      "style_distance_ratio": 0.7551616004226175,
+      "reward": 0.22261182963848114,
+      "target_reward": 0.3130694031715393,
+      "style_distance": 0.6720930933952332,
+      "target_style_distance": 0.8899990320205688,
+      "content_distance": 0.09844300150871277,
+      "target_content_distance": 0.022468309849500656,
+      "content_variance": 0.8964424133300781,
+      "target_content_variance": 1.0420823097229004,
+      "utility_gap": 1.4260626584291458,
+      "joint_pass": true
+    },
+    {
+      "world": "styles3_rank2",
+      "seed": 3,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.010091145833333343,
+      "observable_style_tv": 0.01123046875,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.009562177812499989,
+      "content_variance_ratio": 0.9624124117716798,
+      "style_distance_ratio": 1.9114084119637245,
+      "reward": 1.3141891956329346,
+      "target_reward": 1.339586615562439,
+      "style_distance": 1.7098172903060913,
+      "target_style_distance": 0.8945326805114746,
+      "content_distance": 0.08945216238498688,
+      "target_content_distance": 0.024274492636322975,
+      "content_variance": 0.6183695197105408,
+      "target_content_variance": 0.6425203084945679,
+      "utility_gap": 1.103604480624199,
+      "joint_pass": true
+    },
+    {
+      "world": "styles3_rank2",
+      "seed": 3,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.004809570312499983,
+      "observable_style_tv": 0.00927734375,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.013964843749999983,
+      "content_variance_ratio": 0.9081330888347705,
+      "style_distance_ratio": 0.7679046635906092,
+      "reward": 0.21058471500873566,
+      "target_reward": 0.28784847259521484,
+      "style_distance": 0.6852975487709045,
+      "target_style_distance": 0.8924252986907959,
+      "content_distance": 0.10213689506053925,
+      "target_content_distance": 0.020590169355273247,
+      "content_variance": 0.883749783039093,
+      "target_content_variance": 0.9731500744819641,
+      "utility_gap": 1.103604480624199,
+      "joint_pass": true
+    },
+    {
+      "world": "styles3_rank4",
+      "seed": 0,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.0006510416666666574,
+      "observable_style_tv": 0.0126953125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.012980136562499994,
+      "content_variance_ratio": 1.0042270867439267,
+      "style_distance_ratio": 1.9474011657015073,
+      "reward": 1.38164484500885,
+      "target_reward": 1.469470500946045,
+      "style_distance": 1.6815545558929443,
+      "target_style_distance": 0.8634864687919617,
+      "content_distance": 0.3267733156681061,
+      "target_content_distance": 0.058263927698135376,
+      "content_variance": 0.6937813758850098,
+      "target_content_variance": 0.6908610463142395,
+      "utility_gap": 1.2748394832015038,
+      "joint_pass": true
+    },
+    {
+      "world": "styles3_rank4",
+      "seed": 0,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.0019042968750000167,
+      "observable_style_tv": 0.0101318359375,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.008227539062499983,
+      "content_variance_ratio": 0.9495084709776761,
+      "style_distance_ratio": 0.780738851250747,
+      "reward": 0.10680536180734634,
+      "target_reward": 0.27946025133132935,
+      "style_distance": 0.6716517210006714,
+      "target_style_distance": 0.8602770566940308,
+      "content_distance": 0.8554279804229736,
+      "target_content_distance": 0.05710664764046669,
+      "content_variance": 0.9294925332069397,
+      "target_content_variance": 0.9789196848869324,
+      "utility_gap": 1.2748394832015038,
+      "joint_pass": true
+    },
+    {
+      "world": "styles3_rank4",
+      "seed": 1,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.006673177083333343,
+      "observable_style_tv": 0.0057373046875,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.001871748124999989,
+      "content_variance_ratio": 1.0184723139567347,
+      "style_distance_ratio": 1.954393775321738,
+      "reward": 1.8020684719085693,
+      "target_reward": 1.9209010601043701,
+      "style_distance": 1.6831257343292236,
+      "target_style_distance": 0.8612009286880493,
+      "content_distance": 0.27689170837402344,
+      "target_content_distance": 0.05715099722146988,
+      "content_variance": 0.7132237553596497,
+      "target_content_variance": 0.7002878189086914,
+      "utility_gap": 1.5725259631872177,
+      "joint_pass": true
+    },
+    {
+      "world": "styles3_rank4",
+      "seed": 1,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.007373046874999983,
+      "observable_style_tv": 0.0023193359375,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.008227539062499983,
+      "content_variance_ratio": 0.931955117532673,
+      "style_distance_ratio": 0.8059524724999626,
+      "reward": 0.22954250872135162,
+      "target_reward": 0.37750548124313354,
+      "style_distance": 0.6946533918380737,
+      "target_style_distance": 0.8619036674499512,
+      "content_distance": 0.8168966174125671,
+      "target_content_distance": 0.056414149701595306,
+      "content_variance": 0.9375457763671875,
+      "target_content_variance": 1.0059988498687744,
+      "utility_gap": 1.5725259631872177,
+      "joint_pass": true
+    },
+    {
+      "world": "styles3_rank4",
+      "seed": 2,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.008138020833333343,
+      "observable_style_tv": 0.0076904296875,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.008097334062499989,
+      "content_variance_ratio": 0.9615803552655957,
+      "style_distance_ratio": 1.9622274035271796,
+      "reward": 1.5353323221206665,
+      "target_reward": 1.6310697793960571,
+      "style_distance": 1.6947847604751587,
+      "target_style_distance": 0.8637045621871948,
+      "content_distance": 0.3348277509212494,
+      "target_content_distance": 0.05751068890094757,
+      "content_variance": 0.6883103251457214,
+      "target_content_variance": 0.715811550617218,
+      "utility_gap": 1.462667852640152,
+      "joint_pass": true
+    },
+    {
+      "world": "styles3_rank4",
+      "seed": 2,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.006176757812500017,
+      "observable_style_tv": 0.021484375,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.015307617187499983,
+      "content_variance_ratio": 0.9357259862826586,
+      "style_distance_ratio": 0.7412738483525864,
+      "reward": 0.07266446948051453,
+      "target_reward": 0.2875552177429199,
+      "style_distance": 0.6383362412452698,
+      "target_style_distance": 0.8611341714859009,
+      "content_distance": 0.8722677826881409,
+      "target_content_distance": 0.05820513144135475,
+      "content_variance": 0.9295831918716431,
+      "target_content_variance": 0.993435263633728,
+      "utility_gap": 1.462667852640152,
+      "joint_pass": true
+    },
+    {
+      "world": "styles3_rank4",
+      "seed": 3,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.010091145833333343,
+      "observable_style_tv": 0.007568359375,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.0026448634375000057,
+      "content_variance_ratio": 1.0006438812007505,
+      "style_distance_ratio": 1.9636685685074924,
+      "reward": 1.3416807651519775,
+      "target_reward": 1.4315767288208008,
+      "style_distance": 1.700743556022644,
+      "target_style_distance": 0.8661051988601685,
+      "content_distance": 0.3982168138027191,
+      "target_content_distance": 0.05751178041100502,
+      "content_variance": 0.658973217010498,
+      "target_content_variance": 0.6585491895675659,
+      "utility_gap": 1.2154296785593033,
+      "joint_pass": true
+    },
+    {
+      "world": "styles3_rank4",
+      "seed": 3,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.004809570312499983,
+      "observable_style_tv": 0.0008544921875,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.003955078124999983,
+      "content_variance_ratio": 0.913430138098138,
+      "style_distance_ratio": 0.7578986726361893,
+      "reward": 0.12625108659267426,
+      "target_reward": 0.26618701219558716,
+      "style_distance": 0.6544765830039978,
+      "target_style_distance": 0.8635410070419312,
+      "content_distance": 0.7806729674339294,
+      "target_content_distance": 0.057245053350925446,
+      "content_variance": 0.9133582711219788,
+      "target_content_variance": 0.9999213218688965,
+      "utility_gap": 1.2154296785593033,
+      "joint_pass": true
+    },
+    {
+      "world": "styles3_rank8",
+      "seed": 0,
+      "generator": "teacher",
+      "passed": false,
+      "failed_gates": "style distance ratio",
+      "exact_sample_style_tv_to_latent": 0.0006510416666666574,
+      "observable_style_tv": 0.009765625,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.009684248124999989,
+      "content_variance_ratio": 1.0077369437490553,
+      "style_distance_ratio": 2.081325174156067,
+      "reward": 1.4891239404678345,
+      "target_reward": 1.7215778827667236,
+      "style_distance": 1.676433801651001,
+      "target_style_distance": 0.8054646253585815,
+      "content_distance": 0.6884969472885132,
+      "target_content_distance": 0.11654488742351532,
+      "content_variance": 0.7348545789718628,
+      "target_content_variance": 0.7292127013206482,
+      "utility_gap": 1.3927641436457634,
+      "joint_pass": false
+    },
+    {
+      "world": "styles3_rank8",
+      "seed": 0,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.0019042968750000167,
+      "observable_style_tv": 0.0205078125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.018603515624999983,
+      "content_variance_ratio": 0.8748663994735273,
+      "style_distance_ratio": 0.7928966745135854,
+      "reward": 0.09635979682207108,
+      "target_reward": 0.3243110179901123,
+      "style_distance": 0.6363677382469177,
+      "target_style_distance": 0.8025859594345093,
+      "content_distance": 2.970681667327881,
+      "target_content_distance": 0.11514504998922348,
+      "content_variance": 0.8785958886146545,
+      "target_content_variance": 1.004262924194336,
+      "utility_gap": 1.3927641436457634,
+      "joint_pass": false
+    },
+    {
+      "world": "styles3_rank8",
+      "seed": 1,
+      "generator": "teacher",
+      "passed": false,
+      "failed_gates": "style distance ratio",
+      "exact_sample_style_tv_to_latent": 0.006673177083333343,
+      "observable_style_tv": 0.0045166015625,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.003824873124999989,
+      "content_variance_ratio": 1.018956797312377,
+      "style_distance_ratio": 2.0678070851371677,
+      "reward": 1.6526962518692017,
+      "target_reward": 1.8709934949874878,
+      "style_distance": 1.6620302200317383,
+      "target_style_distance": 0.8037646412849426,
+      "content_distance": 0.6385498642921448,
+      "target_content_distance": 0.11466991901397705,
+      "content_variance": 0.7182145714759827,
+      "target_content_variance": 0.704852819442749,
+      "utility_gap": 1.5501037910580635,
+      "joint_pass": false
+    },
+    {
+      "world": "styles3_rank8",
+      "seed": 1,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.007373046874999983,
+      "observable_style_tv": 0.023193359375,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.030566406249999983,
+      "content_variance_ratio": 0.8461289795021839,
+      "style_distance_ratio": 0.7574055964681836,
+      "reward": 0.10259246081113815,
+      "target_reward": 0.316763699054718,
+      "style_distance": 0.6093292236328125,
+      "target_style_distance": 0.8044952750205994,
+      "content_distance": 2.8735768795013428,
+      "target_content_distance": 0.1143154576420784,
+      "content_variance": 0.8449571132659912,
+      "target_content_variance": 0.998615026473999,
+      "utility_gap": 1.5501037910580635,
+      "joint_pass": false
+    },
+    {
+      "world": "styles3_rank8",
+      "seed": 2,
+      "generator": "teacher",
+      "passed": false,
+      "failed_gates": "style distance ratio",
+      "exact_sample_style_tv_to_latent": 0.008138020833333343,
+      "observable_style_tv": 0.0177001953125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.013346357499999989,
+      "content_variance_ratio": 0.9723114598374721,
+      "style_distance_ratio": 2.0713581021672822,
+      "reward": 1.5521838665008545,
+      "target_reward": 1.7512050867080688,
+      "style_distance": 1.6702873706817627,
+      "target_style_distance": 0.8063730597496033,
+      "content_distance": 0.7020920515060425,
+      "target_content_distance": 0.11499270796775818,
+      "content_variance": 0.6932567954063416,
+      "target_content_variance": 0.7129986882209778,
+      "utility_gap": 1.4793583527207375,
+      "joint_pass": false
+    },
+    {
+      "world": "styles3_rank8",
+      "seed": 2,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.006176757812500017,
+      "observable_style_tv": 0.018310546875,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.012133789062499983,
+      "content_variance_ratio": 0.9149387289874601,
+      "style_distance_ratio": 0.7809758588137847,
+      "reward": 0.07282551378011703,
+      "target_reward": 0.31734001636505127,
+      "style_distance": 0.6276315450668335,
+      "target_style_distance": 0.8036503791809082,
+      "content_distance": 3.3215131759643555,
+      "target_content_distance": 0.11600308865308762,
+      "content_variance": 0.8983463048934937,
+      "target_content_variance": 0.9818649888038635,
+      "utility_gap": 1.4793583527207375,
+      "joint_pass": false
+    },
+    {
+      "world": "styles3_rank8",
+      "seed": 3,
+      "generator": "teacher",
+      "passed": false,
+      "failed_gates": "style distance ratio",
+      "exact_sample_style_tv_to_latent": 0.010091145833333343,
+      "observable_style_tv": 0.005859375,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.008015957187500006,
+      "content_variance_ratio": 1.017472572089558,
+      "style_distance_ratio": 2.094985608967234,
+      "reward": 1.4985376596450806,
+      "target_reward": 1.7236967086791992,
+      "style_distance": 1.69353187084198,
+      "target_style_distance": 0.8083739876747131,
+      "content_distance": 0.6855353713035583,
+      "target_content_distance": 0.11539160460233688,
+      "content_variance": 0.69232577085495,
+      "target_content_variance": 0.6804367899894714,
+      "utility_gap": 1.40650125592947,
+      "joint_pass": false
+    },
+    {
+      "world": "styles3_rank8",
+      "seed": 3,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.004809570312499983,
+      "observable_style_tv": 0.01220703125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.014916992187499978,
+      "content_variance_ratio": 0.8669475632465167,
+      "style_distance_ratio": 0.7972791757274516,
+      "reward": 0.0920364037156105,
+      "target_reward": 0.32032889127731323,
+      "style_distance": 0.6424817442893982,
+      "target_style_distance": 0.8058428764343262,
+      "content_distance": 2.736147165298462,
+      "target_content_distance": 0.11513850837945938,
+      "content_variance": 0.8595775961875916,
+      "target_content_variance": 0.9914989471435547,
+      "utility_gap": 1.40650125592947,
+      "joint_pass": false
+    },
+    {
+      "world": "styles8_rank8",
+      "seed": 0,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.0079345703125,
+      "observable_style_tv": 0.006103515625,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.01220703125,
+      "content_variance_ratio": 1.0128015338038356,
+      "style_distance_ratio": 1.4156508457681622,
+      "reward": 1.4829856157302856,
+      "target_reward": 1.7215778827667236,
+      "style_distance": 1.1402567625045776,
+      "target_style_distance": 0.8054646849632263,
+      "content_distance": 0.6966326832771301,
+      "target_content_distance": 0.11654487252235413,
+      "content_variance": 0.7385477423667908,
+      "target_content_variance": 0.7292127013206482,
+      "utility_gap": 1.366935782134533,
+      "joint_pass": true
+    },
+    {
+      "world": "styles8_rank8",
+      "seed": 0,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.004732840401785735,
+      "observable_style_tv": 0.0126953125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.01430315290178569,
+      "content_variance_ratio": 0.871085047566773,
+      "style_distance_ratio": 0.794252203464348,
+      "reward": 0.11604983359575272,
+      "target_reward": 0.3243109881877899,
+      "style_distance": 0.6374557614326477,
+      "target_style_distance": 0.8025860786437988,
+      "content_distance": 2.970383882522583,
+      "target_content_distance": 0.11514506489038467,
+      "content_variance": 0.8747984170913696,
+      "target_content_variance": 1.004262924194336,
+      "utility_gap": 1.366935782134533,
+      "joint_pass": true
+    },
+    {
+      "world": "styles8_rank8",
+      "seed": 1,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.016845703125,
+      "observable_style_tv": 0.01708984375,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.0086669921875,
+      "content_variance_ratio": 1.0240137641909817,
+      "style_distance_ratio": 1.4175410437708515,
+      "reward": 1.658912181854248,
+      "target_reward": 1.8709934949874878,
+      "style_distance": 1.1393693685531616,
+      "target_style_distance": 0.8037646412849426,
+      "content_distance": 0.6056081056594849,
+      "target_content_distance": 0.11466990411281586,
+      "content_variance": 0.7217789888381958,
+      "target_content_variance": 0.704852819442749,
+      "utility_gap": 1.5647544860839844,
+      "joint_pass": true
+    },
+    {
+      "world": "styles8_rank8",
+      "seed": 1,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.008939034598214265,
+      "observable_style_tv": 0.0224609375,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.017808314732142883,
+      "content_variance_ratio": 0.8517937827310287,
+      "style_distance_ratio": 0.7786412907218034,
+      "reward": 0.09415769577026367,
+      "target_reward": 0.316763699054718,
+      "style_distance": 0.6264132857322693,
+      "target_style_distance": 0.8044953346252441,
+      "content_distance": 2.790609836578369,
+      "target_content_distance": 0.1143154501914978,
+      "content_variance": 0.850614070892334,
+      "target_content_variance": 0.998615026473999,
+      "utility_gap": 1.5647544860839844,
+      "joint_pass": true
+    },
+    {
+      "world": "styles8_rank8",
+      "seed": 2,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.015869140625,
+      "observable_style_tv": 0.01904296875,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.016357421875,
+      "content_variance_ratio": 0.9819430196938957,
+      "style_distance_ratio": 1.4178513152968562,
+      "reward": 1.5549018383026123,
+      "target_reward": 1.7512052059173584,
+      "style_distance": 1.1433171033859253,
+      "target_style_distance": 0.8063730597496033,
+      "content_distance": 0.7004464268684387,
+      "target_content_distance": 0.11499272286891937,
+      "content_variance": 0.7001240849494934,
+      "target_content_variance": 0.7129986882209778,
+      "utility_gap": 1.464187614619732,
+      "joint_pass": true
+    },
+    {
+      "world": "styles8_rank8",
+      "seed": 2,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.006427873883928587,
+      "observable_style_tv": 0.0211181640625,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.02329450334821431,
+      "content_variance_ratio": 0.8813370661572582,
+      "style_distance_ratio": 0.8220753559830118,
+      "reward": 0.0907142236828804,
+      "target_reward": 0.31734001636505127,
+      "style_distance": 0.6606612205505371,
+      "target_style_distance": 0.803650438785553,
+      "content_distance": 3.0373246669769287,
+      "target_content_distance": 0.11600308865308762,
+      "content_variance": 0.865354061126709,
+      "target_content_variance": 0.9818650484085083,
+      "utility_gap": 1.464187614619732,
+      "joint_pass": true
+    },
+    {
+      "world": "styles8_rank8",
+      "seed": 3,
+      "generator": "teacher",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.0152587890625,
+      "observable_style_tv": 0.0174560546875,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.010498046875,
+      "content_variance_ratio": 1.008058192852297,
+      "style_distance_ratio": 1.42829888665352,
+      "reward": 1.4956490993499756,
+      "target_reward": 1.7236967086791992,
+      "style_distance": 1.154599666595459,
+      "target_style_distance": 0.8083739876747131,
+      "content_distance": 0.6901904344558716,
+      "target_content_distance": 0.11539161950349808,
+      "content_variance": 0.6859198808670044,
+      "target_content_variance": 0.6804367899894714,
+      "utility_gap": 1.4047883078455925,
+      "joint_pass": true
+    },
+    {
+      "world": "styles8_rank8",
+      "seed": 3,
+      "generator": "student",
+      "passed": true,
+      "failed_gates": "",
+      "exact_sample_style_tv_to_latent": 0.008816964285714265,
+      "observable_style_tv": 0.044189453125,
+      "exact_sample_fails_frequency_gate": false,
+      "style_tv": 0.04183523995535715,
+      "content_variance_ratio": 0.8597297126373764,
+      "style_distance_ratio": 0.8463044571665261,
+      "reward": 0.09086079150438309,
+      "target_reward": 0.32032889127731323,
+      "style_distance": 0.6819884181022644,
+      "target_style_distance": 0.8058428764343262,
+      "content_distance": 2.583690881729126,
+      "target_content_distance": 0.11513850092887878,
+      "content_variance": 0.8524211049079895,
+      "target_content_variance": 0.9914989471435547,
+      "utility_gap": 1.4047883078455925,
+      "joint_pass": true
+    }
+  ],
+  "source": "/Users/gabrielvisotsky/CS329H/output/synthetic-dpo-ablation-20261205/original-ot-results.json",
+  "all_seeds_retained": true,
+  "note": "These are coarse diagnostic gates, not a test of equality to the full target distribution. Content catalog error and utility shortfall are reported but are not thresholded by the archived gate."
+}

@@ -1,49 +1,27 @@
-# Reproducing the submission
+# Reproduction map for Project (20)
 
-Run commands from the repository root. A CPU environment suffices for saved-data
-analysis and the regression suite; encoder extraction and image generation need
-the model dependencies and suitable hardware.
-
-| Paper component | Implementation | Inputs and evidence |
+| Included result | Code | Evidence |
 | --- | --- | --- |
-| Synthetic OT / DPO trade-off | `synthetic/run.py`, `synthetic/overnight.py`, `synthetic/dpo.py`; analysis in `scripts/report_final_synthetic.py` | `configs/dense64.json`; `paper/evidence/synthetic_plot_means.json` |
-| Style-count / reward-rank controls | `synthetic/style_reward_rank.py`, `synthetic/metric_penalty_ablation.py` | Corresponding `configs/*64.json`; original OT results in `paper/evidence/dpo_ablation/` |
-| Matched DPO addition | `synthetic/dpo_style_ablation.py`, `scripts/analyze_dpo_style_ablation.py` | `configs/dpo_style_ablation64_20261205.json`; 608 verified saved endpoints in `paper/evidence/dpo_ablation/` |
-| Repeated prompt-group cross-validation | `preference/repeat_subspace_linear_heads.py`, `preference/train_subspace_linear_heads.py` | 3 repeats, 5 outer folds; `paper/evidence/linear_heads_repeated.json`, saved margins and prompt metrics |
-| Reward-gradient coverage and controls | `preference/analyze_pickscore_subspace.py`, `preference/analyze_revision_controls.py`, `preference/clean_subspace_coverage.py` | `paper/evidence/coverage_prompt_clean.json`, `revision_controls.json`, and compact plot inputs |
-| Natural-language concept directions | `preference/semantic_geometry.py`, `preference/analyze_subspace_interpretability.py`, `preference/bootstrap_concept_alignment.py` | `preference/semantic_concepts_expanded.json`; `paper/evidence/concept_alignment_bootstrap.json` |
-| Concept overlap and orthogonal span | `paper/analyze_concept_basis.py` | Self-contained `paper/evidence/concept_basis_inputs.npz` |
-| Diffusion optimization and numerical diagnostics | `distillation/diagnostic_suite.py`, `distillation/probe.py`; historical measured controls below | [Training guide](DIFFUSION_TRAINING.md), paper diagnostic evidence |
-| Controlled 512px run | `experiments/spot512/` | [Full protocol](../experiments/spot512/README.md), [committed results](../results/spot512-2026-12-04/README.md) |
+| SigLIP judges and data/capacity comparisons | `preference/attention_large.py`, `train_large_frozen.py`, `train_large_lora.py`, `train_frozen_sweep.py`, `regularization_phase.py` | `paper/evidence/reward_models/` |
+| Synthetic frontier and style/corruption controls | `synthetic/overnight.py`, `style_reward_rank.py`, `refined_euclidean.py` | `configs/`, `paper/evidence/synthetic_plot_means.json`, `synthetic_seed_analysis.json` |
+| DPO style ablations | `synthetic/dpo_style_ablation.py`, `scripts/analyze_dpo_style_ablation.py` | `paper/evidence/dpo_ablation/` (608 endpoints) |
+| Gradient coverage, stability, dataset transfer | `preference/analyze_pickscore_subspace.py`, `analyze_revision_controls.py`, `clean_subspace_coverage.py`, `run_hpdv3_geometry.py` | `paper/evidence/coverage_prompt_clean.json`, `revision_controls.json` |
+| Repeated nested preference-head CV | `preference/repeat_subspace_linear_heads.py`, `train_subspace_linear_heads.py` | `paper/evidence/repeated_folds/`, prompt metrics and summaries |
+| Concepts, wording, margin regressions | `preference/semantic_geometry.py`, `analyze_subspace_interpretability.py`, `semantic_paraphrase_check.py`, `bootstrap_concept_alignment.py` | `paper/evidence/interpretability_analysis.json`, concept inputs and alignment draws |
+| Orthogonal concept span | `paper/analyze_concept_basis.py` | `paper/evidence/concept_basis_inputs.npz` |
+| Nonlinear feature responses | `preference/compute_concept_responses.py` (VM), `paper/python/verify_semantic_statistics.py` | `paper/evidence/nonlinear/` |
+| Training failures and derivatives | [diagnostic guide](DIFFUSION_TRAINING.md) | `paper/evidence/diagnostics/` |
 
-## Data boundaries
+The three-figure command in [paper/README.md](../paper/README.md) is CPU-only
+saved-data processing. It does not train or call encoders. Model fitting and GPU
+diagnostics require the original dataset revisions, cached features, bank and
+geometry files, pretrained models, and recorded seeds/settings. These external
+inputs are not reconstructed from plotted points. Check each script's `--help`;
+historical data-layout defaults must be supplied on a new machine.
 
-The paper folder includes sufficient compact inputs to regenerate its current
-figures. Refitting reward heads and bases requires the original pooled features,
-human comparisons, text embeddings, and prompt-group assignments under
-`output/preference/semantic-expanded/`. The training scripts record their splits,
-seeds, settings, and source hashes. Large model weights, original image banks,
-and optimizer checkpoints are not Git assets.
+The PDF includes findings that are not separate plots (log loss, transferred
+coverage, fidelity failures, probe correlation and ridge controls). Their
+numerical evidence is intentionally retained. Image-distillation performance
+experiments absent from this PDF are in Git history, not the current tree.
 
-`preference/requirements.txt` records the fuller reward-training environment.
-Historical launchers may require extra services or machine-specific data paths;
-they are retained as source provenance rather than submission entry points.
-
-## Historical controls and original run scripts
-
-The source-preservation commit is
-`ff11ae68fe88e95aed338d339bf09f03c84ab0ca`. All retained source versions are
-indexed in `reproducibility/source_manifest.json`, including the original GPU
-gradient/adjoint controls, training investigations, and cloud run scripts.
-
-For example, recover the original diagnostic sources into a separate directory:
-
-```bash
-python scripts/source_inventory.py restore \
-  --prefix output/gpu-diagnostics-20261203/ --output restored-sources
-```
-
-This restores source files only, with their original relative paths; the input
-artifacts and original environment still need to be supplied. It does not run
-the recovered scripts. [Inventory documentation](../reproducibility/README.md)
-explains exclusions and verification.
+Original frozen CLIP judge training and tests: [reward_model/](../reward_model/README.md).

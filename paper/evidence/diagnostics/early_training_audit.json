@@ -1,0 +1,214 @@
+{
+  "source_commit": "e921ccd94c9bc3fd4f3e07280af3980d67270f35",
+  "scope": "Saved records and CPU control-flow checks; no GPU or checkpoint tensors available",
+  "updates": 1000,
+  "consecutive_steps": true,
+  "clipped_updates": 962,
+  "grad_norm_quantiles": {
+    "0": 0.31329572200775146,
+    "0.1": 1.784468948841095,
+    "0.25": 4.0923004150390625,
+    "0.5": 13.10339879989624,
+    "0.75": 40.59124946594238,
+    "0.9": 123.25629653930665,
+    "0.95": 262.28700408935543,
+    "0.99": 1153.3846911621088,
+    "1": 3122.686767578125
+  },
+  "median_gradient_clip_multiplier": 0.07631656100749601,
+  "clip_caveat": "Gradient multiplier is not an AdamW effective-learning-rate multiplier.",
+  "spearman_grad_norm": {
+    "step": 0.0465930465930466,
+    "transport": 0.1816967296967297,
+    "preservation": 0.7012424452424454,
+    "loss": 0.5735463815463816,
+    "pickscore_gain": -8.593208670547548e-05
+  },
+  "loss_formula_max_error": 6.854534151390368e-08,
+  "windows": [
+    {
+      "first": 1,
+      "last": 200,
+      "median": 10.814995765686035,
+      "clipped_fraction": 0.95
+    },
+    {
+      "first": 201,
+      "last": 400,
+      "median": 13.028082847595215,
+      "clipped_fraction": 0.975
+    },
+    {
+      "first": 401,
+      "last": 600,
+      "median": 12.635968685150146,
+      "clipped_fraction": 0.955
+    },
+    {
+      "first": 601,
+      "last": 800,
+      "median": 16.748266220092773,
+      "clipped_fraction": 0.97
+    },
+    {
+      "first": 801,
+      "last": 1000,
+      "median": 13.470190048217773,
+      "clipped_fraction": 0.96
+    }
+  ],
+  "probes": [
+    {
+      "phase": "zero_lora",
+      "prompt_id": 365,
+      "top_eigenvalue_fraction": 0.9998007309265553,
+      "second_over_first": 0.00019930878952174614,
+      "participation_ratio": 1.0003986175632105,
+      "feature_transport_norm": 0.08465706748507033,
+      "parameter_transport_norm": 15.514569714540755,
+      "transport_directional_amplification": 183.26372712209553,
+      "preservation_directional_amplification": null,
+      "weighted_preservation_to_transport_ratio": 0.0,
+      "component_parameter_cosine": null,
+      "total_gradient_transport_cosine": 1.0,
+      "caveat": "Raw component gradients, not AdamW update direction. Amplification depends on parameterization."
+    },
+    {
+      "phase": "zero_lora",
+      "prompt_id": 106,
+      "top_eigenvalue_fraction": 0.9997561858627512,
+      "second_over_first": 0.00024387359707834063,
+      "participation_ratio": 1.0004877471651503,
+      "feature_transport_norm": 0.07454171150899139,
+      "parameter_transport_norm": 3.7937598626873736,
+      "transport_directional_amplification": 50.89445608221327,
+      "preservation_directional_amplification": null,
+      "weighted_preservation_to_transport_ratio": 0.0,
+      "component_parameter_cosine": null,
+      "total_gradient_transport_cosine": 1.0,
+      "caveat": "Raw component gradients, not AdamW update direction. Amplification depends on parameterization."
+    },
+    {
+      "phase": "zero_lora",
+      "prompt_id": 490,
+      "top_eigenvalue_fraction": 0.9998391139929516,
+      "second_over_first": 0.0001609118955203765,
+      "participation_ratio": 1.000321823782709,
+      "feature_transport_norm": 0.07795806905663845,
+      "parameter_transport_norm": 82.78167296653326,
+      "transport_directional_amplification": 1061.87433793916,
+      "preservation_directional_amplification": null,
+      "weighted_preservation_to_transport_ratio": 0.0,
+      "component_parameter_cosine": null,
+      "total_gradient_transport_cosine": 1.0,
+      "caveat": "Raw component gradients, not AdamW update direction. Amplification depends on parameterization."
+    },
+    {
+      "phase": "zero_lora",
+      "prompt_id": 445,
+      "top_eigenvalue_fraction": 0.999830458484209,
+      "second_over_first": 0.00016957026498931653,
+      "participation_ratio": 1.0003391405202298,
+      "feature_transport_norm": 0.09263538549746313,
+      "parameter_transport_norm": 1.2598715001300786,
+      "transport_directional_amplification": 13.600326628581698,
+      "preservation_directional_amplification": null,
+      "weighted_preservation_to_transport_ratio": 0.0,
+      "component_parameter_cosine": null,
+      "total_gradient_transport_cosine": 1.0,
+      "caveat": "Raw component gradients, not AdamW update direction. Amplification depends on parameterization."
+    },
+    {
+      "phase": "checkpoint",
+      "prompt_id": 365,
+      "top_eigenvalue_fraction": 0.9998007309265553,
+      "second_over_first": 0.00019930878952174614,
+      "participation_ratio": 1.0003986175632105,
+      "feature_transport_norm": 0.07589170285204477,
+      "parameter_transport_norm": 8.075358874693276,
+      "transport_directional_amplification": 106.40634708693585,
+      "preservation_directional_amplification": 449.5810985242591,
+      "weighted_preservation_to_transport_ratio": 6.487384311954316,
+      "component_parameter_cosine": -0.20106734236908014,
+      "total_gradient_transport_cosine": -0.04784540087548878,
+      "caveat": "Raw component gradients, not AdamW update direction. Amplification depends on parameterization."
+    },
+    {
+      "phase": "checkpoint",
+      "prompt_id": 106,
+      "top_eigenvalue_fraction": 0.9997561858627512,
+      "second_over_first": 0.00024387359707834063,
+      "participation_ratio": 1.0004877471651503,
+      "feature_transport_norm": 0.07649773007166781,
+      "parameter_transport_norm": 20.532472700945,
+      "transport_directional_amplification": 268.40630018314147,
+      "preservation_directional_amplification": 672.662039420441,
+      "weighted_preservation_to_transport_ratio": 3.1386911863185736,
+      "component_parameter_cosine": 0.9958436295024518,
+      "total_gradient_transport_cosine": 0.9976079862701901,
+      "caveat": "Raw component gradients, not AdamW update direction. Amplification depends on parameterization."
+    },
+    {
+      "phase": "checkpoint",
+      "prompt_id": 490,
+      "top_eigenvalue_fraction": 0.9998391139929516,
+      "second_over_first": 0.0001609118955203765,
+      "participation_ratio": 1.000321823782709,
+      "feature_transport_norm": 0.07409101053844601,
+      "parameter_transport_norm": 16.256085586637784,
+      "transport_directional_amplification": 219.40698970764424,
+      "preservation_directional_amplification": 860.2446227818934,
+      "weighted_preservation_to_transport_ratio": 6.184550306507201,
+      "component_parameter_cosine": -0.03189267233708595,
+      "total_gradient_transport_cosine": 0.12878517232871572,
+      "caveat": "Raw component gradients, not AdamW update direction. Amplification depends on parameterization."
+    },
+    {
+      "phase": "checkpoint",
+      "prompt_id": 445,
+      "top_eigenvalue_fraction": 0.999830458484209,
+      "second_over_first": 0.00016957026498931653,
+      "participation_ratio": 1.0003391405202298,
+      "feature_transport_norm": 0.0939542474499417,
+      "parameter_transport_norm": 0.8447453550941746,
+      "transport_directional_amplification": 8.99102891057959,
+      "preservation_directional_amplification": 40.99716179048043,
+      "weighted_preservation_to_transport_ratio": 0.8763488878869108,
+      "component_parameter_cosine": -0.2130194149578078,
+      "total_gradient_transport_cosine": 0.688703847333805,
+      "caveat": "Raw component gradients, not AdamW update direction. Amplification depends on parameterization."
+    }
+  ],
+  "sampler_cpu_check": {
+    "forward_max_error": 0.0,
+    "checkpoint_gradient_max_error": 0.0,
+    "analytic_truncated_gradient": -0.005396237131208181,
+    "fixed_prefix_finite_difference": -0.005394219886511564,
+    "finite_difference_absolute_error": 2.0172446966171265e-06,
+    "scope": "CPU substitutes only; not a real UNet/VAE/CLIP derivative test"
+  },
+  "source_hashes": {
+    "results/training-artifacts/generated-pilot-lr1e-5-pres1e-2-u1000/train.jsonl": "035e5690725c843879aef37ed3e3ae9fab31aa38b9ed35c0f9264c29f2d259d0",
+    "results/training-artifacts/generated-pilot-lr1e-5-pres1e-2-u1000/train-config.json": "3dc604f85a18bed07340a92fcf67fb98908804b7d515171b7327cc1c731b5402",
+    "results/training-artifacts/generated-pilot-lr1e-5-pres1e-2-u1000/diagnostics/probe-checkpoint-001000/report.json": "7fcd34eacadd66cbfbeb0f7298b00c0d9a931cac653f82ac3dcb8fff1e1850db",
+    "distillation/models.py": "5b06441a13465eb6de51ee2d8afab054184f4f9feb2051a54c8489738df095d0"
+  },
+  "checkpoint_100_total_gradient_transport_cosines": [
+    {
+      "prompt_id": 365,
+      "cosine": 0.5476824708885505
+    },
+    {
+      "prompt_id": 106,
+      "cosine": 0.3855595780550197
+    },
+    {
+      "prompt_id": 490,
+      "cosine": -0.8131228087697087
+    },
+    {
+      "prompt_id": 445,
+      "cosine": 0.8230364942559407
+    }
+  ]
+}

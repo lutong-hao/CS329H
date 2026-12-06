@@ -14102,12 +14102,6 @@
     "elapsed_seconds": 119.352647166
   },
   "method": "Bootstrap means with symmetric normal-approximation intervals; symmetric max-deviation joint bands; symmetric random-seed spread. Original result files preserved.",
-  "concept_threshold": {
-    "threshold": 0.5,
-    "gradient_high_pca_low": [],
-    "borderline_concept": "three_dimensional_render",
-    "borderline_mean": 0.49968063920139344
-  },
   "checks": {
     "original_head_percentiles_reproduced": true,
     "original_coverage_percentiles_reproduced": true,

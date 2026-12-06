@@ -1,0 +1,62 @@
+[
+  {
+    "file": "diagnostics/early_training_audit.json",
+    "source": "output/training-audit-20261129/audit.json",
+    "sha256": "7da046939bc4ee8200af48c4f0231a48a2536d157e0d5c305cd63a4cfc292a78"
+  },
+  {
+    "file": "diagnostics/matched_vjp_summary.json",
+    "source": "output/spot512-20261204/matched-vjp-summary.json",
+    "sha256": "b9b3f553b91d43dcf96c6782184b53b1a0ee15355d928e0cf68020f82ba5bea2"
+  },
+  {
+    "file": "diagnostics/matched_vjp_records.json",
+    "source": "output/spot512-20261204/collected/matched-vjp512/results.json",
+    "sha256": "ac517c18c244b0f409f0004011ff6a901949d0a2df2eb54e2bd072bb67ddf9ea"
+  },
+  {
+    "file": "diagnostics/matched_vjp_complete.json",
+    "source": "output/spot512-20261204/collected/matched-vjp512/complete.json",
+    "sha256": "e314a97d6e25ab1fda850e54dbacd178c2dcf60868720748e4733fb7f3aa85f4"
+  },
+  {
+    "file": "diagnostics/precision_records.json",
+    "source": "output/gpu-root-cause-20261203/collected/results/precision-control/records.json",
+    "sha256": "885fe164473e7e99f725d5c9e638f3bf3b8370a1ae92140a0a921c035596e7b8"
+  },
+  {
+    "file": "diagnostics/resize_records.json",
+    "source": "output/gpu-root-cause-20261203/collected/results/deterministic-resize/records.json",
+    "sha256": "1095258e5e35877b5c75b24b32627a763c635032027457376c5001d5a1b7aba5"
+  },
+  {
+    "file": "reward_models/clip_validation.json",
+    "source": "output/preference/rae-pickapic-validation/report.json",
+    "sha256": "152aa7eb3125f562c7cce8471cbe088a41c509151d3f6a3158162f0e2d4f4759"
+  },
+  {
+    "file": "synthetic_fidelity/archived_gate_audit.json",
+    "source": "output/synthetic-fidelity-20261205/archived_gate_audit.json",
+    "sha256": "4eeaf1cd592120670f885e087f94b4db607115ce314947377b859e55f780bb6e"
+  },
+  {
+    "file": "reward_models/validation_uncertainty.json",
+    "source": "output/preference/semantic-expanded/uncertainty/confidence-bounds.json",
+    "sha256": "02a4db5f070d4a96961e50d483d5e299d36576eb03ef1b231f1a640b643cb51f"
+  },
+  {
+    "file": "concept_head_comparison.json",
+    "source": "output/preference/semantic-expanded/head-comparison/comparison.json",
+    "sha256": "c514878abd16e08ef2d07b816453208ebb4b716fceb672b91ee5be1e2476335f"
+  },
+  {
+    "file": "concept_wording_robustness.json",
+    "source": "output/preference/semantic-expanded/run/full/paraphrase-robustness.json",
+    "sha256": "0dcda09ec01bb7a1790b1fa9cb509a2b001d14423dc22954e356682ce0cedbfa"
+  },
+  {
+    "file": "hpdv3_pooled_transfer.json",
+    "source": "output/preference/hpdv3-geometry/results/pickscore-pooled/dataset-comparison.json",
+    "sha256": "6f29b15a9f384c983ac1a9f6ad88b7111ed3908bfdf7e3bf8cb0946f5dc14cda"
+  }
+]

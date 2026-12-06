@@ -1,0 +1,135 @@
+{
+  "repository": "https://github.com/lutong-hao/CS329H",
+  "commit": "914495b6985502717354087c95bd7497b4d7e403",
+  "selection": "Frozen CLIP judge training/data pipeline used in Section 4.1; no alternate geometry/finetuning analyses or model weights.",
+  "files": [
+    {
+      "file": "reward_model/.gitignore",
+      "sha256": "220fdd5e81c90743fc50d9de0959983dab4270007a027d764be6fd9b4a62ed21"
+    },
+    {
+      "file": "reward_model/checkpoints/SHA256SUMS",
+      "sha256": "f33208a0bd254a0f2d7759b04e5344807c8e21d1cc71408d82baae5c3b5fe7a2"
+    },
+    {
+      "file": "reward_model/configs/base.yaml",
+      "sha256": "795f74b447f0cffd01c1f46071a4f3c35e8040ded5e45b5b023bd000f9b8b308"
+    },
+    {
+      "file": "reward_model/configs/local.example.yaml",
+      "sha256": "eddf627bf0ed6e2b1b675caf269d3068821f668ba38bdbf4fda3000c8079b655"
+    },
+    {
+      "file": "reward_model/pyproject.toml",
+      "sha256": "257c01831845a88504af85a331db521b5e1563f67822019754d0bf31377d4b45"
+    },
+    {
+      "file": "reward_model/requirements.txt",
+      "sha256": "2e99d97c9b9bf2fca74dacd5f01a140bab55bef520d902279814083e586f1e88"
+    },
+    {
+      "file": "reward_model/scripts/bilinear_heads.py",
+      "sha256": "f3da00cb962266b795d90f7c07e81a644da43fdefb852266d42071bfa9c2d3ae"
+    },
+    {
+      "file": "reward_model/scripts/extract_clip_features.py",
+      "sha256": "6ff8f11e35294f0a6f28bb17b290d9131c49ba613f44438fdc99f9f5e547b90e"
+    },
+    {
+      "file": "reward_model/scripts/fetch_pickapic_images.py",
+      "sha256": "69b1365e186960bdde220a24fc30543a9090fdb6e684e249bc9143c8aab1d27a"
+    },
+    {
+      "file": "reward_model/scripts/judge_scaling.py",
+      "sha256": "40d7c990499de72d690c842bb22e265de43fe42365a74e6d92539e0183aa42d4"
+    },
+    {
+      "file": "reward_model/scripts/prepare_pickapic.py",
+      "sha256": "f1adfd18032c4f8b51d43594e7ed0d54c0401ea18a34cb4c57b42423edcb65d3"
+    },
+    {
+      "file": "reward_model/scripts/train_reward.py",
+      "sha256": "86b7af3e801f188ab4fd31efa558a84b54adfbed3dec0201f17ceb66157bb175"
+    },
+    {
+      "file": "reward_model/spot/__init__.py",
+      "sha256": "82c8987eb94707bb76ae2c431c7450f4c02c46a81d8e532104382ea847207c1b"
+    },
+    {
+      "file": "reward_model/spot/data/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "reward_model/spot/data/pickapic.py",
+      "sha256": "31067d1bab6e09fbc2143060a6112e3499804d5cc2993359402bc5b1734f7ffb"
+    },
+    {
+      "file": "reward_model/spot/distill/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "reward_model/spot/eval/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "reward_model/spot/features/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "reward_model/spot/features/clip.py",
+      "sha256": "cfd5a90368439cb8c3e97638a1896d7d8c6fdbeb263020ca689527b834ff99ae"
+    },
+    {
+      "file": "reward_model/spot/geometry/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "reward_model/spot/geometry/subspace.py",
+      "sha256": "9728a5d5b35e4f8ebce38054fce9986323eff90546a2d57ade161a302b2f7a49"
+    },
+    {
+      "file": "reward_model/spot/ot/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "reward_model/spot/reward/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "reward_model/spot/reward/model.py",
+      "sha256": "5de58c001adf684c51ff4c5fbb66e86f1baa104ab7f7329a3066d82f06965dad"
+    },
+    {
+      "file": "reward_model/spot/reward/train.py",
+      "sha256": "7d37ba8fef101894b2a95c09177fc2159b9ba1f0f02f0b81b8c5c6442df5e3b0"
+    },
+    {
+      "file": "reward_model/spot/utils/__init__.py",
+      "sha256": "3d8db1333d1f47b2447b70a00285f859adc2313780ee227b133bef415bb95e81"
+    },
+    {
+      "file": "reward_model/spot/utils/config.py",
+      "sha256": "19ad6130e6541d2694de18f659e3bfb4fc9a3d2b59b2e2ff006c62ab7fea2354"
+    },
+    {
+      "file": "reward_model/spot/utils/seed.py",
+      "sha256": "3badfc6560305afba0d720b6ccfc61f3dccd7153dc90fe73d9dda361dcdbe10a"
+    },
+    {
+      "file": "reward_model/tests/test_pickapic.py",
+      "sha256": "48345993824aa14a1cdc3a2b16faefccfeb5c0e7218b892aede9533745751165"
+    },
+    {
+      "file": "reward_model/tests/test_reward.py",
+      "sha256": "b1736903d5a142a409116ec3000333c9998a352df625a0854058d19488ebdcd9"
+    },
+    {
+      "file": "reward_model/tests/test_utils.py",
+      "sha256": "cec3f7b932998ee11fe3db14674184a2445b6871880c5fdafab9b9de1409ca2b"
+    },
+    {
+      "file": "reward_model/uv.lock",
+      "sha256": "58d30b0760bec5653e967c1ea25989ad8d927ebb836c26b0ca940c2f30e32ec0"
+    }
+  ]
+}

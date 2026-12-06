@@ -1,0 +1,108 @@
+{
+  "commit": "914495b6985502717354087c95bd7497b4d7e403",
+  "dataset": "liuhuohuo2/pick-a-pic-v2",
+  "split": "validation_unique",
+  "shard_sha256": "7ad8aa39590fc73b55ddb340c701bf6ca4f6aa785524dc9d8a9631f974cf0939",
+  "subset": "are_different and label_0 in {0,1}",
+  "pairs": 318,
+  "encoder": {
+    "model": "ViT-L-14-quickgelu",
+    "pretrained": "openai",
+    "embed_dim": 768,
+    "feature_dtype": "float16"
+  },
+  "device": "mps",
+  "models": {
+    "heads_80k/bilinear_r64.pt": {
+      "sha256": "8cc7add90e26133f2d3717c42c4523df150c4494dacc000495270fe940a3aa17",
+      "params": 99842,
+      "spec": {
+        "kind": "bilinear",
+        "rank": 64
+      },
+      "n_train": 79999,
+      "correct": 211,
+      "accuracy": 0.6635220125786163,
+      "equal_score_pairs": 0,
+      "archived_seed_0_correct": 211
+    },
+    "heads_80k/linear.pt": {
+      "sha256": "f3fd2dc9ed8fa3ceecfab5ce5dc6667779df46e63f124e9db85b4987c0c5ce03",
+      "params": 1538,
+      "spec": {
+        "kind": "linear"
+      },
+      "n_train": 79999,
+      "correct": 206,
+      "accuracy": 0.6477987421383647,
+      "equal_score_pairs": 0,
+      "archived_seed_0_correct": 206
+    },
+    "heads_80k/mlp_medium.pt": {
+      "sha256": "3834c6ce856e5e2c8652870785be3a6efd2b80cd1df9b6b9ac8a47fb82fe1adc",
+      "params": 1311746,
+      "spec": {
+        "kind": "mlp",
+        "hidden": [
+          512,
+          256
+        ]
+      },
+      "n_train": 79999,
+      "correct": 199,
+      "accuracy": 0.6257861635220126,
+      "equal_score_pairs": 0,
+      "archived_seed_0_correct": 199
+    },
+    "pilot_24k/linear.pt": {
+      "sha256": "f1ce283d4b824c01ab4a34fe52ea80c24b776f3ff3558caadd6059766fa8cbca",
+      "params": 1538,
+      "spec": {
+        "kind": "linear"
+      },
+      "n_train": 24337,
+      "correct": 200,
+      "accuracy": 0.6289308176100629,
+      "equal_score_pairs": 0
+    },
+    "pilot_24k/mlp_medium.pt": {
+      "sha256": "1c4a5455ec76471150f297dccf765df6dbf5bde9bf5add618b7dd6f830fd8e5e",
+      "params": 1311746,
+      "spec": {
+        "kind": "mlp",
+        "hidden": [
+          512,
+          256
+        ]
+      },
+      "n_train": 24337,
+      "correct": 200,
+      "accuracy": 0.6289308176100629,
+      "equal_score_pairs": 0
+    },
+    "pilot_24k/mlp_small.pt": {
+      "sha256": "c1ccb3b2b27cd476951e093ac53901e33391c5d11725ebd3b59ca91c498dfac6",
+      "params": 590338,
+      "spec": {
+        "kind": "mlp",
+        "hidden": [
+          256
+        ]
+      },
+      "n_train": 24337,
+      "correct": 199,
+      "accuracy": 0.6257861635220126,
+      "equal_score_pairs": 0
+    },
+    "CLIP similarity": {
+      "correct": 185,
+      "accuracy": 0.5817610062893082,
+      "equal_score_pairs": 0
+    }
+  },
+  "backbone_repo": "timm/vit_large_patch14_clip_224.openai",
+  "backbone_revision": "18d0535469bb561bf468d76c1d73aa35156c922b",
+  "backbone_sha256": "9ce2e8a8ebfff3793d7d375ad6d3c35cb9aebf3de7ace0fc7308accab7cd207e",
+  "open_clip_version": "4.2.2",
+  "identical_cloud_validation_pair_ids_and_labels": true
+}

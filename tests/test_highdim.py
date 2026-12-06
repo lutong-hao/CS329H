@@ -10,7 +10,7 @@ from synthetic.world import World
 
 class HighDimTests(unittest.TestCase):
     def test_memory_bounded_metrics_match_explicit_projected_distances(self):
-        cfg = json.loads(Path('configs/cloud_128d.json').read_text())['base_config']
+        cfg = json.loads(Path('configs/cloud_64d.json').read_text())['base_config']
         cfg.update(train_contexts=4, val_contexts=4, test_contexts=4)
         torch.set_num_threads(2)
         for dim, rank in [(8, 2), (128, 8)]:

@@ -1,0 +1,291 @@
+{
+  "scope": "Original public1k64 OT250 trained checkpoint and matched A6000 saved evaluation, not the fresh four-prompt DPO controls.",
+  "config": {
+    "prompts": "input:repo/output/public1k64-pres1e-2-256-min14-dev200-fp32/train-prompts.jsonl",
+    "output": "input:repo/output/public1k64-pres1e-2-256-min14-dev200-fp32",
+    "teacher_model": "cached SDXL-family image sets",
+    "student_model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "pickscore_model": "yuvalkirstain/PickScore_v1",
+    "pickscore_processor": "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+    "teacher_revision": "89eb44248d2f552dfb9ef40eb9206b1a91072c4b9f87826bc99327ea3ec73d25",
+    "student_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "pickscore_revision": "a4e4367c6dfa7288a00c550414478f865b875800",
+    "processor_revision": "1c2b8495b28150b8a4922ee1c8edee224c284c0c",
+    "teacher_variant": null,
+    "student_variant": "fp16",
+    "precision": "fp32",
+    "strict_numerics": true,
+    "seed": 329,
+    "teacher_resolution": 1024,
+    "student_resolution": 256,
+    "teacher_steps": 30,
+    "student_steps": 10,
+    "gradient_steps": 10,
+    "teacher_guidance": 5.0,
+    "student_guidance": 7.5,
+    "teacher_samples": 32,
+    "anchors_per_source": 2,
+    "rank": 64,
+    "teacher_source": "cached_comparisons",
+    "teacher_image_policy": "student_resolution",
+    "comparison_manifest_sha256": "89eb44248d2f552dfb9ef40eb9206b1a91072c4b9f87826bc99327ea3ec73d25",
+    "comparison_gradient": "scalar_score",
+    "geometry_anchors": "balanced_fill",
+    "variable_teacher_samples": true,
+    "min_teacher_samples": 14,
+    "geometry_anchor_total": 64,
+    "ot_sample_policy": "match_teacher",
+    "student_batch": 32,
+    "teacher_batch": 32,
+    "epsilon": 0.05,
+    "preservation_weight": 0.01,
+    "learning_rate": 1e-05,
+    "updates": 250,
+    "accumulation_steps": 4,
+    "prompt_sampling": "shuffled_epochs",
+    "lora_rank": 8,
+    "max_grad_norm": 1.0,
+    "checkpoint_every": 200,
+    "activation_checkpointing": true
+  },
+  "geometry": {
+    "feature_dimension": 1280,
+    "global_selected_rank": 64,
+    "training_gradients": 64000,
+    "global_numerical_rank": 762,
+    "global_effective_rank": 18.429249323931668,
+    "global_top_eigenvalue_fraction": 0.5698867530621354,
+    "train_retained_energy": 0.8285311020503741,
+    "heldout_retained_energy": 0.7868937348948001,
+    "rank_comparison": {
+      "64": {
+        "fraction": 0.7868937348948002,
+        "ci95": [
+          0.7755294797233903,
+          0.7978390119149519
+        ]
+      },
+      "128": {
+        "fraction": 0.8408206614299608,
+        "ci95": [
+          0.8318340954507499,
+          0.8499949386584943
+        ]
+      },
+      "extra_128_over_64": {
+        "fraction": 0.053926926535160624,
+        "ci95": [
+          0.05093613728797927,
+          0.05709110707266479
+        ]
+      }
+    },
+    "anchors_per_prompt": 64,
+    "local_geometry": {
+      "train": {
+        "prompts": 1000,
+        "numerical_rank_histogram": {
+          "63": 416,
+          "64": 579,
+          "62": 5
+        },
+        "effective_rank": {
+          "n": 1000,
+          "mean": 1.0382171654502295,
+          "median": 1.0352749293098928,
+          "min": 1.0068239206465917,
+          "max": 1.1127455329113733,
+          "p05": 1.0139405378058164,
+          "p25": 1.0245868972566887,
+          "p75": 1.0480901314313815,
+          "p95": 1.0738334714132398,
+          "p99": 1.0927039904634237
+        },
+        "top_eigenvalue_fraction": {
+          "n": 1000,
+          "mean": 0.9942630892798413,
+          "median": 0.994967332439466,
+          "min": 0.9788832555405519,
+          "max": 0.9992895546136801,
+          "p05": 0.9873968096856611,
+          "p25": 0.9925763855979588,
+          "p75": 0.9967839676508976,
+          "p95": 0.9984084904272651,
+          "p99": 0.9988914605273941
+        },
+        "fraction_top_eigenvalue_above_99pct": 0.886,
+        "largest_eigenvalue": {
+          "n": 1000,
+          "mean": 1.1878796395791424,
+          "median": 1.1498471298257473,
+          "min": 0.7962653139040822,
+          "max": 2.3139724725378454,
+          "p05": 0.948808265876409,
+          "p25": 1.054256809175262,
+          "p75": 1.27717883744857,
+          "p95": 1.517501247695318,
+          "p99": 1.8161818961617289
+        },
+        "second_eigenvalue": {
+          "n": 1000,
+          "mean": 0.005884268476839876,
+          "median": 0.005216557846941448,
+          "min": 0.0004997824893654361,
+          "max": 0.019951187499805297,
+          "p05": 0.0015596967756076547,
+          "p25": 0.0033797032428488595,
+          "p75": 0.007583705183237021,
+          "p95": 0.012597397864586433,
+          "p99": 0.017172666934875073
+        },
+        "top_over_second_ratio": {
+          "n": 1000,
+          "mean": 320.11962759315907,
+          "median": 219.9657941437144,
+          "min": 47.7038294306658,
+          "max": 3113.3983300797554,
+          "p05": 81.78214635442558,
+          "p25": 144.25828252689004,
+          "p75": 363.52539868762767,
+          "p95": 891.9931215225084,
+          "p99": 1851.9523614294028
+        }
+      },
+      "heldout": {
+        "prompts": 200,
+        "numerical_rank_histogram": {
+          "63": 84,
+          "64": 115,
+          "62": 1
+        },
+        "effective_rank": {
+          "n": 200,
+          "mean": 1.0409626078638157,
+          "median": 1.0369597019379069,
+          "min": 1.0076669078391949,
+          "max": 1.1176494038406215,
+          "p05": 1.0114693028439197,
+          "p25": 1.0248808854438625,
+          "p75": 1.0529468379777913,
+          "p95": 1.0786473676619286,
+          "p99": 1.099627414372138
+        },
+        "top_eigenvalue_fraction": {
+          "n": 200,
+          "mean": 0.9937452014148801,
+          "median": 0.9946832522287747,
+          "min": 0.9777516699880323,
+          "max": 0.9992559488909479,
+          "p05": 0.9865591217812674,
+          "p25": 0.9916716754223655,
+          "p75": 0.9967650232303152,
+          "p95": 0.9987291995822648,
+          "p99": 0.999126412627341
+        },
+        "fraction_top_eigenvalue_above_99pct": 0.86,
+        "largest_eigenvalue": {
+          "n": 200,
+          "mean": 1.1277060366068878,
+          "median": 1.0897467242032048,
+          "min": 0.7574402753391231,
+          "max": 2.02681358323942,
+          "p05": 0.8756566972611258,
+          "p25": 0.9930144394154959,
+          "p75": 1.2074190340536621,
+          "p95": 1.5184048771950218,
+          "p99": 1.6649166360634227
+        },
+        "second_eigenvalue": {
+          "n": 200,
+          "mean": 0.006105923553399995,
+          "median": 0.0052991212053077885,
+          "min": 0.0006100712184704776,
+          "max": 0.02126603737036212,
+          "p05": 0.0012985898511095578,
+          "p25": 0.003334589338816558,
+          "p75": 0.008327812572445279,
+          "p95": 0.012368187646025135,
+          "p99": 0.01819067278728032
+        },
+        "top_over_second_ratio": {
+          "n": 200,
+          "mean": 325.488241508473,
+          "median": 206.48168314302413,
+          "min": 45.15920993186833,
+          "max": 2833.131337140615,
+          "p05": 76.48391334778094,
+          "p25": 129.25004211335852,
+          "p75": 358.7893964572418,
+          "p95": 1049.577492280759,
+          "p99": 2053.774696997305
+        }
+      }
+    },
+    "source_reward_separation": {
+      "interpretation": "Descriptive source-bank PickScore separation, not an adapted-model gain. Valid public target images are equally weighted; original anchors use different image samples.",
+      "train": {
+        "prompts": 1000,
+        "teacher_pickscore_mean": 20.570158878652887,
+        "original_pickscore_mean": 17.25702007756402,
+        "teacher_minus_original_mean": 3.3131388010888614,
+        "positive_prompt_gap_fraction": 0.994
+      },
+      "heldout": {
+        "prompts": 200,
+        "teacher_pickscore_mean": 20.690155547187157,
+        "original_pickscore_mean": 17.302041874064994,
+        "teacher_minus_original_mean": 3.3881136731221613,
+        "positive_prompt_gap_fraction": 1.0
+      }
+    },
+    "teacher_count_histogram": {
+      "32": 716,
+      "26": 57,
+      "29": 38,
+      "23": 22,
+      "24": 114,
+      "28": 88,
+      "30": 23,
+      "31": 28,
+      "27": 64,
+      "25": 49,
+      "17": 1
+    },
+    "original_anchor_count_histogram": {
+      "32": 716,
+      "38": 57,
+      "35": 38,
+      "41": 22,
+      "40": 114,
+      "36": 88,
+      "34": 23,
+      "33": 28,
+      "37": 64,
+      "39": 49,
+      "47": 1
+    },
+    "target_weighting": "All cached SDXL-family teacher images, equally weighted as targets",
+    "gradient": "Scalar PickScore gradient at each anchor; preference labels do not weight H or the OT targets",
+    "anchor_weighting": "Equal prompt weight; 0.5/teacher_count per SDXL anchor and 0.5/original_count per frozen SD1.5 anchor",
+    "caveat": "Numerical rank and retained gradient energy are not useful-information dimensions or reward accuracy. Nearly rank-one H_c is an observed spectrum, not proof of estimation failure."
+  },
+  "training_sample_counts": {
+    "updates": 250,
+    "accumulated_prompts_per_update": {
+      "4": 250
+    },
+    "student_and_teacher_count_per_prompt": {
+      "n": 1000,
+      "mean": 29.773,
+      "median": 32.0,
+      "min": 17.0,
+      "max": 32.0,
+      "p05": 24.0,
+      "p25": 27.0,
+      "p75": 32.0,
+      "p95": 32.0,
+      "p99": 32.0
+    }
+  },
+  "source_sha256": "9389fce585f2c2dde3030ce40d97ea3c791c91b6350dae8a42255cc638dbf428"
+}

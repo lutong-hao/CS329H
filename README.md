@@ -1,48 +1,45 @@
-# Preference-aware distillation
+# SPOT-Diffusion
 
-Research code for the CS329H project: synthetic preference-aware transport,
-reward-model training, reward subspaces and semantic directions, and controlled
-SDXL-to-SD1.5 distillation. This submission snapshot lives on
-`pickscore-distillation`.
+Code and measured evidence used in the CS329H report, **Project (20)**, on
+`pickscore-distillation`. [paper/current_report.pdf](paper/current_report.pdf)
+preserves the uploaded manuscript unchanged.
 
-## Start here
-
-| Component | Code and evidence |
+| Report section | Implementation and evidence |
 | --- | --- |
-| Paper analysis, figures, and compact numerical evidence | [paper/](paper/README.md) |
-| Synthetic worlds, OT, DPO, and ablations | [synthetic/](synthetic/README.md), [configs/](configs/), [experiment guide](docs/SYNTHETIC_EXPERIMENTS.md) |
-| Preference models, subspace dimensions, and concept interpretation | [preference/](preference/README.md), [analysis map](docs/REPRODUCIBILITY.md) |
-| Validated 512px diffusion experiment | [experiments/spot512/](experiments/spot512/README.md), [measured results](results/spot512-2026-12-04/README.md) |
-| Earlier diffusion pipeline and diagnostics | [distillation/](distillation/), [training guide](docs/DIFFUSION_TRAINING.md) |
-| Matched SD1.5/SDXL generation comparison | [experiments/sd15_sdxl_comparison/](experiments/sd15_sdxl_comparison/README.md) |
+| 4.1 Preference judges | [preference/](preference/README.md), [measurements](paper/evidence/reward_models/) |
+| 4.2 Synthetic experiments | [synthetic/](synthetic/README.md), [configurations](configs/), [DPO endpoints](paper/evidence/dpo_ablation/) |
+| 4.3 Subspaces and semantic directions | [preference/](preference/README.md), [paper analyses](paper/README.md) |
+| 4.4 Diffusion training diagnostics | [diagnostic guide](docs/DIFFUSION_TRAINING.md), [measurements](paper/evidence/diagnostics/) |
 
-## Install and verify
+## Reproduce the three figures
 
-Use Python 3.10+ in a virtual environment. GPU training additionally needs a
-matching CUDA PyTorch/torchvision installation and pretrained model weights.
+Use Python 3.10+ in a virtual environment:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pip install -r requirements-dev.txt
-python -m pytest
-python scripts/source_inventory.py verify
+python -m pip install -r requirements-analysis.txt
+python paper/python/reproduce_figures.py
 ```
 
-For figure reproduction alone, install `requirements-analysis.txt` and follow
-[the paper instructions](paper/README.md). Regenerating figures uses bundled
-observations and does not launch training or cloud resources.
+This reads bundled numerical observations and nine selected image examples.
+It performs no training, inference, downloads, or cloud operations. See
+[paper/README.md](paper/README.md) for PNGs, plotting code, exact points, and
+Overleaf inserts.
 
-## Reproduce the research
+## Research code
 
-[REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) maps paper analyses to their code,
-configurations, evidence, and data requirements. Large pretrained models,
-training checkpoints, raw image banks, and machine-specific credentials are
-external inputs. Compact paper evidence is committed under `paper/evidence/`.
+[The reproduction map](docs/REPRODUCIBILITY.md) distinguishes saved-data analysis
+from training and identifies external inputs. For numerical tests, install
+`requirements.txt` and `requirements-dev.txt`, then run `python -m pytest`.
+`requirements.txt` includes the diffusion dependencies needed by the tiny-model
+integration tests. Run the separate CLIP package tests from `reward_model/`.
 
-The current tree retains scientific implementations and regression tests.
-Duplicate source snapshots, old plot builders, and one-off cloud retry,
-monitoring, and cleanup scripts were removed after a preservation commit.
-[The source inventory](reproducibility/README.md) records their hashes and lets
-you recover the original files from this branch's history.
+Shared implementation dependencies remain, even if a module also contains older
+entry points. Superseded figures, unused analyses, cloud wrappers, and image-
+diffusion performance experiments absent from the current PDF were removed from
+the working tree. They remain in Git history; see [reproducibility/](reproducibility/README.md).
+
+The PDF is a draft. [Review notes](paper/review_notes.txt) identify its current
+citation, scope, caption, and mathematical issues. No manuscript result or prose
+was silently changed during this cleanup.
+
+Original frozen CLIP judge training and tests: [reward_model/](reward_model/README.md).

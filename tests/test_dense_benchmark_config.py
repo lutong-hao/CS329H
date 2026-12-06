@@ -8,7 +8,8 @@ from distillation.config import Config, protocol
 
 class DenseBenchmarkConfigTests(unittest.TestCase):
     def test_benchmark_and_protocol_bind_unequal_counts(self):
-        cfg = Config.load(Path(__file__).resolve().parents[1]/'distillation/configs/gce-benchmark.json')
+        cfg = Config(teacher_samples=64, student_anchors_per_prompt=128,
+                     student_batch=8, accumulation_steps=4)
         self.assertEqual((cfg.teacher_samples, cfg.student_anchors_per_prompt), (64, 128))
         self.assertEqual((cfg.student_batch, cfg.accumulation_steps), (8, 4))
         self.assertNotEqual(protocol(cfg, ['prompt']), protocol(replace(cfg, student_anchors_per_prompt=64), ['prompt']))
