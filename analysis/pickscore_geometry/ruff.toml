@@ -1,0 +1,7 @@
+# Same rules as reward_model/pyproject.toml.
+line-length = 120
+target-version = "py310"
+
+[lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E501", "E701", "E702", "E731", "B023", "B905"]

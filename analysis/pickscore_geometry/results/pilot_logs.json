@@ -1,0 +1,62 @@
+{
+  "generated-pilot": {
+    "updates": 100,
+    "learning_rate": 0.0001,
+    "preservation_weight": 1.0,
+    "median_transport": 0.10911242663860321,
+    "median_raw_preservation": 29.716365814208984,
+    "median_weighted_preservation": 29.716365814208984,
+    "median_grad_norm": 1762.6176147460938,
+    "p99_grad_norm": 76625.89710937513,
+    "clipped_fraction": 0.99,
+    "median_teacher_minus_original_pickscore": 4.634870529174805,
+    "mean_gain_first_quarter": 0.024576339721679687,
+    "mean_gain_last_quarter": -0.008172340393066406,
+    "predicted_transport_0.28_gap2_over_k": 0.09398385859718247
+  },
+  "generated-pilot-lr1e-5": {
+    "updates": 100,
+    "learning_rate": 1e-05,
+    "preservation_weight": 1.0,
+    "median_transport": 0.10236869752407074,
+    "median_raw_preservation": 6.497072458267212,
+    "median_weighted_preservation": 6.497072458267212,
+    "median_grad_norm": 1098.8740844726562,
+    "p99_grad_norm": 16836.3853515625,
+    "clipped_fraction": 0.99,
+    "median_teacher_minus_original_pickscore": 4.634870529174805,
+    "mean_gain_first_quarter": 0.04030120849609375,
+    "mean_gain_last_quarter": -0.006883697509765625,
+    "predicted_transport_0.28_gap2_over_k": 0.09398385859718247
+  },
+  "generated-pilot-lr1e-5-pres1e-2": {
+    "updates": 100,
+    "learning_rate": 1e-05,
+    "preservation_weight": 0.01,
+    "median_transport": 0.10059008374810219,
+    "median_raw_preservation": 5.777062177658081,
+    "median_weighted_preservation": 0.05777062177658081,
+    "median_grad_norm": 13.781161785125732,
+    "p99_grad_norm": 377.72380767823313,
+    "clipped_fraction": 0.94,
+    "median_teacher_minus_original_pickscore": 4.634870529174805,
+    "mean_gain_first_quarter": 0.0487353515625,
+    "mean_gain_last_quarter": 0.07000473022460937,
+    "predicted_transport_0.28_gap2_over_k": 0.09398385859718247
+  },
+  "generated-pilot-lr1e-5-pres1e-2-u1000": {
+    "updates": 1000,
+    "learning_rate": 1e-05,
+    "preservation_weight": 0.01,
+    "median_transport": 0.10680628567934036,
+    "median_raw_preservation": 11.399610996246338,
+    "median_weighted_preservation": 0.11399610996246337,
+    "median_grad_norm": 13.10339879989624,
+    "p99_grad_norm": 1153.3846911621088,
+    "clipped_fraction": 0.962,
+    "median_teacher_minus_original_pickscore": 4.443425178527832,
+    "mean_gain_first_quarter": 0.0013209037780761719,
+    "mean_gain_last_quarter": 0.021577842712402345,
+    "predicted_transport_0.28_gap2_over_k": 0.08638011951264106
+  }
+}
