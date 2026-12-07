@@ -29,6 +29,7 @@ from spot.utils.config import REPO_ROOT  # noqa: E402
 
 
 def main() -> None:
+    """Read, clean, exclude eval prompts, split by prompt and swap A/B; write pairs, held-out prompts and stats."""
     cfg = load_config()
     dcfg = cfg["data"]
     ap = argparse.ArgumentParser()
@@ -74,7 +75,7 @@ def main() -> None:
 
     clean = pd.concat(parts, ignore_index=True)
     # Duplicates can span files, so dedupe once more over everything we read.
-    clean, final_dedupe = pp.clean_pairs(clean.drop(columns=["label", "prompt_key"]), drop_ties=dcfg["drop_ties"])
+    clean, final_dedupe = pp.clean_pairs(clean.drop(columns=["label", "prompt_key"]), drop_ties=dcfg["drop_ties"])  # clean_pairs re-adds these
 
     # 3) Split by prompt and randomize A/B order.
     split = pp.split_by_prompt(clean, dcfg["split"], seed, exclude_prompt_keys=exclude, max_pairs=args.subset_pairs)

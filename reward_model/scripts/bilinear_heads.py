@@ -17,6 +17,7 @@ Writes outputs/bilinear/results.json and results.md.
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import time
@@ -31,7 +32,7 @@ from spot.geometry.subspace import ProjectedReward, eig_desc, preference_matrix,
 from spot.reward.model import build_head  # noqa: E402
 from spot.reward.train import evaluate, load_split_tensors, train_head  # noqa: E402
 from spot.utils import load_config, set_seed  # noqa: E402
-from spot.utils.config import REPO_ROOT  # noqa: E402
+from spot.utils.config import PILOT_FEATURES, require, resolve  # noqa: E402
 
 SEEDS = (0, 1, 2)
 HEADS = [
@@ -46,6 +47,11 @@ KS = (1, 4, 16, 64)
 
 
 def geometry(head, imgs, txts, n=20000, seed=0) -> dict:
+    """Gradient geometry of `head` at n random (image, prompt) rows.
+
+    Returns the top-1 and mean-gradient shares of H = E[g gᵀ], mean cos(g, g with shuffled prompts),
+    and the top max(KS) eigenvectors of H under "_U" as a (D, max(KS)) tensor.
+    """
     idx = torch.randperm(len(imgs), generator=torch.Generator().manual_seed(seed))[:n]
     g = reward_gradients(head, imgs[idx], txts[idx]).double()
     perm = torch.randperm(len(idx), generator=torch.Generator().manual_seed(seed + 1))
@@ -59,13 +65,20 @@ def geometry(head, imgs, txts, n=20000, seed=0) -> dict:
 
 
 def main() -> None:
+    """Train each head over SEEDS, measure accuracy and H geometry, run the top-k retraining, and write results."""
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--features", default=PILOT_FEATURES, help="CLIP-L features (default: the 30k pilot subset)")
+    ap.add_argument("--out", default="outputs/bilinear")
+    args = ap.parse_args()
+    require(resolve(args.features) / "image_features.npz", hint="run scripts/make_feature_subset.py first")
     cfg = load_config()
     rc = dict(cfg["reward"])
-    out = REPO_ROOT / "outputs/bilinear"
+    out = resolve(args.out)
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    splits, dim, _ = load_split_tensors(REPO_ROOT / "data/features/pickapic")
+    splits, dim, _ = load_split_tensors(resolve(args.features))
     fa, fb, ft, _ = splits["train"]
+    # both images of every train pair, each with its own prompt (prompt features duplicated to match)
     imgs, txts = torch.cat([fa, fb]), torch.cat([ft, ft])
     te_a, te_b, te_t, te_y = splits["test"]
     quiet = lambda s: None  # noqa: E731

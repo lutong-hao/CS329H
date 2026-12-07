@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from spot.reward.model import build_head  # noqa: E402
 from spot.reward.train import evaluate, load_split_tensors, train_head  # noqa: E402
 from spot.utils import load_config, set_seed  # noqa: E402
-from spot.utils.config import REPO_ROOT  # noqa: E402
+from spot.utils.config import PILOT_FEATURES, resolve  # noqa: E402
 
 HEADS = [
     ("clip_score", dict(kind="clip_score")),
@@ -35,22 +35,20 @@ HEADS = [
 ]
 
 
-def resolve(p: str) -> Path:
-    q = Path(p)
-    return q if q.is_absolute() else REPO_ROOT / q
-
 
 def main() -> None:
+    """Train each head in HEADS, evaluate on val/test, and save weights, history and result tables."""
     cfg = load_config()
     ap = argparse.ArgumentParser()
-    ap.add_argument("--features", default="data/features/pickapic")
+    ap.add_argument("--features", default=PILOT_FEATURES,
+                    help="CLIP-L features (default: the 30k pilot subset the paper used)")
     ap.add_argument("--out", default="outputs/reward")
     args = ap.parse_args()
     set_seed(cfg["seed"])
     out = resolve(args.out)
-    out.mkdir(parents=True, exist_ok=True)
 
     splits, dim, _ = load_split_tensors(resolve(args.features))
+    out.mkdir(parents=True, exist_ok=True)
     print("pairs per split:", {s: len(v[3]) for s, v in splits.items()})
     results = {}
     for name, spec in HEADS:
@@ -59,7 +57,7 @@ def main() -> None:
         set_seed(cfg["seed"])
         model = build_head(dim=dim, **spec)
         info = {}
-        if any(p.requires_grad for p in model.parameters()):
+        if any(p.requires_grad for p in model.parameters()):  # clip_score has no parameters, so it is only evaluated
             model, info = train_head(model, splits, cfg["reward"], cfg["seed"])
         results[name] = {"spec": spec, "params": sum(p.numel() for p in model.parameters()),
                          "val": evaluate(model, splits["val"]), "test": evaluate(model, splits["test"]),

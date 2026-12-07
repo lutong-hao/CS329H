@@ -36,6 +36,7 @@ _SHARD = re.compile(r"^(.+?)-\d+-of-\d+")
 # Remote access
 # --------------------------------------------------------------------------- #
 def _hf():
+    """Return (HfApi, HfFileSystem); imported lazily so importing this module needs no hub client."""
     from huggingface_hub import HfApi, HfFileSystem
 
     return HfApi(), HfFileSystem()
@@ -69,6 +70,7 @@ def read_metadata_file(repo: str, path: str) -> pd.DataFrame:
 
 
 def _jpeg_ok(b: bytes | None) -> bool:
+    """True if the bytes are non-empty and decode as a valid image."""
     if not b:
         return False
     try:
@@ -95,6 +97,7 @@ def fetch_pair_images(repo: str, path: str, want: pd.DataFrame) -> tuple[list[in
         sizes = [pf.metadata.row_group(i).num_rows for i in range(pf.metadata.num_row_groups)]
         starts = np.concatenate([[0], np.cumsum(sizes)[:-1]])
         rows = want["row_idx"].to_numpy()
+        # row group holding each wanted row: the last group whose start is <= row
         group_of = np.searchsorted(starts, rows, side="right") - 1
         groups = sorted(set(group_of.tolist()))
         tbl = pf.read_row_groups(groups, columns=IMAGE_COLUMNS)
@@ -119,6 +122,7 @@ def fetch_pair_images(repo: str, path: str, want: pd.DataFrame) -> tuple[list[in
 
 
 def read_metadata(repo: str, paths: Iterable[str], workers: int = 16) -> pd.DataFrame:
+    """Read the metadata of many parquet files in parallel threads; returns one concatenated DataFrame."""
     paths = list(paths)
     if not paths:
         return pd.DataFrame(columns=META_COLUMNS + ["source_file", "row_idx"])
@@ -212,6 +216,7 @@ def split_by_prompt(
     keys = keys[rng.permutation(len(keys))]
     if max_pairs is not None:
         cum = counts.loc[keys].cumsum().to_numpy()
+        # +1 keeps the prompt that crosses max_pairs, so whole prompts give >= max_pairs pairs
         keys = keys[: int(np.searchsorted(cum, max_pairs) + 1)]
 
     # Cut the shuffled prompt list by cumulative PAIR count so fractions hold for pairs.
@@ -250,3 +255,17 @@ def randomize_order(pairs: pd.DataFrame, seed: int) -> pd.DataFrame:
         "row_idx": p["row_idx"].to_numpy(),
     })
     return out
+
+
+def select_source_files(pairs: pd.DataFrame, max_pairs: int, seed: int) -> set[str]:
+    """Source parquet files of the seeded ``--max-pairs`` subset (whole files, so downloads stay efficient).
+
+    Files are visited in a seeded random order and taken until they cover at least ``max_pairs`` pairs,
+    so a larger ``max_pairs`` always gives a superset of a smaller one. With seed 0 and 30,000 this is the
+    39-file, 30,570-pair pilot subset used by the early experiments.
+    """
+    counts = pairs.groupby("source_file").size().sort_index()
+    order = counts.index[np.random.default_rng(seed).permutation(len(counts))]
+    # fewest files (in that order) whose cumulative pair count reaches max_pairs
+    n_files = int(np.searchsorted(counts.loc[order].cumsum().to_numpy(), max_pairs) + 1)
+    return set(order[:n_files])

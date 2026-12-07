@@ -33,6 +33,10 @@ from spot.utils.config import REPO_ROOT  # noqa: E402
 
 
 def fetch_file(repo: str, path: str, want: pd.DataFrame) -> tuple[pa.Table, list[dict]]:
+    """Fetch the wanted pairs from one source parquet file.
+
+    Returns a (pair_id, jpg_a, jpg_b) Arrow table and a list of records for pairs that failed to decode.
+    """
     ids, jpg_a, jpg_b, bad = fetch_pair_images(repo, path, want)
     table = pa.table({"pair_id": pa.array(ids, pa.int64()),
                       "jpg_a": pa.array(jpg_a, pa.binary()), "jpg_b": pa.array(jpg_b, pa.binary())})
@@ -40,6 +44,7 @@ def fetch_file(repo: str, path: str, want: pd.DataFrame) -> tuple[pa.Table, list
 
 
 def main() -> None:
+    """Download images for every not-yet-done source file in parallel, writing one shard per file."""
     cfg = load_config()
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", default=cfg["data"]["out_dir"], help="folder with pairs.parquet")
@@ -64,6 +69,7 @@ def main() -> None:
     todo = [(f, g) for f, g in pairs.groupby("source_file") if f not in done]
     print(f"{len(pairs)} pairs across {pairs['source_file'].nunique()} source files; {len(todo)} files to fetch")
 
+    # continue shard numbering after shards written by earlier runs
     shard_id = len(list(img_dir.glob("shard-*.parquet")))
     bad_all: list[dict] = []
     bad_file = img_dir / "bad_pairs.parquet"

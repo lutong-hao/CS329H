@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Large artifacts: datasets, cached CLIP features, generated images, checkpoints
+data/*
+!data/.gitkeep
+# Results, figures and write-ups are produced by the scripts and kept out of git
+outputs/
+reports/
+*.pt
+!checkpoints/**/*.pt
+*.safetensors
+*.ckpt
+*.npy
+*.npz
+
+# Logging / secrets
+wandb/
+.env
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Machine-local settings (e.g. external drive path)
+configs/local.yaml

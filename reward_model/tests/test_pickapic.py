@@ -105,3 +105,13 @@ def test_choose_heldout_prompts():
 def test_shard_regex():
     assert pp._SHARD.match("test_unique-00000-of-00001-abc.parquet").group(1) == "test_unique"
     assert pp._SHARD.match("train-00100-of-00645-69e7.parquet").group(1) == "train"
+
+
+def test_select_source_files_is_seeded_and_nested():
+    # 10 files with 5..14 pairs each; a bigger max_pairs must give a superset (so subsets can grow).
+    pairs = pd.DataFrame({"source_file": [f"f{i}" for i in range(10) for _ in range(5 + i)]})
+    small = pp.select_source_files(pairs, 20, seed=0)
+    big = pp.select_source_files(pairs, 60, seed=0)
+    assert small == pp.select_source_files(pairs, 20, seed=0)
+    assert small <= big
+    assert pairs["source_file"].isin(small).sum() >= 20

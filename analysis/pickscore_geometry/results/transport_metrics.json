@@ -1,0 +1,156 @@
+{
+  "n_test_prompts": 23,
+  "global_H": {
+    "top1_share": 0.7906214267646021,
+    "top16_share": 0.8757502126055434,
+    "top64_share": 0.9415074100386599,
+    "top128_share": 0.9736553719184501
+  },
+  "B_local_metric_rank": {
+    "teacher_2": {
+      "median": 0.9999416435391316,
+      "min": 0.9997155038674549
+    },
+    "balanced_4_4": {
+      "median": 0.9998635840845589,
+      "min": 0.9995642175610969
+    },
+    "random_64": {
+      "median": 0.9993363526297969,
+      "min": 0.9991596912641834
+    },
+    "cos_top_eigvec_vs_prompt_text": {
+      "median": 0.9769381105198437,
+      "min": 0.9722306318523278
+    },
+    "what": "share of trace on the top eigenvalue of per-prompt H_c on U_64 (cos row: full 1024-d)",
+    "n_prompts": 23,
+    "k": 64
+  },
+  "C_metrics_by_k": {
+    "16": {
+      "local": {
+        "median_loss": 0.008391685783863068,
+        "median_gap": 1.0281316734168087,
+        "median_loss_over_gap2_over_k": 0.1425760763264677,
+        "corr_loss_vs_gap2_across_prompts": 0.9465255509133846,
+        "median_feature_grad_norm": 1.9363086223602295,
+        "median_cos_descent_vs_reward_grad": 0.8905590176582336,
+        "median_cos_descent_vs_to_teacher": 0.027929959818720818
+      },
+      "global": {
+        "median_loss": 0.007775650359690189,
+        "median_gap": 1.0281316734168087,
+        "median_loss_over_gap2_over_k": 0.12125773583752782,
+        "corr_loss_vs_gap2_across_prompts": 0.906630749073806,
+        "median_feature_grad_norm": 1.3320260047912598,
+        "median_cos_descent_vs_reward_grad": 0.8543756008148193,
+        "median_cos_descent_vs_to_teacher": 0.03462778776884079
+      },
+      "mix": {
+        "median_loss": 0.00813981331884861,
+        "median_gap": 1.0281316734168087,
+        "median_loss_over_gap2_over_k": 0.14368416601592957,
+        "corr_loss_vs_gap2_across_prompts": 0.9626126445320313,
+        "median_feature_grad_norm": 1.6457592248916626,
+        "median_cos_descent_vs_reward_grad": 0.8803422451019287,
+        "median_cos_descent_vs_to_teacher": 0.03042505867779255
+      },
+      "subspace": {
+        "median_loss": 0.03687858209013939,
+        "median_gap": 1.0281316734168087,
+        "median_loss_over_gap2_over_k": 0.5793748434800635,
+        "corr_loss_vs_gap2_across_prompts": 0.759282482426528,
+        "median_feature_grad_norm": 1.062880516052246,
+        "median_cos_descent_vs_reward_grad": 0.1124061867594719,
+        "median_cos_descent_vs_to_teacher": 0.23524489998817444
+      }
+    },
+    "64": {
+      "local": {
+        "median_loss": 0.004407738335430622,
+        "median_gap": 1.0281316734168087,
+        "median_loss_over_gap2_over_k": 0.28285970441865177,
+        "corr_loss_vs_gap2_across_prompts": 0.9787950668266041,
+        "median_feature_grad_norm": 0.7505555748939514,
+        "median_cos_descent_vs_reward_grad": 0.9235438108444214,
+        "median_cos_descent_vs_to_teacher": 0.030378185212612152
+      },
+      "global": {
+        "median_loss": 0.002300059888511896,
+        "median_gap": 1.0281316734168087,
+        "median_loss_over_gap2_over_k": 0.17335426237341783,
+        "corr_loss_vs_gap2_across_prompts": 0.9048878544883614,
+        "median_feature_grad_norm": 0.33308738470077515,
+        "median_cos_descent_vs_reward_grad": 0.8556482791900635,
+        "median_cos_descent_vs_to_teacher": 0.04732108116149902
+      },
+      "mix": {
+        "median_loss": 0.0034492001868784428,
+        "median_gap": 1.0281316734168087,
+        "median_loss_over_gap2_over_k": 0.24018111244262785,
+        "corr_loss_vs_gap2_across_prompts": 0.9736977787793611,
+        "median_feature_grad_norm": 0.5651342272758484,
+        "median_cos_descent_vs_reward_grad": 0.919275164604187,
+        "median_cos_descent_vs_to_teacher": 0.041747577488422394
+      },
+      "subspace": {
+        "median_loss": 0.006760125048458576,
+        "median_gap": 1.0281316734168087,
+        "median_loss_over_gap2_over_k": 0.43638937466689576,
+        "corr_loss_vs_gap2_across_prompts": 0.7237090099814041,
+        "median_feature_grad_norm": 0.11940223723649979,
+        "median_cos_descent_vs_reward_grad": 0.08675144612789154,
+        "median_cos_descent_vs_to_teacher": 0.36981502175331116
+      }
+    },
+    "128": {
+      "local": {
+        "median_loss": 0.0034809710923582315,
+        "median_gap": 1.0281316734168087,
+        "median_loss_over_gap2_over_k": 0.45168100863230304,
+        "corr_loss_vs_gap2_across_prompts": 0.9922909703444298,
+        "median_feature_grad_norm": 0.4770570993423462,
+        "median_cos_descent_vs_reward_grad": 0.9411247372627258,
+        "median_cos_descent_vs_to_teacher": 0.044802844524383545
+      },
+      "global": {
+        "median_loss": 0.0012231379514560103,
+        "median_gap": 1.0281316734168087,
+        "median_loss_over_gap2_over_k": 0.17752972547541768,
+        "corr_loss_vs_gap2_across_prompts": 0.9049273879797842,
+        "median_feature_grad_norm": 0.1665511131286621,
+        "median_cos_descent_vs_reward_grad": 0.8558314442634583,
+        "median_cos_descent_vs_to_teacher": 0.05202408879995346
+      },
+      "mix": {
+        "median_loss": 0.0025985748507082462,
+        "median_gap": 1.0281316734168087,
+        "median_loss_over_gap2_over_k": 0.35448343921823516,
+        "corr_loss_vs_gap2_across_prompts": 0.9869519607859295,
+        "median_feature_grad_norm": 0.306129515171051,
+        "median_cos_descent_vs_reward_grad": 0.932978630065918,
+        "median_cos_descent_vs_to_teacher": 0.04463261738419533
+      },
+      "subspace": {
+        "median_loss": 0.0030372468754649162,
+        "median_gap": 1.0281316734168087,
+        "median_loss_over_gap2_over_k": 0.3134543159289623,
+        "corr_loss_vs_gap2_across_prompts": 0.7480840985823468,
+        "median_feature_grad_norm": 0.04087395220994949,
+        "median_cos_descent_vs_reward_grad": 0.10101108253002167,
+        "median_cos_descent_vs_to_teacher": 0.4763173460960388
+      }
+    }
+  },
+  "C_sample_count_local_k64": {
+    "2v2": {
+      "median_loss": 0.003802462015300989,
+      "corr_loss_vs_gap2": 0.9362539239835939
+    },
+    "4v4": {
+      "median_loss": 0.004407738335430622,
+      "corr_loss_vs_gap2": 0.9787950668266041
+    }
+  }
+}

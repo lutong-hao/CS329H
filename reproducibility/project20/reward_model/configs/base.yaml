@@ -1,0 +1,67 @@
+# Shared settings for SPOT-Diffusion. Every script loads this file first.
+# Override per experiment by passing extra YAML files (later files win), e.g.
+#   load_config("configs/base.yaml", "configs/my_experiment.yaml")
+
+seed: 0
+
+paths:
+  data_dir: data           # raw + cleaned datasets
+  features_dir: data/features   # cached CLIP vectors
+  outputs_dir: outputs     # checkpoints, plots, logs
+
+# Frozen CLIP encoder: DO NOT CHANGE after features are cached (0.3).
+# Chosen to differ from PickScore's CLIP-H/14 so evaluation stays independent.
+clip:
+  model: ViT-L-14-quickgelu   # OpenAI weights were trained with QuickGELU; plain ViT-L-14 gives slightly wrong features
+  pretrained: openai
+  embed_dim: 768
+  feature_dtype: float16   # storage dtype for cached features
+
+# Preference data (0.2)
+data:
+  # The original yuvalkirstain/pickapic_v2 is no longer public; this is a full
+  # re-upload with the same files, columns and official splits.
+  pickapic_repo: liuhuohuo2/pick-a-pic-v2
+  subset_pairs: 100000     # clean pairs to keep; start with a subset, not all ~1M raw rows
+  drop_ties: true
+  metadata_workers: 8      # parallel downloads when reading prompt/label columns
+  out_dir: data/pickapic   # relative to repo root
+  split:                   # split BY PROMPT, never by pair
+    train: 0.8
+    val: 0.1
+    test: 0.1
+  n_heldout_eval_prompts: 200   # reserved for final distillation eval; never seen by the reward model
+
+# Reward model (0.4)
+reward:
+  head: mlp                # linear | mlp
+  hidden_dims: [512, 256]
+  activation: gelu         # smooth activation so reward gradients behave well (0.5)
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  batch_size: 1024
+  max_epochs: 50
+  early_stop_patience: 5
+
+# Preference geometry (0.5–0.6)
+geometry:
+  n_anchor_prompts: 500
+  anchors_per_prompt: 8    # half SDXL (teacher), half SD 1.5 (student)
+  k: null                  # chosen from the eigenvalue spectrum
+  energy_threshold: 0.9
+  k_sweep: [4, 8, 16, 32, 64]
+
+# Models
+models:
+  teacher: stabilityai/stable-diffusion-xl-base-1.0
+  student: stable-diffusion-v1-5/stable-diffusion-v1-5
+
+# Optimal transport (0.8)
+ot:
+  blur: 0.05               # geomloss blur = epsilon^(1/p)
+  scaling: 0.9
+  lambda_perp: 1.0         # strength of the R_perp preservation penalty
+
+logging:
+  wandb_project: spot-diffusion
+  wandb_mode: online       # set to "offline" or "disabled" for local tests

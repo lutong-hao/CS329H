@@ -38,15 +38,11 @@ import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from spot.data.pickapic import fetch_pair_images  # noqa: E402
+from spot.data.pickapic import fetch_pair_images, select_source_files  # noqa: E402
 from spot.features.clip import ClipEncoder  # noqa: E402
 from spot.utils import get_device, load_config, set_seed  # noqa: E402
-from spot.utils.config import REPO_ROOT  # noqa: E402
+from spot.utils.config import resolve  # noqa: E402
 
-
-def resolve(p: str) -> Path:
-    q = Path(p)
-    return q if q.is_absolute() else REPO_ROOT / q
 
 
 def save_npz(path: Path, **arrays) -> None:
@@ -57,10 +53,12 @@ def save_npz(path: Path, **arrays) -> None:
 
 
 def shard_name(source_file: str) -> str:
+    """Shard stem for a source parquet path: its file name up to the first dot."""
     return Path(source_file).name.split(".")[0]  # "train-00005-of-00645-45e..." (unique per file)
 
 
 def main() -> None:
+    """Encode prompts once, then stream each source file's images into a feature shard, and merge when all are done."""
     cfg = load_config()
     ap = argparse.ArgumentParser()
     ap.add_argument("--pairs", default=str(Path(cfg["data"]["out_dir"]) / "pairs.parquet"))
@@ -85,12 +83,7 @@ def main() -> None:
         img_dir.mkdir(parents=True, exist_ok=True)
     pairs = pd.read_parquet(resolve(args.pairs))
     if args.max_pairs:
-        # Whole files keep downloads efficient; a seeded order makes a bigger
-        # --max-pairs later a superset of a smaller one.
-        counts = pairs.groupby("source_file").size().sort_index()
-        order = counts.index[np.random.default_rng(cfg["seed"]).permutation(len(counts))]
-        n_files = int(np.searchsorted(counts.loc[order].cumsum().to_numpy(), args.max_pairs) + 1)
-        pairs = pairs[pairs["source_file"].isin(set(order[:n_files]))]
+        pairs = pairs[pairs["source_file"].isin(select_source_files(pairs, args.max_pairs, cfg["seed"]))]
     if args.limit:
         pairs = pairs.sort_values(["source_file", "row_idx"]).head(args.limit)
     shutil.copy(resolve(args.pairs), out / "pairs.parquet")  # keep features + their pair table together
@@ -123,6 +116,7 @@ def main() -> None:
         it = iter(groups)
 
         def refill() -> None:  # keep only a few files in memory at once
+            """Submit downloads until download_workers files are queued or no files are left."""
             while len(queue) < args.download_workers:
                 nxt = next(it, None)
                 if nxt is None:
@@ -146,6 +140,7 @@ def main() -> None:
                 pq.write_table(pa.table({"pair_id": pa.array(ids, pa.int64()), "jpg_a": pa.array(jpg_a, pa.binary()),
                                          "jpg_b": pa.array(jpg_b, pa.binary())}), tmp)
                 os.replace(tmp, img_dir / f"{shard_name(f)}.parquet")
+            # encode A and B images in one call, then split back by position
             f_ab = enc.encode_jpegs(jpg_a + jpg_b, decode_pool)
             save_npz(shards / f"{shard_name(f)}.npz", pair_id=np.asarray(ids, np.int64),
                      f_a=f_ab[: len(ids)], f_b=f_ab[len(ids):])
@@ -168,6 +163,7 @@ def main() -> None:
 
     parts = [np.load(shards / f"{s}.npz") for s in sorted(expected)]
     pid = np.concatenate([p["pair_id"] for p in parts])
+    # sort by pair_id and drop shard rows outside the current selection (e.g. after --limit / --max-pairs)
     order = np.argsort(pid)
     keep = set(pairs["pair_id"])
     sel = np.array([x in keep for x in pid[order]])

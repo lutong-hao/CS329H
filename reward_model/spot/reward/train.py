@@ -12,14 +12,20 @@ import torch
 import torch.nn.functional as F
 
 from spot.reward.model import bt_loss
+from spot.utils.config import PILOT_FEATURES, require
 
 Split = tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]  # f_a, f_b, f_text, y
 
 
 def load_split_tensors(feat_dir: Path) -> tuple[dict[str, Split], int, pd.DataFrame]:
     """Cached features -> {split: (f_a, f_b, f_text, y)} as float32 tensors (raw, not normalized)."""
+    feat_dir = Path(feat_dir)
+    hint = ("run scripts/make_feature_subset.py first" if feat_dir.name == Path(PILOT_FEATURES).name
+            else "run scripts/extract_clip_features.py first")
+    require(*(feat_dir / f for f in ("image_features.npz", "text_features.npz", "pairs.parquet")), hint=hint)
     img = np.load(feat_dir / "image_features.npz")
     txt = np.load(feat_dir / "text_features.npz")
+    # reorder the pair table to match the row order of the cached image features
     pairs = pd.read_parquet(feat_dir / "pairs.parquet").set_index("pair_id").loc[img["pair_id"]]
     row = {k: i for i, k in enumerate(txt["prompt_key"])}
     t_idx = np.array([row[k] for k in pairs["prompt_key"]])
@@ -69,7 +75,7 @@ def train_head(model: torch.nn.Module, splits: dict[str, Split], rc: dict, seed:
             opt.step()
         val = evaluate(model, splits["val"], n_boot=0)
         history.append({"epoch": epoch, "val_loss": val["log_loss"], "val_acc": val["accuracy"]})
-        if val["log_loss"] < best_loss - 1e-4:
+        if val["log_loss"] < best_loss - 1e-4:  # small margin so float noise does not reset patience
             best, best_loss, bad = copy.deepcopy(model.state_dict()), val["log_loss"], 0
         else:
             bad += 1

@@ -41,6 +41,7 @@ def eig_desc(h: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
 def k_for_energy(evals: torch.Tensor, threshold: float) -> int:
     """Smallest k whose top-k eigenvalues hold >= threshold of the total."""
     frac = torch.cumsum(evals, 0) / evals.sum()
+    # searchsorted gives the 0-based index of the first cumulative share >= threshold; +1 makes it a count
     return int(torch.searchsorted(frac, torch.tensor(threshold, dtype=frac.dtype)).item() + 1)
 
 
@@ -52,6 +53,7 @@ def pca_basis(v: torch.Tensor, k: int) -> torch.Tensor:
 
 
 def random_basis(d: int, k: int, seed: int) -> torch.Tensor:
+    """Random orthonormal d x k basis (QR of a seeded Gaussian matrix), the chance-level baseline."""
     g = torch.Generator().manual_seed(seed)
     q, _ = torch.linalg.qr(torch.randn(d, k, generator=g, dtype=torch.float64))
     return q.float()
@@ -62,6 +64,7 @@ class ProjectedReward(nn.Module):
     plus the full prompt feature (prompt alone cannot rank two images for the same prompt)."""
 
     def __init__(self, basis: torch.Tensor, hidden: int = 256, dropout: float = 0.1):
+        """Store U as a fixed (non-trained) buffer and build a one-hidden-layer MLP on [Uᵀv, c]."""
         super().__init__()
         d, k = basis.shape
         self.register_buffer("U", basis.float())
@@ -69,6 +72,7 @@ class ProjectedReward(nn.Module):
         self.net = nn.Sequential(nn.Linear(k + d, hidden), nn.GELU(), nn.Dropout(dropout), nn.Linear(hidden, 1))
 
     def forward(self, f_img: torch.Tensor, f_txt: torch.Tensor) -> torch.Tensor:
+        """Reward per row, shape [n], from the projected unit image feature and the unit prompt feature."""
         z = F.normalize(f_img.float(), dim=-1) @ self.U
         c = F.normalize(f_txt.float(), dim=-1)
         return self.net(torch.cat([z, c], -1) * self.scale).squeeze(-1)
@@ -79,6 +83,7 @@ def hybrid_basis(u1: torch.Tensor, v: torch.Tensor, k: int) -> torch.Tensor:
     unit image features with u1 projected out, orthonormalized (d x k). Column 0 is ±u1."""
     u1 = F.normalize(u1.reshape(-1, 1).float(), dim=0)
     v = F.normalize(v.float(), dim=-1)
+    # PCA after removing each feature's u1 component, so the extra directions are orthogonal to u1
     rest = pca_basis(v - (v @ u1) @ u1.T, k - 1)
     q, _ = torch.linalg.qr(torch.cat([u1, rest], 1).double())
     q = q.float()

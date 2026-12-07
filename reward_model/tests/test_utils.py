@@ -37,3 +37,20 @@ def test_same_seed_gives_same_noise():
     n1 = torch.randn(4, 4, generator=make_generator(5))
     n2 = torch.randn(4, 4, generator=make_generator(5))
     assert torch.equal(n1, n2)
+
+
+def test_resolve_is_repo_relative():
+    from spot.utils import resolve
+
+    assert resolve("data/x") == REPO_ROOT / "data/x"
+    assert resolve("/tmp/abs") == Path("/tmp/abs")
+
+
+def test_require_exits_with_hint(tmp_path):
+    import pytest
+
+    from spot.utils import require
+
+    require(tmp_path, hint="unused")  # existing path: no error
+    with pytest.raises(SystemExit, match="run make_it.py first"):
+        require(tmp_path / "missing.npz", hint="run make_it.py first")

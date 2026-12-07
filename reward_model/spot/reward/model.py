@@ -16,6 +16,7 @@ import torch.nn.functional as F
 
 
 def _unit(x: torch.Tensor) -> torch.Tensor:
+    """L2-normalize along the last dimension, in float32."""
     return F.normalize(x.float(), dim=-1)
 
 
@@ -23,6 +24,7 @@ class ClipScore(nn.Module):
     """Baseline 0: cosine similarity between image and prompt. No parameters to train."""
 
     def forward(self, f_img: torch.Tensor, f_txt: torch.Tensor) -> torch.Tensor:
+        """Cosine similarity per row, shape [n]."""
         return (_unit(f_img) * _unit(f_txt)).sum(-1)
 
 
@@ -30,11 +32,13 @@ class LinearReward(nn.Module):
     """r = w·v + u·(v ⊙ c) + b·cos(v, c): linear in the image feature, prompt-aware via v ⊙ c."""
 
     def __init__(self, dim: int):
+        """One linear layer on [v, v ⊙ c] plus a learned scale on cos(v, c)."""
         super().__init__()
         self.lin = nn.Linear(2 * dim, 1)
         self.cos_scale = nn.Parameter(torch.tensor(1.0))
 
     def forward(self, f_img: torch.Tensor, f_txt: torch.Tensor) -> torch.Tensor:
+        """Reward per row, shape [n]."""
         v, c = _unit(f_img), _unit(f_txt)
         return self.lin(torch.cat([v, v * c], -1)).squeeze(-1) + self.cos_scale * (v * c).sum(-1)
 
@@ -44,6 +48,7 @@ class MLPReward(nn.Module):
     gradients w.r.t. the image feature are well behaved for TODO 0.5."""
 
     def __init__(self, dim: int, hidden: list[int], dropout: float = 0.1):
+        """Stack Linear-GELU-Dropout layers of the given widths, plus a learned scale on cos(v, c)."""
         super().__init__()
         layers, d = [], 3 * dim
         for h in hidden:
@@ -54,6 +59,7 @@ class MLPReward(nn.Module):
         self.cos_scale = nn.Parameter(torch.tensor(1.0))
 
     def forward(self, f_img: torch.Tensor, f_txt: torch.Tensor) -> torch.Tensor:
+        """Reward per row, shape [n]."""
         v, c = _unit(f_img), _unit(f_txt)
         return self.net(torch.cat([v, c, v * c], -1)).squeeze(-1) + self.cos_scale * (v * c).sum(-1)
 
@@ -69,6 +75,7 @@ class BilinearReward(nn.Module):
     linear head exactly."""
 
     def __init__(self, dim: int, rank: int, hidden: list[int] | None = None, dropout: float = 0.1):
+        """Linear base head, low-rank factors A, B (dim x rank) and an optional MLP branch."""
         super().__init__()
         self.base = LinearReward(dim)
         self.A = nn.Parameter(torch.randn(dim, rank) / dim ** 0.5)
@@ -82,7 +89,9 @@ class BilinearReward(nn.Module):
             self.mlp = nn.Sequential(*layers, nn.Linear(d, 1))
 
     def forward(self, f_img: torch.Tensor, f_txt: torch.Tensor) -> torch.Tensor:
+        """Reward per row, shape [n]."""
         v, c = _unit(f_img), _unit(f_txt)
+        # times sqrt(dim): projections of unit vectors are O(1/sqrt(dim)), so this brings the term to O(1)
         r = self.base(f_img, f_txt) + ((c @ self.A) * (v @ self.B)).sum(-1) * self.A.shape[0] ** 0.5
         if self.mlp is not None:
             r = r + self.mlp(torch.cat([v, c, v * c], -1)).squeeze(-1)
@@ -91,6 +100,7 @@ class BilinearReward(nn.Module):
 
 def build_head(kind: str, dim: int, hidden: list[int] | None = None, dropout: float = 0.1,
                rank: int = 64) -> nn.Module:
+    """Construct a reward head by name: clip_score, linear, mlp or bilinear."""
     if kind == "clip_score":
         return ClipScore()
     if kind == "linear":

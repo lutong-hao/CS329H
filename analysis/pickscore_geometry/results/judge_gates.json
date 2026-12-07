@@ -1,0 +1,1360 @@
+{
+  "gates": {
+    "G1_accuracy_min": 0.716,
+    "G2_teacher_min": 0.9,
+    "G3_effective_rank_min": 2.0,
+    "G4_cos_to_teacher_min": 0.2,
+    "G5_heldout_closer_min": 0.1
+  },
+  "k": 64,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "summary": {
+    "pickscore/local": {
+      "G1_accuracy": {
+        "mean": 0.7358490566037735,
+        "sd": 0.0
+      },
+      "accuracy_inside_U64": {
+        "mean": 0.7159329140461216,
+        "sd": 0.005344884186155958
+      },
+      "G2_teacher": {
+        "mean": 0.9333333333333332,
+        "sd": 1.1102230246251565e-16
+      },
+      "G3_effective_rank": {
+        "mean": 1.0003395230256884,
+        "sd": 4.713107101646479e-05
+      },
+      "G4_cos_to_teacher": {
+        "mean": 0.040083746749230466,
+        "sd": 0.003556492389444949
+      },
+      "G5_heldout_closer": {
+        "mean": 0.016568014533279402,
+        "sd": 0.003671987607263507
+      },
+      "pickscore_gain_after_flow": {
+        "mean": 0.670378396742206,
+        "sd": 0.1065733605433003
+      },
+      "start_gap": {
+        "mean": 1.1224201016555178,
+        "sd": 0.1111186378792746
+      },
+      "G5_best_possible": {
+        "mean": 0.2357422879892915,
+        "sd": 0.026414389315915998
+      },
+      "passes_all_seeds": {
+        "G1": true,
+        "G2": true,
+        "G3": false,
+        "G4": false,
+        "G5": false
+      }
+    },
+    "pickscore/global": {
+      "G1_accuracy": {
+        "mean": 0.7358490566037735,
+        "sd": 0.0
+      },
+      "accuracy_inside_U64": {
+        "mean": 0.7159329140461216,
+        "sd": 0.005344884186155958
+      },
+      "G2_teacher": {
+        "mean": 0.9333333333333332,
+        "sd": 1.1102230246251565e-16
+      },
+      "G3_effective_rank": {
+        "mean": 1.4288326968623524,
+        "sd": 0.010892217480573785
+      },
+      "G4_cos_to_teacher": {
+        "mean": 0.04736482756265945,
+        "sd": 0.001142167071723125
+      },
+      "G5_heldout_closer": {
+        "mean": 0.05211217542570812,
+        "sd": 0.004940744736897213
+      },
+      "pickscore_gain_after_flow": {
+        "mean": 0.4859259727717635,
+        "sd": 0.06643444324723849
+      },
+      "start_gap": {
+        "mean": 1.1224201016555178,
+        "sd": 0.1111186378792746
+      },
+      "G5_best_possible": {
+        "mean": 0.2357422879892915,
+        "sd": 0.026414389315915998
+      },
+      "passes_all_seeds": {
+        "G1": true,
+        "G2": true,
+        "G3": false,
+        "G4": false,
+        "G5": false
+      }
+    },
+    "pickscore/subspace": {
+      "G1_accuracy": {
+        "mean": 0.7358490566037735,
+        "sd": 0.0
+      },
+      "accuracy_inside_U64": {
+        "mean": 0.7159329140461216,
+        "sd": 0.005344884186155958
+      },
+      "G2_teacher": {
+        "mean": 0.9333333333333332,
+        "sd": 1.1102230246251565e-16
+      },
+      "G3_effective_rank": {
+        "mean": 64.0,
+        "sd": 0.0
+      },
+      "G4_cos_to_teacher": {
+        "mean": 0.3906516038004127,
+        "sd": 0.015804209394589114
+      },
+      "G5_heldout_closer": {
+        "mean": 0.06565150347361683,
+        "sd": 0.005810371326492643
+      },
+      "pickscore_gain_after_flow": {
+        "mean": 0.6591992458501501,
+        "sd": 0.10701844321665385
+      },
+      "start_gap": {
+        "mean": 1.1224201016555178,
+        "sd": 0.1111186378792746
+      },
+      "G5_best_possible": {
+        "mean": 0.2357422879892915,
+        "sd": 0.026414389315915998
+      },
+      "passes_all_seeds": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": false
+      }
+    },
+    "pickscore-split/local": {
+      "G1_accuracy": {
+        "mean": 0.7358490566037735,
+        "sd": 0.0
+      },
+      "accuracy_inside_U64": {
+        "mean": 0.7044025157232704,
+        "sd": 0.005135198622186955
+      },
+      "G2_teacher": {
+        "mean": 0.9333333333333332,
+        "sd": 1.1102230246251565e-16
+      },
+      "G3_effective_rank": {
+        "mean": 1.2849533750995177,
+        "sd": 0.027339871699259766
+      },
+      "G4_cos_to_teacher": {
+        "mean": 0.04733291256527917,
+        "sd": 0.002723556528901391
+      },
+      "G5_heldout_closer": {
+        "mean": 0.010867310655000384,
+        "sd": 0.0020191143158073263
+      },
+      "pickscore_gain_after_flow": {
+        "mean": 0.6702389808128295,
+        "sd": 0.0884121963334103
+      },
+      "start_gap": {
+        "mean": 1.1224201016555178,
+        "sd": 0.1111186378792746
+      },
+      "G5_best_possible": {
+        "mean": 0.2357422879892915,
+        "sd": 0.026414389315915998
+      },
+      "passes_all_seeds": {
+        "G1": true,
+        "G2": true,
+        "G3": false,
+        "G4": false,
+        "G5": false
+      }
+    },
+    "ensemble-sum/local": {
+      "G1_accuracy": {
+        "mean": 0.559748427672956,
+        "sd": 0.0
+      },
+      "accuracy_inside_U64": {
+        "mean": 0.549266247379455,
+        "sd": 0.014141234343010522
+      },
+      "G2_teacher": {
+        "mean": 0.7847222222222222,
+        "sd": 0.0
+      },
+      "G3_effective_rank": {
+        "mean": 1.007664084494581,
+        "sd": 0.00019842593663397373
+      },
+      "G4_cos_to_teacher": {
+        "mean": 0.02816892221556715,
+        "sd": 0.0025590460540268487
+      },
+      "G5_heldout_closer": {
+        "mean": 0.023598107043129545,
+        "sd": 0.0011383017836906302
+      },
+      "pickscore_gain_after_flow": {
+        "mean": 0.9402863713218998,
+        "sd": 0.19877401604660364
+      },
+      "start_gap": {
+        "mean": 1.1224201016555178,
+        "sd": 0.1111186378792746
+      },
+      "G5_best_possible": {
+        "mean": 0.2357422879892915,
+        "sd": 0.026414389315915998
+      },
+      "passes_all_seeds": {
+        "G1": false,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false
+      }
+    },
+    "ensemble-heads/local": {
+      "G1_accuracy": {
+        "mean": 0.559748427672956,
+        "sd": 0.0
+      },
+      "accuracy_inside_U64": {
+        "mean": 0.5838574423480084,
+        "sd": 0.011577946558896497
+      },
+      "G2_teacher": {
+        "mean": 0.7847222222222222,
+        "sd": 0.0
+      },
+      "G3_effective_rank": {
+        "mean": 1.8301900027818956,
+        "sd": 0.002937820022764827
+      },
+      "G4_cos_to_teacher": {
+        "mean": 0.029430729311743137,
+        "sd": 0.0033017495010195757
+      },
+      "G5_heldout_closer": {
+        "mean": 0.0008159730435630912,
+        "sd": 0.0001901245085707298
+      },
+      "pickscore_gain_after_flow": {
+        "mean": 0.41544216853701954,
+        "sd": 0.06265219810404639
+      },
+      "start_gap": {
+        "mean": 1.1224201016555178,
+        "sd": 0.1111186378792746
+      },
+      "G5_best_possible": {
+        "mean": 0.2357422879892915,
+        "sd": 0.026414389315915998
+      },
+      "passes_all_seeds": {
+        "G1": false,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false
+      }
+    },
+    "reward-ascent": {
+      "G1_accuracy": {
+        "mean": 0.7358490566037735,
+        "sd": 0.0
+      },
+      "accuracy_inside_U64": {
+        "mean": 0.7159329140461216,
+        "sd": 0.005344884186155958
+      },
+      "G2_teacher": {
+        "mean": 0.9333333333333332,
+        "sd": 1.1102230246251565e-16
+      },
+      "G3_effective_rank": {
+        "mean": 1.0003395230256884,
+        "sd": 4.713107101646479e-05
+      },
+      "G4_cos_to_teacher": {
+        "mean": 0.08497925371698116,
+        "sd": 0.0017837735508271426
+      },
+      "G5_heldout_closer": {
+        "mean": -0.7783208515707365,
+        "sd": 0.08988658324740575
+      },
+      "pickscore_gain_after_flow": {
+        "mean": 18.48489923519079,
+        "sd": 0.0029732586512082396
+      },
+      "start_gap": {
+        "mean": 1.1224201016555178,
+        "sd": 0.1111186378792746
+      },
+      "G5_best_possible": {
+        "mean": 0.2357422879892915,
+        "sd": 0.026414389315915998
+      },
+      "passes_all_seeds": {
+        "G1": true,
+        "G2": true,
+        "G3": false,
+        "G4": false,
+        "G5": false
+      }
+    },
+    "random/subspace": {
+      "G1_accuracy": {
+        "mean": 0.7358490566037735,
+        "sd": 0.0
+      },
+      "accuracy_inside_U64": {
+        "mean": 0.559748427672956,
+        "sd": 0.013586458487228217
+      },
+      "G2_teacher": {
+        "mean": 0.9333333333333332,
+        "sd": 1.1102230246251565e-16
+      },
+      "G3_effective_rank": {
+        "mean": 64.0,
+        "sd": 0.0
+      },
+      "G4_cos_to_teacher": {
+        "mean": 0.19991878157302545,
+        "sd": 0.007072002599762093
+      },
+      "G5_heldout_closer": {
+        "mean": 0.015870965004359156,
+        "sd": 0.0027473491050074225
+      },
+      "pickscore_gain_after_flow": {
+        "mean": 0.07018434144033137,
+        "sd": 0.024353329136250445
+      },
+      "start_gap": {
+        "mean": 1.1224201016555178,
+        "sd": 0.1111186378792746
+      },
+      "G5_best_possible": {
+        "mean": 0.2357422879892915,
+        "sd": 0.026414389315915998
+      },
+      "passes_all_seeds": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G4": false,
+        "G5": false
+      }
+    },
+    "pca/subspace": {
+      "G1_accuracy": {
+        "mean": 0.7358490566037735,
+        "sd": 0.0
+      },
+      "accuracy_inside_U64": {
+        "mean": 0.6886792452830188,
+        "sd": 0.005135198622186955
+      },
+      "G2_teacher": {
+        "mean": 0.9333333333333332,
+        "sd": 1.1102230246251565e-16
+      },
+      "G3_effective_rank": {
+        "mean": 64.0,
+        "sd": 0.0
+      },
+      "G4_cos_to_teacher": {
+        "mean": 0.5624940960131763,
+        "sd": 0.02239974061790599
+      },
+      "G5_heldout_closer": {
+        "mean": 0.1562718182654563,
+        "sd": 0.025531470566751046
+      },
+      "pickscore_gain_after_flow": {
+        "mean": 0.7668794054658706,
+        "sd": 0.10408109589366427
+      },
+      "start_gap": {
+        "mean": 1.1224201016555178,
+        "sd": 0.1111186378792746
+      },
+      "G5_best_possible": {
+        "mean": 0.2357422879892915,
+        "sd": 0.026414389315915998
+      },
+      "passes_all_seeds": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true
+      }
+    },
+    "pca-pickapic/subspace": {
+      "G1_accuracy": {
+        "mean": 0.7358490566037735,
+        "sd": 0.0
+      },
+      "accuracy_inside_U64": {
+        "mean": 0.7012578616352201,
+        "sd": 0.0
+      },
+      "G2_teacher": {
+        "mean": 0.9333333333333332,
+        "sd": 1.1102230246251565e-16
+      },
+      "G3_effective_rank": {
+        "mean": 64.0,
+        "sd": 0.0
+      },
+      "G4_cos_to_teacher": {
+        "mean": 0.5383510019452187,
+        "sd": 0.028913509720942806
+      },
+      "G5_heldout_closer": {
+        "mean": 0.12659841602678182,
+        "sd": 0.016860618919740587
+      },
+      "pickscore_gain_after_flow": {
+        "mean": 0.7721566347899488,
+        "sd": 0.10270901244118862
+      },
+      "start_gap": {
+        "mean": 1.1224201016555178,
+        "sd": 0.1111186378792746
+      },
+      "G5_best_possible": {
+        "mean": 0.2357422879892915,
+        "sd": 0.026414389315915998
+      },
+      "passes_all_seeds": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true
+      }
+    },
+    "gap/subspace": {
+      "G1_accuracy": {
+        "mean": 0.7358490566037735,
+        "sd": 0.0
+      },
+      "accuracy_inside_U64": {
+        "mean": 0.6865828092243186,
+        "sd": 0.002964808306861834
+      },
+      "G2_teacher": {
+        "mean": 0.9333333333333332,
+        "sd": 1.1102230246251565e-16
+      },
+      "G3_effective_rank": {
+        "mean": 64.0,
+        "sd": 0.0
+      },
+      "G4_cos_to_teacher": {
+        "mean": 0.4252561358596229,
+        "sd": 0.017802359340756573
+      },
+      "G5_heldout_closer": {
+        "mean": 0.09534373220394948,
+        "sd": 0.01321789892060635
+      },
+      "pickscore_gain_after_flow": {
+        "mean": 2.2884997146371795,
+        "sd": 0.4145837097688596
+      },
+      "start_gap": {
+        "mean": 1.1224201016555178,
+        "sd": 0.1111186378792746
+      },
+      "G5_best_possible": {
+        "mean": 0.2357422879892915,
+        "sd": 0.026414389315915998
+      },
+      "passes_all_seeds": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": false
+      }
+    },
+    "vw/subspace": {
+      "G1_accuracy": {
+        "mean": 0.7358490566037735,
+        "sd": 0.0
+      },
+      "accuracy_inside_U64": {
+        "mean": 0.6960167714884696,
+        "sd": 0.013175896320730117
+      },
+      "G2_teacher": {
+        "mean": 0.9333333333333332,
+        "sd": 1.1102230246251565e-16
+      },
+      "G3_effective_rank": {
+        "mean": 64.0,
+        "sd": 0.0
+      },
+      "G4_cos_to_teacher": {
+        "mean": 0.5631151758076582,
+        "sd": 0.03486432372894393
+      },
+      "G5_heldout_closer": {
+        "mean": 0.1609882514790744,
+        "sd": 0.017507354153880297
+      },
+      "pickscore_gain_after_flow": {
+        "mean": 0.6105529146761673,
+        "sd": 0.08643818353014325
+      },
+      "start_gap": {
+        "mean": 1.1224201016555178,
+        "sd": 0.1111186378792746
+      },
+      "G5_best_possible": {
+        "mean": 0.2357422879892915,
+        "sd": 0.026414389315915998
+      },
+      "passes_all_seeds": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true
+      }
+    },
+    "full1024/subspace": {
+      "G1_accuracy": {
+        "mean": 0.7358490566037735,
+        "sd": 0.0
+      },
+      "accuracy_inside_U64": {
+        "mean": 0.7358490566037735,
+        "sd": 0.0
+      },
+      "G2_teacher": {
+        "mean": 0.9333333333333332,
+        "sd": 1.1102230246251565e-16
+      },
+      "G3_effective_rank": {
+        "mean": 1023.9999999999997,
+        "sd": 2.3665802467191186e-13
+      },
+      "G4_cos_to_teacher": {
+        "mean": 0.9245375556082173,
+        "sd": 0.006578672333430428
+      },
+      "G5_heldout_closer": {
+        "mean": 0.30064928880445696,
+        "sd": 0.03145695093959075
+      },
+      "pickscore_gain_after_flow": {
+        "mean": 1.0982532305102701,
+        "sd": 0.08546779473656536
+      },
+      "start_gap": {
+        "mean": 1.1224201016555178,
+        "sd": 0.1111186378792746
+      },
+      "G5_best_possible": {
+        "mean": 0.2357422879892915,
+        "sd": 0.026414389315915998
+      },
+      "passes_all_seeds": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "gates": {
+        "G1_accuracy_min": 0.716,
+        "G2_teacher_min": 0.9,
+        "G3_effective_rank_min": 2.0,
+        "G4_cos_to_teacher_min": 0.2,
+        "G5_heldout_closer_min": 0.1
+      },
+      "k": 64,
+      "n_test_prompts": 23,
+      "flow": {
+        "steps": 80,
+        "first_step": 0.01,
+        "decay": 0.95
+      },
+      "candidates": {
+        "pickscore/local": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.7232704402515723,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 1.0002728837283346,
+          "G4_cos_to_teacher": 0.03505443423191372,
+          "G5_heldout_closer": 0.011459210748798371,
+          "pickscore_gain_after_flow": 0.5249058255000705,
+          "start_gap": 1.0369777417970596,
+          "G5_best_possible": 0.20514248535030252,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": false,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "pickscore/global": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.7232704402515723,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 1.4163768109037735,
+          "G4_cos_to_teacher": 0.046303254453041814,
+          "G5_heldout_closer": 0.0452507153437906,
+          "pickscore_gain_after_flow": 0.39605837476115724,
+          "start_gap": 1.0369777417970596,
+          "G5_best_possible": 0.20514248535030252,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": false,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "pickscore/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.7232704402515723,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 64.0,
+          "G4_cos_to_teacher": 0.3684030386799856,
+          "G5_heldout_closer": 0.05867638052675017,
+          "pickscore_gain_after_flow": 0.5090865391876882,
+          "start_gap": 1.0369777417970596,
+          "G5_best_possible": 0.20514248535030252,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": false
+          }
+        },
+        "pickscore-split/local": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.6981132075471698,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 1.3131059878339983,
+          "G4_cos_to_teacher": 0.04374151785445625,
+          "G5_heldout_closer": 0.008848703411613945,
+          "pickscore_gain_after_flow": 0.5480269255159591,
+          "start_gap": 1.0369777417970596,
+          "G5_best_possible": 0.20514248535030252,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": false,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "ensemble-sum/local": {
+          "G1_accuracy": 0.559748427672956,
+          "accuracy_inside_U64": 0.5314465408805031,
+          "G2_teacher": 0.7847222222222222,
+          "G3_effective_rank": 1.0076033548853651,
+          "G4_cos_to_teacher": 0.02610092154857567,
+          "G5_heldout_closer": 0.022171489578518052,
+          "pickscore_gain_after_flow": 1.0978317110659859,
+          "start_gap": 1.0369777417970596,
+          "G5_best_possible": 0.20514248535030252,
+          "passes": {
+            "G1": false,
+            "G2": false,
+            "G3": false,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "ensemble-heads/local": {
+          "G1_accuracy": 0.559748427672956,
+          "accuracy_inside_U64": 0.5849056603773585,
+          "G2_teacher": 0.7847222222222222,
+          "G3_effective_rank": 1.8288589293716004,
+          "G4_cos_to_teacher": 0.02477437000245975,
+          "G5_heldout_closer": 0.0005559572691340442,
+          "pickscore_gain_after_flow": 0.3296711921548585,
+          "start_gap": 1.0369777417970596,
+          "G5_best_possible": 0.20514248535030252,
+          "passes": {
+            "G1": false,
+            "G2": false,
+            "G3": false,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "reward-ascent": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.7232704402515723,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 1.0002728837283346,
+          "G4_cos_to_teacher": 0.08297477553943075,
+          "G5_heldout_closer": -0.9037653473110451,
+          "pickscore_gain_after_flow": 18.489011848820414,
+          "start_gap": 1.0369777417970596,
+          "G5_best_possible": 0.20514248535030252,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": false,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "random/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.5660377358490566,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 64.0,
+          "G4_cos_to_teacher": 0.1908763894978603,
+          "G5_heldout_closer": 0.01305372921624981,
+          "pickscore_gain_after_flow": 0.10135690951454279,
+          "start_gap": 1.0369777417970596,
+          "G5_best_possible": 0.20514248535030252,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "pca/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.6886792452830188,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 64.0,
+          "G4_cos_to_teacher": 0.5308870382264157,
+          "G5_heldout_closer": 0.12650164830759839,
+          "pickscore_gain_after_flow": 0.662082422436157,
+          "start_gap": 1.0369777417970596,
+          "G5_best_possible": 0.20514248535030252,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true
+          }
+        },
+        "pca-pickapic/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.7012578616352201,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 64.0,
+          "G4_cos_to_teacher": 0.49807894078072046,
+          "G5_heldout_closer": 0.10450633013597684,
+          "pickscore_gain_after_flow": 0.6526534551024632,
+          "start_gap": 1.0369777417970596,
+          "G5_best_possible": 0.20514248535030252,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true
+          }
+        },
+        "gap/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.6823899371069182,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 64.0,
+          "G4_cos_to_teacher": 0.40029961349111004,
+          "G5_heldout_closer": 0.08568291354356028,
+          "pickscore_gain_after_flow": 1.7061731487159726,
+          "start_gap": 1.0369777417970596,
+          "G5_best_possible": 0.20514248535030252,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": false
+          }
+        },
+        "vw/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.7138364779874213,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 64.0,
+          "G4_cos_to_teacher": 0.5147249882956814,
+          "G5_heldout_closer": 0.16336840759057594,
+          "pickscore_gain_after_flow": 0.529840305002768,
+          "start_gap": 1.0369777417970596,
+          "G5_best_possible": 0.20514248535030252,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true
+          }
+        },
+        "full1024/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.7358490566037735,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 1023.9999999999994,
+          "G4_cos_to_teacher": 0.9178568161632341,
+          "G5_heldout_closer": 0.2649510483064536,
+          "pickscore_gain_after_flow": 1.0291230070308899,
+          "start_gap": 1.0369777417970596,
+          "G5_best_possible": 0.20514248535030252,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true
+          }
+        }
+      }
+    },
+    {
+      "gates": {
+        "G1_accuracy_min": 0.716,
+        "G2_teacher_min": 0.9,
+        "G3_effective_rank_min": 2.0,
+        "G4_cos_to_teacher_min": 0.2,
+        "G5_heldout_closer_min": 0.1
+      },
+      "k": 64,
+      "n_test_prompts": 23,
+      "flow": {
+        "steps": 80,
+        "first_step": 0.01,
+        "decay": 0.95
+      },
+      "candidates": {
+        "pickscore/local": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.7138364779874213,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 1.000371655316422,
+          "G4_cos_to_teacher": 0.04264809079955423,
+          "G5_heldout_closer": 0.01992884832010208,
+          "pickscore_gain_after_flow": 0.7772485369418263,
+          "start_gap": 1.279359186847369,
+          "G5_best_possible": 0.23248635455956604,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": false,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "pickscore/global": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.7138364779874213,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 1.4272121507382323,
+          "G4_cos_to_teacher": 0.04684128241952146,
+          "G5_heldout_closer": 0.05668602050504035,
+          "pickscore_gain_after_flow": 0.5545908483478605,
+          "start_gap": 1.279359186847369,
+          "G5_best_possible": 0.23248635455956604,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": false,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "pickscore/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.7138364779874213,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 64.0,
+          "G4_cos_to_teacher": 0.3999291150040108,
+          "G5_heldout_closer": 0.07290089526415146,
+          "pickscore_gain_after_flow": 0.7509604564578289,
+          "start_gap": 1.279359186847369,
+          "G5_best_possible": 0.23248635455956604,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": false
+          }
+        },
+        "pickscore-split/local": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.7044025157232704,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 1.293828662880936,
+          "G4_cos_to_teacher": 0.05033403651426112,
+          "G5_heldout_closer": 0.013625657594670028,
+          "pickscore_gain_after_flow": 0.7542193356826772,
+          "start_gap": 1.279359186847369,
+          "G5_best_possible": 0.23248635455956604,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": false,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "ensemble-sum/local": {
+          "G1_accuracy": 0.559748427672956,
+          "accuracy_inside_U64": 0.550314465408805,
+          "G2_teacher": 0.7847222222222222,
+          "G3_effective_rank": 1.0079317112102006,
+          "G4_cos_to_teacher": 0.0317750043889229,
+          "G5_heldout_closer": 0.023665530039891452,
+          "pickscore_gain_after_flow": 1.0631352866698762,
+          "start_gap": 1.279359186847369,
+          "G5_best_possible": 0.23248635455956604,
+          "passes": {
+            "G1": false,
+            "G2": false,
+            "G3": false,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "ensemble-heads/local": {
+          "G1_accuracy": 0.559748427672956,
+          "accuracy_inside_U64": 0.5691823899371069,
+          "G2_teacher": 0.7847222222222222,
+          "G3_effective_rank": 1.8342639646969516,
+          "G4_cos_to_teacher": 0.03206067566163462,
+          "G5_heldout_closer": 0.001005267024635614,
+          "pickscore_gain_after_flow": 0.4775747759603668,
+          "start_gap": 1.279359186847369,
+          "G5_best_possible": 0.23248635455956604,
+          "passes": {
+            "G1": false,
+            "G2": false,
+            "G3": false,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "reward-ascent": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.7138364779874213,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 1.000371655316422,
+          "G4_cos_to_teacher": 0.08730788737289649,
+          "G5_heldout_closer": -0.697789739666512,
+          "pickscore_gain_after_flow": 18.4820845041144,
+          "start_gap": 1.279359186847369,
+          "G5_best_possible": 0.23248635455956604,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": false,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "random/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.5408805031446541,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 64.0,
+          "G4_cos_to_teacher": 0.20814081404657833,
+          "G5_heldout_closer": 0.0195967530567804,
+          "pickscore_gain_after_flow": 0.041916172299984567,
+          "start_gap": 1.279359186847369,
+          "G5_best_possible": 0.23248635455956604,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": false
+          }
+        },
+        "pca/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.6823899371069182,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 64.0,
+          "G4_cos_to_teacher": 0.5764624156071902,
+          "G5_heldout_closer": 0.18885115992449203,
+          "pickscore_gain_after_flow": 0.9087904996942093,
+          "start_gap": 1.279359186847369,
+          "G5_best_possible": 0.23248635455956604,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true
+          }
+        },
+        "pca-pickapic/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.7012578616352201,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 64.0,
+          "G4_cos_to_teacher": 0.5523545465921584,
+          "G5_heldout_closer": 0.14541462700640614,
+          "pickscore_gain_after_flow": 0.9034131502570482,
+          "start_gap": 1.279359186847369,
+          "G5_best_possible": 0.23248635455956604,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true
+          }
+        },
+        "gap/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.6886792452830188,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 64.0,
+          "G4_cos_to_teacher": 0.43485950737667917,
+          "G5_heldout_closer": 0.11403309946471579,
+          "pickscore_gain_after_flow": 2.520575718295248,
+          "start_gap": 1.279359186847369,
+          "G5_best_possible": 0.23248635455956604,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true
+          }
+        },
+        "vw/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.6823899371069182,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 64.0,
+          "G4_cos_to_teacher": 0.5791204027740287,
+          "G5_heldout_closer": 0.1811409079451169,
+          "pickscore_gain_after_flow": 0.7304167370050401,
+          "start_gap": 1.279359186847369,
+          "G5_best_possible": 0.23248635455956604,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true
+          }
+        },
+        "full1024/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.7358490566037735,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 1024.0,
+          "G4_cos_to_teacher": 0.9222704138632976,
+          "G5_heldout_closer": 0.2955084903360346,
+          "pickscore_gain_after_flow": 1.2186837896485834,
+          "start_gap": 1.279359186847369,
+          "G5_best_possible": 0.23248635455956604,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true
+          }
+        }
+      }
+    },
+    {
+      "gates": {
+        "G1_accuracy_min": 0.716,
+        "G2_teacher_min": 0.9,
+        "G3_effective_rank_min": 2.0,
+        "G4_cos_to_teacher_min": 0.2,
+        "G5_heldout_closer_min": 0.1
+      },
+      "k": 64,
+      "n_test_prompts": 23,
+      "flow": {
+        "steps": 80,
+        "first_step": 0.01,
+        "decay": 0.95
+      },
+      "candidates": {
+        "pickscore/local": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.710691823899371,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 1.0003740300323085,
+          "G4_cos_to_teacher": 0.04254871521622345,
+          "G5_heldout_closer": 0.018315984530937763,
+          "pickscore_gain_after_flow": 0.7089808277847212,
+          "start_gap": 1.0509233763221246,
+          "G5_best_possible": 0.2695980240580059,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": false,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "pickscore/global": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.710691823899371,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 1.442909128945051,
+          "G4_cos_to_teacher": 0.04894994581541509,
+          "G5_heldout_closer": 0.0543997904282934,
+          "pickscore_gain_after_flow": 0.5071286952062728,
+          "start_gap": 1.0509233763221246,
+          "G5_best_possible": 0.2695980240580059,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": false,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "pickscore/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.710691823899371,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 64.0,
+          "G4_cos_to_teacher": 0.4036226577172416,
+          "G5_heldout_closer": 0.06537723462994889,
+          "pickscore_gain_after_flow": 0.7175507419049332,
+          "start_gap": 1.0509233763221246,
+          "G5_best_possible": 0.2695980240580059,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": false
+          }
+        },
+        "pickscore-split/local": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.710691823899371,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 1.2479254745836186,
+          "G4_cos_to_teacher": 0.047923183327120145,
+          "G5_heldout_closer": 0.010127570958717174,
+          "pickscore_gain_after_flow": 0.7084706812398522,
+          "start_gap": 1.0509233763221246,
+          "G5_best_possible": 0.2695980240580059,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": false,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "ensemble-sum/local": {
+          "G1_accuracy": 0.559748427672956,
+          "accuracy_inside_U64": 0.5660377358490566,
+          "G2_teacher": 0.7847222222222222,
+          "G3_effective_rank": 1.007457187388177,
+          "G4_cos_to_teacher": 0.026630840709202876,
+          "G5_heldout_closer": 0.024957301510979135,
+          "pickscore_gain_after_flow": 0.6598921162298375,
+          "start_gap": 1.0509233763221246,
+          "G5_best_possible": 0.2695980240580059,
+          "passes": {
+            "G1": false,
+            "G2": false,
+            "G3": false,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "ensemble-heads/local": {
+          "G1_accuracy": 0.559748427672956,
+          "accuracy_inside_U64": 0.5974842767295597,
+          "G2_teacher": 0.7847222222222222,
+          "G3_effective_rank": 1.8274471142771342,
+          "G4_cos_to_teacher": 0.031457142271135045,
+          "G5_heldout_closer": 0.0008866948369196149,
+          "pickscore_gain_after_flow": 0.4390805374958333,
+          "start_gap": 1.0509233763221246,
+          "G5_best_possible": 0.2695980240580059,
+          "passes": {
+            "G1": false,
+            "G2": false,
+            "G3": false,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "reward-ascent": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.710691823899371,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 1.0003740300323085,
+          "G4_cos_to_teacher": 0.08465509823861622,
+          "G5_heldout_closer": -0.7334074677346527,
+          "pickscore_gain_after_flow": 18.483601352637557,
+          "start_gap": 1.0509233763221246,
+          "G5_best_possible": 0.2695980240580059,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": false,
+            "G4": false,
+            "G5": false
+          }
+        },
+        "random/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.5723270440251572,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 64.0,
+          "G4_cos_to_teacher": 0.2007391411746378,
+          "G5_heldout_closer": 0.01496241274004726,
+          "pickscore_gain_after_flow": 0.06727994250646674,
+          "start_gap": 1.0509233763221246,
+          "G5_best_possible": 0.2695980240580059,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": false
+          }
+        },
+        "pca/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.6949685534591195,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 64.0,
+          "G4_cos_to_teacher": 0.5801328342059231,
+          "G5_heldout_closer": 0.1534626465642785,
+          "pickscore_gain_after_flow": 0.7297652942672457,
+          "start_gap": 1.0509233763221246,
+          "G5_best_possible": 0.2695980240580059,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true
+          }
+        },
+        "pca-pickapic/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.7012578616352201,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 64.0,
+          "G4_cos_to_teacher": 0.5646195184627771,
+          "G5_heldout_closer": 0.12987429093796252,
+          "pickscore_gain_after_flow": 0.7604032990103349,
+          "start_gap": 1.0509233763221246,
+          "G5_best_possible": 0.2695980240580059,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true
+          }
+        },
+        "gap/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.6886792452830188,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 64.0,
+          "G4_cos_to_teacher": 0.44060928671107935,
+          "G5_heldout_closer": 0.08631518360357236,
+          "pickscore_gain_after_flow": 2.6387502769003177,
+          "start_gap": 1.0509233763221246,
+          "G5_best_possible": 0.2695980240580059,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": false
+          }
+        },
+        "vw/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.6918238993710691,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 64.0,
+          "G4_cos_to_teacher": 0.5955001363532648,
+          "G5_heldout_closer": 0.13845543890153036,
+          "pickscore_gain_after_flow": 0.5714017020206938,
+          "start_gap": 1.0509233763221246,
+          "G5_best_possible": 0.2695980240580059,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true
+          }
+        },
+        "full1024/subspace": {
+          "G1_accuracy": 0.7358490566037735,
+          "accuracy_inside_U64": 0.7358490566037735,
+          "G2_teacher": 0.9333333333333333,
+          "G3_effective_rank": 1023.9999999999997,
+          "G4_cos_to_teacher": 0.9334854367981201,
+          "G5_heldout_closer": 0.34148832777088267,
+          "pickscore_gain_after_flow": 1.0469528948513371,
+          "start_gap": 1.0509233763221246,
+          "G5_best_possible": 0.2695980240580059,
+          "passes": {
+            "G1": true,
+            "G2": true,
+            "G3": true,
+            "G4": true,
+            "G5": true
+          }
+        }
+      }
+    }
+  ]
+}

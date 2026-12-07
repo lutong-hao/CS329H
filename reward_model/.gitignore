@@ -29,3 +29,10 @@ wandb/
 
 # Machine-local settings (e.g. external drive path)
 configs/local.yaml
+
+# Tool caches
+.ruff_cache/
+
+# Report writing (drafts, LaTeX) stays out of the repo
+*.tex
+*.bib
