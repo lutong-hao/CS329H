@@ -1,0 +1,75 @@
+Couldn't connect to the Hub: Cannot reach https://huggingface.co/api/models/stable-diffusion-v1-5/stable-diffusion-v1-5/revision/451f4fe16113bff5a5d2269ed5ad43b0592e9a14: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable..
+Will try to load from local cache.
+
+Loading pipeline components...:   0%|          | 0/7 [00:00<?, ?it/s]`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading pipeline components...:  43%|████▎     | 3/7 [00:00<00:00, 22.41it/s]
+Loading pipeline components...: 100%|██████████| 7/7 [00:00<00:00, 23.22it/s]
+Loading pipeline components...: 100%|██████████| 7/7 [00:00<00:00, 23.10it/s]
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+EVALUATION 1
+EVALUATION 2
+EVALUATION 3
+EVALUATION 4
+EVALUATION 5
+EVALUATION 6
+EVALUATION 7
+Token indices sequence length is longer than the specified maximum sequence length for this model (149 > 77). Running this sequence through the model will result in indexing errors
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ["atop its skull add a touch of whimsy and playfulness to the otherwise menacing figure . as the camera approaches , the graffiti skeleton comes to life , its body pulsating with an otherworldly energy . it 's clear that this is no ordinary work of art - it 's a living , breathing being , bound to the alleyway by its own powerful magic"]
+EVALUATION 8
+EVALUATION 9
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['photo rgb + halfrear lighting + backlight + natural lighting + incandescent + optical fiber + moody lighting + cinematic lighting + soft lighting + volumetrics + contrast + beautiful lighting + accent lighting + global illumination + screen space global illumination + ray tracing global illumination + optics + scattering + glowing + shadow + rough + shimmering + ray tracing reflections + lumen reflections + screen space reflections + diffraction grading + 3 d render + chromatic aberration + gb displacement + scan lines + ray traced + ray tracing ambient occlusion + anti - aliasing + fkaa + txaa + rtx + ssao + shaders + opengl - shaders + gls l - shaders + post processing + post - production + cel shading + tone mapping + cgi + vex + sfx + insanely detailed and intricate + hypermaximalist + elegant + hyper realistic + super detailed + pixar style details + cinematic atmosphere + cinematic lighting , ultra - detailed , beautiful lighting , accent lighting , global illumination , screen space global illumination , ray tracing global illumination , optics , scattering , glowing , shadows , rough , shimmering , screen space reflections , diffraction grading , chromatic aberration , gb displacement , detailed , super sharp , scan lines , ray traced , fkaa , txaa , rtx , ssao , glsl - shaders , post processing , post - production , white balance , cel shading , tone , happy colors , 1 6 k , -- ar 1 6 : 9 -- s 7 5 0']
+EVALUATION 10
+EVALUATION 11
+EVALUATION 12
+EVALUATION 13
+EVALUATION 14
+EVALUATION 15
+EVALUATION 16
+EVALUATION 17
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ["another person 's leg , clad in a red , white , and blue plaid pattern , is visible to the left of the girl . the white couch is positioned in a room with a hardwood floor , visible in the upper right corner of the frame . the lighting appears to be natural , contributing to the calm and relaxed atmosphere of the scene . an object of some sort sits on the upper back portion of the sofa ."]
+EVALUATION 18
+EVALUATION 19
+EVALUATION 20
+EVALUATION 21
+EVALUATION 22
+EVALUATION 23
+EVALUATION 24
+EVALUATION 25
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['has " laox " etched in black letters on a white background , while another sign below it displays " laox " in blue and orange letters . on the right side , a sign reads " gamers " with orange letters written vertically on a white background . the street is filled with people walking in both directions , adding to the lively atmosphere . overall , the scene is a dynamic fusion of urban energy and colorful lighting .']
+EVALUATION 26
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['. the man is wearing a red shirt with a tropical leaf pattern and green shorts , while the woman is adorned with a straw hat and a light blue skirt . they are both standing with their backs to the viewer , adding an element of mystery to the scene . behind them , a large , glowing sun hovers above the horizon , casting a warm , golden light on the scene . the ocean is rendered in shades of blue and white , with gentle waves lapping at the shore . the words " summer vacation " are written in a playful , white font above the couple , reinforcing the theme of the image .']
+EVALUATION 27
+EVALUATION 28
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['covered ridge running down its center . the sky behind the mountain is a breathtaking gradient of pink and orange hues , indicative of a sunset , with the colors transitioning from a deeper pink at the top to a lighter shade near the horizon . the overall scene is serene and awe - inspiring , with the vibrant sky and the imposing mountain creating a striking contrast .']
+EVALUATION 29
+EVALUATION 30
+EVALUATION 31
+EVALUATION 32
+EVALUATION 33
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['black hair , which flows behind her . the trail she runs on is a mix of brown dirt and scattered greenery , flanked by lush green grass and moss - covered hills . the background is filled with tall , slender trees adorned with green leaves , through which patches of blue sky and sunlight filter , casting a warm glow on the forest floor . the overall scene is a vivid blend of colors and textures , capturing the serene yet invigorating atmosphere of a forest run .']
+EVALUATION 34
+EVALUATION 35
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ["casting warm light and creating a stark contrast against the dark , starless sky . the entire scene is bathed in a blend of white and yellow lights , highlighting the intricate details of the building 's design . a street lamp is visible in the foreground , further enhancing the atmosphere of the night . overall , the impression is one of serene elegance , with the imposing silhouette of the building standing out particularly at night ."]
+EVALUATION 36
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ["smaller balloons flank the central one , each with horizontal stripes in shades of orange , red , and blue . they also have similar blimp - like vessels attached . small , puffy white clouds float near the balloons , adding to the fantasy atmosphere . the water below mirrors the balloons , creating a symmetrical effect and emphasizing the reflection 's soft ripples . the overall tone is playful and imaginative , reminiscent of a child 's storybook illustration . the smooth textures and vibrant colors contribute to a cheerful and lighthearted mood ."]
+EVALUATION 37
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['red hair , which is styled neatly . she wears a white t - shirt and light - wash jeans . her gaze is directed to the right , as if lost in thought . the women are sitting close , with their legs bent at the knees . they are holding hands , suggesting a close relationship or bond . both women are barefoot , and their feet are visible in the foreground . the lighting is soft and even , casting subtle shadows that add depth to the image . the minimalist background puts the focus on the subjects and their connection .']
+EVALUATION 38
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ["vibrant orange carrot , which she holds in her left hand . perched securely on her shoulders is a fluffy , white bichon frise dog . the dog has a black studded collar . the dog 's attentive gaze and posture suggest a close bond and comfortable familiarity between them . the background features a window with vertical blinds , diffusing natural light and contributing to the warm , inviting atmosphere of the scene . the window frames are white , and a glimpse of what appears to be a kitchen counter or appliance can be seen below the woman 's arm ."]
+EVALUATION 39
+EVALUATION 40
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['image features a series of fine , parallel lines in a gradient of color that starts as a dark red and shifts into a brighter , warmer red . these lines curve and converge , suggesting movement and depth . the lines fade away as they approach the center and the bottom , which creates a sense of perspective . the central void is a stark black , providing a sharp contrast to the surrounding colors . the black void is an irregular shape , as if carved out by the flowing red elements , which allows the surrounding forms to stand out . the overall effect is one of dynamic tension and visual interest , with the interplay of color , line , and shape creating a sense of depth and movement .']
+EVALUATION 41
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['in the distance , the lake is flanked by dense , green forests on both sides , with a small island of trees visible in the center . beyond the forests , two large , dark green mountains rise majestically , their peaks blending into the sky . the sky itself is a gradient of blue , adorned with wispy white clouds , and a small , indistinct pink object hovers near the top of the image . the overall scene exudes tranquility and natural beauty , with the vibrant orange of the kayak providing a striking contrast to the surrounding greenery and blue hues .']
+EVALUATION 42
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ["musical notes float in the air , suggesting a playful melody . to the left , a second girl , wearing a leaf as a hat , sits on the ground with a pair of red boots . she seems to be crafting something , holding sticks in her hands . a yellow bag rests beside her , adding a touch of realism . black watermelon seeds are scattered around , hinting at the aftermath of a delicious feast . a cat stands under the watermelon . the overall style is reminiscent of a children 's book illustration , with soft lines and a dreamy atmosphere , evoking a sense of innocence and joy ."]
+EVALUATION 43
+EVALUATION 44
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ["rhythm to the structure . the top of the building is bordered by a white ledge , and there are a few decorative elements or structures visible on the roof . a few trees are positioned to the right of the building , their leaves adding a touch of nature to the urban setting . the sky above is clear and bright , providing a clean backdrop that contrasts with the building 's colors ."]
+EVALUATION 45
+EVALUATION 46
+EVALUATION 47
+EVALUATION 48
+EVALUATION 49
+EVALUATION 50

@@ -1,0 +1,120 @@
+{
+  "status": "verified",
+  "inputs": {
+    "pair-scores.jsonl": {
+      "path": "input:project/runs/pilot/sft-pickscore-evaluation/pair-scores.jsonl",
+      "sha256": "0df728c35191fbef65b4282b1285c5969f898eec866540d2d2ee884ffe8da8bc"
+    },
+    "report.json": {
+      "path": "input:project/runs/pilot/sft-pickscore-evaluation/report.json",
+      "sha256": "08538827947088b3a180e46e1aad24d779e01b7abf549e9ae1c302f0184e7943"
+    }
+  },
+  "validation": {
+    "prompts": 50,
+    "image_pairs": 200,
+    "seeds_per_prompt": 4,
+    "manifest_pairs_verified": true,
+    "metadata_hashes_verified": true,
+    "note": "Image checksums are matched to both saved metadata manifests; this analysis does not rescore images.",
+    "primary_max_absolute_report_errors": {
+      "original_score": 0.0,
+      "sft_score": 0.0,
+      "gain": 0.0,
+      "sample_win_fraction": 0.0
+    },
+    "sensitivity_max_absolute_report_errors": {
+      "original_score": 3.552713678800501e-15,
+      "sft_score": 3.552713678800501e-15,
+      "gain": 0.0,
+      "sample_win_fraction": 0.0
+    },
+    "jointly_unflagged_pairs": 191
+  },
+  "bootstrap": {
+    "replicates": 20000,
+    "seed": 329,
+    "unit": "prompt",
+    "method": "Independent NumPy reductions and quantiles; Python random sampling matches scorer draws."
+  },
+  "primary": {
+    "prompts": 50,
+    "image_pairs": 200,
+    "metrics": {
+      "original_score": {
+        "mean": 20.77363451004028,
+        "ci95": [
+          20.446758977174756,
+          21.100816523551938
+        ]
+      },
+      "sft_score": {
+        "mean": 21.12412320137024,
+        "ci95": [
+          20.77600760126114,
+          21.474318269014358
+        ]
+      },
+      "gain": {
+        "mean": 0.3504886913299561,
+        "ci95": [
+          0.21378217220306395,
+          0.4960795636177062
+        ]
+      },
+      "sample_win_fraction": {
+        "mean": 0.7025,
+        "ci95": [
+          0.635,
+          0.77
+        ]
+      }
+    },
+    "image_pair_wins": 139,
+    "image_pair_ties": 3,
+    "image_pair_losses": 58
+  },
+  "jointly_unflagged_sensitivity": {
+    "prompts": 49,
+    "image_pairs": 191,
+    "metrics": {
+      "original_score": {
+        "mean": 20.78509253547305,
+        "ci95": [
+          20.44780119900801,
+          21.117320160800908
+        ]
+      },
+      "sft_score": {
+        "mean": 21.18394771562953,
+        "ci95": [
+          20.83108358066909,
+          21.532331086502595
+        ]
+      },
+      "gain": {
+        "mean": 0.3988551801564742,
+        "ci95": [
+          0.2625730064450478,
+          0.5454917728495435
+        ]
+      },
+      "sample_win_fraction": {
+        "mean": 0.7227891156462585,
+        "ci95": [
+          0.6530612244897959,
+          0.7908163265306123
+        ]
+      }
+    },
+    "image_pair_wins": 138,
+    "image_pair_ties": 0,
+    "image_pair_losses": 53
+  },
+  "limitations": [
+    "Conditional on one trained adapter and saved seeds; no training-run uncertainty.",
+    "Reused validation prompts provide development evidence, not an untouched final test.",
+    "The safety-filtered sensitivity analysis is subject to output-dependent selection bias.",
+    "No direct numerical comparison with the separately configured OT experiments."
+  ]
+}

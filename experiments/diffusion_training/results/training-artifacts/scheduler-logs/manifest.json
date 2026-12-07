@@ -1,0 +1,543 @@
+{
+  "schema_version": 3,
+  "availability": "partial",
+  "kind": "scheduler-logs",
+  "source_directory": "input:repo/output/cluster-logs",
+  "source_directory_exists": true,
+  "originals_preserved_byte_for_byte": false,
+  "files": [
+    {
+      "path": "log-001.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-gpu-JOB_ID.out",
+      "sha256": "f2b8fbd5edaf704e9c47d11079483a79cd2c2ff693a4ab0bc154f65f31cd9002",
+      "bytes": 15115,
+      "pre_redaction_sha256": "9be61f5b494133e8d878a0f6f5c31ac9984a143a315f7aac9b0f595b600c32b2",
+      "pre_redaction_bytes": 15227,
+      "private_original_sha256": "9be61f5b494133e8d878a0f6f5c31ac9984a143a315f7aac9b0f595b600c32b2",
+      "private_original_bytes": 15227,
+      "redacted": true,
+      "public_sha256": "f2b8fbd5edaf704e9c47d11079483a79cd2c2ff693a4ab0bc154f65f31cd9002",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "log-002.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-gpu-JOB_ID.out",
+      "sha256": "e210196e2de5db1f78774b13c7f72f60673819855693aac916647b44c4d075af",
+      "bytes": 1863,
+      "pre_redaction_sha256": "4fde42f95fba9fb2f33912a3fe22a319b2bc063a2cb08ea28959b23aaa1dde48",
+      "pre_redaction_bytes": 1871,
+      "private_original_sha256": "4fde42f95fba9fb2f33912a3fe22a319b2bc063a2cb08ea28959b23aaa1dde48",
+      "private_original_bytes": 1871,
+      "redacted": true,
+      "public_sha256": "e210196e2de5db1f78774b13c7f72f60673819855693aac916647b44c4d075af",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "log-003.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-gpu-JOB_ID.out",
+      "sha256": "70915b358ce30f680eb78f9c3154cfe6bff030fd8fa1a1736631719360f01772",
+      "bytes": 2723,
+      "pre_redaction_sha256": "275d20e39d551ded8641cc0816da8ea60067b7ce9e52b0912bac59616b2f9985",
+      "pre_redaction_bytes": 2731,
+      "private_original_sha256": "275d20e39d551ded8641cc0816da8ea60067b7ce9e52b0912bac59616b2f9985",
+      "private_original_bytes": 2731,
+      "redacted": true,
+      "public_sha256": "70915b358ce30f680eb78f9c3154cfe6bff030fd8fa1a1736631719360f01772",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "log-004.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-gpu-JOB_ID.out",
+      "sha256": "c1be877fbe9acfefad3bee26cd3a78966bdf06e8866d3a151d46de345e3e975e",
+      "bytes": 96443,
+      "pre_redaction_sha256": "6011759c8a2e7806d48f425b8e48a4bf1ae770e6cf0671d17903115a1922c48c",
+      "pre_redaction_bytes": 96539,
+      "private_original_sha256": "6011759c8a2e7806d48f425b8e48a4bf1ae770e6cf0671d17903115a1922c48c",
+      "private_original_bytes": 96539,
+      "redacted": true,
+      "public_sha256": "c1be877fbe9acfefad3bee26cd3a78966bdf06e8866d3a151d46de345e3e975e",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "log-005.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-gpu-JOB_ID.out",
+      "sha256": "d8eec96d2e86081b52edf160fc322eb03bff48c52b9facbf1f52d1de8bc99979",
+      "bytes": 153422,
+      "pre_redaction_sha256": "5bb05043e7c02f82d2ec76e9e9d9447f55044c091c124198d0ac3dd361998bf0",
+      "pre_redaction_bytes": 153462,
+      "private_original_sha256": "5bb05043e7c02f82d2ec76e9e9d9447f55044c091c124198d0ac3dd361998bf0",
+      "private_original_bytes": 153462,
+      "redacted": true,
+      "public_sha256": "d8eec96d2e86081b52edf160fc322eb03bff48c52b9facbf1f52d1de8bc99979",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "log-006.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-prepare-JOB_ID.out",
+      "sha256": "8adede61b7052f4b18ef0da8a6cbee842863fe089d268ce15f7f00997e398f94",
+      "bytes": 3086,
+      "pre_redaction_sha256": "dc2ab5a57e9e35b6daf8b34ad2b6cbc88ee56f85fc0dec3711acea599480b7e1",
+      "pre_redaction_bytes": 3102,
+      "private_original_sha256": "dc2ab5a57e9e35b6daf8b34ad2b6cbc88ee56f85fc0dec3711acea599480b7e1",
+      "private_original_bytes": 3102,
+      "redacted": true,
+      "public_sha256": "8adede61b7052f4b18ef0da8a6cbee842863fe089d268ce15f7f00997e398f94",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "log-007.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-prepare-JOB_ID.out",
+      "sha256": "74b17117925e0a2627e870ae82670af03befc38bedb8cd8c5aa1c000dfdedf6d",
+      "bytes": 1438,
+      "pre_redaction_sha256": "60adfbcd5ec3b92069401b90b73c67ba0a62b8b7a7a2f9b3b9092d804b5ea865",
+      "pre_redaction_bytes": 1446,
+      "private_original_sha256": "60adfbcd5ec3b92069401b90b73c67ba0a62b8b7a7a2f9b3b9092d804b5ea865",
+      "private_original_bytes": 1446,
+      "redacted": true,
+      "public_sha256": "74b17117925e0a2627e870ae82670af03befc38bedb8cd8c5aa1c000dfdedf6d",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "log-008.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-probe-JOB_ID.out",
+      "sha256": "040f8dbc7385e12c4023400f51ccd2745ec4e5607079c1af9a41a23163131526",
+      "bytes": 3506,
+      "pre_redaction_sha256": "7ff165f35d40d00933adf2eb70fa2199af919493f255bb211b6b3f7abb257f00",
+      "pre_redaction_bytes": 3514,
+      "private_original_sha256": "7ff165f35d40d00933adf2eb70fa2199af919493f255bb211b6b3f7abb257f00",
+      "private_original_bytes": 3514,
+      "redacted": true,
+      "public_sha256": "040f8dbc7385e12c4023400f51ccd2745ec4e5607079c1af9a41a23163131526",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "log-009.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-probe-JOB_ID.out",
+      "sha256": "fc57cb57a375760f4f70d78287f1ea9284e5aca3626411c122a6de7f5c86b6c6",
+      "bytes": 3157,
+      "pre_redaction_sha256": "de0fb3f8f15e3852c3b7eb94f829125886db7a7be3ad3830b9f80b292c84e6b6",
+      "pre_redaction_bytes": 3165,
+      "private_original_sha256": "de0fb3f8f15e3852c3b7eb94f829125886db7a7be3ad3830b9f80b292c84e6b6",
+      "private_original_bytes": 3165,
+      "redacted": true,
+      "public_sha256": "fc57cb57a375760f4f70d78287f1ea9284e5aca3626411c122a6de7f5c86b6c6",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "log-010.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-probe-JOB_ID.out",
+      "sha256": "602ddb84a2e0861e900c92ad5732214452cb02749cf5f07d10bcc5c22924a39a",
+      "bytes": 3068,
+      "pre_redaction_sha256": "6f82dedee9518c0b220ad7c351d63add8669dc6db34d8ace8bcb027ff9632015",
+      "pre_redaction_bytes": 3076,
+      "private_original_sha256": "6f82dedee9518c0b220ad7c351d63add8669dc6db34d8ace8bcb027ff9632015",
+      "private_original_bytes": 3076,
+      "redacted": true,
+      "public_sha256": "602ddb84a2e0861e900c92ad5732214452cb02749cf5f07d10bcc5c22924a39a",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "log-011.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-probe-JOB_ID.out",
+      "sha256": "9f91f2023df1e06f5275624b340e310d1ac163226191958728cd9f3f4e1deee7",
+      "bytes": 3172,
+      "pre_redaction_sha256": "059768a34e5d71edf236c908b65635ce6d09c11a201676374cc7355db5c53170",
+      "pre_redaction_bytes": 3180,
+      "private_original_sha256": "059768a34e5d71edf236c908b65635ce6d09c11a201676374cc7355db5c53170",
+      "private_original_bytes": 3180,
+      "redacted": true,
+      "public_sha256": "9f91f2023df1e06f5275624b340e310d1ac163226191958728cd9f3f4e1deee7",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "log-012.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-setup-JOB_ID.out",
+      "sha256": "5089f3831dc9d2d82971abc7d462963c8efb5eddd3774517de4be1540d7ec29d",
+      "bytes": 9571,
+      "pre_redaction_sha256": "37b96bd3e5a30fe561bfa209b2d8097273b7d7448fe0a1a71f30d50ff15e73b1",
+      "pre_redaction_bytes": 9567,
+      "private_original_sha256": "37b96bd3e5a30fe561bfa209b2d8097273b7d7448fe0a1a71f30d50ff15e73b1",
+      "private_original_bytes": 9567,
+      "redacted": true,
+      "public_sha256": "5089f3831dc9d2d82971abc7d462963c8efb5eddd3774517de4be1540d7ec29d",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "log-013.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-setup-JOB_ID.out",
+      "sha256": "4a991c07e9112e5977d72a1f9da1c8fbf6e1c2edb1767167c04f1658d5cacaea",
+      "bytes": 32858,
+      "pre_redaction_sha256": "1b578ff8ca1f250b7563c296508f27314215fbc762abb1bb7ff2aa73184489b9",
+      "pre_redaction_bytes": 33497,
+      "private_original_sha256": "1b578ff8ca1f250b7563c296508f27314215fbc762abb1bb7ff2aa73184489b9",
+      "private_original_bytes": 33497,
+      "redacted": true,
+      "public_sha256": "4a991c07e9112e5977d72a1f9da1c8fbf6e1c2edb1767167c04f1658d5cacaea",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "log-014.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-variant-JOB_ID.out",
+      "sha256": "92fb28f1b8c20265e556c5f2598ebc65b449e174d14b572080120c03464089fa",
+      "bytes": 153398,
+      "pre_redaction_sha256": "fd1eb78ce2c663b14a66dcbc9c45208861fa6474eccff8ccd5ef2deda9de5b6e",
+      "pre_redaction_bytes": 153446,
+      "private_original_sha256": "fd1eb78ce2c663b14a66dcbc9c45208861fa6474eccff8ccd5ef2deda9de5b6e",
+      "private_original_bytes": 153446,
+      "redacted": true,
+      "public_sha256": "92fb28f1b8c20265e556c5f2598ebc65b449e174d14b572080120c03464089fa",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "log-015.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-variant-JOB_ID.out",
+      "sha256": "c858781f28b2fe7500b5bad95d7a64be4f4d3c5904f15583c3ff3f1e082de179",
+      "bytes": 152671,
+      "pre_redaction_sha256": "04e90968e46938cf6e0875bd725fc2423570f0c05b46dcdb78a0874e41e19255",
+      "pre_redaction_bytes": 152719,
+      "private_original_sha256": "04e90968e46938cf6e0875bd725fc2423570f0c05b46dcdb78a0874e41e19255",
+      "private_original_bytes": 152719,
+      "redacted": true,
+      "public_sha256": "c858781f28b2fe7500b5bad95d7a64be4f4d3c5904f15583c3ff3f1e082de179",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "log-016.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-variant-JOB_ID.out",
+      "sha256": "150688b4670540518342e6bf3468e71232c79d23568ca605b4c5a0e1e16398e8",
+      "bytes": 578542,
+      "pre_redaction_sha256": "3391ab78368d787f5882b4a76117b65adbebf98d6e6918ed3a29036fcdb04c5e",
+      "pre_redaction_bytes": 578878,
+      "private_original_sha256": "3391ab78368d787f5882b4a76117b65adbebf98d6e6918ed3a29036fcdb04c5e",
+      "private_original_bytes": 578878,
+      "redacted": true,
+      "public_sha256": "150688b4670540518342e6bf3468e71232c79d23568ca605b4c5a0e1e16398e8",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "log-017.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-variant-prepare-JOB_ID.out",
+      "sha256": "34ed5a8dbb21427e2a3c1b393d527a6a308c4582f5867566a17bfe4f05371792",
+      "bytes": 90,
+      "pre_redaction_sha256": "0731d68e9a81926a884ddd7f05e126f6fa28e77080afe889a4ca1693699f8629",
+      "pre_redaction_bytes": 98,
+      "private_original_sha256": "0731d68e9a81926a884ddd7f05e126f6fa28e77080afe889a4ca1693699f8629",
+      "private_original_bytes": 98,
+      "redacted": true,
+      "public_sha256": "34ed5a8dbb21427e2a3c1b393d527a6a308c4582f5867566a17bfe4f05371792",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "log-018.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-variant-prepare-JOB_ID.out",
+      "sha256": "63c179c59c27a59ccb076e94d458b8f36574dd3dffd32183ae36555da76b7f66",
+      "bytes": 99,
+      "pre_redaction_sha256": "a1cc9938ed1c5bbf25b37d7a3432833ebede896e835005af74485994ac15077a",
+      "pre_redaction_bytes": 107,
+      "private_original_sha256": "a1cc9938ed1c5bbf25b37d7a3432833ebede896e835005af74485994ac15077a",
+      "private_original_bytes": 107,
+      "redacted": true,
+      "public_sha256": "63c179c59c27a59ccb076e94d458b8f36574dd3dffd32183ae36555da76b7f66",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "log-019.out",
+      "kind": "redacted",
+      "source": "input:repo/output/cluster-logs/pickscore-variant-prepare-JOB_ID.out",
+      "sha256": "5e1f4845533482f2b3c7dc202cc1322a5eb522ba423392466d3b6d8c4ddb349b",
+      "bytes": 105,
+      "pre_redaction_sha256": "5200eb22d9e09b6bf1d7a1214f3b065508ad812f834de36085e0ca3d057a353f",
+      "pre_redaction_bytes": 113,
+      "private_original_sha256": "5200eb22d9e09b6bf1d7a1214f3b065508ad812f834de36085e0ca3d057a353f",
+      "private_original_bytes": 113,
+      "redacted": true,
+      "public_sha256": "5e1f4845533482f2b3c7dc202cc1322a5eb522ba423392466d3b6d8c4ddb349b",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    }
+  ],
+  "excluded_files": [],
+  "requested_categories": {
+    "summary_markdown": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "summary.md"
+      ],
+      "contains_redacted_files": false
+    },
+    "summary_json": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "summary.json"
+      ],
+      "contains_redacted_files": false
+    },
+    "metrics_png": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "metrics.png"
+      ],
+      "contains_redacted_files": false
+    },
+    "metrics_pdf": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "metrics.pdf"
+      ],
+      "contains_redacted_files": false
+    },
+    "geometry_report": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "geometry-report.json"
+      ],
+      "contains_redacted_files": false
+    },
+    "geometry_tensor": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "geometry.pt"
+      ],
+      "contains_redacted_files": false
+    },
+    "comparison_features_tensor": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "comparison-features.pt"
+      ],
+      "contains_redacted_files": false
+    },
+    "training_jsonl": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "train.jsonl"
+      ],
+      "contains_redacted_files": false
+    },
+    "training_csv": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "training.csv"
+      ],
+      "contains_redacted_files": false
+    },
+    "evaluation_jsonl": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "evaluation.jsonl",
+        "pair-scores.jsonl"
+      ],
+      "contains_redacted_files": false
+    },
+    "evaluation_report": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "evaluation-report.json",
+        "report.json"
+      ],
+      "contains_redacted_files": false
+    },
+    "checkpoints": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "checkpoint*",
+        "*.safetensors"
+      ],
+      "contains_redacted_files": false
+    },
+    "previews": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "preview/*"
+      ],
+      "contains_redacted_files": false
+    },
+    "data": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "data/*",
+        "train-prompts.jsonl",
+        "heldout-prompts.jsonl"
+      ],
+      "contains_redacted_files": false
+    },
+    "resolved_config": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "resolved-config.json",
+        "resolved_config.json"
+      ],
+      "contains_redacted_files": false
+    },
+    "actual_training_config": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "train-config.json",
+        "sft_run.json"
+      ],
+      "contains_redacted_files": false
+    },
+    "environment": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "environment*",
+        "*freeze*"
+      ],
+      "contains_redacted_files": false
+    },
+    "status": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "status.json"
+      ],
+      "contains_redacted_files": false
+    },
+    "stages": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "stages.json",
+        "stages.jsonl",
+        "stage*.json",
+        "stages/*"
+      ],
+      "contains_redacted_files": false
+    },
+    "logs": {
+      "status": "present",
+      "included": [
+        "log-001.out",
+        "log-002.out",
+        "log-003.out",
+        "log-004.out",
+        "log-005.out",
+        "log-006.out",
+        "log-007.out",
+        "log-008.out",
+        "log-009.out",
+        "log-010.out",
+        "log-011.out",
+        "log-012.out",
+        "log-013.out",
+        "log-014.out",
+        "log-015.out",
+        "log-016.out",
+        "log-017.out",
+        "log-018.out",
+        "log-019.out"
+      ],
+      "excluded": [],
+      "expected_patterns": [
+        "*.log",
+        "*.out",
+        "*.err",
+        "logs/*"
+      ],
+      "contains_redacted_files": true
+    },
+    "diagnostics": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "diagnostics/*"
+      ],
+      "contains_redacted_files": false
+    }
+  },
+  "external_references": {
+    "recorded_cluster_output": null,
+    "recorded_evaluation_checkpoint": null,
+    "verification": "Recorded references only; remote existence was not checked by this packaging script."
+  },
+  "notes": [
+    "Missing original artifacts are not reconstructed or claimed to exist.",
+    "train-config.json is the actual saved training config; it is not renamed or represented as an original resolved-config file.",
+    "Tensor banks, full image datasets, and model/optimizer checkpoints belong in the separate cluster archive, not this Git bundle.",
+    "Derived JSON reports wrap the exact summary field and identify their source; no missing metrics were invented."
+  ],
+  "private_originals_untouched": true,
+  "public_copies_may_be_redacted": true,
+  "hash_provenance": "public_sha256 and sha256 identify the published file. private_original_sha256 identifies the untouched original input when available; pre_redaction_sha256 identifies the packaged file before privacy edits. Embedded measurement hashes and derived input hashes continue to identify private originals, not redacted public serializations. Numeric experiment metrics are unchanged. Recognized numeric scheduler job identifiers are identity metadata and become JOB_ID.",
+  "numeric_identity_exceptions": [
+    "batchjobid",
+    "jobid",
+    "schedulerjobid",
+    "slurmarrayjobid",
+    "slurmarraytaskid",
+    "slurmjobid"
+  ]
+}

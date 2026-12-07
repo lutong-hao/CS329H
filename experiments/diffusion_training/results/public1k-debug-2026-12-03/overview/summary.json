@@ -1,0 +1,1243 @@
+{
+  "schema_version": 1,
+  "captured_utc": "2026-12-03T21:17:31.138404+00:00",
+  "collection_status": "captured_selected_files",
+  "runs": [
+    {
+      "run": "public1k64-dpo-cover-beta5000-lr1e-5-256-min14-dev200-fp32",
+      "method": "Diffusion DPO",
+      "label": "Diffusion DPO",
+      "preservation_weight": null,
+      "source_status": "ready_for_evaluation",
+      "training_progress": "configured updates recorded",
+      "configured_updates": 250,
+      "recorded_updates": 250,
+      "first_step": 1,
+      "last_step": 250,
+      "missing_step_labels": 0,
+      "execution_stop_step": 250,
+      "learning_rate": 1e-05,
+      "clipping": {
+        "threshold": 1.0,
+        "observed_updates": 250,
+        "exceed_count": 250,
+        "exceed_fraction": 1.0,
+        "median_pre_clipping_norm": 17.694665908813477,
+        "minimum_pre_clipping_norm": 13.871116638183594,
+        "maximum_pre_clipping_norm": 27.187793731689453,
+        "interpretation": "Observed total gradient norm before clipping. Exceedance does not by itself establish optimization failure."
+      },
+      "training_trace": "public1k64-dpo-cover-beta5000-lr1e-5-256-min14-dev200-fp32/train.jsonl",
+      "trace_source": "train.jsonl",
+      "last_training_record": {
+        "step": 250,
+        "loss": 0.698693746480845,
+        "logit": 0.013954041595762627,
+        "winner_mse": 0.19528331224912793,
+        "loser_mse": 0.1923579112112498,
+        "reference_winner_mse": 0.19536677212502357,
+        "reference_loser_mse": 0.19243578947050707,
+        "implicit_accuracy": 0.494848901098901,
+        "prompt_ids": [
+          920,
+          120,
+          391,
+          458
+        ],
+        "timesteps": [
+          109,
+          464,
+          47,
+          111,
+          830,
+          540,
+          523,
+          859,
+          91,
+          193,
+          978,
+          598,
+          175,
+          747,
+          35,
+          291,
+          641,
+          700,
+          211,
+          40,
+          287,
+          420,
+          530,
+          650,
+          897,
+          591,
+          533,
+          402,
+          660,
+          352,
+          204,
+          559,
+          895,
+          919,
+          675,
+          537,
+          586,
+          972,
+          635,
+          704,
+          102,
+          747,
+          786,
+          291,
+          907,
+          293,
+          493,
+          822,
+          881,
+          695,
+          832,
+          983,
+          127,
+          308,
+          795,
+          660,
+          351,
+          128,
+          391
+        ],
+        "pair_counts": [
+          14,
+          16,
+          13,
+          16
+        ],
+        "teacher_image_counts": [
+          28,
+          32,
+          26,
+          32
+        ],
+        "pairs_processed": 59,
+        "unique_image_visits": 118,
+        "image_appearances": 118,
+        "grad_norm": 16.133472442626953,
+        "learning_rate": 1e-05,
+        "beta": 5000.0,
+        "loss_scale": 1.0,
+        "prompt_sampling": {
+          "policy": "shuffled_epochs",
+          "draw_start": 996,
+          "draw_stop_exclusive": 1000,
+          "epoch_start": 0,
+          "epoch_last_draw": 0,
+          "next_epoch": 1,
+          "next_epoch_offset": 0
+        },
+        "step_seconds": 24.59466291218996,
+        "peak_cuda_gib": 6.489398002624512
+      },
+      "evaluations": [
+        {
+          "run": "public1k64-dpo-cover-beta5000-lr1e-5-256-min14-dev200-fp32",
+          "checkpoint_step": 10,
+          "status": "complete",
+          "path": "public1k64-dpo-cover-beta5000-lr1e-5-256-min14-dev200-fp32-benchmark-evaluation/checkpoint-000010/evaluation-report.json",
+          "heldout_prompts": 200,
+          "samples_per_prompt": 4,
+          "metrics": {
+            "original_pickscore": {
+              "mean": 17.291362442970275,
+              "ci95": [
+                17.09848682618141,
+                17.4739220713377
+              ]
+            },
+            "adapted_pickscore": {
+              "mean": 17.296220154762267,
+              "ci95": [
+                17.103708581447602,
+                17.479698672294617
+              ]
+            },
+            "teacher_pickscore": {
+              "mean": 20.69015558719635,
+              "ci95": [
+                20.489603883266447,
+                20.88597703921795
+              ]
+            },
+            "pickscore_gain": {
+              "mean": 0.00485774040222168,
+              "ci95": [
+                -0.0024070848524570462,
+                0.012009971112012862
+              ]
+            },
+            "pickscore_win_fraction": {
+              "mean": 0.49875,
+              "ci95": [
+                0.465,
+                0.5325
+              ]
+            },
+            "original_transport": {
+              "mean": 0.10139874521933961,
+              "ci95": [
+                0.08913325905500095,
+                0.11454476200090721
+              ]
+            },
+            "adapted_transport": {
+              "mean": 0.10097190650529228,
+              "ci95": [
+                0.08876106801425339,
+                0.11395601462534977
+              ]
+            },
+            "transport_improvement": {
+              "mean": 0.00042683871404733506,
+              "ci95": [
+                -0.00016522965203330384,
+                0.001059266000142088
+              ]
+            },
+            "preservation_squared": {
+              "mean": 4.158735534586012,
+              "ci95": [
+                3.5769471672894433,
+                4.734218532470986
+              ]
+            },
+            "projected_drift_squared": {
+              "mean": 0.7073642270243726,
+              "ci95": [
+                0.5779741547271261,
+                0.8503615465988404
+              ]
+            },
+            "adapted_diversity_squared": {
+              "mean": 137.69465345116657,
+              "ci95": [
+                133.01744251078873,
+                142.28484760896836
+              ]
+            },
+            "original_diversity_squared": {
+              "mean": 138.1910754668922,
+              "ci95": [
+                133.56712219143134,
+                142.95770553429222
+              ]
+            },
+            "teacher_diversity_squared": {
+              "mean": 196.35942238130025,
+              "ci95": [
+                188.79664908197182,
+                203.63112679303987
+              ]
+            },
+            "adapted_pixel_diversity": {
+              "mean": 0.26365454468876126,
+              "ci95": [
+                0.2569339045109227,
+                0.27020492601953444
+              ]
+            },
+            "original_pixel_diversity": {
+              "mean": 0.2637523956596851,
+              "ci95": [
+                0.2570754625480622,
+                0.2702755913883448
+              ]
+            }
+          },
+          "limitations": "PickScore win fraction is an automatic reward comparison, not human preference or independent reward evaluation. Feature/pixel spread is descriptive diversity, not independent quality. Evaluation OT uses held-out anchors to define its metric, with the training-fitted U fixed."
+        }
+      ],
+      "latest_completed_evaluation": {
+        "run": "public1k64-dpo-cover-beta5000-lr1e-5-256-min14-dev200-fp32",
+        "checkpoint_step": 10,
+        "status": "complete",
+        "path": "public1k64-dpo-cover-beta5000-lr1e-5-256-min14-dev200-fp32-benchmark-evaluation/checkpoint-000010/evaluation-report.json",
+        "heldout_prompts": 200,
+        "samples_per_prompt": 4,
+        "metrics": {
+          "original_pickscore": {
+            "mean": 17.291362442970275,
+            "ci95": [
+              17.09848682618141,
+              17.4739220713377
+            ]
+          },
+          "adapted_pickscore": {
+            "mean": 17.296220154762267,
+            "ci95": [
+              17.103708581447602,
+              17.479698672294617
+            ]
+          },
+          "teacher_pickscore": {
+            "mean": 20.69015558719635,
+            "ci95": [
+              20.489603883266447,
+              20.88597703921795
+            ]
+          },
+          "pickscore_gain": {
+            "mean": 0.00485774040222168,
+            "ci95": [
+              -0.0024070848524570462,
+              0.012009971112012862
+            ]
+          },
+          "pickscore_win_fraction": {
+            "mean": 0.49875,
+            "ci95": [
+              0.465,
+              0.5325
+            ]
+          },
+          "original_transport": {
+            "mean": 0.10139874521933961,
+            "ci95": [
+              0.08913325905500095,
+              0.11454476200090721
+            ]
+          },
+          "adapted_transport": {
+            "mean": 0.10097190650529228,
+            "ci95": [
+              0.08876106801425339,
+              0.11395601462534977
+            ]
+          },
+          "transport_improvement": {
+            "mean": 0.00042683871404733506,
+            "ci95": [
+              -0.00016522965203330384,
+              0.001059266000142088
+            ]
+          },
+          "preservation_squared": {
+            "mean": 4.158735534586012,
+            "ci95": [
+              3.5769471672894433,
+              4.734218532470986
+            ]
+          },
+          "projected_drift_squared": {
+            "mean": 0.7073642270243726,
+            "ci95": [
+              0.5779741547271261,
+              0.8503615465988404
+            ]
+          },
+          "adapted_diversity_squared": {
+            "mean": 137.69465345116657,
+            "ci95": [
+              133.01744251078873,
+              142.28484760896836
+            ]
+          },
+          "original_diversity_squared": {
+            "mean": 138.1910754668922,
+            "ci95": [
+              133.56712219143134,
+              142.95770553429222
+            ]
+          },
+          "teacher_diversity_squared": {
+            "mean": 196.35942238130025,
+            "ci95": [
+              188.79664908197182,
+              203.63112679303987
+            ]
+          },
+          "adapted_pixel_diversity": {
+            "mean": 0.26365454468876126,
+            "ci95": [
+              0.2569339045109227,
+              0.27020492601953444
+            ]
+          },
+          "original_pixel_diversity": {
+            "mean": 0.2637523956596851,
+            "ci95": [
+              0.2570754625480622,
+              0.2702755913883448
+            ]
+          }
+        },
+        "limitations": "PickScore win fraction is an automatic reward comparison, not human preference or independent reward evaluation. Feature/pixel spread is descriptive diversity, not independent quality. Evaluation OT uses held-out anchors to define its metric, with the training-fitted U fixed."
+      },
+      "final_evaluation_status": "pending or not present in this snapshot",
+      "final_evaluation": null
+    },
+    {
+      "run": "public1k64-pres1e-2-256-min14-dev200-fp32",
+      "method": "Selective OT",
+      "label": "Selective OT \u03bb=0.01",
+      "preservation_weight": 0.01,
+      "source_status": "complete",
+      "training_progress": "configured updates recorded",
+      "configured_updates": 250,
+      "recorded_updates": 250,
+      "first_step": 1,
+      "last_step": 250,
+      "missing_step_labels": 0,
+      "execution_stop_step": 250,
+      "learning_rate": 1e-05,
+      "clipping": {
+        "threshold": 1.0,
+        "observed_updates": 250,
+        "exceed_count": 250,
+        "exceed_fraction": 1.0,
+        "median_pre_clipping_norm": 124.54893493652344,
+        "minimum_pre_clipping_norm": 18.46601676940918,
+        "maximum_pre_clipping_norm": 3684.11865234375,
+        "interpretation": "Observed total gradient norm before clipping. Exceedance does not by itself establish optimization failure."
+      },
+      "training_trace": "public1k64-pres1e-2-256-min14-dev200-fp32/train.jsonl",
+      "trace_source": "train.jsonl",
+      "last_training_record": {
+        "step": 250,
+        "loss": 0.1913379691541195,
+        "transport": 0.06561977230012417,
+        "preservation": 12.571820378303528,
+        "student_pickscore": 17.075090885162354,
+        "original_pickscore": 17.082531929016113,
+        "teacher_pickscore": 19.897488117218018,
+        "pickscore_gain": -0.007441043853759766,
+        "projected_drift_squared": 2.0797156542539597,
+        "student_diversity_squared": 140.9508496736424,
+        "original_diversity_squared": 141.81507870491316,
+        "teacher_diversity_squared": 197.95798801252496,
+        "prompt_ids": [
+          920,
+          120,
+          391,
+          458
+        ],
+        "ot_sample_counts": [
+          {
+            "student": 28,
+            "teacher": 28
+          },
+          {
+            "student": 32,
+            "teacher": 32
+          },
+          {
+            "student": 26,
+            "teacher": 26
+          },
+          {
+            "student": 32,
+            "teacher": 32
+          }
+        ],
+        "learning_rate": 1e-05,
+        "step_seconds": 286.37993777543306,
+        "grad_norm": 970.631591796875,
+        "peak_cuda_gib": 10.39468002319336,
+        "prompt_sampling": {
+          "policy": "shuffled_epochs",
+          "draw_start": 996,
+          "draw_stop_exclusive": 1000,
+          "epoch_start": 0,
+          "epoch_last_draw": 0,
+          "next_epoch": 1,
+          "next_epoch_offset": 0
+        }
+      },
+      "evaluations": [
+        {
+          "run": "public1k64-pres1e-2-256-min14-dev200-fp32",
+          "checkpoint_step": 10,
+          "status": "complete",
+          "path": "public1k64-pres1e-2-256-min14-dev200-fp32-benchmark-evaluation/checkpoint-000010/evaluation-report.json",
+          "heldout_prompts": 200,
+          "samples_per_prompt": 4,
+          "metrics": {
+            "original_pickscore": {
+              "mean": 17.291362442970275,
+              "ci95": [
+                17.09848682618141,
+                17.4739220713377
+              ]
+            },
+            "adapted_pickscore": {
+              "mean": 17.299800295829773,
+              "ci95": [
+                17.10668371450901,
+                17.480629824399948
+              ]
+            },
+            "teacher_pickscore": {
+              "mean": 20.69015558719635,
+              "ci95": [
+                20.489603883266447,
+                20.88597703921795
+              ]
+            },
+            "pickscore_gain": {
+              "mean": 0.008437796831130981,
+              "ci95": [
+                -0.004565054208040238,
+                0.022059407532215112
+              ]
+            },
+            "pickscore_win_fraction": {
+              "mean": 0.49125,
+              "ci95": [
+                0.455,
+                0.52625
+              ]
+            },
+            "original_transport": {
+              "mean": 0.10139874521933961,
+              "ci95": [
+                0.08913325905500095,
+                0.11454476200090721
+              ]
+            },
+            "adapted_transport": {
+              "mean": 0.10083192125428468,
+              "ci95": [
+                0.0885869167248602,
+                0.11386122914880979
+              ]
+            },
+            "transport_improvement": {
+              "mean": 0.0005668239650549367,
+              "ci95": [
+                -0.0003006301992427325,
+                0.00150332385947695
+              ]
+            },
+            "preservation_squared": {
+              "mean": 7.718446282893419,
+              "ci95": [
+                6.767482850968838,
+                8.700883024476466
+              ]
+            },
+            "projected_drift_squared": {
+              "mean": 1.357210446950048,
+              "ci95": [
+                1.147686538982205,
+                1.601625885549467
+              ]
+            },
+            "adapted_diversity_squared": {
+              "mean": 138.55271405702436,
+              "ci95": [
+                133.6304213839825,
+                143.72292371759545
+              ]
+            },
+            "original_diversity_squared": {
+              "mean": 138.1910754668922,
+              "ci95": [
+                133.56712219143134,
+                142.95770553429222
+              ]
+            },
+            "teacher_diversity_squared": {
+              "mean": 196.35942238130025,
+              "ci95": [
+                188.79664908197182,
+                203.63112679303987
+              ]
+            },
+            "adapted_pixel_diversity": {
+              "mean": 0.26314890328794716,
+              "ci95": [
+                0.256573261375539,
+                0.26971052556857467
+              ]
+            },
+            "original_pixel_diversity": {
+              "mean": 0.2637523956596851,
+              "ci95": [
+                0.2570754625480622,
+                0.2702755913883448
+              ]
+            }
+          },
+          "limitations": "PickScore win fraction is an automatic reward comparison, not human preference or independent reward evaluation. Feature/pixel spread is descriptive diversity, not independent quality. Evaluation OT uses held-out anchors to define its metric, with the training-fitted U fixed."
+        },
+        {
+          "run": "public1k64-pres1e-2-256-min14-dev200-fp32",
+          "checkpoint_step": 250,
+          "status": "complete",
+          "path": "public1k64-pres1e-2-256-min14-dev200-fp32/evaluation-report.json",
+          "heldout_prompts": 200,
+          "samples_per_prompt": 4,
+          "metrics": {
+            "original_pickscore": {
+              "mean": 17.291362442970275,
+              "ci95": [
+                17.09848682618141,
+                17.4739220713377
+              ]
+            },
+            "adapted_pickscore": {
+              "mean": 17.303812408447264,
+              "ci95": [
+                17.112588052272798,
+                17.485591919541356
+              ]
+            },
+            "teacher_pickscore": {
+              "mean": 20.69015558719635,
+              "ci95": [
+                20.489603883266447,
+                20.88597703921795
+              ]
+            },
+            "pickscore_gain": {
+              "mean": 0.012449965476989747,
+              "ci95": [
+                -0.0011569823920726775,
+                0.025812999278306954
+              ]
+            },
+            "pickscore_win_fraction": {
+              "mean": 0.5125,
+              "ci95": [
+                0.48,
+                0.54375
+              ]
+            },
+            "original_transport": {
+              "mean": 0.10139874521933961,
+              "ci95": [
+                0.08913325905500095,
+                0.11454476200090721
+              ]
+            },
+            "adapted_transport": {
+              "mean": 0.10018215840274934,
+              "ci95": [
+                0.08793434113732657,
+                0.1132576047010516
+              ]
+            },
+            "transport_improvement": {
+              "mean": 0.0012165868165902793,
+              "ci95": [
+                0.0003852956774062477,
+                0.0020539492863463236
+              ]
+            },
+            "preservation_squared": {
+              "mean": 9.988674338757992,
+              "ci95": [
+                9.004648718595506,
+                10.968564297892152
+              ]
+            },
+            "projected_drift_squared": {
+              "mean": 1.7677605365589262,
+              "ci95": [
+                1.5487632627375425,
+                2.0005979489488523
+              ]
+            },
+            "adapted_diversity_squared": {
+              "mean": 139.37480473686065,
+              "ci95": [
+                134.63086393587682,
+                144.0541499487396
+              ]
+            },
+            "original_diversity_squared": {
+              "mean": 138.1910754668922,
+              "ci95": [
+                133.56712219143134,
+                142.95770553429222
+              ]
+            },
+            "teacher_diversity_squared": {
+              "mean": 196.35942238130025,
+              "ci95": [
+                188.79664908197182,
+                203.63112679303987
+              ]
+            },
+            "adapted_pixel_diversity": {
+              "mean": 0.2635573733225465,
+              "ci95": [
+                0.25699552094843237,
+                0.2700017349179834
+              ]
+            },
+            "original_pixel_diversity": {
+              "mean": 0.2637523956596851,
+              "ci95": [
+                0.2570754625480622,
+                0.2702755913883448
+              ]
+            }
+          },
+          "limitations": "PickScore win fraction is an automatic reward comparison, not human preference or independent reward evaluation. Feature/pixel spread is descriptive diversity, not independent quality. Evaluation OT uses held-out anchors to define its metric, with the training-fitted U fixed."
+        }
+      ],
+      "latest_completed_evaluation": {
+        "run": "public1k64-pres1e-2-256-min14-dev200-fp32",
+        "checkpoint_step": 250,
+        "status": "complete",
+        "path": "public1k64-pres1e-2-256-min14-dev200-fp32/evaluation-report.json",
+        "heldout_prompts": 200,
+        "samples_per_prompt": 4,
+        "metrics": {
+          "original_pickscore": {
+            "mean": 17.291362442970275,
+            "ci95": [
+              17.09848682618141,
+              17.4739220713377
+            ]
+          },
+          "adapted_pickscore": {
+            "mean": 17.303812408447264,
+            "ci95": [
+              17.112588052272798,
+              17.485591919541356
+            ]
+          },
+          "teacher_pickscore": {
+            "mean": 20.69015558719635,
+            "ci95": [
+              20.489603883266447,
+              20.88597703921795
+            ]
+          },
+          "pickscore_gain": {
+            "mean": 0.012449965476989747,
+            "ci95": [
+              -0.0011569823920726775,
+              0.025812999278306954
+            ]
+          },
+          "pickscore_win_fraction": {
+            "mean": 0.5125,
+            "ci95": [
+              0.48,
+              0.54375
+            ]
+          },
+          "original_transport": {
+            "mean": 0.10139874521933961,
+            "ci95": [
+              0.08913325905500095,
+              0.11454476200090721
+            ]
+          },
+          "adapted_transport": {
+            "mean": 0.10018215840274934,
+            "ci95": [
+              0.08793434113732657,
+              0.1132576047010516
+            ]
+          },
+          "transport_improvement": {
+            "mean": 0.0012165868165902793,
+            "ci95": [
+              0.0003852956774062477,
+              0.0020539492863463236
+            ]
+          },
+          "preservation_squared": {
+            "mean": 9.988674338757992,
+            "ci95": [
+              9.004648718595506,
+              10.968564297892152
+            ]
+          },
+          "projected_drift_squared": {
+            "mean": 1.7677605365589262,
+            "ci95": [
+              1.5487632627375425,
+              2.0005979489488523
+            ]
+          },
+          "adapted_diversity_squared": {
+            "mean": 139.37480473686065,
+            "ci95": [
+              134.63086393587682,
+              144.0541499487396
+            ]
+          },
+          "original_diversity_squared": {
+            "mean": 138.1910754668922,
+            "ci95": [
+              133.56712219143134,
+              142.95770553429222
+            ]
+          },
+          "teacher_diversity_squared": {
+            "mean": 196.35942238130025,
+            "ci95": [
+              188.79664908197182,
+              203.63112679303987
+            ]
+          },
+          "adapted_pixel_diversity": {
+            "mean": 0.2635573733225465,
+            "ci95": [
+              0.25699552094843237,
+              0.2700017349179834
+            ]
+          },
+          "original_pixel_diversity": {
+            "mean": 0.2637523956596851,
+            "ci95": [
+              0.2570754625480622,
+              0.2702755913883448
+            ]
+          }
+        },
+        "limitations": "PickScore win fraction is an automatic reward comparison, not human preference or independent reward evaluation. Feature/pixel spread is descriptive diversity, not independent quality. Evaluation OT uses held-out anchors to define its metric, with the training-fitted U fixed."
+      },
+      "final_evaluation_status": "complete",
+      "final_evaluation": {
+        "run": "public1k64-pres1e-2-256-min14-dev200-fp32",
+        "checkpoint_step": 250,
+        "status": "complete",
+        "path": "public1k64-pres1e-2-256-min14-dev200-fp32/evaluation-report.json",
+        "heldout_prompts": 200,
+        "samples_per_prompt": 4,
+        "metrics": {
+          "original_pickscore": {
+            "mean": 17.291362442970275,
+            "ci95": [
+              17.09848682618141,
+              17.4739220713377
+            ]
+          },
+          "adapted_pickscore": {
+            "mean": 17.303812408447264,
+            "ci95": [
+              17.112588052272798,
+              17.485591919541356
+            ]
+          },
+          "teacher_pickscore": {
+            "mean": 20.69015558719635,
+            "ci95": [
+              20.489603883266447,
+              20.88597703921795
+            ]
+          },
+          "pickscore_gain": {
+            "mean": 0.012449965476989747,
+            "ci95": [
+              -0.0011569823920726775,
+              0.025812999278306954
+            ]
+          },
+          "pickscore_win_fraction": {
+            "mean": 0.5125,
+            "ci95": [
+              0.48,
+              0.54375
+            ]
+          },
+          "original_transport": {
+            "mean": 0.10139874521933961,
+            "ci95": [
+              0.08913325905500095,
+              0.11454476200090721
+            ]
+          },
+          "adapted_transport": {
+            "mean": 0.10018215840274934,
+            "ci95": [
+              0.08793434113732657,
+              0.1132576047010516
+            ]
+          },
+          "transport_improvement": {
+            "mean": 0.0012165868165902793,
+            "ci95": [
+              0.0003852956774062477,
+              0.0020539492863463236
+            ]
+          },
+          "preservation_squared": {
+            "mean": 9.988674338757992,
+            "ci95": [
+              9.004648718595506,
+              10.968564297892152
+            ]
+          },
+          "projected_drift_squared": {
+            "mean": 1.7677605365589262,
+            "ci95": [
+              1.5487632627375425,
+              2.0005979489488523
+            ]
+          },
+          "adapted_diversity_squared": {
+            "mean": 139.37480473686065,
+            "ci95": [
+              134.63086393587682,
+              144.0541499487396
+            ]
+          },
+          "original_diversity_squared": {
+            "mean": 138.1910754668922,
+            "ci95": [
+              133.56712219143134,
+              142.95770553429222
+            ]
+          },
+          "teacher_diversity_squared": {
+            "mean": 196.35942238130025,
+            "ci95": [
+              188.79664908197182,
+              203.63112679303987
+            ]
+          },
+          "adapted_pixel_diversity": {
+            "mean": 0.2635573733225465,
+            "ci95": [
+              0.25699552094843237,
+              0.2700017349179834
+            ]
+          },
+          "original_pixel_diversity": {
+            "mean": 0.2637523956596851,
+            "ci95": [
+              0.2570754625480622,
+              0.2702755913883448
+            ]
+          }
+        },
+        "limitations": "PickScore win fraction is an automatic reward comparison, not human preference or independent reward evaluation. Feature/pixel spread is descriptive diversity, not independent quality. Evaluation OT uses held-out anchors to define its metric, with the training-fitted U fixed."
+      }
+    },
+    {
+      "run": "public1k64-pres5e-3-256-min14-dev200-fp32",
+      "method": "Selective OT",
+      "label": "Selective OT \u03bb=0.005",
+      "preservation_weight": 0.005,
+      "source_status": "running",
+      "training_progress": "partial training trace",
+      "configured_updates": 250,
+      "recorded_updates": 84,
+      "first_step": 1,
+      "last_step": 84,
+      "missing_step_labels": 0,
+      "execution_stop_step": 250,
+      "learning_rate": 1e-05,
+      "clipping": {
+        "threshold": 1.0,
+        "observed_updates": 84,
+        "exceed_count": 84,
+        "exceed_fraction": 1.0,
+        "median_pre_clipping_norm": 77.79891586303711,
+        "minimum_pre_clipping_norm": 13.508177757263184,
+        "maximum_pre_clipping_norm": 4022.041015625,
+        "interpretation": "Observed total gradient norm before clipping. Exceedance does not by itself establish optimization failure."
+      },
+      "training_trace": "public1k64-pres5e-3-256-min14-dev200-fp32/train.jsonl",
+      "trace_source": "train.jsonl",
+      "last_training_record": {
+        "step": 84,
+        "loss": 0.17617161478847265,
+        "transport": 0.13736061565577984,
+        "preservation": 7.762200653553009,
+        "student_pickscore": 16.323233127593994,
+        "original_pickscore": 16.32452154159546,
+        "teacher_pickscore": 19.477073669433594,
+        "pickscore_gain": -0.0012884140014648438,
+        "projected_drift_squared": 1.367553137242794,
+        "student_diversity_squared": 124.82794997786854,
+        "original_diversity_squared": 122.57850203916328,
+        "teacher_diversity_squared": 220.50725281797082,
+        "prompt_ids": [
+          750,
+          333,
+          497,
+          466
+        ],
+        "ot_sample_counts": [
+          {
+            "student": 32,
+            "teacher": 32
+          },
+          {
+            "student": 32,
+            "teacher": 32
+          },
+          {
+            "student": 24,
+            "teacher": 24
+          },
+          {
+            "student": 24,
+            "teacher": 24
+          }
+        ],
+        "learning_rate": 1e-05,
+        "step_seconds": 272.3527730666101,
+        "grad_norm": 61.56666946411133,
+        "peak_cuda_gib": 10.39468002319336,
+        "prompt_sampling": {
+          "policy": "shuffled_epochs",
+          "draw_start": 332,
+          "draw_stop_exclusive": 336,
+          "epoch_start": 0,
+          "epoch_last_draw": 0,
+          "next_epoch": 0,
+          "next_epoch_offset": 336
+        }
+      },
+      "evaluations": [
+        {
+          "run": "public1k64-pres5e-3-256-min14-dev200-fp32",
+          "checkpoint_step": 10,
+          "status": "complete",
+          "path": "public1k64-pres5e-3-256-min14-dev200-fp32-benchmark-evaluation/checkpoint-000010/evaluation-report.json",
+          "heldout_prompts": 200,
+          "samples_per_prompt": 4,
+          "metrics": {
+            "original_pickscore": {
+              "mean": 17.291362442970275,
+              "ci95": [
+                17.09848682618141,
+                17.4739220713377
+              ]
+            },
+            "adapted_pickscore": {
+              "mean": 17.290497155189513,
+              "ci95": [
+                17.099005474328994,
+                17.472644344568252
+              ]
+            },
+            "teacher_pickscore": {
+              "mean": 20.69015558719635,
+              "ci95": [
+                20.489603883266447,
+                20.88597703921795
+              ]
+            },
+            "pickscore_gain": {
+              "mean": -0.0008651375770568848,
+              "ci95": [
+                -0.01016325154900551,
+                0.008363487213850022
+              ]
+            },
+            "pickscore_win_fraction": {
+              "mean": 0.5075,
+              "ci95": [
+                0.4775,
+                0.54
+              ]
+            },
+            "original_transport": {
+              "mean": 0.10139874521933961,
+              "ci95": [
+                0.08913325905500095,
+                0.11454476200090721
+              ]
+            },
+            "adapted_transport": {
+              "mean": 0.10123037041455973,
+              "ci95": [
+                0.08888976434891811,
+                0.11425559937029901
+              ]
+            },
+            "transport_improvement": {
+              "mean": 0.0001683748047798872,
+              "ci95": [
+                -0.000522510961338412,
+                0.0008814595598087168
+              ]
+            },
+            "preservation_squared": {
+              "mean": 4.877179676294327,
+              "ci95": [
+                4.2240421074237675,
+                5.508037917982787
+              ]
+            },
+            "projected_drift_squared": {
+              "mean": 0.8199371478520334,
+              "ci95": [
+                0.6907332562129013,
+                0.9531806575807276
+              ]
+            },
+            "adapted_diversity_squared": {
+              "mean": 138.8065923310995,
+              "ci95": [
+                134.24981617857375,
+                143.63744235314192
+              ]
+            },
+            "original_diversity_squared": {
+              "mean": 138.1910754668922,
+              "ci95": [
+                133.56712219143134,
+                142.95770553429222
+              ]
+            },
+            "teacher_diversity_squared": {
+              "mean": 196.35942238130025,
+              "ci95": [
+                188.79664908197182,
+                203.63112679303987
+              ]
+            },
+            "adapted_pixel_diversity": {
+              "mean": 0.2634146238490939,
+              "ci95": [
+                0.2566634502243251,
+                0.27004362432751805
+              ]
+            },
+            "original_pixel_diversity": {
+              "mean": 0.2637523956596851,
+              "ci95": [
+                0.2570754625480622,
+                0.2702755913883448
+              ]
+            }
+          },
+          "limitations": "PickScore win fraction is an automatic reward comparison, not human preference or independent reward evaluation. Feature/pixel spread is descriptive diversity, not independent quality. Evaluation OT uses held-out anchors to define its metric, with the training-fitted U fixed."
+        }
+      ],
+      "latest_completed_evaluation": {
+        "run": "public1k64-pres5e-3-256-min14-dev200-fp32",
+        "checkpoint_step": 10,
+        "status": "complete",
+        "path": "public1k64-pres5e-3-256-min14-dev200-fp32-benchmark-evaluation/checkpoint-000010/evaluation-report.json",
+        "heldout_prompts": 200,
+        "samples_per_prompt": 4,
+        "metrics": {
+          "original_pickscore": {
+            "mean": 17.291362442970275,
+            "ci95": [
+              17.09848682618141,
+              17.4739220713377
+            ]
+          },
+          "adapted_pickscore": {
+            "mean": 17.290497155189513,
+            "ci95": [
+              17.099005474328994,
+              17.472644344568252
+            ]
+          },
+          "teacher_pickscore": {
+            "mean": 20.69015558719635,
+            "ci95": [
+              20.489603883266447,
+              20.88597703921795
+            ]
+          },
+          "pickscore_gain": {
+            "mean": -0.0008651375770568848,
+            "ci95": [
+              -0.01016325154900551,
+              0.008363487213850022
+            ]
+          },
+          "pickscore_win_fraction": {
+            "mean": 0.5075,
+            "ci95": [
+              0.4775,
+              0.54
+            ]
+          },
+          "original_transport": {
+            "mean": 0.10139874521933961,
+            "ci95": [
+              0.08913325905500095,
+              0.11454476200090721
+            ]
+          },
+          "adapted_transport": {
+            "mean": 0.10123037041455973,
+            "ci95": [
+              0.08888976434891811,
+              0.11425559937029901
+            ]
+          },
+          "transport_improvement": {
+            "mean": 0.0001683748047798872,
+            "ci95": [
+              -0.000522510961338412,
+              0.0008814595598087168
+            ]
+          },
+          "preservation_squared": {
+            "mean": 4.877179676294327,
+            "ci95": [
+              4.2240421074237675,
+              5.508037917982787
+            ]
+          },
+          "projected_drift_squared": {
+            "mean": 0.8199371478520334,
+            "ci95": [
+              0.6907332562129013,
+              0.9531806575807276
+            ]
+          },
+          "adapted_diversity_squared": {
+            "mean": 138.8065923310995,
+            "ci95": [
+              134.24981617857375,
+              143.63744235314192
+            ]
+          },
+          "original_diversity_squared": {
+            "mean": 138.1910754668922,
+            "ci95": [
+              133.56712219143134,
+              142.95770553429222
+            ]
+          },
+          "teacher_diversity_squared": {
+            "mean": 196.35942238130025,
+            "ci95": [
+              188.79664908197182,
+              203.63112679303987
+            ]
+          },
+          "adapted_pixel_diversity": {
+            "mean": 0.2634146238490939,
+            "ci95": [
+              0.2566634502243251,
+              0.27004362432751805
+            ]
+          },
+          "original_pixel_diversity": {
+            "mean": 0.2637523956596851,
+            "ci95": [
+              0.2570754625480622,
+              0.2702755913883448
+            ]
+          }
+        },
+        "limitations": "PickScore win fraction is an automatic reward comparison, not human preference or independent reward evaluation. Feature/pixel spread is descriptive diversity, not independent quality. Evaluation OT uses held-out anchors to define its metric, with the training-fitted U fixed."
+      },
+      "final_evaluation_status": "pending or not present in this snapshot",
+      "final_evaluation": null
+    }
+  ],
+  "limitations": [
+    "Snapshot evidence only: source status may be stale after a scheduler stop; this is not a live job-status query.",
+    "Partial runs and missing final evaluations must not be reported as completed comparisons.",
+    "OT and DPO optimize different objectives; their scalar losses are not comparable across methods.",
+    "Training rows use changing prompts/noise. Curves are not fixed-batch optimization tests.",
+    "PickScore is an automatic reward; these are development evaluations, conditional on one trained adapter."
+  ]
+}

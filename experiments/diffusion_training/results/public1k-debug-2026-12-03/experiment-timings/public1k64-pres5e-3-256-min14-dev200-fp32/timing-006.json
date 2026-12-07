@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "status": "running",
+  "phase": "train",
+  "method": "ot",
+  "scope": "training_and_final_evaluation",
+  "run_identity": "781a3b13a88647ec014492b4e29015235c3978542208487e1893570834b39b89",
+  "started_utc": "2026-12-03T15:02:28.875882+00:00",
+  "warnings": [],
+  "measurement_note": "Wrapper wall time inside an allocation; excludes queue delay and any work before this wrapper. Unaccounted time combines setup, validation, checkpoint I/O and other child work, not an individual stage estimate."
+}

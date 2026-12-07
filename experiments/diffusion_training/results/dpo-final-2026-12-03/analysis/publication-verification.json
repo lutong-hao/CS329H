@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "verified_before_redaction",
+  "original_evaluation_capture_manifest_sha256": "cefd538e7185d5bf14925d7deb65d79a829318f93faf8064122996804253a5ec",
+  "original_training_capture_manifest_sha256": "bbcb9a49b8242255df902da6271dcaeec1c8e1fe2d448ffea94c570938405c0c",
+  "evaluation_capture_files_verified": 21,
+  "training_files_verified": 19,
+  "evaluation_receipts_verified": [
+    "evaluation-dpo-250",
+    "reference-ot-250-a6000"
+  ],
+  "private_sources_untouched": true,
+  "hash_scope": "Evaluation-integrity.json hashes identify untouched pre-redaction source files. Use manifest.json public_sha256 to verify published copies; decompressed public hashes are redacted_uncompressed_sha256.",
+  "provenance": "Private collection manifest and both original evaluation receipts were rechecked locally before export; no original receipt is claimed to verify privacy-edited serialization."
+}

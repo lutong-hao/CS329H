@@ -1,0 +1,295 @@
+{
+  "status": "complete",
+  "checkpoint_step": 250,
+  "development_prompts": 200,
+  "samples_per_prompt": 4,
+  "seconds": 1111.8480088505894,
+  "settings": {
+    "resolution": 256,
+    "ddim_steps": 10,
+    "guidance": 7.5,
+    "precision": "strict fp32",
+    "gpu": "A6000 for both methods"
+  },
+  "metrics": {
+    "DPO250": {
+      "original_pickscore": {
+        "mean": 17.29138168334961,
+        "ci95": [
+          17.09844132232666,
+          17.474026262402536
+        ]
+      },
+      "adapted_pickscore": {
+        "mean": 17.305201539993288,
+        "ci95": [
+          17.11210625708103,
+          17.487696382284163
+        ]
+      },
+      "teacher_pickscore": {
+        "mean": 20.69015558719635,
+        "ci95": [
+          20.489603883266447,
+          20.88597703921795
+        ]
+      },
+      "pickscore_gain": {
+        "mean": 0.013819899559020996,
+        "ci95": [
+          0.0011882737576961518,
+          0.025884033113718032
+        ]
+      },
+      "pickscore_win_fraction": {
+        "mean": 0.51375,
+        "ci95": [
+          0.47875,
+          0.54625
+        ]
+      },
+      "original_transport": {
+        "mean": 0.10139258188777603,
+        "ci95": [
+          0.08911448876879877,
+          0.11454545889500878
+        ]
+      },
+      "adapted_transport": {
+        "mean": 0.10043416642962257,
+        "ci95": [
+          0.08842851487950974,
+          0.11342371284324326
+        ]
+      },
+      "transport_improvement": {
+        "mean": 0.0009584154581534676,
+        "ci95": [
+          0.0001570061562670162,
+          0.0018161332626987128
+        ]
+      },
+      "preservation_squared": {
+        "mean": 8.78396505743265,
+        "ci95": [
+          7.9180228735990825,
+          9.644481802411375
+        ]
+      },
+      "projected_drift_squared": {
+        "mean": 1.561880868319422,
+        "ci95": [
+          1.358934970199596,
+          1.7832010617731138
+        ]
+      },
+      "adapted_diversity_squared": {
+        "mean": 138.67822587972105,
+        "ci95": [
+          133.87425438468333,
+          143.48150812903228
+        ]
+      },
+      "original_diversity_squared": {
+        "mean": 138.19390207584198,
+        "ci95": [
+          133.56874750675348,
+          142.99235725019395
+        ]
+      },
+      "teacher_diversity_squared": {
+        "mean": 196.35942238130025,
+        "ci95": [
+          188.79664908197182,
+          203.63112679303987
+        ]
+      },
+      "adapted_pixel_diversity": {
+        "mean": 0.2632365995645523,
+        "ci95": [
+          0.25646598590351644,
+          0.2697691132407635
+        ]
+      },
+      "original_pixel_diversity": {
+        "mean": 0.26375464972108603,
+        "ci95": [
+          0.2570807684222236,
+          0.2702803220413625
+        ]
+      }
+    },
+    "OT250_pres0.01": {
+      "original_pickscore": {
+        "mean": 17.29138168334961,
+        "ci95": [
+          17.09844132232666,
+          17.474026262402536
+        ]
+      },
+      "adapted_pickscore": {
+        "mean": 17.30392310142517,
+        "ci95": [
+          17.112812612771986,
+          17.485830939412114
+        ]
+      },
+      "teacher_pickscore": {
+        "mean": 20.69015558719635,
+        "ci95": [
+          20.489603883266447,
+          20.88597703921795
+        ]
+      },
+      "pickscore_gain": {
+        "mean": 0.012541449069976807,
+        "ci95": [
+          -0.001046604812145233,
+          0.025784797161817523
+        ]
+      },
+      "pickscore_win_fraction": {
+        "mean": 0.51375,
+        "ci95": [
+          0.48125,
+          0.545
+        ]
+      },
+      "original_transport": {
+        "mean": 0.10139258188777603,
+        "ci95": [
+          0.08911448876879877,
+          0.11454545889500878
+        ]
+      },
+      "adapted_transport": {
+        "mean": 0.10016491382033564,
+        "ci95": [
+          0.08793568084578146,
+          0.11323989186176914
+        ]
+      },
+      "transport_improvement": {
+        "mean": 0.0012276680674403906,
+        "ci95": [
+          0.00039975442667491734,
+          0.0020549399672599973
+        ]
+      },
+      "preservation_squared": {
+        "mean": 9.986514053046703,
+        "ci95": [
+          9.000506113782526,
+          10.967459927849472
+        ]
+      },
+      "projected_drift_squared": {
+        "mean": 1.7685224156454205,
+        "ci95": [
+          1.5491150361159818,
+          2.000465467788279
+        ]
+      },
+      "adapted_diversity_squared": {
+        "mean": 139.3672826856336,
+        "ci95": [
+          134.62816789068052,
+          144.0535629035067
+        ]
+      },
+      "original_diversity_squared": {
+        "mean": 138.19390207584198,
+        "ci95": [
+          133.56874750675348,
+          142.99235725019395
+        ]
+      },
+      "teacher_diversity_squared": {
+        "mean": 196.35942238130025,
+        "ci95": [
+          188.79664908197182,
+          203.63112679303987
+        ]
+      },
+      "adapted_pixel_diversity": {
+        "mean": 0.26355354361236094,
+        "ci95": [
+          0.2569891298040748,
+          0.2700018824525177
+        ]
+      },
+      "original_pixel_diversity": {
+        "mean": 0.26375464972108603,
+        "ci95": [
+          0.2570807684222236,
+          0.2702803220413625
+        ]
+      }
+    }
+  },
+  "paired_comparisons": {
+    "DPO250_minus_OT250": {
+      "status": "complete",
+      "prompts": 200,
+      "identical_prompt_ids_and_sample_seeds": true,
+      "original_score_max_abs_difference": 0.0,
+      "original_scores_within_tolerance": true,
+      "original_score_tolerance": 0.001,
+      "adapted_pickscore_difference_current_minus_source": {
+        "mean": 0.0012784504890441895,
+        "ci95": [
+          -0.012603190153837204,
+          0.014865958601236339
+        ]
+      },
+      "interpretation": "Paired difference between trained adapters on the same prompts/noises. Check original-score agreement before interpreting the method comparison. These reused development prompts and one training seed do not constitute a final test."
+    }
+  },
+  "verification": {
+    "capture_files": 21,
+    "all_downloaded_file_hashes_match": true,
+    "evaluation_integrity_receipt_verified": true,
+    "captured_archive_sha256": "82d179c5d9da529911b2305ba6713f8d492fb9cc3b70f3fdba7b7c0f476356a6",
+    "both_evaluation_integrity_receipts_verified_locally": true,
+    "original_baseline_samples_verified": 800,
+    "original_baseline_max_abs_difference": 0.0
+  },
+  "limitations": [
+    "Development prompts have been reused; this is not an untouched final test.",
+    "Intervals are conditional on one training seed.",
+    "PickScore also supplies the training reward/labels.",
+    "Outside-subspace feature drift is a preservation proxy, not a direct measure of visual style.",
+    "The earlier H200 evaluations failed the baseline-agreement tolerance against A6000; the OT reference was re-evaluated on matching A6000 hardware."
+  ],
+  "paired_secondary_differences_DPO_minus_OT": {
+    "preservation_squared": {
+      "mean": -1.2025489956140518,
+      "ci95": [
+        -1.8492073126807809,
+        -0.582401124753058
+      ]
+    },
+    "projected_drift_squared": {
+      "mean": -0.20664154732599854,
+      "ci95": [
+        -0.3728896994101815,
+        -0.033175368613563655
+      ]
+    },
+    "transport_improvement": {
+      "mean": -0.000269252609286923,
+      "ci95": [
+        -0.0011807549372970243,
+        0.0006069363886126663
+      ]
+    },
+    "pickscore_gain": {
+      "mean": 0.0012784504890441895,
+      "ci95": [
+        -0.012603190153837204,
+        0.014865958601236339
+      ]
+    }
+  },
+  "secondary_inference": "Exploratory paired 2000-replicate prompt bootstrap, seed329; nominal intervals, not adjusted for multiple metrics."
+}

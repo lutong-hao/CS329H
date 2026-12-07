@@ -1,0 +1,9 @@
+{
+  "step": 10,
+  "geometry_sha256": "7da207607b8c899f345b083635d7e57ffaa72fd92bc41097024407c665fda5f7",
+  "sha256": {
+    "pytorch_lora_weights.safetensors": "45d65673cccdba252e9973d3e2cd8e9654de7b6bb063d2e9b686fc32ff6a2e8a",
+    "training-state.pt": "c884c6ffd4b7e041e4896cec7f7e696825d879aa94bf625c24d2464aa2ead853",
+    "config.json": "51311403082b3c7ea03880d6f40d2a12150b703f333b6c1a56d9b118bf95025b"
+  }
+}

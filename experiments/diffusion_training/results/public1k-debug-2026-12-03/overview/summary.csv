@@ -1,0 +1,4 @@
+run,method,preservation_weight,recorded_updates,last_step,configured_updates,training_progress,source_status,clipping_threshold,clipped_fraction,median_pre_clipping_norm,final_evaluation_status,final_pickscore_gain,final_pickscore_gain_ci95,final_pickscore_win_fraction,final_preservation_squared
+public1k64-dpo-cover-beta5000-lr1e-5-256-min14-dev200-fp32,Diffusion DPO,,250,250,250,configured updates recorded,ready_for_evaluation,1.0,1.0,17.694665908813477,pending or not present in this snapshot,,,,
+public1k64-pres1e-2-256-min14-dev200-fp32,Selective OT,0.01,250,250,250,configured updates recorded,complete,1.0,1.0,124.54893493652344,complete,0.012449965476989747,"[-0.0011569823920726775, 0.025812999278306954]",0.5125,9.988674338757992
+public1k64-pres5e-3-256-min14-dev200-fp32,Selective OT,0.005,84,84,250,partial training trace,running,1.0,1.0,77.79891586303711,pending or not present in this snapshot,,,,

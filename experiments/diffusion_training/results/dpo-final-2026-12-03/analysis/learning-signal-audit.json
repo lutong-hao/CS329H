@@ -1,0 +1,232 @@
+{
+  "status": "complete",
+  "verifications": {
+    "preference_sha256": true,
+    "labels_match_score_order": true,
+    "contiguous_updates": true,
+    "exact_one_epoch": true,
+    "maximum_logit_arithmetic_difference": 1.1636875801301905e-06,
+    "logit_arithmetic_note": "Maximum1.16e-6 difference from nativefloat32 pair subtraction and averaging; not exactfloat64 algebra."
+  },
+  "input_hashes": {
+    "train.jsonl": "b76a19f2b687e331326b6b762d5ee9d6170715b94bd5dd943a57dafa2b816920",
+    "dpo-config.json": "dce373a388d6f3f80d8b24df1b1b595b411070d177f8a05978713275d80a9c40",
+    "preferences.jsonl.gz": "7cdc218b795b59e4fadf30ee4f8eaf0f3d814310477baaf0880a9cac5e1f7b30"
+  },
+  "coverage": {
+    "updates": 250,
+    "train_prompts": 1000,
+    "prompt_visits": 1000,
+    "unique_prompts": 1000,
+    "visits_per_prompt": {
+      "1": 1000
+    },
+    "training_epochs": 1,
+    "pairs_processed": 14970,
+    "unique_training_images": 29773,
+    "image_appearances": 29940,
+    "stochastic_draws_per_pair": 1
+  },
+  "windows": [
+    {
+      "first_step": 1,
+      "last_step": 25,
+      "means": {
+        "loss": 0.687023850391827,
+        "logit": 0.019099296919976774,
+        "implicit_accuracy": 0.5430311355311355,
+        "grad_norm": 18.340837936401368,
+        "winner_mse": 0.19477051409093327,
+        "loser_mse": 0.19156010249841315,
+        "reference_winner_mse": 0.19487789618635992,
+        "reference_loser_mse": 0.19165984487274354,
+        "winner_mse_change": -0.00010738209542665355,
+        "loser_mse_change": -9.974237433036271e-05,
+        "relative_winner_advantage_mse": 7.639721096290846e-06
+      }
+    },
+    {
+      "first_step": 26,
+      "last_step": 50,
+      "means": {
+        "loss": 0.6817492952247598,
+        "logit": 0.04008331772456399,
+        "implicit_accuracy": 0.5484693223443223,
+        "grad_norm": 17.915180435180662,
+        "winner_mse": 0.20185898788687953,
+        "loser_mse": 0.19950881363317852,
+        "reference_winner_mse": 0.20195943438919295,
+        "reference_loser_mse": 0.19959322681086925,
+        "winner_mse_change": -0.00010044650231339713,
+        "loser_mse_change": -8.441317769081191e-05,
+        "relative_winner_advantage_mse": 1.6033324622585215e-05
+      }
+    },
+    {
+      "first_step": 51,
+      "last_step": 100,
+      "means": {
+        "loss": 0.6833363029837963,
+        "logit": 0.043197511772039024,
+        "implicit_accuracy": 0.5443912545787546,
+        "grad_norm": 18.10797622680664,
+        "winner_mse": 0.20257753256608152,
+        "loser_mse": 0.20002836523398343,
+        "reference_winner_mse": 0.20265784370770296,
+        "reference_loser_mse": 0.2000913973726891,
+        "winner_mse_change": -8.031114162144748e-05,
+        "loser_mse_change": -6.303213870559321e-05,
+        "relative_winner_advantage_mse": 1.7279002915854266e-05
+      }
+    },
+    {
+      "first_step": 101,
+      "last_step": 150,
+      "means": {
+        "loss": 0.6797494110996842,
+        "logit": 0.0644890837597664,
+        "implicit_accuracy": 0.5544981684981686,
+        "grad_norm": 18.313732833862304,
+        "winner_mse": 0.20067842570678998,
+        "loser_mse": 0.19807002259553297,
+        "reference_winner_mse": 0.20071736273426588,
+        "reference_loser_mse": 0.19808316398622838,
+        "winner_mse_change": -3.893702747588323e-05,
+        "loser_mse_change": -1.3141390695412535e-05,
+        "relative_winner_advantage_mse": 2.57956367804707e-05
+      }
+    },
+    {
+      "first_step": 151,
+      "last_step": 200,
+      "means": {
+        "loss": 0.6759547964291147,
+        "logit": 0.07059992859100571,
+        "implicit_accuracy": 0.5488882020757021,
+        "grad_norm": 17.042642192840574,
+        "winner_mse": 0.19992293185425286,
+        "loser_mse": 0.19648008169188608,
+        "reference_winner_mse": 0.2000037630133293,
+        "reference_loser_mse": 0.19653267286270737,
+        "winner_mse_change": -8.083115907643934e-05,
+        "loser_mse_change": -5.259117082130838e-05,
+        "relative_winner_advantage_mse": 2.8239988255130967e-05
+      }
+    },
+    {
+      "first_step": 201,
+      "last_step": 250,
+      "means": {
+        "loss": 0.6858379744326748,
+        "logit": 0.057090405250006755,
+        "implicit_accuracy": 0.5445652472527471,
+        "grad_norm": 17.988808822631835,
+        "winner_mse": 0.19661495934951265,
+        "loser_mse": 0.19357044127254835,
+        "reference_winner_mse": 0.196664446474109,
+        "reference_loser_mse": 0.19359709223750968,
+        "winner_mse_change": -4.948712459632409e-05,
+        "loser_mse_change": -2.665096496137498e-05,
+        "relative_winner_advantage_mse": 2.2836159634949112e-05
+      }
+    },
+    {
+      "first_step": 1,
+      "last_step": 250,
+      "means": {
+        "loss": 0.6818530115507127,
+        "logit": 0.052993647339017666,
+        "implicit_accuracy": 0.5476186202686202,
+        "grad_norm": 17.916233852386476,
+        "winner_mse": 0.19962172009310872,
+        "loser_mse": 0.19673667377194934,
+        "reference_winner_mse": 0.19969241624343673,
+        "reference_loser_mse": 0.1967861724601882,
+        "winner_mse_change": -7.06961503280239e-05,
+        "loser_mse_change": -4.949868823885528e-05,
+        "relative_winner_advantage_mse": 2.119746208916862e-05
+      }
+    }
+  ],
+  "preferences": {
+    "pairs": 14970,
+    "winner_position_counts": {
+      "0": 7494,
+      "1": 7476
+    },
+    "absolute_score_margin_quantiles": {
+      "0": 4.57763671875e-05,
+      "0.1": 0.11505870819091797,
+      "0.25": 0.3063802719116211,
+      "0.5": 0.6581001281738281,
+      "0.75": 1.2002153396606445,
+      "0.9": 1.8759965896606445,
+      "0.95": 2.3671929359436032,
+      "0.99": 3.462657814025879,
+      "1": 6.227190017700195
+    },
+    "mean_absolute_margin": 0.8614584217568437,
+    "fraction_margin_below": {
+      "0.01": 0.006746826987307949,
+      "0.05": 0.04081496325985304,
+      "0.1": 0.08610554442217769,
+      "0.2": 0.16646626586506347,
+      "0.5": 0.39799599198396796,
+      "1": 0.6742150968603874,
+      "2": 0.9146960587842351,
+      "3": 0.979692718770875
+    },
+    "prompt_weighted_winner_score": 21.000669549598417,
+    "prompt_weighted_loser_score": 20.140162819989303,
+    "score_image_policy": "student_resolution",
+    "same_resolution_preprocessing_verified_in_code": true
+  },
+  "timesteps": {
+    "count": 14970,
+    "mean": 500.437875751503,
+    "minimum": 0,
+    "maximum": 999,
+    "histogram_100step_bins": [
+      1479,
+      1522,
+      1427,
+      1545,
+      1467,
+      1534,
+      1546,
+      1444,
+      1493,
+      1513
+    ]
+  },
+  "clipping": {
+    "count": 250,
+    "exceed_count": 250,
+    "median_norm": 17.694665908813477,
+    "minimum_norm": 13.871116638183594,
+    "maximum_norm": 27.187793731689453
+  },
+  "source_reward_separation": {
+    "interpretation": "Descriptive source-bank PickScore separation, not an adapted-model gain. Valid public target images are equally weighted; original anchors use different image samples.",
+    "train": {
+      "prompts": 1000,
+      "teacher_pickscore_mean": 20.570158878652887,
+      "original_pickscore_mean": 17.25702007756402,
+      "teacher_minus_original_mean": 3.3131388010888614,
+      "positive_prompt_gap_fraction": 0.994
+    },
+    "heldout": {
+      "prompts": 200,
+      "teacher_pickscore_mean": 20.690155547187157,
+      "original_pickscore_mean": 17.302041874064994,
+      "teacher_minus_original_mean": 3.3881136731221613,
+      "positive_prompt_gap_fraction": 1.0
+    }
+  },
+  "limitations": [
+    "Logs are pre-update observations on changing, previously unvisited prompt groups; not fixed-set final-checkpoint fit accuracy.",
+    "Each pair sees just one stochastic posterior/noise/timestep realization.",
+    "Meanlogits/loss provide no evidence of broadpositive saturation but do not expose individualpairlogit tails.",
+    "Source/domain gap and conservative beta/LoRA adaptation remain hypotheses; test with fixedpair checkpoint probes and controlledablations."
+  ]
+}

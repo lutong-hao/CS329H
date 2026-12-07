@@ -1,0 +1,5 @@
+{"stage": "geometry", "seconds": 59.64148753415793, "exit_code": 0}
+{"stage": "train", "seconds": 35.30404075421393, "exit_code": 0}
+{"stage": "evaluate", "seconds": 6.736737546510994, "exit_code": 1}
+{"stage": "evaluate", "seconds": 35.325288786552846, "exit_code": 0}
+{"stage": "report", "seconds": 6.30672359559685, "exit_code": 0}

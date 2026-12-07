@@ -1,0 +1,15 @@
+{
+  "python": "3.11.14 (main, Nov 19 2025, 22:47:14) [Clang 21.1.4 ]",
+  "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+  "torch": "2.8.0+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA H200 NVL",
+  "gpu_memory_gib": 139.7930908203125,
+  "packages": {
+    "diffusers": "0.35.1",
+    "transformers": "4.57.1",
+    "peft": "0.17.1",
+    "geomloss": "0.2.6",
+    "datasets": "4.8.5"
+  }
+}

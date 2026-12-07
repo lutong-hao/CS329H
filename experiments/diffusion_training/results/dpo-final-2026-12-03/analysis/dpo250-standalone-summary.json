@@ -1,0 +1,117 @@
+{
+  "status": "complete",
+  "checkpoint_step": 250,
+  "development_prompts": 200,
+  "samples_per_prompt": 4,
+  "seconds": 1111.8480088505894,
+  "gpu": "A6000",
+  "metrics": {
+    "original_pickscore": {
+      "mean": 17.29138168334961,
+      "ci95": [
+        17.09844132232666,
+        17.474026262402536
+      ]
+    },
+    "adapted_pickscore": {
+      "mean": 17.305201539993288,
+      "ci95": [
+        17.11210625708103,
+        17.487696382284163
+      ]
+    },
+    "teacher_pickscore": {
+      "mean": 20.69015558719635,
+      "ci95": [
+        20.489603883266447,
+        20.88597703921795
+      ]
+    },
+    "pickscore_gain": {
+      "mean": 0.013819899559020996,
+      "ci95": [
+        0.0011882737576961518,
+        0.025884033113718032
+      ]
+    },
+    "pickscore_win_fraction": {
+      "mean": 0.51375,
+      "ci95": [
+        0.47875,
+        0.54625
+      ]
+    },
+    "original_transport": {
+      "mean": 0.10139258188777603,
+      "ci95": [
+        0.08911448876879877,
+        0.11454545889500878
+      ]
+    },
+    "adapted_transport": {
+      "mean": 0.10043416642962257,
+      "ci95": [
+        0.08842851487950974,
+        0.11342371284324326
+      ]
+    },
+    "transport_improvement": {
+      "mean": 0.0009584154581534676,
+      "ci95": [
+        0.0001570061562670162,
+        0.0018161332626987128
+      ]
+    },
+    "preservation_squared": {
+      "mean": 8.78396505743265,
+      "ci95": [
+        7.9180228735990825,
+        9.644481802411375
+      ]
+    },
+    "projected_drift_squared": {
+      "mean": 1.561880868319422,
+      "ci95": [
+        1.358934970199596,
+        1.7832010617731138
+      ]
+    },
+    "adapted_diversity_squared": {
+      "mean": 138.67822587972105,
+      "ci95": [
+        133.87425438468333,
+        143.48150812903228
+      ]
+    },
+    "original_diversity_squared": {
+      "mean": 138.19390207584198,
+      "ci95": [
+        133.56874750675348,
+        142.99235725019395
+      ]
+    },
+    "teacher_diversity_squared": {
+      "mean": 196.35942238130025,
+      "ci95": [
+        188.79664908197182,
+        203.63112679303987
+      ]
+    },
+    "adapted_pixel_diversity": {
+      "mean": 0.2632365995645523,
+      "ci95": [
+        0.25646598590351644,
+        0.2697691132407635
+      ]
+    },
+    "original_pixel_diversity": {
+      "mean": 0.26375464972108603,
+      "ci95": [
+        0.2570807684222236,
+        0.2702803220413625
+      ]
+    }
+  },
+  "cross_method_comparison": "Complete. See dpo250-evaluation-summary.json for the paired comparison against OT preservation0.01, evaluated on matching A6000 hardware.",
+  "limitations": "PickScore win fraction is an automatic reward comparison, not human preference or independent reward evaluation. Feature/pixel spread is descriptive diversity, not independent quality. Evaluation OT uses held-out anchors to define its metric, with the training-fitted U fixed."
+}

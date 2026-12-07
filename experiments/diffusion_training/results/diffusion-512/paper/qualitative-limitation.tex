@@ -1,0 +1,21 @@
+\paragraph{Visibility of score gains.}
+For the first seed in Figure~\ref{fig:octopus-paired}, DPO applied on
+the final two steps closely reproduces the original short metal drum
+and gains $0.00170$ PickScore points. Applying the same DPO weights on
+all ten steps produces a taller drum with a dark band around its lower
+body and raises the gain to $0.40993$. For the second seed, all-ten-step
+DPO gains $0.13414$, although the drum and the octopus look similar at
+the printed size. PickScore evaluates the whole image. A direct human
+comparison would be needed to establish which rendering viewers prefer.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{octopus-six-panel-150.pdf}
+  \caption{\textbf{Effect of the DPO inference schedule at update 150.}
+  The prompt was \emph{A steampunk octopus playing the drums on a beach}.
+  Each row uses one matched noise seed across all six columns. The first column
+  gives the original SD~1.5 PickScore. Each $\Delta$ is the change from
+  that score before PNG export. The final two columns use the same DPO
+  checkpoint with LoRA active on the last two or all ten denoising steps.}
+  \label{fig:octopus-paired}
+\end{figure}

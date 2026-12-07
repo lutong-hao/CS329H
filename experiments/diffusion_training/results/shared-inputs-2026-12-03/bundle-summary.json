@@ -1,0 +1,39 @@
+{
+  "status": "verified",
+  "verified_utc": "2026-12-03T22:28:11.898420+00:00",
+  "archive": "cs329h-public1k-images-and-geometry-2026-12-03.tar",
+  "archive_sha256": "9018b5f04d677c21bce64b95221773d3a570591aecc2f777970d053213c00b70",
+  "archive_bytes": 6884782080,
+  "archive_GB": 6.88478208,
+  "archive_GiB": 6.411952972412109,
+  "archive_members": 36959,
+  "manifest_sha256": "28294179cab5faae4ef839b69fd836eb32e08611f66fe312873331ff25fc9b97",
+  "payload_bytes": 6804919048,
+  "prompt_counts": {
+    "train": 1000,
+    "heldout": 200
+  },
+  "unique_images": 35730,
+  "dpo_preferences": 14970,
+  "geometry_anchors_per_prompt": 64,
+  "verification": "Images and caches were downloaded from the cluster. Local preparation verified image bytes against the canonical comparison manifest, geometry banks against the original integrity receipt, DPO labels against their recorded hashes and image associations, and metadata against the frozen protocol. Archive creation rechecked every payload against the prepared manifest. A separate local pass verified the archive SHA256, manifest identity, member sizes, safe names and normalized ownership without extracting another image-bank copy.",
+  "code_reference": "5708a4eb3b0a6b17a9ac2e56e2b719e4eb050be9",
+  "source_integrity": {
+    "inputs/data/comparisons.jsonl": "89eb44248d2f552dfb9ef40eb9206b1a91072c4b9f87826bc99327ea3ec73d25",
+    "inputs/protocol.json": "12ba5c2f42e8c9d0ef7723af30de24edd1a67fb738b31edee5f6fbb3a757b707",
+    "inputs/geometry-integrity.json": "fbb863a96a3b364f7384acae7a755e1fc1218ba1dd9082eb7db5a03e6c0f9bc2",
+    "inputs/geometry.pt": "7da207607b8c899f345b083635d7e57ffaa72fd92bc41097024407c665fda5f7",
+    "inputs/comparison-features.pt": "2a7bd92882ceba9f1f27648f2c93c60bffafb23797784e2ec49ce2bcec6144a1",
+    "dpo/preferences.jsonl": "ebac6ce6f9133855d8d50374e553fdda2397d1bcaeb54907f92c4ce99bf2f482"
+  },
+  "sd15_compact_anchor_count": 41070,
+  "sd15_rgb_anchor_images_included": false,
+  "trained_adapters_included": false,
+  "data_provenance": {
+    "dataset": "liuhuohuo2/pick-a-pic-v2",
+    "revision": "f602d48e244a68f04e9bcb6ca2a9ed5bcb578576",
+    "teacher_family": "SDXL family, including beta generators",
+    "dpo_labels": "PickScore",
+    "development_is_untouched_test": false
+  }
+}

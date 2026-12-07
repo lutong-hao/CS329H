@@ -1,0 +1,26 @@
+Couldn't connect to the Hub: Cannot reach https://huggingface.co/api/models/stable-diffusion-v1-5/stable-diffusion-v1-5/revision/451f4fe16113bff5a5d2269ed5ad43b0592e9a14: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable..
+Will try to load from local cache.
+
+Loading pipeline components...:   0%|          | 0/7 [00:00<?, ?it/s]
+Loading pipeline components...:  14%|█▍        | 1/7 [00:00<00:01,  4.14it/s]
+Loading pipeline components...:  29%|██▊       | 2/7 [00:05<00:16,  3.21s/it]
+Loading pipeline components...:  57%|█████▋    | 4/7 [00:07<00:05,  1.67s/it]`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading pipeline components...:  71%|███████▏  | 5/7 [00:08<00:03,  1.73s/it]
+Loading pipeline components...:  86%|████████▌ | 6/7 [00:13<00:02,  2.50s/it]
+Loading pipeline components...: 100%|██████████| 7/7 [00:13<00:00,  1.82s/it]
+Loading pipeline components...: 100%|██████████| 7/7 [00:13<00:00,  1.92s/it]
+Token indices sequence length is longer than the specified maximum sequence length for this model (125 > 77). Running this sequence through the model will result in indexing errors
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['a wooden tray with a rope handle , holding a small wooden bowl and a black object that appears to be a scale . the setting includes a grayish - brown wooden floor , and the background is dark , emphasizing the action of pouring .']
+PROBE zero_lora prompt=365 replay=within_tolerance
+PROBE zero_lora prompt=106 replay=within_tolerance
+PROBE zero_lora prompt=490 replay=within_tolerance
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['circling both the crown and the pen is an incomplete ring or circle . this ring is segmented into colorful sections of red , pink , blue , and yellow , giving the logo a vibrant and eye - catching appearance . the overall design has a modern and abstract feel , which conveys a sense of creativity and sophistication . the logo is set against a white background , which makes the colors and shapes stand out even more .']
+PROBE zero_lora prompt=445 replay=within_tolerance
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['a wooden tray with a rope handle , holding a small wooden bowl and a black object that appears to be a scale . the setting includes a grayish - brown wooden floor , and the background is dark , emphasizing the action of pouring .']
+PROBE checkpoint prompt=365 replay=within_tolerance
+PROBE checkpoint prompt=106 replay=within_tolerance
+PROBE checkpoint prompt=490 replay=within_tolerance
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['circling both the crown and the pen is an incomplete ring or circle . this ring is segmented into colorful sections of red , pink , blue , and yellow , giving the logo a vibrant and eye - catching appearance . the overall design has a modern and abstract feel , which conveys a sense of creativity and sophistication . the logo is set against a white background , which makes the colors and shapes stand out even more .']
+PROBE checkpoint prompt=445 replay=within_tolerance
+PROBE REPORT: /CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot/diagnostics/probe-checkpoint-000100/report.json

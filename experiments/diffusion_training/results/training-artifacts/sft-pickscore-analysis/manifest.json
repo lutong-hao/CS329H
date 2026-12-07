@@ -1,0 +1,304 @@
+{
+  "schema_version": 3,
+  "availability": "partial",
+  "kind": "sft-report",
+  "source_directory": "input:project/runs/pilot/sft-pickscore-analysis",
+  "source_directory_exists": true,
+  "originals_preserved_byte_for_byte": false,
+  "files": [
+    {
+      "path": "cpu-mps-check.json",
+      "kind": "original",
+      "source": "input:project/runs/pilot/sft-pickscore-analysis/cpu-mps-check.json",
+      "sha256": "b370606583ee2d5242a58490c78d4067bde7ce8410c77c0f762918a6d0257cde",
+      "bytes": 1868,
+      "pre_redaction_sha256": "b370606583ee2d5242a58490c78d4067bde7ce8410c77c0f762918a6d0257cde",
+      "pre_redaction_bytes": 1868,
+      "private_original_sha256": "b370606583ee2d5242a58490c78d4067bde7ce8410c77c0f762918a6d0257cde",
+      "private_original_bytes": 1868,
+      "redacted": false,
+      "public_sha256": "b370606583ee2d5242a58490c78d4067bde7ce8410c77c0f762918a6d0257cde",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
+    },
+    {
+      "path": "independent-validation.json",
+      "kind": "redacted",
+      "source": "input:project/runs/pilot/sft-pickscore-analysis/independent-validation.json",
+      "sha256": "32b2b5fe0f7d7185cdc129476581aa578e20e68e407f96a0b4c0e224ee48afdf",
+      "bytes": 3239,
+      "pre_redaction_sha256": "76b2b1768d7a2ec0fbed48683236a807b122a88cf7b4c6b9d78e1f4d56146e11",
+      "pre_redaction_bytes": 3283,
+      "private_original_sha256": "76b2b1768d7a2ec0fbed48683236a807b122a88cf7b4c6b9d78e1f4d56146e11",
+      "private_original_bytes": 3283,
+      "redacted": true,
+      "public_sha256": "32b2b5fe0f7d7185cdc129476581aa578e20e68e407f96a0b4c0e224ee48afdf",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes",
+      "privacy_transform": "Personal roots, hosts, accounts and scheduler IDs replaced; numeric experiment metrics retained"
+    },
+    {
+      "path": "pickscore-comparison.png",
+      "kind": "original",
+      "source": "input:project/runs/pilot/sft-pickscore-analysis/pickscore-comparison.png",
+      "sha256": "0fbc4984bbc7679d8e0e9ab8f0b2ffae38caed622d6cdfbfd7bee9696b61abf9",
+      "bytes": 134265,
+      "pre_redaction_sha256": "0fbc4984bbc7679d8e0e9ab8f0b2ffae38caed622d6cdfbfd7bee9696b61abf9",
+      "pre_redaction_bytes": 134265,
+      "private_original_sha256": "0fbc4984bbc7679d8e0e9ab8f0b2ffae38caed622d6cdfbfd7bee9696b61abf9",
+      "private_original_bytes": 134265,
+      "redacted": false,
+      "public_sha256": "0fbc4984bbc7679d8e0e9ab8f0b2ffae38caed622d6cdfbfd7bee9696b61abf9",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
+    },
+    {
+      "path": "prompt-summary.csv",
+      "kind": "original",
+      "source": "input:project/runs/pilot/sft-pickscore-analysis/prompt-summary.csv",
+      "sha256": "eef85704c16101a3a30fea7878c6abc8530195e09026875aa09dfbccb9e236a1",
+      "bytes": 22626,
+      "pre_redaction_sha256": "eef85704c16101a3a30fea7878c6abc8530195e09026875aa09dfbccb9e236a1",
+      "pre_redaction_bytes": 22626,
+      "private_original_sha256": "eef85704c16101a3a30fea7878c6abc8530195e09026875aa09dfbccb9e236a1",
+      "private_original_bytes": 22626,
+      "redacted": false,
+      "public_sha256": "eef85704c16101a3a30fea7878c6abc8530195e09026875aa09dfbccb9e236a1",
+      "hash_scope": "public_sha256/sha256: public file; private_original/pre_redaction: private pre-publication bytes"
+    }
+  ],
+  "excluded_files": [
+    {
+      "path": "analyze_scores.py",
+      "source": "input:project/runs/pilot/sft-pickscore-analysis/analyze_scores.py",
+      "bytes": 13830,
+      "reason": "not a compact report (source code retained in original location)",
+      "sha256": "7911c282a8a8a670031b94cd733daa53a80baba8686e59a47f2a23fb096d06b4",
+      "hash_scope": "private_original_excluded_file"
+    }
+  ],
+  "requested_categories": {
+    "summary_markdown": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "summary.md"
+      ],
+      "contains_redacted_files": false
+    },
+    "summary_json": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "summary.json"
+      ],
+      "contains_redacted_files": false
+    },
+    "metrics_png": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "metrics.png"
+      ],
+      "contains_redacted_files": false
+    },
+    "metrics_pdf": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "metrics.pdf"
+      ],
+      "contains_redacted_files": false
+    },
+    "geometry_report": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "geometry-report.json"
+      ],
+      "contains_redacted_files": false
+    },
+    "geometry_tensor": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "geometry.pt"
+      ],
+      "contains_redacted_files": false
+    },
+    "comparison_features_tensor": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "comparison-features.pt"
+      ],
+      "contains_redacted_files": false
+    },
+    "training_jsonl": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "train.jsonl"
+      ],
+      "contains_redacted_files": false
+    },
+    "training_csv": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "training.csv"
+      ],
+      "contains_redacted_files": false
+    },
+    "evaluation_jsonl": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "evaluation.jsonl",
+        "pair-scores.jsonl"
+      ],
+      "contains_redacted_files": false
+    },
+    "evaluation_report": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "evaluation-report.json",
+        "report.json"
+      ],
+      "contains_redacted_files": false
+    },
+    "checkpoints": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "checkpoint*",
+        "*.safetensors"
+      ],
+      "contains_redacted_files": false
+    },
+    "previews": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "preview/*"
+      ],
+      "contains_redacted_files": false
+    },
+    "data": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "data/*",
+        "train-prompts.jsonl",
+        "heldout-prompts.jsonl"
+      ],
+      "contains_redacted_files": false
+    },
+    "resolved_config": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "resolved-config.json",
+        "resolved_config.json"
+      ],
+      "contains_redacted_files": false
+    },
+    "actual_training_config": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "train-config.json",
+        "sft_run.json"
+      ],
+      "contains_redacted_files": false
+    },
+    "environment": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "environment*",
+        "*freeze*"
+      ],
+      "contains_redacted_files": false
+    },
+    "status": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "status.json"
+      ],
+      "contains_redacted_files": false
+    },
+    "stages": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "stages.json",
+        "stages.jsonl",
+        "stage*.json",
+        "stages/*"
+      ],
+      "contains_redacted_files": false
+    },
+    "logs": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "*.log",
+        "*.out",
+        "*.err",
+        "logs/*"
+      ],
+      "contains_redacted_files": false
+    },
+    "diagnostics": {
+      "status": "missing",
+      "included": [],
+      "excluded": [],
+      "expected_patterns": [
+        "diagnostics/*"
+      ],
+      "contains_redacted_files": false
+    }
+  },
+  "external_references": {
+    "recorded_cluster_output": null,
+    "recorded_evaluation_checkpoint": null,
+    "verification": "Recorded references only; remote existence was not checked by this packaging script."
+  },
+  "notes": [
+    "Missing original artifacts are not reconstructed or claimed to exist.",
+    "train-config.json is the actual saved training config; it is not renamed or represented as an original resolved-config file.",
+    "Tensor banks, full image datasets, and model/optimizer checkpoints belong in the separate cluster archive, not this Git bundle.",
+    "Derived JSON reports wrap the exact summary field and identify their source; no missing metrics were invented."
+  ],
+  "private_originals_untouched": true,
+  "public_copies_may_be_redacted": true,
+  "hash_provenance": "public_sha256 and sha256 identify the published file. private_original_sha256 identifies the untouched original input when available; pre_redaction_sha256 identifies the packaged file before privacy edits. Embedded measurement hashes and derived input hashes continue to identify private originals, not redacted public serializations. Numeric experiment metrics are unchanged. Recognized numeric scheduler job identifiers are identity metadata and become JOB_ID.",
+  "numeric_identity_exceptions": [
+    "batchjobid",
+    "jobid",
+    "schedulerjobid",
+    "slurmarrayjobid",
+    "slurmarraytaskid",
+    "slurmjobid"
+  ]
+}

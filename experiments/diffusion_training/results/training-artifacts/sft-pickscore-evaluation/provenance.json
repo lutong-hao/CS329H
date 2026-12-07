@@ -1,0 +1,216 @@
+{
+  "fingerprint": "401b5f5a733f650f2ba1cc34b83469fdc476ddca9835dbde5377c095652ecd15",
+  "protocol": {
+    "model": "yuvalkirstain/PickScore_v1",
+    "model_card": "https://huggingface.co/yuvalkirstain/PickScore_v1/blob/a4e4367c6dfa7288a00c550414478f865b875800/README.md",
+    "model_revision": "a4e4367c6dfa7288a00c550414478f865b875800",
+    "pairs_fingerprint": "b7f1015c1c16eda01e37c7baafd4925af651928198b8aad4649e1b670e3356c7",
+    "preprocessing": "Pinned slow CLIPProcessor on decoded RGB PIL images; text truncated at 77 tokens.",
+    "processor": "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+    "processor_revision": "1c2b8495b28150b8a4922ee1c8edee224c284c0c",
+    "runtime": {
+      "attention": "eager",
+      "autocast": false,
+      "batch_size_pairs": 4,
+      "cuda": null,
+      "device": "mps",
+      "device_name": "mps",
+      "dtype": "float32",
+      "torch": "2.8.0",
+      "versions": {
+        "Pillow": "11.3.0",
+        "huggingface_hub": "0.34.4",
+        "transformers": "4.57.1"
+      }
+    },
+    "schema_version": 1,
+    "scoring": "exp(logit_scale) * cosine(projected_image_embedding, projected_text_embedding); no pair softmax",
+    "sources": {
+      "original": {
+        "directory": "input:project/runs/pilot/student_validation",
+        "metadata_sha256": "df936272dafe47bac5364e83750af1c6a4287ed07b48d3c37e65340063777bbe",
+        "run": {
+          "completed_samples": 200,
+          "created_at": "2026-11-16T09:00:28.490775+00:00",
+          "device": "cuda",
+          "expected_samples": 200,
+          "generation": {
+            "batch_size": 1,
+            "eta": 0.0,
+            "guidance_scale": 7.5,
+            "height": 512,
+            "num_inference_steps": 30,
+            "precision": "fp16",
+            "samples_per_prompt": 4,
+            "scheduler": "ddim",
+            "seed": 329,
+            "seed_scheme": "sha256-json-base-prompt-index-v1",
+            "width": 512
+          },
+          "lora": null,
+          "model": {
+            "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+            "requested_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+            "resolved_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+            "role": "student"
+          },
+          "runtime": {
+            "cuda": "12.6",
+            "device": "cuda",
+            "gpu": "NVIDIA RTX A6000",
+            "platform": "Linux-6.8.0-137-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "Pillow": "11.3.0",
+              "accelerate": "1.10.1",
+              "diffusers": "0.35.1",
+              "huggingface_hub": "0.34.4",
+              "peft": "0.17.1",
+              "python": "3.11.14",
+              "safetensors": "0.6.2",
+              "torch": "2.8.0+cu126",
+              "transformers": "4.56.2"
+            }
+          },
+          "safety_checker_present": true,
+          "scheduler_config": {
+            "_class_name": "DDIMScheduler",
+            "_diffusers_version": "0.6.0",
+            "_use_default_values": [
+              "timestep_spacing",
+              "thresholding",
+              "sample_max_value",
+              "prediction_type",
+              "dynamic_thresholding_ratio",
+              "rescale_betas_zero_snr",
+              "clip_sample_range"
+            ],
+            "beta_end": 0.012,
+            "beta_schedule": "scaled_linear",
+            "beta_start": 0.00085,
+            "clip_sample": false,
+            "clip_sample_range": 1.0,
+            "dynamic_thresholding_ratio": 0.995,
+            "num_train_timesteps": 1000,
+            "prediction_type": "epsilon",
+            "rescale_betas_zero_snr": false,
+            "sample_max_value": 1.0,
+            "set_alpha_to_one": false,
+            "skip_prk_steps": true,
+            "steps_offset": 1,
+            "thresholding": false,
+            "timestep_spacing": "leading",
+            "trained_betas": null
+          },
+          "schema_version": 1,
+          "selected_prompts": 50,
+          "source_manifest": {
+            "path": "/CLUSTER_STORAGE/cs329h/data/prompts/pilot/validation.jsonl",
+            "sha256": "30ddd3d7df602c7ead1acc8d338f5596824260e34eb859749df64b2717a77399"
+          },
+          "split": "validation",
+          "status": "complete",
+          "updated_at": "2026-11-16T09:05:00.164233+00:00",
+          "watermark_present": false
+        },
+        "run_sha256": "c6b40b17d9eba57775e4c775caab9e28ee3bbde58ac99c017689a1ddc948cc0e"
+      },
+      "sft": {
+        "directory": "input:project/runs/pilot/sft_validation",
+        "metadata_sha256": "d3b72b834e37491c8920fe360ba86896683a8afc6a08e039552149fff2f90a55",
+        "run": {
+          "completed_samples": 200,
+          "created_at": "2026-11-16T09:22:28.306139+00:00",
+          "device": "cuda",
+          "expected_samples": 200,
+          "generation": {
+            "batch_size": 1,
+            "eta": 0.0,
+            "guidance_scale": 7.5,
+            "height": 512,
+            "num_inference_steps": 30,
+            "precision": "fp16",
+            "samples_per_prompt": 4,
+            "scheduler": "ddim",
+            "seed": 329,
+            "seed_scheme": "sha256-json-base-prompt-index-v1",
+            "width": 512
+          },
+          "lora": {
+            "base_model": {
+              "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+              "resolved_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+            },
+            "path": "/CLUSTER_STORAGE/cs329h/runs/pilot/sft",
+            "sha256": "c886cd32820c6db1792f742f5965b7a7ac24ec6624b9310d0dad5b94c4550610",
+            "training_run_sha256": "2be58b0fe6c3debc0e5183fa8057f515c045f0b88c18c7c3f8c0bbe7b644c082",
+            "weight_name": "pytorch_lora_weights.safetensors"
+          },
+          "model": {
+            "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+            "requested_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+            "resolved_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+            "role": "student"
+          },
+          "runtime": {
+            "cuda": "12.6",
+            "device": "cuda",
+            "gpu": "NVIDIA RTX A6000",
+            "platform": "Linux-6.8.0-137-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "Pillow": "11.3.0",
+              "accelerate": "1.10.1",
+              "diffusers": "0.35.1",
+              "huggingface_hub": "0.34.4",
+              "peft": "0.17.1",
+              "python": "3.11.14",
+              "safetensors": "0.6.2",
+              "torch": "2.8.0+cu126",
+              "transformers": "4.56.2"
+            }
+          },
+          "safety_checker_present": true,
+          "scheduler_config": {
+            "_class_name": "DDIMScheduler",
+            "_diffusers_version": "0.6.0",
+            "_use_default_values": [
+              "rescale_betas_zero_snr",
+              "timestep_spacing",
+              "prediction_type",
+              "thresholding",
+              "clip_sample_range",
+              "sample_max_value",
+              "dynamic_thresholding_ratio"
+            ],
+            "beta_end": 0.012,
+            "beta_schedule": "scaled_linear",
+            "beta_start": 0.00085,
+            "clip_sample": false,
+            "clip_sample_range": 1.0,
+            "dynamic_thresholding_ratio": 0.995,
+            "num_train_timesteps": 1000,
+            "prediction_type": "epsilon",
+            "rescale_betas_zero_snr": false,
+            "sample_max_value": 1.0,
+            "set_alpha_to_one": false,
+            "skip_prk_steps": true,
+            "steps_offset": 1,
+            "thresholding": false,
+            "timestep_spacing": "leading",
+            "trained_betas": null
+          },
+          "schema_version": 1,
+          "selected_prompts": 50,
+          "source_manifest": {
+            "path": "/CLUSTER_STORAGE/cs329h/data/prompts/pilot/validation.jsonl",
+            "sha256": "30ddd3d7df602c7ead1acc8d338f5596824260e34eb859749df64b2717a77399"
+          },
+          "split": "validation",
+          "status": "complete",
+          "updated_at": "2026-11-16T09:27:21.035068+00:00",
+          "watermark_present": false
+        },
+        "run_sha256": "3de65a3e1b2d11dea1f562bdb4ccd41b256615ecb637fcf12ce82fb5b8b721f4"
+      }
+    }
+  }
+}

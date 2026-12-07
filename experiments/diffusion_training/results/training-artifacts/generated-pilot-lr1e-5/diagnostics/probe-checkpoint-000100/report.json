@@ -1,0 +1,1190 @@
+{
+  "status": "complete",
+  "run": "/CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot-lr1e-5",
+  "checkpoint": "/CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot-lr1e-5/checkpoint-000100",
+  "checkpoint_step": 100,
+  "geometry_sha256": "3c9a7d2b7f0e1b4b622036fef0e925a2226932a525824fec882d164f7dd30971",
+  "configuration": {
+    "prompts": "/CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot-lr1e-5/train-prompts.jsonl",
+    "output": "/CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot-lr1e-5",
+    "teacher_model": "cached SDXL-family image pairs",
+    "student_model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "pickscore_model": "yuvalkirstain/PickScore_v1",
+    "pickscore_processor": "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+    "teacher_revision": "d517e76bcd8887a4557bcf3be61c5e8c1125e97d58c894273ed2b0e6a2254c03",
+    "student_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "pickscore_revision": "a4e4367c6dfa7288a00c550414478f865b875800",
+    "processor_revision": "1c2b8495b28150b8a4922ee1c8edee224c284c0c",
+    "teacher_variant": null,
+    "student_variant": "fp16",
+    "precision": "fp16",
+    "seed": 329,
+    "teacher_resolution": 1024,
+    "student_resolution": 256,
+    "teacher_steps": 30,
+    "student_steps": 10,
+    "gradient_steps": 8,
+    "teacher_guidance": 5.0,
+    "student_guidance": 7.5,
+    "teacher_samples": 2,
+    "anchors_per_source": 2,
+    "rank": 64,
+    "teacher_source": "cached_comparisons",
+    "comparison_manifest_sha256": "d517e76bcd8887a4557bcf3be61c5e8c1125e97d58c894273ed2b0e6a2254c03",
+    "comparison_gradient": "scalar_score",
+    "student_batch": 2,
+    "teacher_batch": 2,
+    "epsilon": 0.05,
+    "preservation_weight": 1.0,
+    "learning_rate": 1e-05,
+    "updates": 100,
+    "accumulation_steps": 1,
+    "lora_rank": 8,
+    "max_grad_norm": 1.0,
+    "checkpoint_every": 25,
+    "activation_checkpointing": true
+  },
+  "thresholds": {
+    "warning_max_abs": 0.0001,
+    "warning_relative_l2": 0.001,
+    "severe_max_abs": 0.01,
+    "severe_relative_l2": 0.01
+  },
+  "records": [
+    {
+      "phase": "zero_lora",
+      "prompt_id": 365,
+      "prompt": "In this detailed photograph, a person is seen pouring a dark brown liquid, likely coffee, from a clear glass pitcher with a silver handle into a white coffee mug. The pitcher is held by a hand emerging from the upper left corner of the image, clad in a black sleeve. The coffee mug, positioned on a white table, is about half full. The table also features a wooden tray with a rope handle, holding a small wooden bowl and a black object that appears to be a scale. The setting includes a grayish-brown wooden floor, and the background is dark, emphasizing the action of pouring.",
+      "student_seeds": [
+        5659380077749883995,
+        4312231676327560292
+      ],
+      "teacher_indices": [
+        0,
+        1
+      ],
+      "local_metric": {
+        "eigenvalues": [
+          1.2943154118266496,
+          0.0002579684379905099,
+          2.32528351893156e-16,
+          8.17421703615194e-17,
+          7.08752129263566e-17,
+          5.534776480256211e-17,
+          4.818654645386424e-17,
+          4.5032908519648383e-17,
+          3.802259049563445e-17,
+          3.4177371068048893e-17,
+          3.107026148942541e-17,
+          2.844149227361946e-17,
+          2.3245882010245935e-17,
+          2.0317533014393335e-17,
+          1.8714857062185696e-17,
+          1.5551139799893767e-17,
+          1.4927297562662084e-17,
+          1.2115424653694863e-17,
+          1.1536694333386814e-17,
+          1.0137014530120081e-17,
+          8.992008679280588e-18,
+          7.568793119530645e-18,
+          6.648221531016627e-18,
+          6.058860331452366e-18,
+          5.4416358529825705e-18,
+          4.462889722755039e-18,
+          4.35365030839633e-18,
+          3.3407328429338814e-18,
+          3.1671994381262926e-18,
+          2.5702447193124924e-18,
+          1.9657848846848856e-18,
+          1.5195425535187364e-18,
+          1.1585328914580447e-18,
+          9.818598524842946e-19,
+          7.422306627272133e-19,
+          5.490804934537232e-19,
+          3.8105298403406654e-19,
+          2.405242647142339e-19,
+          1.623164284873566e-19,
+          7.887049196502638e-20,
+          4.721631763822824e-21,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "numerical_rank": 2,
+        "relative_eigenvalue_threshold": 1e-06,
+        "directions_below_threshold": 62,
+        "interpretation": "This Hc uses two teacher-image gradients, so its exact rank is at most two. Most directions inside U can be unpenalized by the local transport cost; numerical rank depends on the threshold and float32 saved root. This does not prove the global subspace is poor."
+      },
+      "adapter_vs_original_features": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "status": "within_tolerance"
+      },
+      "first_pass_losses": {
+        "transport": 0.1772099882364273,
+        "preservation": 0.0,
+        "weighted_preservation": 0.0,
+        "total": 0.1772099882364273
+      },
+      "feature_gradients": {
+        "transport_norm": 0.08465706748507033,
+        "raw_preservation_norm": 0.0,
+        "weighted_preservation_norm": 0.0,
+        "weighted_preservation_to_transport_ratio": 0.0,
+        "transport_preservation_cosine": null,
+        "combined_norm_from_component_sum": 0.08465706748507033,
+        "cosine_note": "Undefined (null) when either component gradient is zero."
+      },
+      "pickscore_gain": 0.0,
+      "replay_features": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "status": "within_tolerance"
+      },
+      "parameter_gradients": {
+        "transport_norm": 15.5742321015317,
+        "raw_preservation_norm": 0.0,
+        "weighted_preservation_norm": 0.0,
+        "weighted_preservation_to_transport_ratio": 0.0,
+        "transport_preservation_cosine": null,
+        "combined_norm_from_component_sum": 15.5742321015317,
+        "cosine_note": "Undefined (null) when either component gradient is zero."
+      },
+      "vjp_scaling": {
+        "loss_scale": 1024.0,
+        "retries": []
+      },
+      "replay_losses": {
+        "transport": 0.1772099882364273,
+        "preservation": 0.0,
+        "weighted_preservation": 0.0,
+        "total": 0.1772099882364273
+      }
+    },
+    {
+      "phase": "zero_lora",
+      "prompt_id": 106,
+      "prompt": "A cute upright standing dinosaur with a small red turtle shell and sticking out a long sticky tongue in a film still from a new sci-fi movie.",
+      "student_seeds": [
+        4603861809784496232,
+        2939271921242615127
+      ],
+      "teacher_indices": [
+        0,
+        1
+      ],
+      "local_metric": {
+        "eigenvalues": [
+          1.1293553497846163,
+          0.00027541995153164195,
+          3.6528484970812256e-16,
+          2.1367530921694288e-16,
+          1.279452749849117e-16,
+          8.772921747091045e-17,
+          6.793126859284696e-17,
+          6.355408114897925e-17,
+          5.397790687192907e-17,
+          4.198352545377357e-17,
+          3.7524736270434864e-17,
+          3.3259043396182945e-17,
+          2.939080585713281e-17,
+          2.864088153738565e-17,
+          2.5987499054136264e-17,
+          2.304101866600059e-17,
+          2.0290131696964367e-17,
+          1.8765941594077043e-17,
+          1.7214002299432125e-17,
+          1.4783847256281097e-17,
+          1.233308969615858e-17,
+          1.1028304277184353e-17,
+          8.82722141738526e-18,
+          7.991715453518559e-18,
+          7.274032816894234e-18,
+          6.380712804467069e-18,
+          5.964326381574486e-18,
+          4.991312470620251e-18,
+          3.897486859845439e-18,
+          3.554102022919793e-18,
+          3.2530657706721106e-18,
+          2.627503271963358e-18,
+          2.2349321434624158e-18,
+          2.0740247698879412e-18,
+          1.5979541718107426e-18,
+          1.103571829971824e-18,
+          8.747759227223433e-19,
+          7.09596974417923e-19,
+          4.3070808852559378e-19,
+          1.948221718102188e-19,
+          1.5474948503096827e-19,
+          1.2599791933753772e-20,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "numerical_rank": 2,
+        "relative_eigenvalue_threshold": 1e-06,
+        "directions_below_threshold": 62,
+        "interpretation": "This Hc uses two teacher-image gradients, so its exact rank is at most two. Most directions inside U can be unpenalized by the local transport cost; numerical rank depends on the threshold and float32 saved root. This does not prove the global subspace is poor."
+      },
+      "adapter_vs_original_features": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "status": "within_tolerance"
+      },
+      "first_pass_losses": {
+        "transport": 0.15765050053596497,
+        "preservation": 0.0,
+        "weighted_preservation": 0.0,
+        "total": 0.15765050053596497
+      },
+      "feature_gradients": {
+        "transport_norm": 0.07454171150899139,
+        "raw_preservation_norm": 0.0,
+        "weighted_preservation_norm": 0.0,
+        "weighted_preservation_to_transport_ratio": 0.0,
+        "transport_preservation_cosine": null,
+        "combined_norm_from_component_sum": 0.07454171150899139,
+        "cosine_note": "Undefined (null) when either component gradient is zero."
+      },
+      "pickscore_gain": 0.0,
+      "replay_features": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "status": "within_tolerance"
+      },
+      "parameter_gradients": {
+        "transport_norm": 3.8210758519415715,
+        "raw_preservation_norm": 0.0,
+        "weighted_preservation_norm": 0.0,
+        "weighted_preservation_to_transport_ratio": 0.0,
+        "transport_preservation_cosine": null,
+        "combined_norm_from_component_sum": 3.8210758519415715,
+        "cosine_note": "Undefined (null) when either component gradient is zero."
+      },
+      "vjp_scaling": {
+        "loss_scale": 1024.0,
+        "retries": []
+      },
+      "replay_losses": {
+        "transport": 0.15765050053596497,
+        "preservation": 0.0,
+        "weighted_preservation": 0.0,
+        "total": 0.15765050053596497
+      }
+    },
+    {
+      "phase": "zero_lora",
+      "prompt_id": 490,
+      "prompt": "A fantasy nature goddess is checking her phone.",
+      "student_seeds": [
+        8343897260673818358,
+        4853707249599984919
+      ],
+      "teacher_indices": [
+        1,
+        0
+      ],
+      "local_metric": {
+        "eigenvalues": [
+          0.9734896466303811,
+          0.0001566460643087561,
+          7.949943101822038e-17,
+          6.009313546979334e-17,
+          5.626571331729358e-17,
+          3.195516066309203e-17,
+          2.5255322245582017e-17,
+          2.418279661963599e-17,
+          1.7542199073728534e-17,
+          1.6087689193112973e-17,
+          1.4405664650961113e-17,
+          1.2100953792764343e-17,
+          1.0595685440082492e-17,
+          9.155087203363426e-18,
+          8.17590856841699e-18,
+          7.919437913167724e-18,
+          6.995887853362331e-18,
+          6.853713461500593e-18,
+          5.965544478124357e-18,
+          5.377204422378187e-18,
+          4.954787600847026e-18,
+          4.837125693342475e-18,
+          4.166363980486496e-18,
+          3.651205496635323e-18,
+          3.465156251087037e-18,
+          3.0830346155454126e-18,
+          2.7323931955924e-18,
+          2.2084440719240516e-18,
+          1.9421700957744107e-18,
+          1.7069191231417448e-18,
+          1.1029938667114904e-18,
+          9.727254944096547e-19,
+          8.393958453209188e-19,
+          6.60516258466236e-19,
+          5.320686908501293e-19,
+          4.70680913476625e-19,
+          1.4368813176509459e-19,
+          1.268588185394508e-19,
+          3.307652673927619e-20,
+          1.0756469623596196e-20,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "numerical_rank": 2,
+        "relative_eigenvalue_threshold": 1e-06,
+        "directions_below_threshold": 62,
+        "interpretation": "This Hc uses two teacher-image gradients, so its exact rank is at most two. Most directions inside U can be unpenalized by the local transport cost; numerical rank depends on the threshold and float32 saved root. This does not prove the global subspace is poor."
+      },
+      "adapter_vs_original_features": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "status": "within_tolerance"
+      },
+      "first_pass_losses": {
+        "transport": 0.19983448088169098,
+        "preservation": 0.0,
+        "weighted_preservation": 0.0,
+        "total": 0.19983448088169098
+      },
+      "feature_gradients": {
+        "transport_norm": 0.07795806905663845,
+        "raw_preservation_norm": 0.0,
+        "weighted_preservation_norm": 0.0,
+        "weighted_preservation_to_transport_ratio": 0.0,
+        "transport_preservation_cosine": null,
+        "combined_norm_from_component_sum": 0.07795806905663845,
+        "cosine_note": "Undefined (null) when either component gradient is zero."
+      },
+      "pickscore_gain": 0.0,
+      "replay_features": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "status": "within_tolerance"
+      },
+      "parameter_gradients": {
+        "transport_norm": 84.56226976159984,
+        "raw_preservation_norm": 0.0,
+        "weighted_preservation_norm": 0.0,
+        "weighted_preservation_to_transport_ratio": 0.0,
+        "transport_preservation_cosine": null,
+        "combined_norm_from_component_sum": 84.56226976159984,
+        "cosine_note": "Undefined (null) when either component gradient is zero."
+      },
+      "vjp_scaling": {
+        "loss_scale": 1024.0,
+        "retries": []
+      },
+      "replay_losses": {
+        "transport": 0.19983448088169098,
+        "preservation": 0.0,
+        "weighted_preservation": 0.0,
+        "total": 0.19983448088169098
+      }
+    },
+    {
+      "phase": "zero_lora",
+      "prompt_id": 445,
+      "prompt": "The image presents a logo design that combines elements of royalty and writing. At its core is a stylized fountain pen, depicted in shades of orange, with its nib pointing downward. The pen is geometrically designed. Above the pen, rests a crown, rendered in a gradient of orange and yellow. The crown also has a geometric pattern, featuring triangle facets. Encircling both the crown and the pen is an incomplete ring or circle. This ring is segmented into colorful sections of red, pink, blue, and yellow, giving the logo a vibrant and eye-catching appearance. The overall design has a modern and abstract feel, which conveys a sense of creativity and sophistication. The logo is set against a white background, which makes the colors and shapes stand out even more.",
+      "student_seeds": [
+        3966809169025606011,
+        7028646228457401109
+      ],
+      "teacher_indices": [
+        0,
+        1
+      ],
+      "local_metric": {
+        "eigenvalues": [
+          1.3131655401461328,
+          0.0002226738286174187,
+          7.662034418529432e-16,
+          1.9226733725088503e-16,
+          1.5040712854326336e-16,
+          1.1114838414905637e-16,
+          9.265067969075193e-17,
+          5.853080108318092e-17,
+          5.618662522235874e-17,
+          4.8346385231349617e-17,
+          4.5179547259732354e-17,
+          3.981892332168447e-17,
+          3.542021170031887e-17,
+          3.1983828229943774e-17,
+          2.558900073145362e-17,
+          2.3598713047886075e-17,
+          2.098146426356833e-17,
+          1.89572360128032e-17,
+          1.8563193537378213e-17,
+          1.732540253125964e-17,
+          1.6464046430404572e-17,
+          1.3824523191825718e-17,
+          1.2041669740006447e-17,
+          1.0985048975125128e-17,
+          8.957511695881264e-18,
+          7.735270456158498e-18,
+          6.644348088914746e-18,
+          5.708493112879614e-18,
+          4.9312736784138975e-18,
+          4.3465948809208175e-18,
+          4.134076961945474e-18,
+          3.0748019052228082e-18,
+          2.657807299152008e-18,
+          2.1440516397200747e-18,
+          1.978202260617426e-18,
+          9.695484635070672e-19,
+          8.242525694900952e-19,
+          4.2439763604488663e-19,
+          4.121222025259252e-19,
+          3.836921296782376e-19,
+          1.1515419458680214e-19,
+          1.0117078287459097e-20,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "numerical_rank": 2,
+        "relative_eigenvalue_threshold": 1e-06,
+        "directions_below_threshold": 62,
+        "interpretation": "This Hc uses two teacher-image gradients, so its exact rank is at most two. Most directions inside U can be unpenalized by the local transport cost; numerical rank depends on the threshold and float32 saved root. This does not prove the global subspace is poor."
+      },
+      "adapter_vs_original_features": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "status": "within_tolerance"
+      },
+      "first_pass_losses": {
+        "transport": 0.20914876461029053,
+        "preservation": 0.0,
+        "weighted_preservation": 0.0,
+        "total": 0.20914876461029053
+      },
+      "feature_gradients": {
+        "transport_norm": 0.09263538549746313,
+        "raw_preservation_norm": 0.0,
+        "weighted_preservation_norm": 0.0,
+        "weighted_preservation_to_transport_ratio": 0.0,
+        "transport_preservation_cosine": null,
+        "combined_norm_from_component_sum": 0.09263538549746313,
+        "cosine_note": "Undefined (null) when either component gradient is zero."
+      },
+      "pickscore_gain": 0.0,
+      "replay_features": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "status": "within_tolerance"
+      },
+      "parameter_gradients": {
+        "transport_norm": 1.2622917534420592,
+        "raw_preservation_norm": 0.0,
+        "weighted_preservation_norm": 0.0,
+        "weighted_preservation_to_transport_ratio": 0.0,
+        "transport_preservation_cosine": null,
+        "combined_norm_from_component_sum": 1.2622917534420592,
+        "cosine_note": "Undefined (null) when either component gradient is zero."
+      },
+      "vjp_scaling": {
+        "loss_scale": 1024.0,
+        "retries": []
+      },
+      "replay_losses": {
+        "transport": 0.20914876461029053,
+        "preservation": 0.0,
+        "weighted_preservation": 0.0,
+        "total": 0.20914876461029053
+      }
+    },
+    {
+      "phase": "checkpoint",
+      "prompt_id": 365,
+      "prompt": "In this detailed photograph, a person is seen pouring a dark brown liquid, likely coffee, from a clear glass pitcher with a silver handle into a white coffee mug. The pitcher is held by a hand emerging from the upper left corner of the image, clad in a black sleeve. The coffee mug, positioned on a white table, is about half full. The table also features a wooden tray with a rope handle, holding a small wooden bowl and a black object that appears to be a scale. The setting includes a grayish-brown wooden floor, and the background is dark, emphasizing the action of pouring.",
+      "student_seeds": [
+        5659380077749883995,
+        4312231676327560292
+      ],
+      "teacher_indices": [
+        0,
+        1
+      ],
+      "local_metric": {
+        "eigenvalues": [
+          1.2943154118266496,
+          0.0002579684379905099,
+          2.32528351893156e-16,
+          8.17421703615194e-17,
+          7.08752129263566e-17,
+          5.534776480256211e-17,
+          4.818654645386424e-17,
+          4.5032908519648383e-17,
+          3.802259049563445e-17,
+          3.4177371068048893e-17,
+          3.107026148942541e-17,
+          2.844149227361946e-17,
+          2.3245882010245935e-17,
+          2.0317533014393335e-17,
+          1.8714857062185696e-17,
+          1.5551139799893767e-17,
+          1.4927297562662084e-17,
+          1.2115424653694863e-17,
+          1.1536694333386814e-17,
+          1.0137014530120081e-17,
+          8.992008679280588e-18,
+          7.568793119530645e-18,
+          6.648221531016627e-18,
+          6.058860331452366e-18,
+          5.4416358529825705e-18,
+          4.462889722755039e-18,
+          4.35365030839633e-18,
+          3.3407328429338814e-18,
+          3.1671994381262926e-18,
+          2.5702447193124924e-18,
+          1.9657848846848856e-18,
+          1.5195425535187364e-18,
+          1.1585328914580447e-18,
+          9.818598524842946e-19,
+          7.422306627272133e-19,
+          5.490804934537232e-19,
+          3.8105298403406654e-19,
+          2.405242647142339e-19,
+          1.623164284873566e-19,
+          7.887049196502638e-20,
+          4.721631763822824e-21,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "numerical_rank": 2,
+        "relative_eigenvalue_threshold": 1e-06,
+        "directions_below_threshold": 62,
+        "interpretation": "This Hc uses two teacher-image gradients, so its exact rank is at most two. Most directions inside U can be unpenalized by the local transport cost; numerical rank depends on the threshold and float32 saved root. This does not prove the global subspace is poor."
+      },
+      "adapter_vs_original_features": {
+        "max_abs": 0.8808408975601196,
+        "relative_l2": 0.1362377764785372,
+        "status": "severe"
+      },
+      "first_pass_losses": {
+        "transport": 0.17197303473949432,
+        "preservation": 24.854873657226562,
+        "weighted_preservation": 24.854873657226562,
+        "total": 25.026846691966057
+      },
+      "feature_gradients": {
+        "transport_norm": 0.08339845413848693,
+        "raw_preservation_norm": 7.050514011429534,
+        "weighted_preservation_norm": 7.050514011429534,
+        "weighted_preservation_to_transport_ratio": 84.54010430123603,
+        "transport_preservation_cosine": 5.856655567991714e-09,
+        "combined_norm_from_component_sum": 7.051007242543743,
+        "cosine_note": "Undefined (null) when either component gradient is zero."
+      },
+      "pickscore_gain": 0.041240692138671875,
+      "replay_features": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "status": "within_tolerance"
+      },
+      "parameter_gradients": {
+        "transport_norm": 3.98982664994773,
+        "raw_preservation_norm": 1897.4628076251654,
+        "weighted_preservation_norm": 1897.4628076251654,
+        "weighted_preservation_to_transport_ratio": 475.5752502806165,
+        "transport_preservation_cosine": -0.5382104805149256,
+        "combined_norm_from_component_sum": 1895.3184241259612,
+        "cosine_note": "Undefined (null) when either component gradient is zero."
+      },
+      "vjp_scaling": {
+        "loss_scale": 512.0,
+        "retries": [
+          {
+            "attempt": 1,
+            "loss_scale": 1024.0,
+            "reason": "preservation scaled parameter gradient overflow"
+          }
+        ]
+      },
+      "replay_losses": {
+        "transport": 0.17197303473949432,
+        "preservation": 24.854873657226562,
+        "weighted_preservation": 24.854873657226562,
+        "total": 25.026846691966057
+      }
+    },
+    {
+      "phase": "checkpoint",
+      "prompt_id": 106,
+      "prompt": "A cute upright standing dinosaur with a small red turtle shell and sticking out a long sticky tongue in a film still from a new sci-fi movie.",
+      "student_seeds": [
+        4603861809784496232,
+        2939271921242615127
+      ],
+      "teacher_indices": [
+        0,
+        1
+      ],
+      "local_metric": {
+        "eigenvalues": [
+          1.1293553497846163,
+          0.00027541995153164195,
+          3.6528484970812256e-16,
+          2.1367530921694288e-16,
+          1.279452749849117e-16,
+          8.772921747091045e-17,
+          6.793126859284696e-17,
+          6.355408114897925e-17,
+          5.397790687192907e-17,
+          4.198352545377357e-17,
+          3.7524736270434864e-17,
+          3.3259043396182945e-17,
+          2.939080585713281e-17,
+          2.864088153738565e-17,
+          2.5987499054136264e-17,
+          2.304101866600059e-17,
+          2.0290131696964367e-17,
+          1.8765941594077043e-17,
+          1.7214002299432125e-17,
+          1.4783847256281097e-17,
+          1.233308969615858e-17,
+          1.1028304277184353e-17,
+          8.82722141738526e-18,
+          7.991715453518559e-18,
+          7.274032816894234e-18,
+          6.380712804467069e-18,
+          5.964326381574486e-18,
+          4.991312470620251e-18,
+          3.897486859845439e-18,
+          3.554102022919793e-18,
+          3.2530657706721106e-18,
+          2.627503271963358e-18,
+          2.2349321434624158e-18,
+          2.0740247698879412e-18,
+          1.5979541718107426e-18,
+          1.103571829971824e-18,
+          8.747759227223433e-19,
+          7.09596974417923e-19,
+          4.3070808852559378e-19,
+          1.948221718102188e-19,
+          1.5474948503096827e-19,
+          1.2599791933753772e-20,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "numerical_rank": 2,
+        "relative_eigenvalue_threshold": 1e-06,
+        "directions_below_threshold": 62,
+        "interpretation": "This Hc uses two teacher-image gradients, so its exact rank is at most two. Most directions inside U can be unpenalized by the local transport cost; numerical rank depends on the threshold and float32 saved root. This does not prove the global subspace is poor."
+      },
+      "adapter_vs_original_features": {
+        "max_abs": 1.31209135055542,
+        "relative_l2": 0.18582964065136498,
+        "status": "severe"
+      },
+      "first_pass_losses": {
+        "transport": 0.19278258085250854,
+        "preservation": 42.46952438354492,
+        "weighted_preservation": 42.46952438354492,
+        "total": 42.66230696439743
+      },
+      "feature_gradients": {
+        "transport_norm": 0.08248333630873661,
+        "raw_preservation_norm": 9.21623835560647,
+        "weighted_preservation_norm": 9.21623835560647,
+        "weighted_preservation_to_transport_ratio": 111.73454867429129,
+        "transport_preservation_cosine": -1.6954236716888823e-09,
+        "combined_norm_from_component_sum": 9.216607452069486,
+        "cosine_note": "Undefined (null) when either component gradient is zero."
+      },
+      "pickscore_gain": -0.7658624649047852,
+      "replay_features": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "status": "within_tolerance"
+      },
+      "parameter_gradients": {
+        "transport_norm": 98.85880510385368,
+        "raw_preservation_norm": 32610.991200790777,
+        "weighted_preservation_norm": 32610.991200790777,
+        "weighted_preservation_to_transport_ratio": 329.87442207633507,
+        "transport_preservation_cosine": 0.9899867121007154,
+        "combined_norm_from_component_sum": 32708.8630811035,
+        "cosine_note": "Undefined (null) when either component gradient is zero."
+      },
+      "vjp_scaling": {
+        "loss_scale": 32.0,
+        "retries": [
+          {
+            "attempt": 1,
+            "loss_scale": 1024.0,
+            "reason": "preservation scaled parameter gradient overflow"
+          },
+          {
+            "attempt": 2,
+            "loss_scale": 512.0,
+            "reason": "preservation scaled parameter gradient overflow"
+          },
+          {
+            "attempt": 3,
+            "loss_scale": 256.0,
+            "reason": "preservation scaled parameter gradient overflow"
+          },
+          {
+            "attempt": 4,
+            "loss_scale": 128.0,
+            "reason": "preservation scaled parameter gradient overflow"
+          },
+          {
+            "attempt": 5,
+            "loss_scale": 64.0,
+            "reason": "preservation scaled parameter gradient overflow"
+          }
+        ]
+      },
+      "replay_losses": {
+        "transport": 0.19278258085250854,
+        "preservation": 42.46952438354492,
+        "weighted_preservation": 42.46952438354492,
+        "total": 42.66230696439743
+      }
+    },
+    {
+      "phase": "checkpoint",
+      "prompt_id": 490,
+      "prompt": "A fantasy nature goddess is checking her phone.",
+      "student_seeds": [
+        8343897260673818358,
+        4853707249599984919
+      ],
+      "teacher_indices": [
+        1,
+        0
+      ],
+      "local_metric": {
+        "eigenvalues": [
+          0.9734896466303811,
+          0.0001566460643087561,
+          7.949943101822038e-17,
+          6.009313546979334e-17,
+          5.626571331729358e-17,
+          3.195516066309203e-17,
+          2.5255322245582017e-17,
+          2.418279661963599e-17,
+          1.7542199073728534e-17,
+          1.6087689193112973e-17,
+          1.4405664650961113e-17,
+          1.2100953792764343e-17,
+          1.0595685440082492e-17,
+          9.155087203363426e-18,
+          8.17590856841699e-18,
+          7.919437913167724e-18,
+          6.995887853362331e-18,
+          6.853713461500593e-18,
+          5.965544478124357e-18,
+          5.377204422378187e-18,
+          4.954787600847026e-18,
+          4.837125693342475e-18,
+          4.166363980486496e-18,
+          3.651205496635323e-18,
+          3.465156251087037e-18,
+          3.0830346155454126e-18,
+          2.7323931955924e-18,
+          2.2084440719240516e-18,
+          1.9421700957744107e-18,
+          1.7069191231417448e-18,
+          1.1029938667114904e-18,
+          9.727254944096547e-19,
+          8.393958453209188e-19,
+          6.60516258466236e-19,
+          5.320686908501293e-19,
+          4.70680913476625e-19,
+          1.4368813176509459e-19,
+          1.268588185394508e-19,
+          3.307652673927619e-20,
+          1.0756469623596196e-20,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "numerical_rank": 2,
+        "relative_eigenvalue_threshold": 1e-06,
+        "directions_below_threshold": 62,
+        "interpretation": "This Hc uses two teacher-image gradients, so its exact rank is at most two. Most directions inside U can be unpenalized by the local transport cost; numerical rank depends on the threshold and float32 saved root. This does not prove the global subspace is poor."
+      },
+      "adapter_vs_original_features": {
+        "max_abs": 0.8397291898727417,
+        "relative_l2": 0.12401832609800348,
+        "status": "severe"
+      },
+      "first_pass_losses": {
+        "transport": 0.18515929579734802,
+        "preservation": 19.65277862548828,
+        "weighted_preservation": 19.65277862548828,
+        "total": 19.83793792128563
+      },
+      "feature_gradients": {
+        "transport_norm": 0.07504268857053373,
+        "raw_preservation_norm": 6.269414605461652,
+        "weighted_preservation_norm": 6.269414605461652,
+        "weighted_preservation_to_transport_ratio": 83.54464272117512,
+        "transport_preservation_cosine": 5.452915001838909e-10,
+        "combined_norm_from_component_sum": 6.269863706716189,
+        "cosine_note": "Undefined (null) when either component gradient is zero."
+      },
+      "pickscore_gain": 0.21446704864501953,
+      "replay_features": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "status": "within_tolerance"
+      },
+      "parameter_gradients": {
+        "transport_norm": 443.03542672518074,
+        "raw_preservation_norm": 20620.76385755412,
+        "weighted_preservation_norm": 20620.76385755412,
+        "weighted_preservation_to_transport_ratio": 46.544277530982605,
+        "transport_preservation_cosine": 0.8892568472249992,
+        "combined_norm_from_component_sum": 21015.713203279804,
+        "cosine_note": "Undefined (null) when either component gradient is zero."
+      },
+      "vjp_scaling": {
+        "loss_scale": 32.0,
+        "retries": [
+          {
+            "attempt": 1,
+            "loss_scale": 1024.0,
+            "reason": "preservation scaled parameter gradient overflow"
+          },
+          {
+            "attempt": 2,
+            "loss_scale": 512.0,
+            "reason": "preservation scaled parameter gradient overflow"
+          },
+          {
+            "attempt": 3,
+            "loss_scale": 256.0,
+            "reason": "preservation scaled parameter gradient overflow"
+          },
+          {
+            "attempt": 4,
+            "loss_scale": 128.0,
+            "reason": "preservation scaled parameter gradient overflow"
+          },
+          {
+            "attempt": 5,
+            "loss_scale": 64.0,
+            "reason": "preservation scaled parameter gradient overflow"
+          }
+        ]
+      },
+      "replay_losses": {
+        "transport": 0.18515929579734802,
+        "preservation": 19.65277862548828,
+        "weighted_preservation": 19.65277862548828,
+        "total": 19.83793792128563
+      }
+    },
+    {
+      "phase": "checkpoint",
+      "prompt_id": 445,
+      "prompt": "The image presents a logo design that combines elements of royalty and writing. At its core is a stylized fountain pen, depicted in shades of orange, with its nib pointing downward. The pen is geometrically designed. Above the pen, rests a crown, rendered in a gradient of orange and yellow. The crown also has a geometric pattern, featuring triangle facets. Encircling both the crown and the pen is an incomplete ring or circle. This ring is segmented into colorful sections of red, pink, blue, and yellow, giving the logo a vibrant and eye-catching appearance. The overall design has a modern and abstract feel, which conveys a sense of creativity and sophistication. The logo is set against a white background, which makes the colors and shapes stand out even more.",
+      "student_seeds": [
+        3966809169025606011,
+        7028646228457401109
+      ],
+      "teacher_indices": [
+        0,
+        1
+      ],
+      "local_metric": {
+        "eigenvalues": [
+          1.3131655401461328,
+          0.0002226738286174187,
+          7.662034418529432e-16,
+          1.9226733725088503e-16,
+          1.5040712854326336e-16,
+          1.1114838414905637e-16,
+          9.265067969075193e-17,
+          5.853080108318092e-17,
+          5.618662522235874e-17,
+          4.8346385231349617e-17,
+          4.5179547259732354e-17,
+          3.981892332168447e-17,
+          3.542021170031887e-17,
+          3.1983828229943774e-17,
+          2.558900073145362e-17,
+          2.3598713047886075e-17,
+          2.098146426356833e-17,
+          1.89572360128032e-17,
+          1.8563193537378213e-17,
+          1.732540253125964e-17,
+          1.6464046430404572e-17,
+          1.3824523191825718e-17,
+          1.2041669740006447e-17,
+          1.0985048975125128e-17,
+          8.957511695881264e-18,
+          7.735270456158498e-18,
+          6.644348088914746e-18,
+          5.708493112879614e-18,
+          4.9312736784138975e-18,
+          4.3465948809208175e-18,
+          4.134076961945474e-18,
+          3.0748019052228082e-18,
+          2.657807299152008e-18,
+          2.1440516397200747e-18,
+          1.978202260617426e-18,
+          9.695484635070672e-19,
+          8.242525694900952e-19,
+          4.2439763604488663e-19,
+          4.121222025259252e-19,
+          3.836921296782376e-19,
+          1.1515419458680214e-19,
+          1.0117078287459097e-20,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "numerical_rank": 2,
+        "relative_eigenvalue_threshold": 1e-06,
+        "directions_below_threshold": 62,
+        "interpretation": "This Hc uses two teacher-image gradients, so its exact rank is at most two. Most directions inside U can be unpenalized by the local transport cost; numerical rank depends on the threshold and float32 saved root. This does not prove the global subspace is poor."
+      },
+      "adapter_vs_original_features": {
+        "max_abs": 0.10191662609577179,
+        "relative_l2": 0.020378201970273818,
+        "status": "severe"
+      },
+      "first_pass_losses": {
+        "transport": 0.21209052205085754,
+        "preservation": 0.5644794702529907,
+        "weighted_preservation": 0.5644794702529907,
+        "total": 0.7765699923038483
+      },
+      "feature_gradients": {
+        "transport_norm": 0.09328020577285914,
+        "raw_preservation_norm": 1.0625247781615559,
+        "weighted_preservation_norm": 1.0625247781615559,
+        "weighted_preservation_to_transport_ratio": 11.390677897397056,
+        "transport_preservation_cosine": 1.8463331362958338e-09,
+        "combined_norm_from_component_sum": 1.066611504420555,
+        "cosine_note": "Undefined (null) when either component gradient is zero."
+      },
+      "pickscore_gain": -0.009686470031738281,
+      "replay_features": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "status": "within_tolerance"
+      },
+      "parameter_gradients": {
+        "transport_norm": 0.952827480099349,
+        "raw_preservation_norm": 71.85913876816717,
+        "weighted_preservation_norm": 71.85913876816717,
+        "weighted_preservation_to_transport_ratio": 75.41673626024576,
+        "transport_preservation_cosine": -0.1358504231254097,
+        "combined_norm_from_component_sum": 71.73590817073939,
+        "cosine_note": "Undefined (null) when either component gradient is zero."
+      },
+      "vjp_scaling": {
+        "loss_scale": 1024.0,
+        "retries": []
+      },
+      "replay_losses": {
+        "transport": 0.21209052205085754,
+        "preservation": 0.5644794702529907,
+        "weighted_preservation": 0.5644794702529907,
+        "total": 0.7765699923038483
+      }
+    }
+  ],
+  "optimizer_updates": 0,
+  "comparison_rule": "Warning/severe requires BOTH the absolute and relative L2 thresholds to be exceeded.",
+  "threshold_interpretation": "These are engineering tolerances for this probe, not mathematical proof of exact gradient equivalence.",
+  "limitations": [
+    "These are fixed training prompts, not held-out quality evidence.",
+    "Both phases use the same two student noises and teacher-image indices. Probe losses use two student images even if a future training configuration uses more.",
+    "Parameter VJPs follow the configured truncated denoising cutoff; this is not a full-denoising-gradient claim.",
+    "Component VJPs are unscaled separately and summed in CPU float64 for robust norms; rounding can differ slightly from float32 training accumulation.",
+    "No optimizer is constructed; existing logs, geometry, configuration, and checkpoint files are never rewritten."
+  ],
+  "prompt_ids": [
+    365,
+    106,
+    490,
+    445
+  ],
+  "numerics": {
+    "torch": "2.8.0+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA RTX A6000",
+    "sampling_precision": "fp16",
+    "pickscore_dtype": "float32",
+    "lora_master_dtype": "float32",
+    "parameter_norm_reduction": "float64 CPU",
+    "gradient_steps": 8,
+    "student_steps": 10,
+    "activation_checkpointing": true,
+    "cudnn_deterministic": false,
+    "cuda_matmul_allow_tf32": false,
+    "packages": {
+      "diffusers": "0.35.1",
+      "transformers": "4.57.1",
+      "peft": "0.17.1"
+    }
+  },
+  "seconds": 139.82908976543695,
+  "adapter_parameters_unchanged": true
+}

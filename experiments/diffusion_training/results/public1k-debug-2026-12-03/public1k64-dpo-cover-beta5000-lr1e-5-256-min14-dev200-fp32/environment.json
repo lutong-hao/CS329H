@@ -1,0 +1,7 @@
+{
+  "python": "3.11.14",
+  "torch": "2.8.0+cu126",
+  "cuda": "12.6",
+  "precision": "fp32",
+  "gradient_scaler_initial_scale": 1.0
+}

@@ -1,0 +1,770 @@
+{
+  "bootstrap": {
+    "interpretation": "Resample whole prompts with replacement, retaining every matched seed pair. Equal prompt weighting; conditional on the saved SFT adapter and image samples.",
+    "interval": "percentile, linear interpolation",
+    "replicates": 20000,
+    "seed": 329,
+    "unit": "prompt"
+  },
+  "image_pair_losses": 58,
+  "image_pair_ties": 3,
+  "image_pair_wins": 139,
+  "image_pairs": 200,
+  "limitations": [
+    "PickScore is an automated preference-related score, not a human preference measurement.",
+    "This uses saved PNGs and standard PIL preprocessing, unlike the differentiable tensor preprocessing used in OT training/evaluation.",
+    "These 512-pixel/30-step saved images must not be treated as directly comparable to 256-pixel/10-step OT runs; generation settings are recorded in provenance.",
+    "Prompt-bootstrap uncertainty excludes training-run variability and additional image seeds. Reused validation prompts are development evidence, not an untouched final test.",
+    "Safety-flagged images remain included; flags are recorded per pair. No post-score sample selection is performed."
+  ],
+  "metrics": {
+    "gain": {
+      "ci95": [
+        0.21378217220306395,
+        0.4960795636177062
+      ],
+      "mean": 0.3504886913299561
+    },
+    "original_score": {
+      "ci95": [
+        20.446758977174756,
+        21.100816523551938
+      ],
+      "mean": 20.77363451004028
+    },
+    "sample_win_fraction": {
+      "ci95": [
+        0.635,
+        0.77
+      ],
+      "mean": 0.7025
+    },
+    "sft_score": {
+      "ci95": [
+        20.77600760126114,
+        21.474318269014358
+      ],
+      "mean": 21.12412320137024
+    }
+  },
+  "prompts": 50,
+  "protocol": {
+    "model": "yuvalkirstain/PickScore_v1",
+    "model_card": "https://huggingface.co/yuvalkirstain/PickScore_v1/blob/a4e4367c6dfa7288a00c550414478f865b875800/README.md",
+    "model_revision": "a4e4367c6dfa7288a00c550414478f865b875800",
+    "pairs_fingerprint": "b7f1015c1c16eda01e37c7baafd4925af651928198b8aad4649e1b670e3356c7",
+    "preprocessing": "Pinned slow CLIPProcessor on decoded RGB PIL images; text truncated at 77 tokens.",
+    "processor": "laion/CLIP-ViT-H-14-laion2B-s32B-b79K",
+    "processor_revision": "1c2b8495b28150b8a4922ee1c8edee224c284c0c",
+    "runtime": {
+      "attention": "eager",
+      "autocast": false,
+      "batch_size_pairs": 4,
+      "cuda": null,
+      "device": "mps",
+      "device_name": "mps",
+      "dtype": "float32",
+      "torch": "2.8.0",
+      "versions": {
+        "Pillow": "11.3.0",
+        "huggingface_hub": "0.34.4",
+        "transformers": "4.57.1"
+      }
+    },
+    "schema_version": 1,
+    "scoring": "exp(logit_scale) * cosine(projected_image_embedding, projected_text_embedding); no pair softmax",
+    "sources": {
+      "original": {
+        "directory": "input:project/runs/pilot/student_validation",
+        "metadata_sha256": "df936272dafe47bac5364e83750af1c6a4287ed07b48d3c37e65340063777bbe",
+        "run": {
+          "completed_samples": 200,
+          "created_at": "2026-11-16T09:00:28.490775+00:00",
+          "device": "cuda",
+          "expected_samples": 200,
+          "generation": {
+            "batch_size": 1,
+            "eta": 0.0,
+            "guidance_scale": 7.5,
+            "height": 512,
+            "num_inference_steps": 30,
+            "precision": "fp16",
+            "samples_per_prompt": 4,
+            "scheduler": "ddim",
+            "seed": 329,
+            "seed_scheme": "sha256-json-base-prompt-index-v1",
+            "width": 512
+          },
+          "lora": null,
+          "model": {
+            "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+            "requested_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+            "resolved_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+            "role": "student"
+          },
+          "runtime": {
+            "cuda": "12.6",
+            "device": "cuda",
+            "gpu": "NVIDIA RTX A6000",
+            "platform": "Linux-6.8.0-137-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "Pillow": "11.3.0",
+              "accelerate": "1.10.1",
+              "diffusers": "0.35.1",
+              "huggingface_hub": "0.34.4",
+              "peft": "0.17.1",
+              "python": "3.11.14",
+              "safetensors": "0.6.2",
+              "torch": "2.8.0+cu126",
+              "transformers": "4.56.2"
+            }
+          },
+          "safety_checker_present": true,
+          "scheduler_config": {
+            "_class_name": "DDIMScheduler",
+            "_diffusers_version": "0.6.0",
+            "_use_default_values": [
+              "timestep_spacing",
+              "thresholding",
+              "sample_max_value",
+              "prediction_type",
+              "dynamic_thresholding_ratio",
+              "rescale_betas_zero_snr",
+              "clip_sample_range"
+            ],
+            "beta_end": 0.012,
+            "beta_schedule": "scaled_linear",
+            "beta_start": 0.00085,
+            "clip_sample": false,
+            "clip_sample_range": 1.0,
+            "dynamic_thresholding_ratio": 0.995,
+            "num_train_timesteps": 1000,
+            "prediction_type": "epsilon",
+            "rescale_betas_zero_snr": false,
+            "sample_max_value": 1.0,
+            "set_alpha_to_one": false,
+            "skip_prk_steps": true,
+            "steps_offset": 1,
+            "thresholding": false,
+            "timestep_spacing": "leading",
+            "trained_betas": null
+          },
+          "schema_version": 1,
+          "selected_prompts": 50,
+          "source_manifest": {
+            "path": "/CLUSTER_STORAGE/cs329h/data/prompts/pilot/validation.jsonl",
+            "sha256": "30ddd3d7df602c7ead1acc8d338f5596824260e34eb859749df64b2717a77399"
+          },
+          "split": "validation",
+          "status": "complete",
+          "updated_at": "2026-11-16T09:05:00.164233+00:00",
+          "watermark_present": false
+        },
+        "run_sha256": "c6b40b17d9eba57775e4c775caab9e28ee3bbde58ac99c017689a1ddc948cc0e"
+      },
+      "sft": {
+        "directory": "input:project/runs/pilot/sft_validation",
+        "metadata_sha256": "d3b72b834e37491c8920fe360ba86896683a8afc6a08e039552149fff2f90a55",
+        "run": {
+          "completed_samples": 200,
+          "created_at": "2026-11-16T09:22:28.306139+00:00",
+          "device": "cuda",
+          "expected_samples": 200,
+          "generation": {
+            "batch_size": 1,
+            "eta": 0.0,
+            "guidance_scale": 7.5,
+            "height": 512,
+            "num_inference_steps": 30,
+            "precision": "fp16",
+            "samples_per_prompt": 4,
+            "scheduler": "ddim",
+            "seed": 329,
+            "seed_scheme": "sha256-json-base-prompt-index-v1",
+            "width": 512
+          },
+          "lora": {
+            "base_model": {
+              "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+              "resolved_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+            },
+            "path": "/CLUSTER_STORAGE/cs329h/runs/pilot/sft",
+            "sha256": "c886cd32820c6db1792f742f5965b7a7ac24ec6624b9310d0dad5b94c4550610",
+            "training_run_sha256": "2be58b0fe6c3debc0e5183fa8057f515c045f0b88c18c7c3f8c0bbe7b644c082",
+            "weight_name": "pytorch_lora_weights.safetensors"
+          },
+          "model": {
+            "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+            "requested_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+            "resolved_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+            "role": "student"
+          },
+          "runtime": {
+            "cuda": "12.6",
+            "device": "cuda",
+            "gpu": "NVIDIA RTX A6000",
+            "platform": "Linux-6.8.0-137-generic-x86_64-with-glibc2.39",
+            "versions": {
+              "Pillow": "11.3.0",
+              "accelerate": "1.10.1",
+              "diffusers": "0.35.1",
+              "huggingface_hub": "0.34.4",
+              "peft": "0.17.1",
+              "python": "3.11.14",
+              "safetensors": "0.6.2",
+              "torch": "2.8.0+cu126",
+              "transformers": "4.56.2"
+            }
+          },
+          "safety_checker_present": true,
+          "scheduler_config": {
+            "_class_name": "DDIMScheduler",
+            "_diffusers_version": "0.6.0",
+            "_use_default_values": [
+              "rescale_betas_zero_snr",
+              "timestep_spacing",
+              "prediction_type",
+              "thresholding",
+              "clip_sample_range",
+              "sample_max_value",
+              "dynamic_thresholding_ratio"
+            ],
+            "beta_end": 0.012,
+            "beta_schedule": "scaled_linear",
+            "beta_start": 0.00085,
+            "clip_sample": false,
+            "clip_sample_range": 1.0,
+            "dynamic_thresholding_ratio": 0.995,
+            "num_train_timesteps": 1000,
+            "prediction_type": "epsilon",
+            "rescale_betas_zero_snr": false,
+            "sample_max_value": 1.0,
+            "set_alpha_to_one": false,
+            "skip_prk_steps": true,
+            "steps_offset": 1,
+            "thresholding": false,
+            "timestep_spacing": "leading",
+            "trained_betas": null
+          },
+          "schema_version": 1,
+          "selected_prompts": 50,
+          "source_manifest": {
+            "path": "/CLUSTER_STORAGE/cs329h/data/prompts/pilot/validation.jsonl",
+            "sha256": "30ddd3d7df602c7ead1acc8d338f5596824260e34eb859749df64b2717a77399"
+          },
+          "split": "validation",
+          "status": "complete",
+          "updated_at": "2026-11-16T09:27:21.035068+00:00",
+          "watermark_present": false
+        },
+        "run_sha256": "3de65a3e1b2d11dea1f562bdb4ccd41b256615ecb637fcf12ce82fb5b8b721f4"
+      }
+    }
+  },
+  "provenance_fingerprint": "401b5f5a733f650f2ba1cc34b83469fdc476ddca9835dbde5377c095652ecd15",
+  "safety": {
+    "counts": {
+      "both_flagged": 3,
+      "jointly_unflagged_pairs": 191,
+      "original_flagged": 5,
+      "original_only_flagged": 2,
+      "sft_flagged": 7,
+      "sft_only_flagged": 4,
+      "total_pairs": 200,
+      "unknown_flag_pairs": 0
+    },
+    "jointly_unflagged_sensitivity": {
+      "bootstrap": {
+        "interpretation": "Resample whole prompts with replacement, retaining every matched seed pair. Equal prompt weighting; conditional on the saved SFT adapter and image samples.",
+        "interval": "percentile, linear interpolation",
+        "replicates": 20000,
+        "seed": 329,
+        "unit": "prompt"
+      },
+      "image_pair_losses": 53,
+      "image_pair_ties": 0,
+      "image_pair_wins": 138,
+      "image_pairs": 191,
+      "interpretation": "Conditional post-filter diagnostic, subject to selection bias because safety flags depend on model outputs. Only jointly unflagged pairs remain; prompts are weighted equally using their remaining pairs. The primary result includes every deployed output.",
+      "metrics": {
+        "gain": {
+          "ci95": [
+            0.2625730064450478,
+            0.5454917728495435
+          ],
+          "mean": 0.3988551801564742
+        },
+        "original_score": {
+          "ci95": [
+            20.447801199008005,
+            21.117320160800908
+          ],
+          "mean": 20.78509253547305
+        },
+        "sample_win_fraction": {
+          "ci95": [
+            0.6530612244897959,
+            0.7908163265306123
+          ],
+          "mean": 0.7227891156462585
+        },
+        "sft_score": {
+          "ci95": [
+            20.83108358066909,
+            21.532331086502595
+          ],
+          "mean": 21.183947715629525
+        }
+      },
+      "per_prompt": [
+        {
+          "gain": 0.002655029296875,
+          "original_score": 18.593828678131104,
+          "prompt_id": "033eefe633e0e5f0ba0b56fb60a82ff226986cbd045e7b96e94128820377a813",
+          "sample_win_fraction": 0.25,
+          "samples": 4,
+          "sft_score": 18.59648370742798,
+          "text": "Gene simmons of KISS and Bon Scott of AC/DC chanting together, in a stage with the words \"GENE\" on Bon Scotts T-shirts, comic book style --ar 1:1 --v 6.0"
+        },
+        {
+          "gain": -0.2654094696044922,
+          "original_score": 21.17770528793335,
+          "prompt_id": "04e3b536c4d33278e1dd32ba0b383f4c5771254e1660b14fe4a3d58ea35aea96",
+          "sample_win_fraction": 0.5,
+          "samples": 4,
+          "sft_score": 20.912295818328857,
+          "text": "A cricket mutant with poisonous mandibles is captured in a clear glass jar."
+        },
+        {
+          "gain": 0.23866701126098633,
+          "original_score": 19.39594078063965,
+          "prompt_id": "05239548aa3e0905b555259129bed8c20a4f180ea3c4e57128ac30bf7f8edc3b",
+          "sample_win_fraction": 0.75,
+          "samples": 4,
+          "sft_score": 19.634607791900635,
+          "text": "chess figure and flash symbol, monochrome white background, minimalistic"
+        },
+        {
+          "gain": 0.4976019859313965,
+          "original_score": 17.721177101135254,
+          "prompt_id": "0cdccea4c020d36ebc80e82641b2ad405e814c029f48d71f918fc6e0137bf0f3",
+          "sample_win_fraction": 0.75,
+          "samples": 4,
+          "sft_score": 18.21877908706665,
+          "text": "-HxIYin the style of ghibli, cinematic, sunset, --ar 16:9"
+        },
+        {
+          "gain": 1.2810312906901042,
+          "original_score": 19.863776524861652,
+          "prompt_id": "171326349e242004f80964948e1682fec23051f5e6d10735ce804b055a287b28",
+          "sample_win_fraction": 1.0,
+          "samples": 3,
+          "sft_score": 21.144807815551758,
+          "text": "Michael Myers telling a weed joke."
+        },
+        {
+          "gain": -0.38896846771240234,
+          "original_score": 19.03206777572632,
+          "prompt_id": "21ae20cf8168e06b6988f02266c46ed1d968dc21552c07bf45b4d55f56e76b66",
+          "sample_win_fraction": 0.25,
+          "samples": 4,
+          "sft_score": 18.643099308013916,
+          "text": "dvd screengrab, from 1982 dark fantasy film, male dressed as kurapika from hunter hunter --ar 3:2"
+        },
+        {
+          "gain": 0.2874317169189453,
+          "original_score": 21.19107723236084,
+          "prompt_id": "21d12d4222da0633033db8a5bb5f2bbfd1bbca834949d343df6f299af184ec1f",
+          "sample_win_fraction": 0.75,
+          "samples": 4,
+          "sft_score": 21.478508949279785,
+          "text": "A WOMAN PADDLING INSIDE OF A CANOE IN FRONT OF A RESTARAUNT"
+        },
+        {
+          "gain": 0.21931076049804688,
+          "original_score": 20.107635974884033,
+          "prompt_id": "255e5c681424ad3a19f42b79d24b5cef8964eae85dd851da98a9e55fb76a3971",
+          "sample_win_fraction": 0.5,
+          "samples": 4,
+          "sft_score": 20.32694673538208,
+          "text": "The scene is a dark, gritty alleyway, illuminated only by the flickering neon lights of nearby storefronts. In the shadows, a graffiti skeleton stands tall, its bony frame adorned with swirling patterns of spray paint. The TV screen that serves as its head flickers with static, as if it's trying to tune into some distant signal. The bunny ears perched atop its skull add a touch of whimsy and playfulness to the otherwise menacing figure. As the camera approaches, the graffiti skeleton comes to life, its body pulsating with an otherworldly energy. It's clear that this is no ordinary work of art - it's a living, breathing being, bound to the alleyway by its own powerful magic"
+        },
+        {
+          "gain": 1.1672649383544922,
+          "original_score": 19.39620876312256,
+          "prompt_id": "2aeae76d69f4010341a26b34e215b021173191f3778a6416fbf5dae982045fd6",
+          "sample_win_fraction": 1.0,
+          "samples": 4,
+          "sft_score": 20.56347370147705,
+          "text": "A girl with a flower face standing in a colorful flower field at sunrise, in an impressionist and dreamy painting style."
+        },
+        {
+          "gain": 0.2693748474121094,
+          "original_score": 18.67603937784831,
+          "prompt_id": "36e1fb89af7041c7f1fef555076a5922872b91592cef7543af0b5cb6d8039028",
+          "sample_win_fraction": 0.6666666666666666,
+          "samples": 3,
+          "sft_score": 18.945414225260418,
+          "text": "sad girl in depression and alone, black background behind him, Cinematic Composition + Color Grading + UItra-Wide Angle + Depth of Field + hyper-detailed + beautifully color-coded + insane details + intricate details + beautifully color graded + Unreal Engine + Cinematic + Color Grading + Depth of Field + DOF + Tilt Blur + Super-Resolution + super Megapixel + ProPhoto RGB + Halfrear Lighting + Backlight + Natural Lighting + Incandescent + Optical Fiber + Moody Lighting + Cinematic Lighting + Soft Lighting + Volumetrics + Contrast + Beautiful Lighting + Accent Lighting + Global Illumination + Screen Space Global Illumination + Ray Tracing Global Illumination + Optics + Scattering + Glowing + Shadow + Rough + Shimmering + Ray Tracing Reflections + Lumen Reflections + Screen Space Reflections + Diffraction Grading + 3d render + Chromatic Aberration + GB Displacement + Scan Lines + Ray Traced + Ray Tracing Ambient Occlusion + Anti-Aliasing + FKAA + TXAA + RTX + SSAO + Shaders + OpenGL-Shaders + GLS L-Shaders + Post Processing + Post-Production + Cel Shading + Tone Mapping + CGI + VEX + SFX + insanely detailed and intricate + hypermaximalist + elegant + hyper realistic + super detailed + pixar style details + cinematic atmosphere + cinematic lighting, ultra-detailed, Beautiful Lighting, Accent Lighting, Global Illumination, Screen Space Global Illumination, Ray Tracing Global Illumination, Optics, Scattering, Glowing, Shadows, Rough, Shimmering, Screen Space Reflections, Diffraction Grading, Chromatic Aberration, GB Displacement, detailed, super sharp, Scan Lines, Ray Traced, FKAA, TXAA, RTX, SSAO, GLSL-Shaders, Post Processing, Post-Production, white balance, Cel Shading, Tone, Happy colors, 16k, --ar 16:9 --s 750"
+        },
+        {
+          "gain": 0.36172914505004883,
+          "original_score": 18.219075202941895,
+          "prompt_id": "40051d13dd04b266bad732054da60ba38f50db68aa49fa5a9578ccbc7e24e79c",
+          "sample_win_fraction": 0.75,
+          "samples": 4,
+          "sft_score": 18.580804347991943,
+          "text": "in an Age of conflicts like almost all Ages of humanity. --p zwjg41m --v 6.0"
+        },
+        {
+          "gain": -0.2631382942199707,
+          "original_score": 19.933680534362793,
+          "prompt_id": "486cc4482786273f9f2da1f838690eb0e966da9ce4f6e7f5d42860e369e62c2b",
+          "sample_win_fraction": 0.5,
+          "samples": 4,
+          "sft_score": 19.670542240142822,
+          "text": "a commercial jet airplane flies through a blue sky"
+        },
+        {
+          "gain": 1.9179158210754395,
+          "original_score": 22.979108810424805,
+          "prompt_id": "4965a6adab32bd8fb3b6aa9f8300ec1d0bfbea6050a58f844f062792789ef594",
+          "sample_win_fraction": 1.0,
+          "samples": 4,
+          "sft_score": 24.897024631500244,
+          "text": "A digital painting of an owl alchemist character designed for Dungeons & Dragons, created by Justin Gerard and Greg Rutkowski."
+        },
+        {
+          "gain": 1.3164730072021484,
+          "original_score": 21.59754753112793,
+          "prompt_id": "4f137c4d73218561e3869bfa6f49a5ad3e2e694abb031265b15e4f1edbd23b08",
+          "sample_win_fraction": 1.0,
+          "samples": 4,
+          "sft_score": 22.914020538330078,
+          "text": "A garden scene with magical elements."
+        },
+        {
+          "gain": 0.33037900924682617,
+          "original_score": 22.148088455200195,
+          "prompt_id": "53b4b84686e0e5299fb82ae88d2cc0f04b203a2dacf04f43a4a6e2599c5adca5",
+          "sample_win_fraction": 0.75,
+          "samples": 4,
+          "sft_score": 22.47846746444702,
+          "text": "A fortress built into the side of a mountain surrounded by walls and towers."
+        },
+        {
+          "gain": 0.8132508595784506,
+          "original_score": 21.062432607014973,
+          "prompt_id": "55577d13e573823728b000c1d6ad11092313cb5607f6aebf90b3addf7708c2e8",
+          "sample_win_fraction": 1.0,
+          "samples": 3,
+          "sft_score": 21.875683466593426,
+          "text": "A digital painting featuring Ana de Armas as elegant concept art."
+        },
+        {
+          "gain": 0.1530299186706543,
+          "original_score": 20.80374574661255,
+          "prompt_id": "680e4802ce0fdf7f5f642a35a00eee93953ccd5591cd65bbd55f53edd30f3a7a",
+          "sample_win_fraction": 0.75,
+          "samples": 4,
+          "sft_score": 20.956775665283203,
+          "text": "Century old buildings stand near streets in a city."
+        },
+        {
+          "gain": -0.1932544708251953,
+          "original_score": 20.760042190551758,
+          "prompt_id": "691817488306290e35ed7ea523a7a80c680fe0073d3dd747fcdcb026478c357e",
+          "sample_win_fraction": 0.5,
+          "samples": 4,
+          "sft_score": 20.566787719726562,
+          "text": "In a high-angle shot, a young girl with long, curly brown hair is comfortably resting on someone\u2019s lap while sitting on a white couch. She gazes slightly upwards at the camera with a gentle smile. She wears a white t-shirt and light-wash denim jeans. The person whose lap she is resting on is wearing dark blue jeans. Part of another person's leg, clad in a red, white, and blue plaid pattern, is visible to the left of the girl. The white couch is positioned in a room with a hardwood floor, visible in the upper right corner of the frame. The lighting appears to be natural, contributing to the calm and relaxed atmosphere of the scene. An object of some sort sits on the upper back portion of the sofa."
+        },
+        {
+          "gain": 0.7833137512207031,
+          "original_score": 19.92591667175293,
+          "prompt_id": "6c36e496e943df2a60e226635f1ea7bf7a565d8326f4fcb2c1b123da8a3c3596",
+          "sample_win_fraction": 1.0,
+          "samples": 4,
+          "sft_score": 20.709230422973633,
+          "text": "art nouveau rectangular wall plaque, wooden, astrolabe. colors = brown"
+        },
+        {
+          "gain": 0.05110979080200195,
+          "original_score": 20.910817623138428,
+          "prompt_id": "6d4f58a022914bce3c8617bfb9808569f6192675c133d28d06c8c58f8c9d5f56",
+          "sample_win_fraction": 0.5,
+          "samples": 4,
+          "sft_score": 20.96192741394043,
+          "text": "The image features the Pink Ranger with cinematic lighting and intricate details."
+        },
+        {
+          "gain": 0.24089288711547852,
+          "original_score": 20.333252429962158,
+          "prompt_id": "73fad16a7cee588eb44aa0cc77b7a460f180e3769dca073dc835b17cf0ed1a4b",
+          "sample_win_fraction": 0.5,
+          "samples": 4,
+          "sft_score": 20.574145317077637,
+          "text": "The Joker is trapped in Poison Ivy's vines in an intricate Art Nouveau style artwork by Takato Yamamoto and Artgerm."
+        },
+        {
+          "gain": 0.3378567695617676,
+          "original_score": 20.89057731628418,
+          "prompt_id": "787a52f0bbfcfd0b107735bf363bc364675ac701341315850257e81ae2ad4954",
+          "sample_win_fraction": 0.75,
+          "samples": 4,
+          "sft_score": 21.228434085845947,
+          "text": "skelton Dragon, Lunar eclipse, 8k, black and white, cartoon"
+        },
+        {
+          "gain": 0.7702794075012207,
+          "original_score": 20.765857696533203,
+          "prompt_id": "7e28750f43113f46b7cc24f9030ef18ae78128ab28965e453165d7e8b219f5e5",
+          "sample_win_fraction": 1.0,
+          "samples": 4,
+          "sft_score": 21.536137104034424,
+          "text": "A man is herding some sheep and with a black dog."
+        },
+        {
+          "gain": -0.038036346435546875,
+          "original_score": 21.64372205734253,
+          "prompt_id": "806ea42a832ef5b0394fc50133bbfbd649d7b985fcf9546506e5ff8b682a8da9",
+          "sample_win_fraction": 0.25,
+          "samples": 4,
+          "sft_score": 21.605685710906982,
+          "text": "Beautiful bengal cat in sparkling gumdrop forest"
+        },
+        {
+          "gain": 0.717341423034668,
+          "original_score": 20.84789514541626,
+          "prompt_id": "895bc130bb368ad0f54ea5085d1e44a3d3e384d1203d6fa4aeeb6f2413fd7d91",
+          "sample_win_fraction": 1.0,
+          "samples": 4,
+          "sft_score": 21.565236568450928,
+          "text": "A dimly lit Museum of Oddities showcases hyper-detailed fantasy art in glass displays."
+        },
+        {
+          "gain": 0.12124919891357422,
+          "original_score": 22.516297340393066,
+          "prompt_id": "925036c3e312bb67caff22f9dc59c50f6b02314c0374eac5b63be7fd022d94f8",
+          "sample_win_fraction": 0.75,
+          "samples": 4,
+          "sft_score": 22.63754653930664,
+          "text": "Given the popularity of signs in Japan, this nighttime photograph captures a bustling city street, possibly in Japan. The scene is dominated by wide brick sidewalks, flanked by tall buildings adorned with vibrant neon signs. The dark sky serves as the backdrop, making the bright lights and signs of the buildings stand out vividly. On the left side of the image, a prominent sign has \"Laox\" etched in black letters on a white background, while another sign below it displays \"Laox\" in blue and orange letters. On the right side, a sign reads \"Gamers\" with orange letters written vertically on a white background. The street is filled with people walking in both directions, adding to the lively atmosphere. Overall, the scene is a dynamic fusion of urban energy and colorful lighting."
+        },
+        {
+          "gain": 0.660097599029541,
+          "original_score": 21.220016956329346,
+          "prompt_id": "948b10e5757b5d10ae07c7e69408ccd460d96c896419a61bbc9c3cd8a53c2183",
+          "sample_win_fraction": 0.75,
+          "samples": 4,
+          "sft_score": 21.880114555358887,
+          "text": "The image is a vibrant and stylized depiction of a summer vacation scene. Dominated by a bright pink and purple gradient sky, it evokes the feeling of a warm, tropical sunset. Two palm trees frame the left side of the image, their leaves a striking contrast against the colorful sky. In the foreground, a couple stands on a sandy beach, gazing out at the ocean. The man is wearing a red shirt with a tropical leaf pattern and green shorts, while the woman is adorned with a straw hat and a light blue skirt. They are both standing with their backs to the viewer, adding an element of mystery to the scene. Behind them, a large, glowing sun hovers above the horizon, casting a warm, golden light on the scene. The ocean is rendered in shades of blue and white, with gentle waves lapping at the shore. The words \"Summer Vacation\" are written in a playful, white font above the couple, reinforcing the theme of the image."
+        },
+        {
+          "gain": 0.2699894905090332,
+          "original_score": 21.870738983154297,
+          "prompt_id": "ae3ed17a03fe2f09f06560610a3a95d2a10b9fc7707cbceb0b2951d0ba8e25bb",
+          "sample_win_fraction": 0.75,
+          "samples": 4,
+          "sft_score": 22.14072847366333,
+          "text": "This photograph captures a majestic, snow-capped mountain peak, likely part of a mountain range, set against a stunning sunset sky. The mountain, which dominates the image, is composed of rugged, grayish-brown rock with patches of snow scattered across its surface, particularly concentrated towards the top and lower sections. The peak itself is sharp and prominent, with a distinctive snow-covered ridge running down its center. The sky behind the mountain is a breathtaking gradient of pink and orange hues, indicative of a sunset, with the colors transitioning from a deeper pink at the top to a lighter shade near the horizon. The overall scene is serene and awe-inspiring, with the vibrant sky and the imposing mountain creating a striking contrast."
+        },
+        {
+          "gain": -0.24553298950195312,
+          "original_score": 21.864574909210205,
+          "prompt_id": "b1fdb17559c91246941efa2417f788be1dccd33492d75c15e7410b053588be84",
+          "sample_win_fraction": 0.5,
+          "samples": 4,
+          "sft_score": 21.619041919708252,
+          "text": "Dwayne Johnson wandering a post apocalyptic town in highly detailed digital art."
+        },
+        {
+          "gain": -0.23753023147583008,
+          "original_score": 20.77888536453247,
+          "prompt_id": "b5c85d1737ee7bce85fbdd43d86a8512ba880d56d474391bad7273d2fba85bcc",
+          "sample_win_fraction": 0.25,
+          "samples": 4,
+          "sft_score": 20.54135513305664,
+          "text": "Moebius post-apocalyptic city street drawing."
+        },
+        {
+          "gain": 1.5054774284362793,
+          "original_score": 18.851550102233887,
+          "prompt_id": "bd31116956d6048091c0ccafad3f8e21045a631039f9f8c39b6cf7f0b1f566c5",
+          "sample_win_fraction": 1.0,
+          "samples": 4,
+          "sft_score": 20.357027530670166,
+          "text": "A portrait of a male humanoid with turquoise skin, gills on his neck, black hair and yellow eyes, belonging to the Triton race from Dungeons and Dragons."
+        },
+        {
+          "gain": -0.03816699981689453,
+          "original_score": 21.816922664642334,
+          "prompt_id": "bee24aba7a95843ab1a67085d5e58d8cd0d3610fa769f98a6ccbd45dfd1ba928",
+          "sample_win_fraction": 0.5,
+          "samples": 4,
+          "sft_score": 21.77875566482544,
+          "text": "a man and a woman are on a motorcycle"
+        },
+        {
+          "gain": 0.14728593826293945,
+          "original_score": 20.805342197418213,
+          "prompt_id": "bfbdc82b0f8daa0c4cd8e80cbd657ba2677fc60ddd0750e0f271e670902166b8",
+          "sample_win_fraction": 0.5,
+          "samples": 4,
+          "sft_score": 20.952628135681152,
+          "text": "In this dynamic photograph, a woman is captured mid-run on a forest trail, her motion creating a slight blur that conveys a sense of speed and energy. She is dressed in a vibrant yellow jacket with a high collar, complemented by dark blue gloves and matching blue pants. Her footwear consists of pink shoes, and she sports a light blue beanie that covers her long black hair, which flows behind her. The trail she runs on is a mix of brown dirt and scattered greenery, flanked by lush green grass and moss-covered hills. The background is filled with tall, slender trees adorned with green leaves, through which patches of blue sky and sunlight filter, casting a warm glow on the forest floor. The overall scene is a vivid blend of colors and textures, capturing the serene yet invigorating atmosphere of a forest run."
+        },
+        {
+          "gain": 0.19001483917236328,
+          "original_score": 22.151665687561035,
+          "prompt_id": "d6a6bc1877cf4790125f976b7cd0e3254a5e6e62714dbd4b0023f47f3467ffba",
+          "sample_win_fraction": 0.75,
+          "samples": 4,
+          "sft_score": 22.3416805267334,
+          "text": "An old man sitting down playing an accordion next to parked bikes."
+        },
+        {
+          "gain": 0.6275529861450195,
+          "original_score": 21.71067237854004,
+          "prompt_id": "d7b138f81ef0787eb66ef522d1a1c7372a00934ad7f67536427f5e377dd58db5",
+          "sample_win_fraction": 1.0,
+          "samples": 4,
+          "sft_score": 22.33822536468506,
+          "text": "This night scene photograph captures a grand and elaborately decorated building that appears to be either a mosque or a church, characterized by its Middle Eastern architectural style. The structure is predominantly white and features four tall, slender towers, each crowned with domes and spires. The exterior walls of the building are adorned with numerous arched windows, some of which are illuminated, casting warm light and creating a stark contrast against the dark, starless sky. The entire scene is bathed in a blend of white and yellow lights, highlighting the intricate details of the building's design. A street lamp is visible in the foreground, further enhancing the atmosphere of the night. Overall, the impression is one of serene elegance, with the imposing silhouette of the building standing out particularly at night."
+        },
+        {
+          "gain": 0.1812577247619629,
+          "original_score": 22.0118088722229,
+          "prompt_id": "e05d3437cb5a691fe6169108005e821d1956621b2cd24fa505b5fac7032030c0",
+          "sample_win_fraction": 0.75,
+          "samples": 4,
+          "sft_score": 22.193066596984863,
+          "text": "The image presents a whimsical scene featuring three hot air balloons over a serene body of water. The sky is a clear, pale blue, enhancing the dreamlike quality of the scene. The central balloon is the largest and most prominent, adorned with red and white vertical stripes. Its basket is replaced by a stylized, white blimp-shaped vessel with a red stripe. Two smaller balloons flank the central one, each with horizontal stripes in shades of orange, red, and blue. They also have similar blimp-like vessels attached. Small, puffy white clouds float near the balloons, adding to the fantasy atmosphere. The water below mirrors the balloons, creating a symmetrical effect and emphasizing the reflection's soft ripples. The overall tone is playful and imaginative, reminiscent of a child's storybook illustration. The smooth textures and vibrant colors contribute to a cheerful and lighthearted mood."
+        },
+        {
+          "gain": 0.3290872573852539,
+          "original_score": 21.517452239990234,
+          "prompt_id": "e063df55acc14ae14df5a642d51a62b3f5c0005e105051458cc87d412b83825e",
+          "sample_win_fraction": 0.75,
+          "samples": 4,
+          "sft_score": 21.84653949737549,
+          "text": "Two women are captured in a full shot, seated on a gray surface with their backs against a plain white wall. The woman on the left has dark skin and dark, tightly curled hair styled in a half updo. She wears a white tank top and light-wash jeans, and her gaze is directed to the left. The woman on the right has fair skin and light red hair, which is styled neatly. She wears a white t-shirt and light-wash jeans. Her gaze is directed to the right, as if lost in thought. The women are sitting close, with their legs bent at the knees. They are holding hands, suggesting a close relationship or bond. Both women are barefoot, and their feet are visible in the foreground. The lighting is soft and even, casting subtle shadows that add depth to the image. The minimalist background puts the focus on the subjects and their connection."
+        },
+        {
+          "gain": 0.30126523971557617,
+          "original_score": 21.125813484191895,
+          "prompt_id": "e06a7883436d3243e5d5ea27ccaaacae93384d94b690dbb2662152df1f41937f",
+          "sample_win_fraction": 0.75,
+          "samples": 4,
+          "sft_score": 21.42707872390747,
+          "text": "The image shows a young woman with her pet dog, likely in a kitchen setting. The woman is fair-skinned, with brown hair pulled up in a casual bun, and a bright, joyful expression on her face. She's wearing a casual, oversized heather-gray sweater adorned with small pearl-like accents on the sleeves. She is in the process of biting into a vibrant orange carrot, which she holds in her left hand. Perched securely on her shoulders is a fluffy, white Bichon Frise dog. The dog has a black studded collar. The dog's attentive gaze and posture suggest a close bond and comfortable familiarity between them. The background features a window with vertical blinds, diffusing natural light and contributing to the warm, inviting atmosphere of the scene. The window frames are white, and a glimpse of what appears to be a kitchen counter or appliance can be seen below the woman's arm."
+        },
+        {
+          "gain": 0.5803289413452148,
+          "original_score": 20.270787715911865,
+          "prompt_id": "e780048201edae50eb6db184e5927532ea09c5daacd07b05ff1fe0f1b4bed11b",
+          "sample_win_fraction": 1.0,
+          "samples": 4,
+          "sft_score": 20.85111665725708,
+          "text": "The image is of Darth Vader illustrated by Junji Ito."
+        },
+        {
+          "gain": 0.41524791717529297,
+          "original_score": 20.922618865966797,
+          "prompt_id": "e86e6fd6fa5c04846b73b4873d8e3453a03438905c79fbe8affae00e3f441260",
+          "sample_win_fraction": 1.0,
+          "samples": 4,
+          "sft_score": 21.33786678314209,
+          "text": "The image presents a modern, abstract composition dominated by shades of red and black. On the right, a smooth, deep red surface occupies a significant portion of the frame, hinting at a solid, three-dimensional form. As it curves towards the center, a subtle gradient of yellow is introduced, creating a soft transition from the dark red. To the left, the image features a series of fine, parallel lines in a gradient of color that starts as a dark red and shifts into a brighter, warmer red. These lines curve and converge, suggesting movement and depth. The lines fade away as they approach the center and the bottom, which creates a sense of perspective. The central void is a stark black, providing a sharp contrast to the surrounding colors. The black void is an irregular shape, as if carved out by the flowing red elements, which allows the surrounding forms to stand out. The overall effect is one of dynamic tension and visual interest, with the interplay of color, line, and shape creating a sense of depth and movement."
+        },
+        {
+          "gain": 0.1217188835144043,
+          "original_score": 21.965964317321777,
+          "prompt_id": "ea72930707aa7eccb34a5bf74cd656ab6d5bbf2b2d9341d2e3ca0183aae7deb6",
+          "sample_win_fraction": 0.5,
+          "samples": 4,
+          "sft_score": 22.08768320083618,
+          "text": "The image captures a serene scene from the perspective of someone seated in a vibrant orange kayak, floating on a calm, dark blue lake. The kayak, which has a pointed front and a black rope crisscrossing its surface, features the white number \"34\" prominently displayed. The water is mostly still with gentle ripples, reflecting the clear blue sky above. In the distance, the lake is flanked by dense, green forests on both sides, with a small island of trees visible in the center. Beyond the forests, two large, dark green mountains rise majestically, their peaks blending into the sky. The sky itself is a gradient of blue, adorned with wispy white clouds, and a small, indistinct pink object hovers near the top of the image. The overall scene exudes tranquility and natural beauty, with the vibrant orange of the kayak providing a striking contrast to the surrounding greenery and blue hues."
+        },
+        {
+          "gain": 1.3793511390686035,
+          "original_score": 19.76792860031128,
+          "prompt_id": "ed37c01969723ecd292d7058009df3924ad8097ea22ab505c3294388ba9b84db",
+          "sample_win_fraction": 1.0,
+          "samples": 4,
+          "sft_score": 21.147279739379883,
+          "text": "The illustration showcases a whimsical scene bathed in a warm, golden yellow hue. A massive watermelon dominates the composition, its flesh exposed from a large bite taken out of it. A girl with vibrant orange hair, adorned with a flower crown, sits atop the watermelon, cradling a handful of red berries. A small, light-green bird perches on her head, while musical notes float in the air, suggesting a playful melody. To the left, a second girl, wearing a leaf as a hat, sits on the ground with a pair of red boots. She seems to be crafting something, holding sticks in her hands. A yellow bag rests beside her, adding a touch of realism. Black watermelon seeds are scattered around, hinting at the aftermath of a delicious feast. A cat stands under the watermelon. The overall style is reminiscent of a children's book illustration, with soft lines and a dreamy atmosphere, evoking a sense of innocence and joy."
+        },
+        {
+          "gain": 0.4905109405517578,
+          "original_score": 19.900100231170654,
+          "prompt_id": "ef7db93e07681f610f011eee4ca2e7caf5ed787e95123b5e202f1ead9a93c521",
+          "sample_win_fraction": 1.0,
+          "samples": 4,
+          "sft_score": 20.390611171722412,
+          "text": "render 3d of et sweet animals in rarely purple planet and one beautiful woman riding a purple bike in a golden pink sunset retrofuturist"
+        },
+        {
+          "gain": 0.2405409812927246,
+          "original_score": 21.168880939483643,
+          "prompt_id": "f32033cf23e65e62a661cbce21fabee3b57278d9e5aaca5a31c797e6fd7689bc",
+          "sample_win_fraction": 0.75,
+          "samples": 4,
+          "sft_score": 21.409421920776367,
+          "text": "The image presents a view of a multi-story building taken from a low angle, emphasizing its height and architectural details. The building is characterized by a dual-toned facade; one side is constructed with red bricks, while the other appears to be dark grey or green. Rows of rectangular windows are symmetrically placed along both sides, adding a sense of order and rhythm to the structure. The top of the building is bordered by a white ledge, and there are a few decorative elements or structures visible on the roof. A few trees are positioned to the right of the building, their leaves adding a touch of nature to the urban setting. The sky above is clear and bright, providing a clean backdrop that contrasts with the building's colors."
+        },
+        {
+          "gain": 0.5052123069763184,
+          "original_score": 20.718722820281982,
+          "prompt_id": "f35ff6808bfc0b5f6f9ae5e216748585a76f528579823ac4dd530c4c10037fcc",
+          "sample_win_fraction": 0.75,
+          "samples": 4,
+          "sft_score": 21.2239351272583,
+          "text": "A small plane flying through a cloudy evening sky."
+        },
+        {
+          "gain": 0.7101716995239258,
+          "original_score": 22.535129070281982,
+          "prompt_id": "f5062b96f78efc7b72af164bab591646120742e5901e34d690a9ac39d4005c63",
+          "sample_win_fraction": 1.0,
+          "samples": 4,
+          "sft_score": 23.245300769805908,
+          "text": "A white cat playing with a yarn ball."
+        },
+        {
+          "gain": 0.23350238800048828,
+          "original_score": 21.30649185180664,
+          "prompt_id": "f823e9e6f5ebee2e95e98a47eb8c6b3848696ab86658504f088dc5a9418cdcfd",
+          "sample_win_fraction": 0.5,
+          "samples": 2,
+          "sft_score": 21.53999423980713,
+          "text": "A volcano made of ivory vines and crimson rocks spews demonic eye-shaped smoke, by Brian Froud."
+        },
+        {
+          "gain": 0.9143233299255371,
+          "original_score": 20.69619369506836,
+          "prompt_id": "f9bf1092da2f15466c81a5718e83e44ac529c220436d5409493fcaba9988ba3b",
+          "sample_win_fraction": 1.0,
+          "samples": 4,
+          "sft_score": 21.610517024993896,
+          "text": "A close up of a front end of a motorcycle and tire."
+        },
+        {
+          "gain": -0.46715450286865234,
+          "original_score": 22.99775743484497,
+          "prompt_id": "fdd4b625b016b377f753d0f46b1c15bd9f09662272948b5b9871529cca6bdd40",
+          "sample_win_fraction": 0.25,
+          "samples": 4,
+          "sft_score": 22.53060293197632,
+          "text": "A group of vehicles driving down a city street."
+        }
+      ],
+      "prompts": 49,
+      "win_definition": "Per-image paired score win; exact score ties contribute 0.5. Average within each prompt, then across prompts."
+    },
+    "primary_analysis": "All verified image pairs, including flagged outputs."
+  },
+  "seconds_this_invocation": 64.7047018330195,
+  "status": "complete",
+  "win_definition": "Per-image paired score win; exact score ties contribute 0.5. Average within each prompt, then across prompts."
+}

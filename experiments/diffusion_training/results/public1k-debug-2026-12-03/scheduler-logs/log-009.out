@@ -1,0 +1,220 @@
+Couldn't connect to the Hub: Cannot reach https://huggingface.co/api/models/stable-diffusion-v1-5/stable-diffusion-v1-5/revision/451f4fe16113bff5a5d2269ed5ad43b0592e9a14: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable..
+Will try to load from local cache.
+Loading pipeline components...:   0%|          | 0/7 [00:00<?, ?it/s]`torch_dtype` is deprecated! Use `dtype` instead!
+Loading pipeline components...:  14%|█▍        | 1/7 [00:00<00:02,  2.28it/s]Loading pipeline components...:  43%|████▎     | 3/7 [00:00<00:00,  6.18it/s]Loading pipeline components...:  71%|███████▏  | 5/7 [00:01<00:00,  3.47it/s]Loading pipeline components...: 100%|██████████| 7/7 [00:01<00:00,  4.94it/s]Loading pipeline components...: 100%|██████████| 7/7 [00:01<00:00,  4.50it/s]
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+EVALUATION 1
+EVALUATION 2
+EVALUATION 3
+EVALUATION 4
+EVALUATION 5
+EVALUATION 6
+EVALUATION 7
+EVALUATION 8
+EVALUATION 9
+EVALUATION 10
+EVALUATION 11
+EVALUATION 12
+EVALUATION 13
+EVALUATION 14
+EVALUATION 15
+EVALUATION 16
+EVALUATION 17
+EVALUATION 18
+EVALUATION 19
+EVALUATION 20
+EVALUATION 21
+EVALUATION 22
+EVALUATION 23
+EVALUATION 24
+EVALUATION 25
+EVALUATION 26
+EVALUATION 27
+EVALUATION 28
+EVALUATION 29
+EVALUATION 30
+EVALUATION 31
+EVALUATION 32
+EVALUATION 33
+EVALUATION 34
+EVALUATION 35
+EVALUATION 36
+EVALUATION 37
+EVALUATION 38
+EVALUATION 39
+EVALUATION 40
+EVALUATION 41
+EVALUATION 42
+Token indices sequence length is longer than the specified maximum sequence length for this model (117 > 77). Running this sequence through the model will result in indexing errors
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['epic , majestic , powerful , glow , reflections , ancient village , cinematic lighting , realistic lighting , unreal engine , magic , swirling colors , mist , prophecy , fear , professional digital art , professional photograph']
+EVALUATION 43
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['. 1 6 . filmic . intricate and detailed : 1 . 4 . elegant .']
+EVALUATION 44
+EVALUATION 45
+EVALUATION 46
+EVALUATION 47
+EVALUATION 48
+EVALUATION 49
+EVALUATION 50
+EVALUATION 51
+EVALUATION 52
+EVALUATION 53
+EVALUATION 54
+EVALUATION 55
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['design conveys his cunning and cunning . the colors used are dark and vibrant , reflecting the chaotic nature of him .']
+EVALUATION 56
+EVALUATION 57
+EVALUATION 58
+EVALUATION 59
+EVALUATION 60
+EVALUATION 61
+EVALUATION 62
+EVALUATION 63
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ["smoothly navigate the city highway , seamlessly interacting with driverless vehicles . the city 's futuristic background showcases the integration of maglev trains and hyperloop , symbolizing efficient transportation systems . as a smart city , the seamless connectivity and sustainable practices are seamlessly integrated . shot with a nikon d 8 5 0 camera and an f 1 . 6 lens , the hyper - realistic image captures the richness of colors , lifelike textures , and dramatic lighting , bringing this solarpunk utopia to life . the cinestill 8 0 0 film stock photograph adds depth and vibrancy , making the scene truly captivating ."]
+EVALUATION 64
+EVALUATION 65
+EVALUATION 66
+EVALUATION 67
+EVALUATION 68
+EVALUATION 69
+EVALUATION 70
+EVALUATION 71
+EVALUATION 72
+EVALUATION 73
+EVALUATION 74
+EVALUATION 75
+EVALUATION 76
+EVALUATION 77
+EVALUATION 78
+EVALUATION 79
+EVALUATION 80
+EVALUATION 81
+EVALUATION 82
+EVALUATION 83
+EVALUATION 84
+EVALUATION 85
+EVALUATION 86
+EVALUATION 87
+EVALUATION 88
+EVALUATION 89
+EVALUATION 90
+EVALUATION 91
+EVALUATION 92
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['photograph , masterpiece , oil on canvas , raphael , caravaggio , greg rutkowski , beeple , beksinski , giger']
+EVALUATION 93
+EVALUATION 94
+EVALUATION 95
+EVALUATION 96
+EVALUATION 97
+EVALUATION 98
+EVALUATION 99
+EVALUATION 100
+EVALUATION 101
+EVALUATION 102
+EVALUATION 103
+EVALUATION 104
+EVALUATION 105
+EVALUATION 106
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['don ; glitchhop ; glitchcore ; pop art ; radial']
+EVALUATION 107
+EVALUATION 108
+EVALUATION 109
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['flowers . you can see a map rolled up in his hand and a compass hanging from his neck']
+EVALUATION 110
+EVALUATION 111
+EVALUATION 112
+EVALUATION 113
+EVALUATION 114
+EVALUATION 115
+EVALUATION 116
+EVALUATION 117
+EVALUATION 118
+EVALUATION 119
+EVALUATION 120
+EVALUATION 121
+EVALUATION 122
+EVALUATION 123
+EVALUATION 124
+EVALUATION 125
+EVALUATION 126
+EVALUATION 127
+EVALUATION 128
+EVALUATION 129
+EVALUATION 130
+EVALUATION 131
+EVALUATION 132
+EVALUATION 133
+EVALUATION 134
+EVALUATION 135
+EVALUATION 136
+EVALUATION 137
+EVALUATION 138
+EVALUATION 139
+EVALUATION 140
+EVALUATION 141
+EVALUATION 142
+EVALUATION 143
+EVALUATION 144
+EVALUATION 145
+EVALUATION 146
+EVALUATION 147
+EVALUATION 148
+EVALUATION 149
+EVALUATION 150
+EVALUATION 151
+EVALUATION 152
+EVALUATION 153
+EVALUATION 154
+EVALUATION 155
+EVALUATION 156
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['shaded , 8 k - h 7 0 4']
+EVALUATION 157
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['with kill appeal']
+EVALUATION 158
+EVALUATION 159
+EVALUATION 160
+EVALUATION 161
+EVALUATION 162
+EVALUATION 163
+EVALUATION 164
+EVALUATION 165
+EVALUATION 166
+EVALUATION 167
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ["accentuates his muscular physique . the environment surrounding the swordsman should be a dark and foreboding forest , with twisted trees and ominous shadows that obscure the path ahead . the sun 's rays barely pierce the dense canopy , casting a soft glow that illuminates the swordsman 's determined expression . the swordsman should stand poised to face any danger that may emerge from the shadows , ready to defend himself with his razor - sharp blade . the chosen artistic style for this piece should be a blend of realism and fantasy , with intricate details and bold colors that bring the image to life . the medium used should be digital art , allowing for the creation of intricate patterns and textures that would be impossible to achieve with traditional methods . the resulting image should be both captivating and unforgettable , leaving a lasting impression on those who view it . an artist who depicts similar techniques and styles is the talented illustrator and concept artist , fenghua zhong . his artwork features a perfect blend of realism and fantasy , with a strong emphasis on intricate details and bold colors . his work is sure to inspire and captivate anyone who views it , and his unique style would be a perfect fit for bringing this swordsman to life ."]
+EVALUATION 168
+EVALUATION 169
+EVALUATION 170
+EVALUATION 171
+EVALUATION 172
+EVALUATION 173
+EVALUATION 174
+EVALUATION 175
+EVALUATION 176
+EVALUATION 177
+EVALUATION 178
+EVALUATION 179
+EVALUATION 180
+EVALUATION 181
+EVALUATION 182
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['; dynamic pose ; unique composition ; cgsociety ; splash art ; digital concept art ; volumetric lighting ; fantasy artwork ; lovecraftian ; apocalypse']
+EVALUATION 183
+EVALUATION 184
+EVALUATION 185
+EVALUATION 186
+EVALUATION 187
+EVALUATION 188
+EVALUATION 189
+EVALUATION 190
+EVALUATION 191
+EVALUATION 192
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['water']
+EVALUATION 193
+EVALUATION 194
+EVALUATION 195
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['prisma , slime , rubber , hd , 3 d , ultra detailed , highly detailed , rendering']
+EVALUATION 196
+EVALUATION 197
+EVALUATION 198
+EVALUATION 199
+EVALUATION 200
+TIMING {"status": "complete", "phase": "checkpoint-evaluation", "method": "diffusion_dpo", "exit_code": 0, "allocation_seconds": 784.548111749813, "child_wall_seconds": 782.1536184009165, "gpu": {"name": "NVIDIA H200 NVL", "visible_device_count": 1, "memory_gib": 139.7930908203125, "torch_version": "2.8.0+cu126", "cuda_version": "12.6"}}

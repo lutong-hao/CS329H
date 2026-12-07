@@ -1,0 +1,5 @@
+run,checkpoint_step,status,heldout_prompts,samples_per_prompt,pickscore_gain,pickscore_gain_ci95,pickscore_win_fraction,preservation_squared,path
+public1k64-dpo-cover-beta5000-lr1e-5-256-min14-dev200-fp32,10,complete,200,4,0.00485774040222168,"[-0.0024070848524570462, 0.012009971112012862]",0.49875,4.158735534586012,public1k64-dpo-cover-beta5000-lr1e-5-256-min14-dev200-fp32-benchmark-evaluation/checkpoint-000010/evaluation-report.json
+public1k64-pres1e-2-256-min14-dev200-fp32,10,complete,200,4,0.008437796831130981,"[-0.004565054208040238, 0.022059407532215112]",0.49125,7.718446282893419,public1k64-pres1e-2-256-min14-dev200-fp32-benchmark-evaluation/checkpoint-000010/evaluation-report.json
+public1k64-pres1e-2-256-min14-dev200-fp32,250,complete,200,4,0.012449965476989747,"[-0.0011569823920726775, 0.025812999278306954]",0.5125,9.988674338757992,public1k64-pres1e-2-256-min14-dev200-fp32/evaluation-report.json
+public1k64-pres5e-3-256-min14-dev200-fp32,10,complete,200,4,-0.0008651375770568848,"[-0.01016325154900551, 0.008363487213850022]",0.5075,4.877179676294327,public1k64-pres5e-3-256-min14-dev200-fp32-benchmark-evaluation/checkpoint-000010/evaluation-report.json

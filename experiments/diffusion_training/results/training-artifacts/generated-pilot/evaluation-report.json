@@ -1,0 +1,80 @@
+{
+  "heldout_prompts": 50,
+  "samples_per_prompt": 2,
+  "metrics": {
+    "original_pickscore": {
+      "mean": 17.703506660461425,
+      "ci95": [
+        17.368394795417785,
+        18.039106031417848
+      ]
+    },
+    "adapted_pickscore": {
+      "mean": 17.635736064910887,
+      "ci95": [
+        17.307393871307372,
+        17.969407559871673
+      ]
+    },
+    "teacher_pickscore": {
+      "mean": 22.22650115966797,
+      "ci95": [
+        21.831710864067077,
+        22.625978569030764
+      ]
+    },
+    "pickscore_gain": {
+      "mean": -0.06777022361755371,
+      "ci95": [
+        -0.18422398877143858,
+        0.036068573236465416
+      ]
+    },
+    "pickscore_win_fraction": {
+      "mean": 0.42,
+      "ci95": [
+        0.31,
+        0.53
+      ]
+    },
+    "original_transport": {
+      "mean": 0.0975663078483194,
+      "ci95": [
+        0.07411071418924257,
+        0.12403542327322066
+      ]
+    },
+    "adapted_transport": {
+      "mean": 0.09816128538921476,
+      "ci95": [
+        0.07466531704878435,
+        0.1249314741785638
+      ]
+    },
+    "transport_improvement": {
+      "mean": -0.0005949775408953428,
+      "ci95": [
+        -0.004344501701183617,
+        0.0032574298225808876
+      ]
+    },
+    "preservation_squared": {
+      "mean": 38.45267723083496,
+      "ci95": [
+        34.34246311283112,
+        42.77650646400452
+      ]
+    },
+    "projected_drift_squared": {
+      "mean": 7.1392792081832885,
+      "ci95": [
+        6.112730139970779,
+        8.244859202861786
+      ]
+    }
+  },
+  "checkpoint": "/CLUSTER_STORAGE/cs329h-pickscore/output/generated-pilot/checkpoint-000100",
+  "comparison": "Adapted and original SD1.5, identical prompt/noise/DDIM settings; held-out prompts were excluded from geometry and optimizer updates.",
+  "uncertainty": "2000 prompt-bootstrap replicates; paired differences; conditional on this trained adapter.",
+  "limitations": "PickScore win fraction is an automatic reward comparison, not human preference or independent reward evaluation. Evaluation OT uses each held-out pair to define its metric, with the training-fitted U fixed."
+}
