@@ -1,6 +1,6 @@
 # Reproducing the 512px diffusion experiments
 
-The published figures and numerical checks run locally from the [saved evidence](../results/diffusion-512/README.md). GPU regeneration also needs the frozen comparison input bank, model snapshots, and trained checkpoints. Large artifacts are stored separately.
+The published figures and numerical checks run locally from the [saved evidence](../results/diffusion-512/README.md). For a fresh run, the [public-data GPU recipe](../../../README.md#train-the-512px-image-model-from-scratch-on-one-gpu) builds the input bank, downloads the pinned base models and trains new adapters. Replaying an existing checkpoint uses that run’s own saved adapter and evaluation receipts.
 
 ## Training the reported SPOT configuration
 
@@ -53,10 +53,25 @@ mkdir -p "$run/setup"
 git clone https://github.com/MizzenAI/HPSv3.git "$run/setup/HPSv3"
 git -C "$run/setup/HPSv3" checkout --detach bd0c5fcb5f587617b0169c07222ab78d01e2f3c2
 python -m pip install --no-deps --target "$run/setup/site" -r "$code/requirements-overlay.txt"
-python "$code/download.py" "$run"
+HF_HUB_OFFLINE=0 TRANSFORMERS_OFFLINE=0 python "$code/download.py" "$run"
 ```
 
-Submit the six render shards, then score the completed bank. Supply the account and partition belonging to your cluster allocation. Scoring first checks repeated and reordered calibration images. After the scoring job succeeds, the last command recomputes the report from the individual score receipts.
+On a workstation with sufficient GPU memory, run the six render shards sequentially, then score and summarize the resulting PNGs. Scope the HPSv3 overlay to the scorer so the renderer uses the training environment.
+
+```sh
+(
+  set -e
+  export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+  for shard in 0 1 2 3 4 5; do
+    PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}" python "$code/render.py" "$shard"
+  done
+  PYTHONPATH="$run/setup/site:$run/setup/HPSv3:$PWD${PYTHONPATH:+:$PYTHONPATH}" \
+    python "$code/score_hpsv3.py" --run-dir "$run"
+  python "$code/summarize.py" --run-dir "$run"
+)
+```
+
+On Slurm, submit the six render shards, then score the completed bank. Supply the account and partition belonging to your cluster allocation. Scoring first checks repeated and reordered calibration images. After the scoring job succeeds, the last command recomputes the report from the individual score receipts.
 
 ```sh
 render_job=$(sbatch --parsable --account="$PICK_ACCOUNT" --partition="$PICK_PARTITION" "$code/render.sbatch")

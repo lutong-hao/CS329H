@@ -248,6 +248,26 @@ class RangeTransferTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'complete 645-shard'):
             banks.source_items(path)
 
+    def test_public_discovery_publishes_only_complete_pinned_indices(self):
+        path = self.root / 'public-index.json'
+        shards = [Mock(path=f'data/train-{i:05d}-of-00645-abc.parquet', size=i+1) for i in range(645)]
+        with patch('huggingface_hub.HfApi') as hub:
+            listing = hub.return_value.list_repo_tree
+            listing.return_value = shards[:-1]
+            with self.assertRaisesRegex(ValueError, 'complete 645-shard'):
+                banks.fetch_source_index(path)
+            self.assertFalse(path.exists())
+            listing.return_value = [Mock(path='data/test.parquet', size=100), *reversed(shards)]
+            self.assertEqual(banks.fetch_source_index(path), path)
+            self.assertEqual(banks.source_items(path)[0]['size'], 1)
+            hub.assert_called_with(token=False)
+            listing.assert_called_with(banks.DATASET, repo_type='dataset', revision=banks.REVISION, path_in_repo='data')
+            original = path.read_bytes()
+            shards[0].size += 1
+            with self.assertRaisesRegex(ValueError, 'Existing index differs'):
+                banks.fetch_source_index(path)
+            self.assertEqual(path.read_bytes(), original)
+
 
 class PublicBankParquetIntegrationTests(unittest.TestCase):
     def test_selected_columns_materialize_then_resume_without_source_reads(self):
@@ -278,6 +298,12 @@ class PublicBankParquetIntegrationTests(unittest.TestCase):
             banks.atomic_json(output / 'plan-report.json', report)
             with patch.object(banks, 'source_items', return_value=[item]), \
                     patch.object(banks, 'RangeFile', side_effect=lambda *_: source.open('rb')) as reader:
+                receipts = banks.materialize(output, max_transfer_gib=1, download_only=True)
+                self.assertTrue(receipts.is_dir())
+                self.assertFalse((output / 'data/comparisons.jsonl').exists())
+                self.assertEqual(reader.call_count, 1)
+                finalized = banks.finalize_cached(output, root / 'post-decode', min_teacher_images=2)
+                self.assertEqual([len(row['images']) for row in banks.read_jsonl(finalized)], [4, 4])
                 manifest = banks.materialize(output, max_transfer_gib=1)
                 self.assertEqual(reader.call_count, 1)
                 result = list(banks.read_jsonl(manifest))

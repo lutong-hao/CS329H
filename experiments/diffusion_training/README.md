@@ -4,6 +4,8 @@ This branch contains the SD 1.5 image-distillation experiments for CS329H. The f
 
 At update 150, HPSv3 favored default SPOT over the original student on 53.07% of the 748 eligible image pairs, with a 95% prompt-bootstrap interval of 49.33–56.82%. The higher-learning-rate and stronger-preservation variants reached 56.95% and 56.55%. See the [results and figures](results/diffusion-512/README.md) and [full comparison with PickScore](results/diffusion-512/report.md).
 
+For a new Linux GPU installation, start with the [public-data training recipe on main](../../README.md#train-the-512px-image-model-from-scratch-on-one-gpu). Run the commands on this page from `experiments/diffusion_training/`.
+
 ## Reproduce the figures on CPU
 
 From the repository root, use Python 3.10+ in a virtual environment.

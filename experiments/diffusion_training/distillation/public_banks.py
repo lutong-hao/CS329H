@@ -185,7 +185,12 @@ def select_banks(metadata_rows, *, excluded_prompt_keys=(), **settings):
 
 
 def source_items(index):
-    items = json.loads(Path(index).read_text())
+    """Read the complete, validated shard index used by both acquisition stages."""
+    return training_shards(json.loads(Path(index).read_text()))
+
+
+def training_shards(items):
+    """Require one positive-size Parquet file for each shard of the pinned split."""
     selected = [item for item in items if item.get('path', '').startswith('data/train-')
                 and item['path'].endswith('.parquet')]
     if not selected or len({i['path'] for i in selected}) != len(selected):
@@ -201,6 +206,23 @@ def source_items(index):
     if sorted(indices) != list(range(645)):
         raise ValueError('A complete 645-shard index is required to check cross-prompt UID reuse')
     return sorted(selected, key=lambda item: item['path'])
+
+
+def fetch_source_index(output):
+    """Discover all training shards in the public revision before publishing the index."""
+    from huggingface_hub import HfApi
+
+    files = HfApi(token=False).list_repo_tree(
+        DATASET, repo_type='dataset', revision=REVISION, path_in_repo='data')
+    items = training_shards([dict(path=f.path, size=f.size) for f in files
+                            if f.path.startswith('data/train-') and f.path.endswith('.parquet')])
+    output = Path(output)
+    if output.exists():
+        if source_items(output) != items:
+            raise ValueError(f'Existing index differs from the public revision: {output}')
+    else:
+        atomic_json(output, items)
+    return output
 
 
 def cached_metadata_rows(cache, items):
@@ -504,9 +526,10 @@ def materialization_lock(output):
             fcntl.flock(stream, fcntl.LOCK_UN)
 
 
-def materialize(output, max_transfer_gib):
+def materialize(output, max_transfer_gib, *, download_only=False):
+    """Fetch selected images and receipts, optionally deferring split finalization."""
     with materialization_lock(output):
-        return _materialize(output, max_transfer_gib)
+        return _materialize(output, max_transfer_gib, download_only=download_only)
 
 
 def finalize_cached(output, finalized_output, min_teacher_images):
@@ -619,7 +642,7 @@ def finalize_cached(output, finalized_output, min_teacher_images):
             return manifest
 
 
-def _materialize(output, max_transfer_gib):
+def _materialize(output, max_transfer_gib, *, download_only=False):
     import pyarrow.parquet as pq
     output = Path(output)
     if not max_transfer_gib > 0:
@@ -701,6 +724,8 @@ def _materialize(output, max_transfer_gib):
         print('MATERIALIZE_SHARDS', shard_number, len(by_shard), 'images', len(receipts),
               'reserved_gib', round(budget.used / 1024 ** 3, 3), flush=True)
     atomic_json(output / 'invalid-images.json', invalid)
+    if download_only:
+        return receipt_dir
     return finalize_manifest(output, banks, pairs, receipts, plan_sha,
                              report['request']['min_teacher_images'])
 
@@ -708,6 +733,8 @@ def _materialize(output, max_transfer_gib):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
+    index = sub.add_parser('index', help='Discover and validate all shards of the pinned public dataset')
+    index.add_argument('--output', type=Path, required=True)
     metadata = sub.add_parser('metadata', help='Download only eight metadata columns into a local cache')
     metadata.add_argument('--metadata-cache', required=True)
     metadata.add_argument('--source-index', required=True)
@@ -723,13 +750,17 @@ def main(argv=None):
     fetch = sub.add_parser('materialize', help='Fetch selected image columns on storage/compute host, resumably')
     fetch.add_argument('--output', required=True)
     fetch.add_argument('--max-transfer-gib', type=float, required=True)
+    fetch.add_argument('--download-only', action='store_true',
+                       help='Write all image receipts for a separate finalize-cached pass')
     cached = sub.add_parser('finalize-cached', help='Revalidate completed local downloads with an explicit minimum; no image downloads')
     cached.add_argument('--output', required=True, help='Original bank directory; its plan and receipts remain unchanged')
     cached.add_argument('--finalized-output', required=True, help='Separate directory for the finalized manifest and policy')
     cached.add_argument('--min-teacher-images', type=int, required=True)
     args = vars(parser.parse_args(argv))
     command = args.pop('command')
-    if command == 'metadata':
+    if command == 'index':
+        print('SOURCE_INDEX', fetch_source_index(args['output']))
+    elif command == 'metadata':
         items = source_items(args['source_index'])
         cache = Path(args['metadata_cache'])
         cache.mkdir(parents=True, exist_ok=True)
@@ -741,7 +772,7 @@ def main(argv=None):
     elif command == 'finalize-cached':
         print('MANIFEST', finalize_cached(**args))
     else:
-        print('MANIFEST', materialize(**args))
+        print('IMAGE_RECEIPTS' if args['download_only'] else 'MANIFEST', materialize(**args))
 
 
 if __name__ == '__main__':

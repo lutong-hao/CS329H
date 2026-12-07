@@ -405,9 +405,7 @@ run is not directly comparable to this experiment.
 
 ## Recreate the metadata plan
 
-The completed plan is already provided under `output/public5k64-bank`. To
-recreate it elsewhere with the complete pinned 645-shard metadata cache and
-source index:
+For the entire acquisition pipeline from a clean checkout, follow the [public-data training recipe](../../../README.md#train-the-512px-image-model-from-scratch-on-one-gpu). With the pinned shard index and projected metadata cache produced in step 2, the individual planning command is:
 
 ```bash
 python -m distillation.public_banks plan \
