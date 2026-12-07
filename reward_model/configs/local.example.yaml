@@ -1,0 +1,4 @@
+# Copy to configs/local.yaml (gitignored) to keep big files on another drive.
+# Model/dataset caches then go to <storage_root>/cache. data/ and outputs/
+# subfolders can be symlinked to <storage_root>/data and <storage_root>/outputs.
+storage_root: /Volumes/MY_DRIVE/SPOT_diffusion
