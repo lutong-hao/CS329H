@@ -1,0 +1,11 @@
+backbone,judge,parameters,training_pairs,accuracy_percent,evidence
+CLIP-L,Embedding similarity,0,0,58.2,clip_validation.json | CLIP similarity
+CLIP-L,Linear,1.5k,80k,64.9,reward_model/README.md | three-seed mean
+CLIP-L,MLP (one hidden layer),590k,24.3k,62.6,clip_validation.json | pilot_24k/mlp_small.pt
+CLIP-L,MLP (two hidden layers),1.3M,80k,63.5,reward_model/README.md | three-seed mean
+CLIP-L,Bilinear rank 64,100k,80k,64.9,reward_model/README.md | three-seed mean
+SigLIP 2 So400m,Embedding similarity,0,0,55.3,manuscript Table 1 | reported aggregate
+SigLIP 2 So400m,Cross-attention (six blocks),55.8M,60k,63.5,manuscript Table 1 | reported aggregate
+SigLIP 2 So400m,Cross-attention with encoder LoRA,+0.59M,10.4k,61.6,manuscript Table 1 | reported aggregate
+SigLIP 2 So400m,Cross-attention (three blocks),9.9M,360k,64.8,manuscript Table 1 | reported aggregate
+CLIP-H (fine-tuned),PickScore,986M,,73.6,geometry.json | acc_full

@@ -21,8 +21,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import FIGS, RESULTS  # noqa: E402
+HERE = Path(__file__).resolve().parent
+RESULTS = HERE / "results"
+FIGS = HERE / "figs"
 
 SURFACE, INK, INK2, MUTED, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#8a8984", "#e6e5e1"
 BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"
@@ -57,7 +58,7 @@ def label_bars(ax, xs, vals, fmt, pad):
         ax.text(x, v + pad, fmt(v), ha="center", va="bottom", fontsize=9, color=INK)
 
 
-def fig_geometry():
+def fig_geometry(output_dir=FIGS):
     """figs/pickscore_geometry.png from results/geometry.json."""
     r = json.loads((RESULTS / "geometry.json").read_text())
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 4.6), facecolor=SURFACE,
@@ -105,11 +106,11 @@ def fig_geometry():
               f"{100 * sa['by_basis']['H']['64']['aware_human']:.1f}% (full {100 * full:.1f}%)")
     fig.text(0.01, -0.05, "Pick-a-Pic v2 validation_unique, 318 non-tie pairs; bars = 95% binomial interval. "
              "B averages 5 random 2-fold splits (fit half / test half).", fontsize=8.3, color=MUTED)
-    fig.savefig(FIGS / "pickscore_geometry.png", dpi=170, bbox_inches="tight", facecolor=SURFACE)
+    fig.savefig(output_dir / "pickscore_geometry.png", dpi=170, bbox_inches="tight", facecolor=SURFACE)
     plt.close(fig)
 
 
-def fig_metrics():
+def fig_metrics(output_dir=FIGS):
     """figs/transport_metrics.png from results/transport_metrics.json."""
     r = json.loads((RESULTS / "transport_metrics.json").read_text())
     fig, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.6), facecolor=SURFACE,
@@ -162,17 +163,19 @@ def fig_metrics():
     title(a3, "C. The /k normalization shrinks the\nmatching signal as k grows")
     fig.text(0.01, -0.05, f"{r['n_test_prompts']} held-out prompts x 4 SDXL / 4 SD1.5 images, unit PickScore embeddings; "
              "repository Transport (debiased Sinkhorn, eps 0.05); medians over prompts.", fontsize=8.3, color=MUTED)
-    fig.savefig(FIGS / "transport_metrics.png", dpi=170, bbox_inches="tight", facecolor=SURFACE)
+    fig.savefig(output_dir / "transport_metrics.png", dpi=170, bbox_inches="tight", facecolor=SURFACE)
     plt.close(fig)
 
 
 if __name__ == "__main__":
     import argparse
-    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--output-dir", type=Path, default=FIGS, help="Directory for the two figures")
+    output_dir = parser.parse_args().output_dir
     missing = [str(RESULTS / f) for f in ("geometry.json", "transport_metrics.json") if not (RESULTS / f).exists()]
     if missing:
         sys.exit("error: missing " + ", ".join(missing) + "\n  -> run geometry.py and transport_metrics.py first")
-    FIGS.mkdir(parents=True, exist_ok=True)
-    fig_geometry()
-    fig_metrics()
-    print("wrote", *sorted(p.name for p in FIGS.glob("*.png")))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    fig_geometry(output_dir)
+    fig_metrics(output_dir)
+    print("wrote", *sorted(p.name for p in output_dir.glob("*.png")))

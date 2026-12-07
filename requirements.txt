@@ -1,2 +1,17 @@
--r distillation/requirements.txt
+# Shared research and test environment. For the fast saved-data workflow alone,
+# install requirements-analysis.txt. Historical training runs have their own environments.
 -r requirements-analysis.txt
+torch==2.8.0
+torchvision==0.23.0
+transformers==4.57.1
+diffusers==0.35.1
+peft==0.17.1
+accelerate==1.10.1
+geomloss==0.2.6
+safetensors==0.6.2
+huggingface-hub==0.35.3
+datasets==4.2.0
+pyarrow==21.0.0
+pandas==2.3.3
+scikit-learn==1.7.2
+PyYAML==6.0.3

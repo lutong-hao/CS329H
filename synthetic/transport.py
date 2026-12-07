@@ -6,6 +6,7 @@ from geomloss import SamplesLoss
 
 
 def reward_gradients(reward, x, c, batch=1024):
+    """Differentiate each scalar reward with respect to its image or synthetic feature vector."""
     shape = x.shape
     xx = x.reshape(-1, shape[-1])
     cc = c[:, None, :].expand(shape).reshape_as(xx)
@@ -19,7 +20,9 @@ def reward_gradients(reward, x, c, batch=1024):
 
 
 def fit_geometry(reward, anchors, c, k):
+    """Fit the global top-k gradient subspace and each prompt’s metric square root."""
     g = reward_gradients(reward, anchors, c)
+    # The uncentered second moment retains a preference direction shared across prompts.
     h = torch.einsum("nld,nle->de", g, g) / (g.shape[0] * g.shape[1])
     eigenvalues, eigenvectors = torch.linalg.eigh(h.cpu())
     u = eigenvectors[:, -k:].to(g.device)
@@ -33,6 +36,7 @@ def fit_geometry(reward, anchors, c, k):
 
 
 class Transport:
+    """Compute the mean debiased Sinkhorn loss across matched prompt batches."""
     def __init__(self, epsilon):
         self.loss = SamplesLoss(loss="sinkhorn", p=2, blur=math.sqrt(epsilon),
                                 debias=True, backend="tensorized", scaling=0.8)
@@ -52,6 +56,7 @@ class Transport:
 
 
 def preservation(x, original, u):
+    """Average squared displacement outside the columns of the orthonormal basis u."""
     difference = x - original
     complement = difference - (difference @ u) @ u.T
     return complement.square().sum(-1).mean()

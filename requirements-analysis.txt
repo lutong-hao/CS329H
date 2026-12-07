@@ -1,8 +1,8 @@
-# CPU-only numerical analysis and paper figures.
-numpy>=1.26,<3
-scipy>=1.11,<2
-matplotlib>=3.8,<4
-Pillow>=10,<12
-pypdf>=5,<8
-reportlab>=4,<6
-PyPDF2>=3,<4
+# CPU reproduction of the manuscript figures and tables, Python 3.10 or 3.11.
+numpy==2.2.6
+scipy==1.15.3
+matplotlib==3.10.9
+Pillow==11.3.0
+reportlab==4.5.1
+pypdf==5.9.0
+PyPDF2==3.0.1

@@ -1,9 +1,6 @@
-# Diffusion diagnostics included in Section 4.4
+# Earlier image-training diagnostics
 
-The current PDF reports diagnostic findings, not successful image-distillation
-performance. This tree retains the core `distillation/` pipeline and the specific
-512px matched-derivative diagnostic used by the text. Other 512px experiments
-and their performance results remain in Git history.
+The following records describe the earlier pilot and matched-derivative experiments. For the 512px image results in Figures 3 and 4 and Appendix A of the December 6 manuscript, use the [GPU training guide](IMAGE_REPRODUCTION.md) and [saved measurements](../experiments/diffusion_training/results/diffusion-512/README.md).
 
 | Finding | Saved evidence |
 | --- | --- |

@@ -193,7 +193,7 @@ Log the transport and preservation feature-gradient norms in `train.jsonl` to ch
 
 ## Reproduce
 
-From the repository root, using the pinned environment in `reward_model/` (`cd reward_model && uv sync` once):
+From the repository root, using the pinned environment in `reward_model/` (`cd reward_model && uv sync --frozen` once):
 
 ```bash
 uv run --project reward_model python analysis/pickscore_geometry/geometry.py            # A, ~10 s
@@ -215,8 +215,7 @@ uv run --project reward_model python analysis/pickscore_geometry/plot.py        
 - **Data.** `data/emb_pickscore_fp16.npz` (12 MB) and `data/emb_cliph_fp16.npz` (3 MB) hold every embedding used, with labels;
   the layout is in `common.py`. `make_embeddings.py` rebuilds them from the caches that
   `reward_model/scripts/pickscore_geometry.py --comparison <Lutong's comparison page>` writes.
-- **Pilot logs** are Lutong's (`results/training-artifacts` on branch `lhao/training-artifacts`) and are not copied here.
-  `pilot_logs.py --runs <that folder>` rebuilds the table.
+- **Pilot logs.** The archived runs are in [the image-training package](../../experiments/diffusion_training/results/training-artifacts/). Running `pilot_logs.py` reads that directory by default. Use `--runs` to select another copy.
 - **Transport.** `sinkhorn.py` holds an unchanged copy of the pipeline's `Transport` (from `distillation/transport.py`),
   so this folder does not import the distillation code.
 - Every script takes `--help`; missing inputs stop with the step that creates them.

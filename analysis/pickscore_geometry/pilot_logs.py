@@ -1,9 +1,8 @@
 """Summarize the four OT pilots' training logs (CPU, seconds).
 
-    uv run --project reward_model python analysis/pickscore_geometry/pilot_logs.py --runs <checkout of lhao/training-artifacts>/results/training-artifacts
+    uv run --project reward_model python analysis/pickscore_geometry/pilot_logs.py
 
-The logs are Lutong's (branch lhao/training-artifacts, folder results/training-artifacts); they
-are not copied here. The summary they give is committed as results/pilot_logs.json.
+The four archived runs are in experiments/diffusion_training/results/training-artifacts. The summary they give is committed as results/pilot_logs.json.
 
 Per run: median transport, raw/weighted preservation, gradient norm and clipped share,
 the teacher - original-student PickScore gap, and the logged training PickScore gain in
@@ -51,12 +50,12 @@ def main():
     """Summarize the four pilot runs and write results/pilot_logs.json."""
     import argparse
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--runs", type=Path, default=HERE.parents[1] / "results/training-artifacts",
+    ap.add_argument("--runs", type=Path, default=HERE.parents[1] / "experiments/diffusion_training/results/training-artifacts",
                     help="folder with the four generated-pilot* runs")
     runs = ap.parse_args().runs
     missing = [str(runs / n / "train.jsonl") for n in NAMES if not (runs / n / "train.jsonl").exists()]
     if missing:
-        sys.exit("error: missing " + ", ".join(missing) + "\n  -> pass --runs <checkout of lhao/training-artifacts>"
+        sys.exit("error: missing " + ", ".join(missing) + "\n  -> pass --runs <local diffusion training directory>"
                  "/results/training-artifacts")
     res = {name: summarize(runs / name) for name in NAMES}
     write_json(RESULTS / "pilot_logs.json", res)

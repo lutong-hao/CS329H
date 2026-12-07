@@ -228,7 +228,8 @@
       "path": "synthetic/models.py",
       "sha256": "9ca71c7fa9bf5399948640d6c1efe877c0c6c4c3a8635c67863163b386996e47",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "bdbf80d1fd396a69b905a7cdaf690bebc31368cd"
     },
     {
       "source": "synthetic/oracle_replay.py",
@@ -337,7 +338,8 @@
       "path": "synthetic/transport.py",
       "sha256": "3212986d41bc839e862ac72e0ba370d4863aac4ca35515f92b942738d311ba3b",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "bdbf80d1fd396a69b905a7cdaf690bebc31368cd"
     },
     {
       "source": "synthetic/wide_mlp_followup.py",
@@ -361,7 +363,7 @@
       "availability": "working_tree_adapted",
       "git_ref": "98b45457af84516ae8cdfe68d588c0d6425b8fd2",
       "git_path": "preference/README.md",
-      "published_sha256": "e2ce05642f853b5861d3b30a1c2cd5723893a64a8dffddcf6ad674f224e7e8e2"
+      "published_sha256": "ec45ce5e10468dc0b48610a5c59d3ec34e9acab5aba839d782c6b15fb432cc2d"
     },
     {
       "source": "preference/SEMANTIC_EXPANDED.md",
@@ -435,7 +437,8 @@
       "path": "preference/attention_large.py",
       "sha256": "5c54715f9df7aa6591546c754842ebae7e14f6cfde6f7dac74a46fa0e4d43045",
       "disposition": "current",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "bdbf80d1fd396a69b905a7cdaf690bebc31368cd"
     },
     {
       "source": "preference/attention_startup.sh",
@@ -8813,7 +8816,8 @@
       "path": "synthetic/transport.py",
       "sha256": "3212986d41bc839e862ac72e0ba370d4863aac4ca35515f92b942738d311ba3b",
       "disposition": "identical_copy",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "bdbf80d1fd396a69b905a7cdaf690bebc31368cd"
     },
     {
       "source": "output/gpu-diagnostics-20261203/code/distillation/wandb_payloads.py",
@@ -10656,7 +10660,8 @@
       "path": "synthetic/models.py",
       "sha256": "9ca71c7fa9bf5399948640d6c1efe877c0c6c4c3a8635c67863163b386996e47",
       "disposition": "identical_copy",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "bdbf80d1fd396a69b905a7cdaf690bebc31368cd"
     },
     {
       "source": "output/report-analysis-linear-20261205/evidence/dpo_ablation/run_record/synthetic/oracle_replay.py",
@@ -10765,7 +10770,8 @@
       "path": "synthetic/transport.py",
       "sha256": "3212986d41bc839e862ac72e0ba370d4863aac4ca35515f92b942738d311ba3b",
       "disposition": "identical_copy",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "bdbf80d1fd396a69b905a7cdaf690bebc31368cd"
     },
     {
       "source": "output/report-analysis-linear-20261205/evidence/dpo_ablation/run_record/synthetic/wide_mlp_followup.py",
@@ -11906,7 +11912,8 @@
       "path": "synthetic/transport.py",
       "sha256": "3212986d41bc839e862ac72e0ba370d4863aac4ca35515f92b942738d311ba3b",
       "disposition": "identical_copy",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "bdbf80d1fd396a69b905a7cdaf690bebc31368cd"
     },
     {
       "source": "output/spot512-20261204/collected/runtime/code/distillation/wandb_payloads.py",
@@ -12246,7 +12253,8 @@
       "path": "synthetic/models.py",
       "sha256": "9ca71c7fa9bf5399948640d6c1efe877c0c6c4c3a8635c67863163b386996e47",
       "disposition": "identical_copy",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "bdbf80d1fd396a69b905a7cdaf690bebc31368cd"
     },
     {
       "source": "output/synthetic-dpo-ablation-20261205/run_record/synthetic/oracle_replay.py",
@@ -12355,7 +12363,8 @@
       "path": "synthetic/transport.py",
       "sha256": "3212986d41bc839e862ac72e0ba370d4863aac4ca35515f92b942738d311ba3b",
       "disposition": "identical_copy",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "bdbf80d1fd396a69b905a7cdaf690bebc31368cd"
     },
     {
       "source": "output/synthetic-dpo-ablation-20261205/run_record/synthetic/wide_mlp_followup.py",
@@ -13199,7 +13208,8 @@
       "path": "synthetic/transport.py",
       "sha256": "3212986d41bc839e862ac72e0ba370d4863aac4ca35515f92b942738d311ba3b",
       "disposition": "identical_copy",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "bdbf80d1fd396a69b905a7cdaf690bebc31368cd"
     },
     {
       "source": "output/training-investigation-20261203/prototype/distillation/wandb_payloads.py",
@@ -14224,7 +14234,8 @@
       "path": "synthetic/transport.py",
       "sha256": "3212986d41bc839e862ac72e0ba370d4863aac4ca35515f92b942738d311ba3b",
       "disposition": "identical_copy",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "bdbf80d1fd396a69b905a7cdaf690bebc31368cd"
     },
     {
       "source": "review-training-20261129/scripts/package_training_artifacts.py",
@@ -14927,7 +14938,8 @@
       "path": "synthetic/transport.py",
       "sha256": "3212986d41bc839e862ac72e0ba370d4863aac4ca35515f92b942738d311ba3b",
       "disposition": "identical_copy",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "bdbf80d1fd396a69b905a7cdaf690bebc31368cd"
     },
     {
       "source": "review-training-20261203/distillation/wandb_payloads.py",
@@ -16022,7 +16034,8 @@
       "path": "synthetic/transport.py",
       "sha256": "3212986d41bc839e862ac72e0ba370d4863aac4ca35515f92b942738d311ba3b",
       "disposition": "identical_copy",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "bdbf80d1fd396a69b905a7cdaf690bebc31368cd"
     },
     {
       "source": "review-training-20261203-v2/distillation/wandb_payloads.py",
@@ -17153,7 +17166,8 @@
       "path": "distillation/transport.py",
       "sha256": "fd71d9c5b3837050c32f685593c163b542bb0488bb7e62213739178c1984b361",
       "disposition": "identical_copy",
-      "availability": "working_tree"
+      "availability": "git_history",
+      "git_ref": "bdbf80d1fd396a69b905a7cdaf690bebc31368cd"
     },
     {
       "source": "github-publish/distillation/wandb_payloads.py",

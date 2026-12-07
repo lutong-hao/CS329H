@@ -1,6 +1,6 @@
 # Preference models and semantic geometry
 
-This directory retains training and analysis used in Sections 4.1 and 4.3,
+This directory retains training and analysis used in the judge comparison and subspace experiments,
 including their shared dependencies. [The reproduction map](../docs/REPRODUCIBILITY.md)
 links reported claims to code and saved evidence.
 
@@ -12,7 +12,7 @@ links reported claims to code and saved evidence.
   `repeat_subspace_linear_heads.py` (nested prompt-group cross-validation).
 - Named probes: `semantic_concepts_expanded.json`, `semantic_geometry.py`,
   `analyze_subspace_interpretability.py`, `bootstrap_concept_alignment.py`.
-- Figure 3 evaluation on a VM: `compute_concept_responses.py`.
+- Figure 6 evaluation on a VM: `compute_concept_responses.py`.
 
 Training, encoder extraction, and refitting require original manifests, model
 revisions, feature caches, and comparison labels. Supply data paths through each

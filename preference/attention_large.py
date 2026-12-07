@@ -14,6 +14,8 @@ CONFIG = dict(width=512, heads=8, blocks=6, feedforward=1536,
 
 
 class Attention(nn.Module):
+    """Multi-head attention with optional masking of padded key positions."""
+
     def __init__(self, c):
         super().__init__();w=c['width'];self.heads=c['heads'];self.drop=c['dropout']
         self.q=nn.Linear(w,w,bias=False);self.k=nn.Linear(w,w,bias=False)
@@ -28,6 +30,8 @@ class Attention(nn.Module):
 
 
 class FeedForward(nn.Module):
+    """Apply a gated SiLU projection independently to each token."""
+
     def __init__(self,c):
         super().__init__();w=c['width'];f=c['feedforward']
         self.up=nn.Linear(w,2*f,bias=False);self.down=nn.Linear(f,w,bias=False)
@@ -38,6 +42,8 @@ class FeedForward(nn.Module):
 
 
 class ResampleBlock(nn.Module):
+    """Update learned visual queries from patch tokens and their current latent states."""
+
     def __init__(self,c):
         super().__init__();w=c['width']
         self.qnorm=nn.RMSNorm(w);self.knorm=nn.RMSNorm(w);self.fnorm=nn.RMSNorm(w)
@@ -48,6 +54,8 @@ class ResampleBlock(nn.Module):
 
 
 class FusionBlock(nn.Module):
+    """Alternate text self-attention with cross-attention in both image–text directions."""
+
     def __init__(self,c):
         super().__init__();w=c['width']
         self.norms=nn.ModuleList([nn.RMSNorm(w) for _ in range(7)])
@@ -62,6 +70,8 @@ class FusionBlock(nn.Module):
 
 
 class LargeAttentionReward(nn.Module):
+    """Score paired image and text tokens with a learned residual on native SigLIP similarity."""
+
     def __init__(self,config=None):
         super().__init__();self.config=dict(CONFIG if config is None else config);c=self.config;w=c['width']
         self.text_projection=nn.Sequential(nn.LayerNorm(c['text_width']),nn.Linear(c['text_width'],w))

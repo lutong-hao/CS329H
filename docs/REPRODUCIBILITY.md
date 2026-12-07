@@ -1,4 +1,6 @@
-# Reproduction map for Project (20)
+# Model fitting and evidence map
+
+The [submission README](../README.md) maps the December 6 figures and tables to outputs. The methods below also cover the team’s earlier diagnostics.
 
 | Included result | Code | Evidence |
 | --- | --- | --- |
@@ -19,9 +21,4 @@ geometry files, pretrained models, and recorded seeds/settings. These external
 inputs are not reconstructed from plotted points. Check each script's `--help`;
 historical data-layout defaults must be supplied on a new machine.
 
-The PDF includes findings that are not separate plots (log loss, transferred
-coverage, fidelity failures, probe correlation and ridge controls). Their
-numerical evidence is intentionally retained. Image-distillation performance
-experiments absent from this PDF are in Git history, not the current tree.
-
-Original frozen CLIP judge training and tests: [reward_model/](../reward_model/README.md).
+The original frozen CLIP judges, six checkpoints, preprocessing and head-training recipes are in [reward_model](../reward_model/README.md). The [512px GPU workflow](IMAGE_REPRODUCTION.md) covers all SPOT variants and both DPO evaluation schedules. The [teacher-image SFT baseline](../experiments/diffusion_training/baselines/teacher_image_sft/README.md) contains data generation, training and evaluation. The [PickScore geometry study](../analysis/pickscore_geometry/README.md) includes its two cached embedding matrices.

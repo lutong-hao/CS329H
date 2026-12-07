@@ -6,6 +6,7 @@ from torch import nn
 
 
 class Reward(nn.Module):
+    """Score a synthetic sample conditioned on its context for pairwise comparisons."""
     def __init__(self, dim, hidden):
         super().__init__()
         self.net = nn.Sequential(nn.Linear(2 * dim, hidden), nn.SiLU(),
@@ -36,6 +37,7 @@ class LowRankBilinearReward(nn.Module):
 
 
 class Denoiser(nn.Module):
+    """Predict diffusion velocity from the noisy sample, context and Fourier time features."""
     """Conditional vector diffusion, with stable velocity prediction."""
     def __init__(self, dim, hidden, depth=2):
         super().__init__()
@@ -52,12 +54,14 @@ class Denoiser(nn.Module):
 
 
 def schedule(t):
+    """Return the signal and noise scales for the cosine schedule."""
     a = torch.cos((t + 0.008) / 1.008 * math.pi / 2).square()
     a = (a / math.cos(0.008 / 1.008 * math.pi / 2) ** 2).clamp(0, 1)
     return a.sqrt(), (1 - a).sqrt()
 
 
 def diffusion_loss(model, x0, c):
+    """Compute the velocity-prediction loss at random times and Gaussian noise draws."""
     t = torch.rand(len(x0), device=x0.device)
     a, s = schedule(t)
     noise = torch.randn_like(x0)
@@ -88,6 +92,7 @@ def sample(model, c, noise, steps):
 
 
 def freeze(model):
+    """Switch a fitted component to evaluation mode and disable parameter gradients."""
     model.eval()
     for p in model.parameters():
         p.requires_grad_(False)
