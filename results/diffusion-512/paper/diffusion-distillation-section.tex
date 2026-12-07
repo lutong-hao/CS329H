@@ -1,0 +1,95 @@
+\subsection{Diffusion Distillation}
+\label{sec:diffusion-distillation}
+
+\paragraph{PickScore gain and student preservation.}
+At nearly equal squared drift from the original SD~1.5 student, default
+SPOT gained $0.00418$ PickScore points after 150 updates (drift $0.00220$),
+whereas final-two-step DPO gained $0.00048$ after 250 updates
+(drift $0.00213$, Figure~\ref{fig:pickscore-checkpoints}).
+At 250 updates, doubling SPOT's preservation weight cut drift by 52\%
+while retaining 64\% of the default gain ($0.00321$ versus $0.00505$).
+Doubling the learning rate raised the gain to $0.00699$, a 38\% increase
+at the cost of 84\% more squared drift.
+
+\paragraph{Independent evaluation with HPSv3.}
+At update 150, HPSv3 preferred the higher-learning-rate and
+stronger-preservation SPOT variants to original SD~1.5 on 56.95\% and
+56.55\% of matched image pairs, respectively
+(Figure~\ref{fig:hpsv3-paired}). Both 95\% prompt-bootstrap intervals
+lay above 50\%. For default SPOT, PickScore favored the adapted image
+on 73.40\% of the same PNG pairs, while HPSv3 favored it on 53.07\%
+(95\% interval $[49.33,56.82]\%$). The intervals for both DPO schedules
+also included 50\%. Appendix~\ref{app:diffusion-evaluation},
+Table~\ref{tab:paired-preference-150}, gives the score gains and win rates
+through update 150.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{subfigure}[t]{0.55\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{pickscore-checkpoint-drift.pdf}
+    \caption{PickScore gain versus drift.}
+    \label{fig:pickscore-checkpoints}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.442\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{hpsv3-win-rate-150.pdf}
+    \caption{HPSv3 at update 150.}
+    \label{fig:hpsv3-paired}
+  \end{subfigure}
+  \caption{\textbf{Preference gain and preservation relative to original SD~1.5.}
+  (a) LoRA is active on the final two steps. Lines connect checkpoints
+  every 50 updates on 200 prompts with four matched seeds each. Filled
+  endpoints denote update 250. Drift is the mean squared feature change
+  outside the learned preference subspace.
+  (b) HPSv3 win rates use 748 matched PNG pairs from 187 prompts.
+  Bars give pointwise 95\% intervals from 10,000 prompt-bootstrap draws.
+  The dashed line marks 50\%.}
+  \label{fig:diffusion-distillation}
+\end{figure}
+
+% Print the table after the report's references and closing statements.
+\AtEndDocument{%
+  \clearpage
+  \appendix
+  \section{Paired Preference Evaluation}
+  \label{app:diffusion-evaluation}
+\begin{table}[!htbp]
+  \centering
+  \caption{\textbf{Paired preference evaluation through 150 updates.}
+  $\Delta$ is the mean score difference from original SD~1.5 in the
+  evaluator's own units. Win is the percentage of matched image pairs
+  favoring the adapted model, with ties counted as half a win.}
+  \label{tab:paired-preference-150}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}rlrrrrrrrr@{}}
+    \toprule
+    & & \multicolumn{2}{c}{SPOT}
+      & \multicolumn{2}{c}{SPOT ($2\eta$)}
+      & \multicolumn{2}{c}{SPOT ($2\lambda$)}
+      & \multicolumn{2}{c}{DPO} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}
+    \cmidrule(lr){7-8}\cmidrule(l){9-10}
+    Update & Evaluator & $\Delta$ & Win (\%) & $\Delta$ & Win (\%)
+                       & $\Delta$ & Win (\%) & $\Delta$ & Win (\%) \\
+    \midrule
+    \multicolumn{10}{@{}l}{\emph{Floating-point outputs (200 prompts, 800 pairs per method)}} \\
+    50 & PickScore & $0.00227$ & 93.00 & $0.00380$ & 92.44 & $0.00179$ & 92.88 & $0.00016$ & 64.38 \\
+    100 & PickScore & $0.00373$ & 94.38 & $0.00586$ & 94.50 & $0.00261$ & 94.38 & $0.00036$ & 66.88 \\
+    150 & PickScore & $0.00418$ & 94.25 & $0.00609$ & 93.00 & $0.00283$ & 93.00 & $0.00036$ & 63.81 \\
+    \addlinespace[3pt]
+    \multicolumn{10}{@{}l}{\emph{Matched PNG images (187 prompts, 748 pairs per method)}} \\
+    150 & PickScore & $0.00368$ & 73.40 & $0.00549$ & 75.94 & $0.00266$ & 69.05 & $-0.00003$ & 51.60 \\
+    150 & HPSv3 & $0.01605$ & 53.07 & $0.01710$ & 56.95 & $0.01516$ & 56.55 & $0.00273$ & 50.27 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \begin{minipage}{\linewidth}\footnotesize
+  Default SPOT uses learning rate $\eta=10^{-5}$ and preservation
+  weight $\lambda=0.01$. Each variant doubles one parameter.
+  All four methods activate LoRA on the final two of ten denoising
+  steps. Both evaluators scored the same PNGs at update 150.
+  \end{minipage}
+\end{table}
+}

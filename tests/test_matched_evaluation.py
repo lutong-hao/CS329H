@@ -193,6 +193,25 @@ class MatchedEvaluationTests(unittest.TestCase):
             'training_state_sha256': digest(adapter/'training-state.pt')})
         return source, adapter
 
+    def test_verified_dpo_checkpoint_can_use_last_two_steps_or_its_native_schedule(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source, adapter = self.dpo_checkpoint_fixture(Path(tmp))
+            cfg = Config.load(source / 'train-config.json')
+            cfg.gradient_steps = cfg.lora_active_steps = 2
+            write_json(source / 'train-config.json', cfg.to_dict())
+            with self.assertRaisesRegex(ValueError, 'verified DPO weights and frozen source geometry'):
+                validate_inputs(source, adapter, match_source_lora_schedule=True)
+            write_json(source / 'geometry-integrity.json', {
+                'sha256': {name: digest(source / name) for name in
+                           ('geometry.pt', 'comparison-features.pt', 'data/comparisons.jsonl')}})
+            native, _, native_contract = validate_inputs(source, adapter)
+            matched, _, matched_contract = validate_inputs(source, adapter, match_source_lora_schedule=True)
+            self.assertIsNone(native.lora_active_steps)
+            self.assertNotIn('adapter_schedule_policy', native_contract)
+            self.assertEqual((matched.student_steps, matched.lora_active_steps), (10, 2))
+            self.assertEqual(matched_contract['adapter_active_step_indices'], [8, 9])
+            self.assertEqual(matched_contract['adapter_schedule_policy'], 'frozen_source')
+
     def test_periodic_dpo_checkpoints_use_same_matched_evaluation_contract(self):
         for schema in (2, 3):
             for step in (200, 400, 600, 625):

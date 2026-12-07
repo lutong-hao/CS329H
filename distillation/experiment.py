@@ -34,13 +34,13 @@ def mean_ci(values, seed=329):
 
 
 @torch.no_grad()
-def evaluate(cfg, samples=2, *, inputs=None, checkpoint=None):
+def evaluate(cfg, samples=2, *, inputs=None, checkpoint=None, match_source_lora_schedule=False):
     from .numerics import run_with_numerics
     return run_with_numerics(cfg, 'evaluate', _evaluate, cfg, samples,
-                             inputs=inputs, checkpoint=checkpoint)
+                             inputs=inputs, checkpoint=checkpoint, match_source_lora_schedule=match_source_lora_schedule)
 
 
-def _evaluate(cfg, samples=2, *, inputs=None, checkpoint=None):
+def _evaluate(cfg, samples=2, *, inputs=None, checkpoint=None, match_source_lora_schedule=False):
     from .models import PickScoreFeatures, StudentSampler
     from .prepare import load, sample_seed
     from .transport import Transport, preservation
@@ -55,7 +55,7 @@ def _evaluate(cfg, samples=2, *, inputs=None, checkpoint=None):
     geometry = load(source / 'geometry.pt')
     checkpoint = (Path(checkpoint) if checkpoint is not None else
                   Path((root / 'latest-checkpoint.txt').read_text().strip()))
-    source_cfg, expected_samples, contract = validate_inputs(source, checkpoint)
+    source_cfg, expected_samples, contract = validate_inputs(source, checkpoint, match_source_lora_schedule=match_source_lora_schedule)
     if samples != expected_samples:
         raise ValueError('Evaluation sample count differs from the verified source request')
     for key in ('student_model', 'student_revision', 'student_variant', 'student_resolution',

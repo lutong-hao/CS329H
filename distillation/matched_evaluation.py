@@ -68,7 +68,7 @@ def compare_records(current, previous, baseline_tolerance=1e-3):
     }
 
 
-def validate_inputs(source, adapter):
+def validate_inputs(source, adapter, *, match_source_lora_schedule=False):
     import torch
     source, adapter = Path(source).resolve(), Path(adapter).resolve()
     config_path = source / 'train-config.json'
@@ -136,12 +136,21 @@ def validate_inputs(source, adapter):
         if adapter_config.get(key) != getattr(cfg, key):
             raise ValueError(f'Adapter base model, LoRA configuration, or training split differs: {key}')
     # The input bank sets the base sampler. Each checkpoint supplies its own adapter policy.
-    cfg.lora_active_steps = adapter_config.get('lora_active_steps')
+    if match_source_lora_schedule:
+        if not dpo_receipt.is_file() or not checkpoint_receipt or not geometry_receipt:
+            raise ValueError('Source-schedule comparison requires verified DPO weights and frozen source geometry')
+        if cfg.lora_active_steps is None or cfg.gradient_steps != cfg.lora_active_steps:
+            raise ValueError('The frozen source must specify a gated LoRA schedule')
+        if adapter_config.get('student_steps') != cfg.student_steps:
+            raise ValueError('Source and DPO inference schedules have different denoising step counts')
+    else:
+        cfg.lora_active_steps = adapter_config.get('lora_active_steps')
     if cfg.lora_active_steps is not None:
         saved_cfg = Config(**adapter_config)
         if saved_cfg.student_steps != cfg.student_steps:
             raise ValueError('Gated adapter and evaluation source have different denoising schedules')
-        cfg.gradient_steps = saved_cfg.gradient_steps
+        if not match_source_lora_schedule:
+            cfg.gradient_steps = saved_cfg.gradient_steps
     manifest = source / 'data/comparisons.jsonl'
     if digest(manifest) != cfg.comparison_manifest_sha256:
         raise ValueError('Source comparison manifest has changed')
@@ -209,6 +218,8 @@ def validate_inputs(source, adapter):
     }
     if cfg.lora_active_steps is not None:
         contract['adapter_active_step_indices'] = list(range(cfg.student_steps - cfg.lora_active_steps, cfg.student_steps))
+    if match_source_lora_schedule:
+        contract['adapter_schedule_policy'] = 'frozen_source'
     return cfg, samples, contract
 
 
@@ -220,7 +231,8 @@ def run(args):
         raise ValueError('Evaluation output must not overlap source or adapter directories')
     for name in ('HF_HUB_OFFLINE', 'HF_DATASETS_OFFLINE', 'TRANSFORMERS_OFFLINE'):
         os.environ[name] = '1'
-    cfg, samples, contract = validate_inputs(source, adapter)
+    cfg, samples, contract = validate_inputs(
+        source, adapter, match_source_lora_schedule=getattr(args, 'match_source_lora_schedule', False))
     from .numerics import run_with_numerics
     result = run_with_numerics(cfg, 'matched-evaluate', _run_evaluation,
                               cfg, samples, contract, source, adapter, output, output=output)
@@ -244,7 +256,8 @@ def _run_evaluation(cfg, samples, contract, source, adapter, output):
     started = time.monotonic()
     write_json(output / 'status.json', {'status': 'running'})
     try:
-        evaluate(cfg, samples, inputs=source, checkpoint=adapter)
+        evaluate(cfg, samples, inputs=source, checkpoint=adapter,
+                 match_source_lora_schedule=contract.get('adapter_schedule_policy') == 'frozen_source')
         comparison_file = source / 'evaluation.jsonl'
         if comparison_file.exists():
             result = compare_records(read_rows(output / 'evaluation.jsonl'), read_rows(comparison_file))
@@ -264,6 +277,8 @@ def main():
     parser.add_argument('--source', type=Path, required=True)
     parser.add_argument('--adapter', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--match-source-lora-schedule', action='store_true',
+                        help='Evaluate verified DPO weights on the frozen source adapter schedule')
     parser.add_argument('--compare-source', type=Path,
                         help='Optional completed OT/DPO evaluation to compare after evaluation')
     run(parser.parse_args())

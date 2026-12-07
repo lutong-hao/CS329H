@@ -1,0 +1,277 @@
+{
+  "finished": "2026-12-06T15:58:07-08:00",
+  "matched_pairs": 800,
+  "methods": {
+    "dpo_all10": {
+      "active_step_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "folder": "followups/diffusion-dpo-bank16/evaluations/native-all10/checkpoint-000250",
+      "full_feature_drift_squared": {
+        "ci95": [
+          2.6629315935298803,
+          3.5592685349993403
+        ],
+        "mean": 3.100343735739589
+      },
+      "max_base_score_delta": 0.0,
+      "paired_gain_over_original_ot": {
+        "ci95": [
+          0.0008075780868530274,
+          0.015801685094833363
+        ],
+        "mean": 0.008574519157409668
+      },
+      "paired_pixel_mse": {
+        "ci95": [
+          0.0005638170749262982,
+          0.0008136308394356106
+        ],
+        "mean": 0.0006800831720345002
+      },
+      "paired_ties_vs_original_ot": 0,
+      "paired_win_rate_vs_original_ot": 0.53625,
+      "paired_wins_vs_original_ot": 429,
+      "pickscore_gain": {
+        "ci95": [
+          0.005900381296873093,
+          0.020739258974790564
+        ],
+        "mean": 0.013620632886886596
+      },
+      "pickscore_win_fraction": {
+        "ci95": [
+          0.54,
+          0.6125
+        ],
+        "mean": 0.575
+      },
+      "preservation_squared": {
+        "ci95": [
+          2.2568806689288468,
+          3.0032928533293304
+        ],
+        "mean": 2.6158538181334734
+      }
+    },
+    "dpo_last2": {
+      "active_step_indices": [
+        8,
+        9
+      ],
+      "folder": "followups/diffusion-dpo-bank16/evaluations/last2/checkpoint-000250",
+      "full_feature_drift_squared": {
+        "ci95": [
+          0.0019297921310899256,
+          0.0031377545349387218
+        ],
+        "mean": 0.002422597102122381
+      },
+      "max_base_score_delta": 0.0,
+      "paired_gain_over_original_ot": {
+        "ci95": [
+          -0.0052364859580993645,
+          -0.0039485377073287965
+        ],
+        "mean": -0.004561238288879395
+      },
+      "paired_pixel_mse": {
+        "ci95": [
+          2.1092292141119963e-07,
+          2.8845130258746407e-07
+        ],
+        "mean": 2.486549588584519e-07
+      },
+      "paired_ties_vs_original_ot": 0,
+      "paired_win_rate_vs_original_ot": 0.13625,
+      "paired_wins_vs_original_ot": 109,
+      "pickscore_gain": {
+        "ci95": [
+          0.0002647546231746674,
+          0.0007015385925769806
+        ],
+        "mean": 0.00048487544059753416
+      },
+      "pickscore_win_fraction": {
+        "ci95": [
+          0.59,
+          0.6675
+        ],
+        "mean": 0.629375
+      },
+      "preservation_squared": {
+        "ci95": [
+          0.0016788272046287603,
+          0.0027942751323935225
+        ],
+        "mean": 0.002131270404206589
+      }
+    },
+    "original_ot": {
+      "active_step_indices": [
+        8,
+        9
+      ],
+      "folder": "evaluations/ot-pres1e-2/checkpoint-000250",
+      "full_feature_drift_squared": {
+        "ci95": [
+          0.0029589938121171145,
+          0.004164353495019895
+        ],
+        "mean": 0.003474682541709626
+      },
+      "paired_pixel_mse": {
+        "ci95": [
+          2.0191188381127322e-07,
+          2.750494541755022e-07
+        ],
+        "mean": 2.364576374619398e-07
+      },
+      "pickscore_gain": {
+        "ci95": [
+          0.004481148600578308,
+          0.00565753036737442
+        ],
+        "mean": 0.005046113729476929
+      },
+      "pickscore_win_fraction": {
+        "ci95": [
+          0.9125,
+          0.9525
+        ],
+        "mean": 0.93375
+      },
+      "preservation_squared": {
+        "ci95": [
+          0.002427864669360133,
+          0.00350631636910839
+        ],
+        "mean": 0.002884943300887244
+      }
+    },
+    "ot_lr_2e-5": {
+      "active_step_indices": [
+        8,
+        9
+      ],
+      "folder": "followups/lr2e5-h200/evaluations/checkpoint-000250",
+      "full_feature_drift_squared": {
+        "ci95": [
+          0.005638779154978692,
+          0.007425890222963062
+        ],
+        "mean": 0.006444824099598918
+      },
+      "max_base_score_delta": 0.0,
+      "paired_gain_over_original_ot": {
+        "ci95": [
+          0.0016617687344551086,
+          0.0022360672950744623
+        ],
+        "mean": 0.0019390535354614257
+      },
+      "paired_pixel_mse": {
+        "ci95": [
+          3.95093735008456e-07,
+          5.355265960373943e-07
+        ],
+        "mean": 4.6225614383610394e-07
+      },
+      "paired_ties_vs_original_ot": 0,
+      "paired_win_rate_vs_original_ot": 0.85375,
+      "paired_wins_vs_original_ot": 683,
+      "pickscore_gain": {
+        "ci95": [
+          0.0061573519408702855,
+          0.007861667484045029
+        ],
+        "mean": 0.006985167264938355
+      },
+      "pickscore_win_fraction": {
+        "ci95": [
+          0.9,
+          0.94375
+        ],
+        "mean": 0.9225
+      },
+      "preservation_squared": {
+        "ci95": [
+          0.00462585809565644,
+          0.006140034341500723
+        ],
+        "mean": 0.005307261427224148
+      }
+    },
+    "ot_preservation_0.02": {
+      "active_step_indices": [
+        8,
+        9
+      ],
+      "folder": "followups/pres002/evaluations/checkpoint-000250",
+      "full_feature_drift_squared": {
+        "ci95": [
+          0.001296024036975723,
+          0.0021819939002089084
+        ],
+        "mean": 0.0016327927006932442
+      },
+      "max_base_score_delta": 0.0,
+      "paired_gain_over_original_ot": {
+        "ci95": [
+          -0.0020485598742961885,
+          -0.0016480986773967745
+        ],
+        "mean": -0.0018351495265960694
+      },
+      "paired_pixel_mse": {
+        "ci95": [
+          9.055813144041857e-08,
+          1.223070540033247e-07
+        ],
+        "mean": 1.0571573140188972e-07
+      },
+      "paired_ties_vs_original_ot": 1,
+      "paired_win_rate_vs_original_ot": 0.058125,
+      "paired_wins_vs_original_ot": 46,
+      "pickscore_gain": {
+        "ci95": [
+          0.002834287703037262,
+          0.00362980979681015
+        ],
+        "mean": 0.0032109642028808594
+      },
+      "pickscore_win_fraction": {
+        "ci95": [
+          0.90125,
+          0.945
+        ],
+        "mean": 0.92375
+      },
+      "preservation_squared": {
+        "ci95": [
+          0.0010709337415610207,
+          0.0018820638821580356
+        ],
+        "mean": 0.001373118174742558
+      }
+    }
+  },
+  "ot_hardware_timing": {
+    "a6000_seconds": 257.94989329762757,
+    "h200_seconds": 151.28102261014283,
+    "matched_updates": 11,
+    "speedup": 1.7051041092072377
+  },
+  "prompts": 200,
+  "seeds_per_prompt": 4,
+  "update": 250
+}

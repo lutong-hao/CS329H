@@ -107,6 +107,9 @@ def run(args):
     selected = checkpoint_paths(training, args.every, required_steps)
     request = dict(source=str(source), run=str(training), every=args.every,
                    evaluation='fixed shared development prompts/noise, one output per checkpoint')
+    source_schedule = getattr(args, 'match_source_lora_schedule', False)
+    if source_schedule:
+        request['adapter_schedule_policy'] = 'frozen_source'
     if explicit_steps is not None:
         request['steps'] = sorted(explicit_steps)
     output.mkdir(parents=True, exist_ok=True)
@@ -122,7 +125,7 @@ def run(args):
     summaries = []
     reference_rows = None
     for step, checkpoint in selected:
-        _, _, contract = validate_inputs(source, checkpoint)
+        _, _, contract = validate_inputs(source, checkpoint, match_source_lora_schedule=source_schedule)
         destination = output / checkpoint.name
         if destination.exists() and getattr(args, 'retry_incomplete', False):
             saved_contract = destination / 'evaluation-contract.json'
@@ -144,9 +147,11 @@ def run(args):
         else:
             command = [sys.executable, '-m', 'distillation.matched_evaluation',
                        '--source', str(source), '--adapter', str(checkpoint), '--output', str(destination)]
+            if source_schedule:
+                command.append('--match-source-lora-schedule')
             subprocess.run(command, check=True)
             # Verify inputs again after GPU execution before signing outputs.
-            _, _, after = validate_inputs(source, checkpoint)
+            _, _, after = validate_inputs(source, checkpoint, match_source_lora_schedule=source_schedule)
             if after != contract:
                 raise ValueError('Checkpoint evaluation inputs changed during execution')
             report = verified_evaluation(destination, contract, require_receipt=False)
@@ -179,6 +184,8 @@ def main():
     selection.add_argument('--every', type=int, help='Defaults to saved checkpoint_every; always include final checkpoint')
     parser.add_argument('--through-step', type=int, help='Evaluate scheduled checkpoints up to this completed update while training continues')
     selection.add_argument('--steps', type=int, nargs='+', help='Evaluate only these saved steps, e.g. --steps 20 for runtime calibration')
+    parser.add_argument('--match-source-lora-schedule', action='store_true',
+                        help='Apply the frozen source schedule to verified DPO weights at each checkpoint')
     parser.add_argument('--retry-incomplete', action='store_true',
                         help='Preserve failed/unsealed attempts under new names and rerun them; verified outputs are reused')
     run(parser.parse_args())
