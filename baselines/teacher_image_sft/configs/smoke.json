@@ -1,0 +1,41 @@
+{
+  "seed": 329,
+  "models": {
+    "teacher": {
+      "id": "stabilityai/stable-diffusion-xl-base-1.0",
+      "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+      "height": 1024,
+      "width": 1024,
+      "guidance_scale": 5.0,
+      "num_inference_steps": 30
+    },
+    "student": {
+      "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+      "height": 512,
+      "width": 512,
+      "guidance_scale": 7.5,
+      "num_inference_steps": 30
+    }
+  },
+  "generation": {
+    "samples_per_prompt": 1,
+    "scheduler": "ddim",
+    "precision": "fp16",
+    "batch_size": 1
+  },
+  "sft": {
+    "resolution": 512,
+    "rank": 8,
+    "learning_rate": 0.0001,
+    "train_batch_size": 1,
+    "gradient_accumulation_steps": 4,
+    "max_train_steps": 4,
+    "checkpointing_steps": 2,
+    "checkpoints_total_limit": 3,
+    "mixed_precision": "fp16",
+    "dataloader_num_workers": 0,
+    "lr_scheduler": "constant",
+    "lr_warmup_steps": 0
+  }
+}

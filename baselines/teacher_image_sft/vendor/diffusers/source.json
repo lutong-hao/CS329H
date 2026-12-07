@@ -1,0 +1,22 @@
+{
+  "project": "huggingface/diffusers",
+  "tag": "v0.35.1",
+  "commit": "0f252be0ed42006c125ef4429156cb13ae6c1d60",
+  "files": [
+    {
+      "file": "train_text_to_image_lora.py",
+      "source_url": "https://raw.githubusercontent.com/huggingface/diffusers/0f252be0ed42006c125ef4429156cb13ae6c1d60/examples/text_to_image/train_text_to_image_lora.py",
+      "sha256": "7bec474c8cc7a0ad9e1455143992d57b426ae2c0e9aae2b3db079352aa5ccd98",
+      "upstream_sha256": "3dcc88d582bb9f20d4e72278f0a76749a1190ed43a6521b2cdb297efa512136a"
+    },
+    {
+      "file": "LICENSE",
+      "source_url": "https://raw.githubusercontent.com/huggingface/diffusers/0f252be0ed42006c125ef4429156cb13ae6c1d60/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  ],
+  "local_patches": [
+    "Pass revision=args.revision when loading the training noise scheduler, so scheduler and weights share the pinned checkpoint.",
+    "Materialize trainable LoRA parameters as a list instead of a one-shot filter iterator so optimizer initialization does not consume the gradient-clipping parameter collection."
+  ]
+}

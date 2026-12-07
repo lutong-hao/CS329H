@@ -21,5 +21,6 @@ The verifier recomputes the checkpoint metrics and external comparisons from bun
 
 - [512px training and external scoring](docs/DIFFUSION_512.md) covers the ten-step run used in the report, the separate twenty-step preset, the DPO schedule comparison, and external GPU inputs.
 - [Earlier experiments](docs/EARLIER_EXPERIMENTS.md) covers the original GPU launcher, notebook, models, data, and transport objective.
+- [Teacher-image SFT baseline](baselines/teacher_image_sft/README.md) includes SDXL generation, SD 1.5 LoRA training, paired PickScore evaluation, and independent baseline tests.
 - [Earlier results](docs/RESULTS_REVIEW.md) and the [artifact index](results/training-artifacts/README.md) cover the pilot runs and SFT baseline evidence.
 - [Cluster setup](docs/CLUSTER_SETUP.md) covers the training environment. With the training dependencies installed, run `python -m unittest discover -s tests`.

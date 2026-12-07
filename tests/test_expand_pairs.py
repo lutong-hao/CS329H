@@ -12,12 +12,9 @@ from PIL import Image
 
 from distillation import expand_pairs as expansion
 
-ORIGINAL = Path(__file__).resolve().parents[2]
+ORIGINAL = Path(__file__).resolve().parents[1] / "baselines/teacher_image_sft"
 
 
-@unittest.skipUnless((ORIGINAL / "scripts/prepare_prompts.py").is_file()
-                     and (ORIGINAL / "scripts/generate.py").is_file(),
-                     "Expansion integration requires the adjacent original project scripts")
 class ExpandPairsTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

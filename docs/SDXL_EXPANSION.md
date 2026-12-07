@@ -38,7 +38,7 @@ copying them or downloading them to a laptop.
 Generation uses the original pinned SDXL 1.0 teacher at 1024 pixels, 30 DDIM
 steps, guidance 5, fp16, and batch size one. It reuses the original project's
 generator, environment, and model cache. The original project must still have
-its HPDv3 source files, pilot prompt manifests, and generation script.
+its HPDv3 source files, pilot prompt manifests, and generation script. The [teacher-image baseline](../baselines/teacher_image_sft/README.md) includes both source scripts and the pinned pilot configuration. A fresh checkout can use its baseline directory as `--original-project` once the original HPDv3 sources and pilot manifests are available under its `data/` directory.
 
 ## Time and storage
 
