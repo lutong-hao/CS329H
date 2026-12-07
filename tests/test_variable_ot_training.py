@@ -146,6 +146,26 @@ class CheckpointTrajectoryTests(unittest.TestCase):
                     evaluate_trajectory(args)
                 self.assertEqual(process.call_count, 2)
 
+    def test_live_evaluation_ignores_future_checkpoints_and_reuses_completed_results(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            training, source, contract = self.fixture(root)
+            args = argparse.Namespace(source=source, run=training, output=root / 'trajectory',
+                                      every=200, through_step=200)
+            def execute(command, **kwargs):
+                self.write_evaluation(Path(command[command.index('--output') + 1]), contract)
+            with patch('distillation.evaluate_checkpoints.validate_inputs', return_value=(None, 4, contract)), \
+                    patch('distillation.evaluate_checkpoints.subprocess.run', side_effect=execute) as process:
+                self.assertEqual([r['step'] for r in evaluate_trajectory(args)], [200])
+                self.assertEqual(json.loads((args.output / 'trajectory.json').read_text())['status'], 'running')
+                args.through_step = 400
+                self.assertEqual([r['step'] for r in evaluate_trajectory(args)], [200, 400])
+                self.assertEqual(process.call_count, 2)
+                self.assertEqual(json.loads((args.output / 'trajectory.json').read_text())['status'], 'complete')
+                args.through_step = 200
+                with self.assertRaisesRegex(ValueError, 'later checkpoint'):
+                    evaluate_trajectory(args)
+
     def test_existing_failed_evaluation_is_not_overwritten(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

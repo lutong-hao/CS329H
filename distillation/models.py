@@ -137,13 +137,21 @@ class StudentSampler:
     def original(self):
         # A frozen base + disabled LoRA is exactly the original student. This
         # avoids a second resident UNet. Never disable during an active replay.
-        if self.has_adapter:
-            self.pipe.unet.disable_adapters()
+        if not self.has_adapter:
+            yield
+            return
+        unet = self.pipe.unet
+        flags = [(p, p.requires_grad) for p in unet.parameters()]
+        unet.disable_adapters()
+        self.has_adapter = False
         try:
             yield
         finally:
-            if self.has_adapter:
-                self.pipe.unet.enable_adapters()
+            unet.enable_adapters()
+            self.has_adapter = True
+            for parameter, required in flags:
+                if parameter.requires_grad != required:
+                    parameter.requires_grad_(required)
 
     @torch.no_grad()
     def conditioning(self, prompt):
@@ -171,6 +179,17 @@ class StudentSampler:
         return uncond + self.cfg.student_guidance * (cond - uncond)
 
     @torch.no_grad()
+    def _advance(self, latents, conditioning, timesteps):
+        for t in timesteps:
+            eps = self._predict(latents, conditioning, t)
+            latents = self.scheduler.step(eps, t, latents, eta=0.0, return_dict=False)[0]
+        return latents
+
+    def _base_step_count(self):
+        active = getattr(self.cfg, "lora_active_steps", None)
+        return len(self.scheduler.timesteps) - active if active is not None and self.has_adapter else 0
+
+    @torch.no_grad()
     def freeze_prefix(self, noise, conditioning, gradient_steps):
         """Materialize the fixed detached prefix for truncated-gradient checks.
 
@@ -182,9 +201,11 @@ class StudentSampler:
             raise ValueError("Invalid gradient_steps for a frozen prefix")
         latents = noise.detach().clone() * self.scheduler.init_noise_sigma
         cutoff = len(self.scheduler.timesteps) - gradient_steps
-        for t in self.scheduler.timesteps[:cutoff]:
-            eps = self._predict(latents, conditioning, t)
-            latents = self.scheduler.step(eps, t, latents, eta=0.0, return_dict=False)[0]
+        base_end = min(cutoff, self._base_step_count())
+        if base_end:
+            with self.original():
+                latents = self._advance(latents, conditioning, self.scheduler.timesteps[:base_end])
+        latents = self._advance(latents, conditioning, self.scheduler.timesteps[base_end:cutoff])
         return latents.detach().clone()
 
     def sample(self, noise, conditioning, gradient_steps=0, *, checkpointing=None,
@@ -195,6 +216,7 @@ class StudentSampler:
         checkpoint closures, so recomputation cannot double-count observations.
         ``prefix`` is a detached result from ``freeze_prefix`` on the same
         noise, conditioning, and gradient_steps; only its suffix is rerun.
+        For gated inference a supplied prefix ends at the adapter activation boundary.
         Neither option changes the configured precision or clipping policy.
         """
         if not 0 <= gradient_steps <= len(self.scheduler.timesteps):
@@ -203,13 +225,19 @@ class StudentSampler:
         cutoff = len(self.scheduler.timesteps) - gradient_steps
         first = 0
         if prefix is not None:
-            if not gradient_steps:
+            suffix = gradient_steps or getattr(self.cfg, "lora_active_steps", None)
+            if not suffix:
                 raise ValueError("A frozen prefix requires gradient_steps > 0")
             if (prefix.shape != noise.shape or prefix.dtype != noise.dtype or
                     prefix.device != noise.device):
                 raise ValueError("Frozen prefix must match noise shape, dtype, and device")
             latents = prefix.detach().clone()
-            first = cutoff
+            first = len(self.scheduler.timesteps) - suffix
+        base_end = self._base_step_count()
+        if first < base_end:
+            with self.original():
+                latents = self._advance(latents, conditioning, self.scheduler.timesteps[first:base_end])
+            first = base_end
         use_checkpoint = self.cfg.activation_checkpointing if checkpointing is None else checkpointing
 
         for i, t in enumerate(self.scheduler.timesteps):

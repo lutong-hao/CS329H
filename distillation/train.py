@@ -12,6 +12,7 @@ from peft import get_peft_model_state_dict, set_peft_model_state_dict
 from .transport import Transport, preservation
 from .config import Config, fingerprint, protocol, write_json
 from .models import PickScoreFeatures, StudentSampler
+from .public_banks import atomic_json
 from .prepare import atomic_save, initialize_output, load, sample_seed
 from .precision import scaled_optimizer_update
 from .prompt_sampling import PromptSampler
@@ -98,7 +99,9 @@ def _train(cfg, prompts, resume=None, *, stop_after_updates=None):
             raise ValueError("Resume checkpoint was trained with a different geometry file")
         ignored = {"updates", "checkpoint_every"}
         saved_config = Config(**state["config"]).to_dict()
-        if any(saved_config.get(k) != v for k, v in cfg.to_dict().items() if k not in ignored):
+        current_config = cfg.to_dict()
+        if any(saved_config.get(k) != current_config.get(k)
+               for k in (saved_config.keys() | current_config.keys()) - ignored):
             raise ValueError("Resume may change only updates and checkpoint_every")
         prompt_sampler.validate_checkpoint(state.get("prompt_sampling_state"), state["step"], cfg.accumulation_steps)
         set_peft_model_state_dict(student.pipe.unet, state["adapter"], adapter_name="default")
@@ -118,7 +121,7 @@ def _train(cfg, prompts, resume=None, *, stop_after_updates=None):
                      'geometry_hash': geometry_hash, 'step': 0,
                      'prompt_sampling_state': prompt_sampler.checkpoint_metadata(0, cfg.accumulation_steps)},
                     root / 'initial-training-state.pt')
-    write_json(root / "train-config.json", cfg.to_dict())
+    atomic_json(root / "train-config.json", cfg.to_dict())
     write_json(root / "trainable-parameters.json", {
         "count": sum(p.numel() for p in params),
         "names": [n for n, p in student.pipe.unet.named_parameters() if p.requires_grad],
@@ -156,16 +159,20 @@ def _train(cfg, prompts, resume=None, *, stop_after_updates=None):
                 sample_counts.append(dict(student=student_count, teacher=len(selection)))
                 seeds = [sample_seed(cfg.seed, f"training-{step}-{micro}", prompt_id, j)
                          for j in range(student_count)]
-                current, reference = [], []
+                current, reference, prefixes = [], [], []
                 # First pass: sample the entire empirical distribution without a graph.
                 # Both original and adapted student use identical noise/CFG/scheduler.
                 with torch.no_grad():
                     for seed in seeds:
                         noise = student.noise(seed)
                         with student.original():
-                            image = student.sample(noise, conditioning)
+                            prefix = (student.freeze_prefix(noise, conditioning, cfg.lora_active_steps)
+                                      if cfg.lora_active_steps is not None else None)
+                            image = student.sample(noise, conditioning, prefix=prefix)
                             reference.append(features.encode_images(image))
-                        image = student.sample(noise, conditioning)
+                        # The base prefix is identical for the reference, adapter and gradient replay.
+                        prefixes.append(prefix)
+                        image = student.sample(noise, conditioning, prefix=prefix)
                         current.append(features.encode_images(image))
                 x = torch.cat(current).detach().requires_grad_(True)
                 x0 = torch.cat(reference).detach()
@@ -201,7 +208,8 @@ def _train(cfg, prompts, resume=None, *, stop_after_updates=None):
                 # Replay one image at a time; weights stay fixed until ALL VJPs are
                 # accumulated. Each graph covers only the final gradient_steps.
                 for j, seed in enumerate(seeds):
-                    image = student.sample(student.noise(seed), conditioning, cfg.gradient_steps)
+                    image = student.sample(student.noise(seed), conditioning, cfg.gradient_steps,
+                                           prefix=prefixes[j])
                     f = features.encode_images(image)
                     vjp = (f * feature_grad[j:j + 1]).sum() / cfg.accumulation_steps
                     if not torch.isfinite(vjp):

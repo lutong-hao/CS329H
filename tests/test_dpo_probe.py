@@ -6,7 +6,8 @@ import unittest
 import torch
 
 from distillation import dpo
-from distillation.dpo_probe import conditioning_effects, draw_metrics, fixed_inputs, parser
+from distillation.config import Config
+from distillation.dpo_probe import conditioning_effects, draw_metrics, fixed_inputs, parser, validate_probe_config
 
 
 class RecordingScheduler:
@@ -72,6 +73,18 @@ class TinyStudent:
 
 
 class FrozenForwardTests(unittest.TestCase):
+    def test_probe_accepts_only_matched_strict_256_or_512_settings(self):
+        record = {"schema_version": 3, "pairing_policy": "bank_cover"}
+        for resolution in (256, 512):
+            cfg = Config(student_resolution=resolution, teacher_image_policy="student_resolution",
+                         precision="fp32", strict_numerics=True)
+            validate_probe_config(record, cfg)
+            for key, value in (("student_resolution", 384), ("teacher_image_policy", "native"),
+                               ("precision", "fp16"), ("strict_numerics", False)):
+                changed = Config(**{**cfg.to_dict(), key: value})
+                with self.subTest(resolution=resolution, key=key), self.assertRaisesRegex(ValueError, "Probe requires"):
+                    validate_probe_config(record, changed)
+
     def test_zero_identity_reference_invariance_and_no_gradients(self):
         student = TinyStudent(0)
         noisy = torch.tensor([1., 2.]).reshape(2, 1, 1, 1)

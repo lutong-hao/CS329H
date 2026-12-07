@@ -14,7 +14,7 @@ from distillation.config import Config, fingerprint, protocol
 from distillation.prompt_sampling import PromptSampler
 
 
-def fixture(source):
+def fixture(source, **settings):
     (source / "data/images").mkdir(parents=True)
     cfg = Config(student_resolution=256, student_steps=10, precision="fp32",
         prompt_sampling="shuffled_epochs", student_revision="1" * 40,
@@ -22,6 +22,8 @@ def fixture(source):
         teacher_source="cached_comparisons", variable_teacher_samples=True,
         geometry_anchors="balanced_fill", teacher_samples=32, teacher_batch=32,
         min_teacher_samples=16, ot_sample_policy="match_teacher")
+    for key, value in settings.items():
+        setattr(cfg, key, value)
     sizes = [23, 24, 32, 25]
     rows = []
     for index, size in enumerate(sizes):
@@ -64,10 +66,114 @@ def fixture(source):
         "teacher_counts": counts[mask], "teacher_mask": bank["teacher_mask"][mask]}
     torch.save(bank, source / "comparison-features.pt")
     torch.save(geometry, source / "geometry.pt")
+    if cfg.strict_numerics:
+        strict_receipts(source, cfg)
     return cfg, rows, bank, geometry, spec
 
 
+def strict_receipts(source, cfg):
+    dpo.write_json(source / "geometry-integrity.json", {"sha256": {
+        name: dpo.sha(source / name) for name in (
+            "geometry.pt", "comparison-features.pt", "data/comparisons.jsonl")}})
+    dpo.write_json(source / "numerics-geometry.json", {
+        "stage": "geometry", "requested": True, "precision": cfg.precision,
+        "policy_version": 1, "status": "complete", "effective_at_exit": {
+            "float32_matmul_precision": "highest", "cuda_matmul_allow_tf32": False,
+            "cudnn_allow_tf32": False, "cudnn_benchmark": False, "cudnn_deterministic": True,
+            "deterministic_algorithms": True, "deterministic_warn_only": True,
+            "sdpa_backends": {"math": True, "flash": False, "efficient": False, "cudnn": False}}})
+
+
 class GroupedDpoTests(unittest.TestCase):
+    def test_fresh_512_preparation_uses_new_scores_and_keeps_untied_pair_selection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            cfg256, rows256, bank256, geometry256, spec256 = fixture(root / "source256")
+            previous = dpo.cached_bank_preferences(rows256, bank256, geometry256, spec256, seed=cfg256.seed)
+            source, output = root / "source512", root / "dpo512"
+            cfg, rows, bank, geometry, _ = fixture(source, student_resolution=512, student_steps=20,
+                gradient_steps=4, lora_active_steps=4, strict_numerics=True, teacher_image_policy="student_resolution")
+            # The 512px scorer may change rankings; never copy previous winners.
+            bank["scores"][bank["train_mask"]] *= -1
+            geometry["teacher_scores"] = bank["scores"][bank["train_mask"]].clone()
+            torch.save(bank, source / "comparison-features.pt")
+            torch.save(geometry, source / "geometry.pt")
+            strict_receipts(source, cfg)
+            record = dpo.prepare(source, output, updates=250, accumulation_steps=4,
+                checkpoint_every=200, pairing_policy="bank_cover")
+            actual = dpo.read_rows(output / "preferences.jsonl")
+            identity = lambda p: (p["prompt_id"], p["pair_index"], p["image_indices"], p["image_sha256"])
+            self.assertEqual([identity(p) for p in actual], [identity(p) for p in previous])
+            self.assertEqual([p["winner"] for p in actual], [1 - p["winner"] for p in previous])
+            self.assertEqual(record["config"]["student_resolution"], 512)
+            self.assertEqual(record["config"]["student_steps"], 20)
+            self.assertIsNone(record["config"].get("lora_active_steps"))
+            self.assertEqual(record["score_image_policy"], "student_resolution")
+            self.assertIn("resize512", record["preprocessing"])
+            self.assertEqual(record["source_files"]["comparison-features.pt"], dpo.sha(source / "comparison-features.pt"))
+            self.assertEqual(record, dpo.prepare(source, output, updates=250, accumulation_steps=4,
+                checkpoint_every=200, pairing_policy="bank_cover", resume=True))
+            dpo.validate_source(source, "bank_cover", expected_config=Config(**record["config"]))
+
+    def test_resolution_precision_policy_mismatches_and_unsupported_sizes_fail(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for index, settings in enumerate((
+                    {"student_resolution": 384}, {"student_resolution": 1024},
+                    {"student_resolution": 512},
+                    {"student_resolution": 512, "strict_numerics": True},
+                    {"student_resolution": 512, "strict_numerics": True,
+                     "teacher_image_policy": "student_resolution", "precision": "fp16"})):
+                with self.subTest(settings=settings):
+                    source = root / str(index)
+                    fixture(source, **settings)
+                    with self.assertRaisesRegex(ValueError, "resolution256or512|512px DPO requires"):
+                        dpo.prepare(source, root / f"invalid-{index}", pairing_policy="bank_cover")
+                    self.assertFalse((root / f"invalid-{index}").exists())
+            source = root / "valid512"
+            cfg, *_ = fixture(source, student_resolution=512, strict_numerics=True,
+                teacher_image_policy="student_resolution")
+            for key, value in (("student_resolution", 256), ("teacher_image_policy", "native"),
+                               ("precision", "fp16"), ("strict_numerics", False)):
+                changed = copy.deepcopy(cfg); setattr(changed, key, value)
+                with self.subTest(key=key), self.assertRaisesRegex(ValueError, key):
+                    dpo.validate_source(source, "bank_cover", expected_config=changed)
+
+    def test_512_rejects_stale_256_geometry_even_with_updated_file_receipts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source, output = Path(directory) / "source", Path(directory) / "dpo"
+            cfg, _, _, geometry, _ = fixture(source, student_resolution=512,
+                strict_numerics=True, teacher_image_policy="student_resolution")
+            geometry["protocol"]["student_resolution"] = 256
+            geometry["protocol"]["teacher_input_resolution"] = 256
+            geometry["protocol_hash"] = fingerprint(geometry["protocol"])
+            torch.save(geometry, source / "geometry.pt")
+            strict_receipts(source, cfg)
+            with self.assertRaisesRegex(ValueError, "Cached geometry protocol mismatch"):
+                dpo.prepare(source, output, pairing_policy="bank_cover")
+            self.assertFalse(output.exists())
+
+    def test_train_and_probe_reject_cross_resolution_source_before_loading_models(self):
+        from unittest.mock import patch
+        from distillation import dpo_probe
+        with tempfile.TemporaryDirectory() as directory:
+            source, output = Path(directory) / "source", Path(directory) / "dpo"
+            fixture(source, student_resolution=512, strict_numerics=True,
+                teacher_image_policy="student_resolution")
+            record = dpo.prepare(source, output, updates=250, pairing_policy="bank_cover")
+            output = output.resolve()
+            record["config"]["student_resolution"] = 256
+            dpo.write_json(output / "dpo-config.json", record)
+            dpo.write_json(output / "resolved-config.json", record["config"])
+            with patch("distillation.models.StudentSampler") as model:
+                with self.assertRaisesRegex(ValueError, "differs from source: student_resolution"):
+                    dpo._train_impl(output, record, resume=False)
+                args = SimpleNamespace(run=output, output=Path(directory) / "probe", steps=None)
+                with self.assertRaisesRegex(ValueError, "differs from source: student_resolution"):
+                    dpo_probe.run(args)
+                model.assert_not_called()
+                self.assertFalse(args.output.exists())
+
     def test_odd_and_even_bank_covers_are_complete_reproducible_and_not_all_combinations(self):
         for size in range(2, 33):
             scores = list(range(size))

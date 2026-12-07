@@ -150,6 +150,42 @@ class SamplerConsistencyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "requires gradient_steps"):
             student.sample(self.noise, self.conditioning, prefix=prefix)
 
+    def test_gated_twenty_step_forward_replay_and_export(self):
+        student = self.student
+        student.scheduler = DDIMScheduler(num_train_timesteps=1000, steps_offset=1, clip_sample=False)
+        student.scheduler.set_timesteps(20)
+        student.cfg.student_steps, student.cfg.lora_active_steps = 20, 4
+        args = (self.noise, self.conditioning)
+        adapter_states = []
+        predict = student._predict
+
+        def observe(*inputs):
+            layer = student.pipe.unet.down_blocks[1].attentions[0].transformer_blocks[0].attn1.to_q
+            adapter_states.append(not layer.disable_adapters)
+            return predict(*inputs)
+
+        with patch.object(student, '_predict', side_effect=observe):
+            direct = student.sample(*args)
+        self.assertEqual(adapter_states, [False] * 16 + [True] * 4)
+        with student.original():
+            prefix = student.freeze_prefix(*args, 4)
+            reference = student.sample(*args)
+            torch.testing.assert_close(student.sample(*args, prefix=prefix), reference, rtol=0, atol=0)
+        self.assertFalse(torch.equal(reference, direct))
+        replay = student.sample(*args, 4, prefix=prefix)
+        torch.testing.assert_close(replay, direct, rtol=0, atol=0)
+        params = student.parameters()
+        gradients = torch.autograd.grad(replay.square().mean(), params)
+        live = student.sample(*args, 4, checkpointing=False)
+        for cached, actual in zip(gradients, torch.autograd.grad(live.square().mean(), params)):
+            torch.testing.assert_close(cached, actual)
+        self.assertTrue(any(g.abs().max() > 0 for g in gradients))
+        with tempfile.TemporaryDirectory() as directory:
+            state = get_peft_model_state_dict(student.pipe.unet)
+            StableDiffusionPipeline.save_lora_weights(directory,
+                unet_lora_layers=convert_state_dict_to_diffusers(state), safe_serialization=True)
+            self.assertEqual(checkpoint_roundtrip(student, Path(directory), *args)['max_abs'], 0.)
+
     def test_exported_lora_roundtrip_compares_actual_generated_tensor(self):
         with tempfile.TemporaryDirectory() as tmp:
             checkpoint = Path(tmp)

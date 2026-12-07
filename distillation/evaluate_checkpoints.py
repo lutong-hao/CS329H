@@ -15,6 +15,7 @@ import time
 from .config import Config, write_json
 from .integrity import digest, verify_receipt
 from .matched_evaluation import compare_records, read_rows, validate_inputs
+from .public_banks import atomic_json
 
 
 def checkpoint_paths(run, every=None, steps=None):
@@ -93,7 +94,17 @@ def run(args):
     if any(output.is_relative_to(p) or p.is_relative_to(output) for p in (source, training)):
         raise ValueError('Trajectory output must be separate from source and training directories')
     explicit_steps = getattr(args, 'steps', None)
-    selected = checkpoint_paths(training, args.every, explicit_steps)
+    required_steps = explicit_steps
+    through = getattr(args, 'through_step', None)
+    if through is not None:
+        cfg = Config.load(training / 'train-config.json')
+        interval = cfg.checkpoint_every if args.every is None else args.every
+        if (explicit_steps is not None or type(interval) is not int or interval < 1 or
+                type(through) is not int or not 1 <= through <= cfg.updates or
+                (through % interval and through != cfg.updates)):
+            raise ValueError('through-step must be a scheduled checkpoint or the final update')
+        required_steps = sorted(set(range(interval, through + 1, interval)) | {through})
+    selected = checkpoint_paths(training, args.every, required_steps)
     request = dict(source=str(source), run=str(training), every=args.every,
                    evaluation='fixed shared development prompts/noise, one output per checkpoint')
     if explicit_steps is not None:
@@ -103,6 +114,11 @@ def run(args):
     if request_path.exists() and json.loads(request_path.read_text()) != request:
         raise ValueError('Trajectory request changed; use a fresh output directory')
     write_json(request_path, request)
+    trajectory = output / 'trajectory.json'
+    if through is not None and trajectory.exists():
+        published = json.loads(trajectory.read_text()).get('evaluations', [])
+        if any(item['step'] > through for item in published):
+            raise ValueError('A later checkpoint has already been evaluated')
     summaries = []
     reference_rows = None
     for step, checkpoint in selected:
@@ -145,10 +161,11 @@ def run(args):
             raise ValueError('Original-student scores changed across checkpoint evaluations')
         summaries.append(dict(step=step, checkpoint=str(checkpoint), output=str(destination),
                               metrics=report['metrics'], pairing_with_first=pairing))
-        write_json(output / 'trajectory.json', dict(
-            status='running', evaluations=summaries,
-            interpretation='Development trajectory conditional on this training seed; checkpoint selection requires an untouched final test.'))
-    write_json(output / 'trajectory.json', dict(status='complete', evaluations=summaries,
+        if through is None:
+            atomic_json(trajectory, dict(status='running', evaluations=summaries,
+                interpretation='Development trajectory conditional on this training seed; checkpoint selection requires an untouched final test.'))
+    complete = through is None or through == cfg.updates
+    atomic_json(trajectory, dict(status='complete' if complete else 'running', evaluations=summaries,
         interpretation='Development trajectory conditional on this training seed; checkpoint selection requires an untouched final test.'))
     return summaries
 
@@ -160,6 +177,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True, help='Separate sibling directory for trajectory evaluations')
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument('--every', type=int, help='Defaults to saved checkpoint_every; always include final checkpoint')
+    parser.add_argument('--through-step', type=int, help='Evaluate scheduled checkpoints up to this completed update while training continues')
     selection.add_argument('--steps', type=int, nargs='+', help='Evaluate only these saved steps, e.g. --steps 20 for runtime calibration')
     parser.add_argument('--retry-incomplete', action='store_true',
                         help='Preserve failed/unsealed attempts under new names and rerun them; verified outputs are reused')

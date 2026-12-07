@@ -9,6 +9,9 @@ Paper: https://arxiv.org/abs/2311.12908
 New preparations save periodic adapters and exact optimizer/scaler/RNG state.
 --stop-after-updates bounds execution without changing the planned training budget.
 Historical schema-1 runs retain their final-only restart behavior.
+Matched 512px experiments require fresh strict-FP32 geometry and PickScore
+scores computed with the same student-resolution image policy; historical
+256px sources retain their original precision and preprocessing contracts.
 """
 from __future__ import annotations
 
@@ -33,6 +36,7 @@ PAPER = "https://arxiv.org/abs/2311.12908"
 IMPLEMENTATION = "https://github.com/SalesforceAIResearch/DiffusionDPO/blob/main/train.py"
 SOURCE_FILES = ("resolved-config.json", "data/comparisons.jsonl", "data/selection.json",
                 "prepared-models.json", "geometry.pt", "comparison-features.pt", "protocol.json")
+MATCHED_RESOLUTIONS = (256, 512)
 
 
 def sha(path):
@@ -140,17 +144,29 @@ def image_path(source, name):
     return path
 
 
-def validate_source(source, pairing_policy="original_pairs"):
+def validate_source(source, pairing_policy="original_pairs", *, expected_config=None):
     source = Path(source).resolve()
     cfg = Config.load(source / "resolved-config.json")
+    supported_steps = (10, 20) if cfg.student_resolution == 512 else (10,)
+    if (cfg.student_resolution not in MATCHED_RESOLUTIONS or cfg.student_steps not in supported_steps
+            or (cfg.student_guidance, cfg.lora_rank) != (7.5, 8)):
+        raise ValueError("Matched baseline requires resolution256or512, DDIM10 (or 20 at 512px), CFG7.5 and rank8")
+    if cfg.student_resolution == 512 and (
+            cfg.precision != "fp32" or not cfg.strict_numerics
+            or cfg.teacher_image_policy != "student_resolution"):
+        raise ValueError("512px DPO requires strict FP32 and student_resolution teacher preprocessing with fresh score/geometry banks")
+    if expected_config is not None:
+        keys = ("student_resolution", "teacher_image_policy", "precision", "strict_numerics",
+                "student_steps", "student_guidance", "lora_rank")
+        changed = [key for key in keys if getattr(cfg, key) != getattr(expected_config, key)]
+        if changed:
+            raise ValueError("Prepared DPO resolution/precision policy differs from source: " + ", ".join(changed))
     if cfg.strict_numerics:
         from .integrity import verify_geometry_receipt
         verify_geometry_receipt(source, cfg)
     for name in ("student_revision", "pickscore_revision", "processor_revision"):
         if not re.fullmatch(r"[0-9a-f]{40}", getattr(cfg, name)):
             raise ValueError(f"Source {name} must be a pinned model commit")
-    if (cfg.student_resolution, cfg.student_steps, cfg.student_guidance, cfg.lora_rank) != (256, 10, 7.5, 8):
-        raise ValueError("Matched baseline requires source resolution256/DDIM10/CFG7.5/rank8")
     hashes = {name: sha(source / name) for name in SOURCE_FILES}
     for name in ("request.json", "train-prompts.jsonl"):
         if (source / name).is_file():
@@ -423,6 +439,8 @@ def prepare(source, output, *, learning_rate=1e-5, updates=1000, beta=5000.0,
     if legacy and (preference_source != "pickscore" or checkpoint_every not in (None, updates) or pairing_policy != "original_pairs"):
         raise ValueError("Historical DPO runs retain PickScore labels and final-only checkpoints; choose a new output")
     cfg.output = str(output)
+    # DPO trains at sampled noise timesteps and uses its adapter throughout generation.
+    cfg.lora_active_steps = None
     cfg.prompts = str(source / "train-prompts.jsonl")
     cfg.learning_rate, cfg.updates = learning_rate, updates
     cfg.accumulation_steps = accumulation_steps
@@ -756,7 +774,7 @@ def _train_impl(root, record, *, resume, stop_after_updates=None):
     pairing_policy = record.get("pairing_policy", "original_pairs")
     if (schema == 3) != (pairing_policy == "bank_cover"):
         raise ValueError("DPO schema and pairing policy disagree")
-    _, rows, hashes = validate_source(source, pairing_policy)
+    _, rows, hashes = validate_source(source, pairing_policy, expected_config=cfg)
     if not source_hashes_match(hashes, record["source_files"], schema) or sha(root / "preferences.jsonl") != record["preferences_sha256"]:
         raise ValueError("Prepared source data or preferences changed")
     completed = final_checkpoint(root, record)
@@ -930,7 +948,7 @@ def _train_impl(root, record, *, resume, stop_after_updates=None):
         if schema >= 2 and ((step + 1) % cfg.checkpoint_every == 0 or step + 1 == stop_step):
             state = capture_training_state(student, optimizer, scaler, rng, sampler, record, step + 1)
             save_checkpoint(student, root, record, step + 1, state)
-    _, _, final_hashes = validate_source(source, pairing_policy)
+    _, _, final_hashes = validate_source(source, pairing_policy, expected_config=cfg)
     if not source_hashes_match(final_hashes, record["source_files"], schema):
         raise ValueError("Source inputs changed during training; refusing to save final checkpoint")
     write_json(root / "train-execution.json", dict(execution, status="complete", completed_updates=stop_step))

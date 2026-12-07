@@ -135,6 +135,13 @@ def validate_inputs(source, adapter):
     for key in ('student_model', 'student_revision', 'lora_rank', 'comparison_manifest_sha256'):
         if adapter_config.get(key) != getattr(cfg, key):
             raise ValueError(f'Adapter base model, LoRA configuration, or training split differs: {key}')
+    # The input bank sets the base sampler. Each checkpoint supplies its own adapter policy.
+    cfg.lora_active_steps = adapter_config.get('lora_active_steps')
+    if cfg.lora_active_steps is not None:
+        saved_cfg = Config(**adapter_config)
+        if saved_cfg.student_steps != cfg.student_steps:
+            raise ValueError('Gated adapter and evaluation source have different denoising schedules')
+        cfg.gradient_steps = saved_cfg.gradient_steps
     manifest = source / 'data/comparisons.jsonl'
     if digest(manifest) != cfg.comparison_manifest_sha256:
         raise ValueError('Source comparison manifest has changed')
@@ -200,6 +207,8 @@ def validate_inputs(source, adapter):
         'dpo_training_receipt_verified': dpo_receipt.exists(),
         'integrity_note': 'Historical runs without receipts still undergo protocol/split/tensor consistency checks and input hashes are recorded; missing receipts are not claimed as verified.',
     }
+    if cfg.lora_active_steps is not None:
+        contract['adapter_active_step_indices'] = list(range(cfg.student_steps - cfg.lora_active_steps, cfg.student_steps))
     return cfg, samples, contract
 
 

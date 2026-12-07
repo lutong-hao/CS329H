@@ -197,6 +197,8 @@ def create_variant(source, output, learning_rate=1e-5, updates=100, *, preservat
         positive_integer(gradient_steps, 'gradient_steps')
         if gradient_steps > cfg.student_steps:
             raise ValueError('gradient_steps must be between 1 and student_steps')
+        if cfg.lora_active_steps is not None and gradient_steps != cfg.lora_active_steps:
+            raise ValueError('Gated OT must differentiate every active LoRA step')
         # This changes the derivative through training samples, not the
         # frozen teacher/original anchor forward pass or geometry protocol.
         settings['gradient_steps'] = gradient_steps

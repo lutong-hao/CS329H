@@ -151,6 +151,9 @@ def run_command(*, receipt, run, phase, method, scope, python, command):
     child_seconds = time.monotonic() - child_started
     after, invalid_after = read_updates(root)
     changed = [row for step, row in after.items() if row != before.get(step)]
+    if scope == "checkpoint_evaluation" and changed:
+        record["warnings"].append("Training advanced concurrently. Its updates are excluded from evaluation time accounting.")
+        changed = []
     timings = [row["step_seconds"] for row in changed
                if type(row.get("step_seconds")) in (int, float)
                and math.isfinite(row["step_seconds"]) and row["step_seconds"] > 0]

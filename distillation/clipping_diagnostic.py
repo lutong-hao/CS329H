@@ -125,6 +125,100 @@ def accumulate_native_replay(parameters, replay, seeds, objective_cotangent,
     return totals, torch.cat(replayed)
 
 
+def localized_replay(parameters, replay, traced_replay, seeds, objective_cotangent,
+                     component_cotangents, *, accumulation_steps, names, preservation_weight):
+    """Keep native .grad untraced; measure component adjoints on separate replays.
+
+    Cotangents describe one complete ragged prompt loss. Every returned gradient
+    and recorded adjoint includes its production 1/accumulation_steps weight.
+    Only one sample graph is resident. The first seed additionally checks each
+    traced component against its untraced derivative, not just their sum.
+    """
+    import torch
+    from .probe import (GradientTrace, replay_parameter_gradients, compare_features,
+                        compare_parameter_gradients, gradient_statistics,
+                        module_gradient_statistics, vector_statistics)
+
+    if not component_cotangents or len(names) != len(parameters):
+        raise ValueError('Localization requires named parameters and component cotangents')
+    before = [torch.zeros_like(p, device='cpu', dtype=torch.float64) if p.grad is None
+              else p.grad.detach().cpu().double().clone() for p in parameters]
+    _, native_features = accumulate_native_replay(parameters, replay, seeds, objective_cotangent,
+        accumulation_steps=accumulation_steps)
+    native_increment = [p.grad.detach().cpu().double() - old if p.grad is not None else -old
+                        for p, old in zip(parameters, before)]
+    native_hash = fingerprint_state([p.grad for p in parameters])
+    cotangents = {key: value / accumulation_steps for key, value in component_cotangents.items()}
+    first_cotangents = {key: value[:1] for key, value in cotangents.items()}
+    first_reference, first_features, _ = replay_parameter_gradients(
+        replay, seeds[:1], first_cotangents, parameters)
+    all_components, traced_features, stages, first_check = {}, [], [], None
+    for start, stop in ((0, 1), (1, len(seeds))):
+        if start == stop:
+            continue
+        trace = GradientTrace()
+        def traced(seed):
+            return traced_replay(seed, trace)
+        gradients, features, evidence = replay_parameter_gradients(traced, seeds[start:stop],
+            {key: value[start:stop] for key, value in cotangents.items()}, parameters, trace=trace)
+        stages.extend(evidence['stage_gradients'])
+        traced_features.append(features)
+        if start == 0:
+            first_check = dict(seed=seeds[0], features=compare_features(first_features, features),
+                gradients=compare_parameter_gradients(first_reference, gradients),
+                scope='First student seed; same full-bank cotangents and production prompt weight')
+        for key, values in gradients.items():
+            if key not in all_components:
+                all_components[key] = values
+            else:
+                for total, value in zip(all_components[key], values):
+                    total.add_(value)
+    if fingerprint_state([p.grad for p in parameters]) != native_hash:
+        raise ValueError('Diagnostic VJPs modified the native accumulated gradient')
+    combined = [t + preservation_weight * p for t, p in
+                zip(all_components['transport'], all_components['preservation'])]
+    sum_check = compare_parameter_gradients({'combined': native_increment}, {'combined': combined})
+    feature_stats = {key: vector_statistics([value]) for key, value in cotangents.items()}
+    feature_stats['weighted_preservation'] = vector_statistics(
+        [preservation_weight * cotangents['preservation']])
+    parameter_stats = {key: vector_statistics(value) for key, value in all_components.items()}
+    parameter_stats['weighted_preservation'] = dict(
+        l2=preservation_weight * parameter_stats['preservation']['l2'],
+        max_abs=preservation_weight * parameter_stats['preservation']['max_abs'])
+    modules = module_gradient_statistics(names, all_components)
+    for module in modules.values():
+        module['fraction_of_parameter_gradient_squared_norm'] = {
+            key: (value / parameter_stats[key]['l2']) ** 2 if parameter_stats[key]['l2'] else None
+            for key, value in module['norms'].items()}
+    for row in stages:
+        elements = math.prod(row['shape'])
+        row['elements'] = elements
+        row['value_rms'] = row['value_l2'] / math.sqrt(elements) if elements and row['value_l2'] is not None else None
+        for gradient in row['gradients'].values():
+            gradient['rms'] = gradient['l2'] / math.sqrt(elements) if elements and gradient['l2'] is not None else None
+        if 'preservation' in row['gradients']:
+            raw = row['gradients']['preservation']
+            row['gradients']['weighted_preservation'] = {
+                key: (value * preservation_weight if key in ('l2', 'max_abs', 'rms') and value is not None else value)
+                for key, value in raw.items()}
+    checks = [first_check['features'], *first_check['gradients'].values(), *sum_check.values()]
+    forward_check = compare_features(native_features, torch.cat(traced_features))
+    checks.append(forward_check)
+    report = dict(production_prompt_weight=1 / accumulation_steps,
+        feature_cotangent_norms=feature_stats, parameter_gradient_norms=parameter_stats,
+        parameter_to_feature_cotangent_norm_ratio={key:
+            parameter_stats[key]['l2'] / value['l2'] if value['l2'] else None
+            for key, value in feature_stats.items()},
+        components=gradient_statistics(all_components['transport'], all_components['preservation'], preservation_weight),
+        lora_modules=modules, first_seed_trace_on_off=first_check,
+        traced_sum_vs_native_prompt_increment=sum_check, traced_features_vs_native=forward_check,
+        checks_status='severe' if any(item['status'] == 'severe' for item in checks) else
+                      'warning' if any(item['status'] == 'warning' for item in checks) else 'within_tolerance',
+        stages=stages,
+        interpretation='Adjoints include the production prompt weight. Norm ratios describe this cotangent in different coordinate spaces, not a universal condition number. Native .grad comes only from untraced backward. Prompt-increment subtraction can include FP32 accumulation rounding.')
+    return all_components, native_features, report, first_reference
+
+
 def _metrics(values):
     result = dict(values)
     if not result or any(type(value) not in (int, float) or not math.isfinite(value)
@@ -135,7 +229,7 @@ def _metrics(values):
 
 def run_clipping_branches(parameters, optimizer_state, raw_gradients, thresholds,
                           measure, *, component_gradients=None, before_metrics=None,
-                          on_branch=None):
+                          on_branch=None, update_scales=None):
     """Independent one-step AdamW continuations; restore caller state on exit."""
     import torch
     from .probe import parameter_update_statistics
@@ -150,6 +244,11 @@ def run_clipping_branches(parameters, optimizer_state, raw_gradients, thresholds
         raise ValueError('Expected the production single AdamW parameter group in saved order')
     if not any(gradient is not None for gradient in raw_gradients):
         raise ValueError('No native gradients were computed')
+    if update_scales is not None:
+        from .controlled_diagnostic import validated_update_scales
+        update_scales = validated_update_scales(update_scales)
+        if 1. not in thresholds or not component_gradients or 'combined' not in component_gradients:
+            raise ValueError('Update-scale checks require threshold 1 and combined component gradients')
     for parameter, gradient in zip(parameters, raw_gradients):
         if gradient is not None and (gradient.shape != parameter.shape
                                      or gradient.dtype != parameter.dtype
@@ -199,6 +298,19 @@ def run_clipping_branches(parameters, optimizer_state, raw_gradients, thresholds
                                                  if 'step' in state}),
                          before=baseline, after=after,
                          changes={name: after[name] - value for name, value in baseline.items()})
+            if update_scales is not None and threshold == 1. and not entry['repeat']:
+                from .controlled_diagnostic import actual_update_scale_checks
+                predictions = {}
+                for name, change in displacement['first_order_loss_changes'].items():
+                    metric = {'combined': 'objective', 'negative_reward': 'pickscore'}.get(name, name)
+                    if metric in baseline:
+                        predictions[metric] = -change if name == 'negative_reward' else change
+                restore_rng(rng_state)
+                entry['update_scale_check'] = actual_update_scale_checks(parameters, before, measure,
+                    baseline, after, predictions, update_scales)
+                if (fingerprint_state([p.detach() for p in parameters]) != parameter_hash
+                        or fingerprint_state(optimizer.state_dict()) != optimizer_hash):
+                    raise ValueError('Update-scale checks changed the accepted branch state')
             if fingerprint_state(pristine) != pristine_hash:
                 raise RuntimeError('Pristine optimizer snapshot changed during a branch')
             results.append(entry)
@@ -310,13 +422,42 @@ def run(args):
     if (not thresholds or len(thresholds) > 6 or len(set(thresholds)) != len(thresholds)
             or any(not math.isfinite(value) or value <= 0 for value in thresholds)):
         raise ValueError('Provide one to six unique finite positive clipping thresholds')
+    localize = bool(getattr(args, 'localize_gradients', False))
+    update_scales = getattr(args, 'update_scales', None)
+    difference_eps = getattr(args, 'finite_difference_eps', None)
+    suffix_steps = getattr(args, 'suffix_gradient_steps', None)
+    compare_checkpointing = bool(getattr(args, 'compare_checkpointing', False))
+    if (localize or update_scales) and args.skip_component_gradients:
+        raise ValueError('Localization/update-scale checks require component gradients')
+    if (difference_eps or suffix_steps or compare_checkpointing or getattr(args, 'diagnostic_prompt', None) is not None) and not localize:
+        raise ValueError('Additional derivative checks require --localize-gradients')
+    if difference_eps is not None and (not difference_eps or len(difference_eps) > 4
+            or len(set(difference_eps)) != len(difference_eps)
+            or any(not math.isfinite(x) or x <= 0 for x in difference_eps)):
+        raise ValueError('Provide one to four distinct positive finite difference epsilons')
+    if update_scales is not None:
+        from .controlled_diagnostic import validated_update_scales
+        update_scales = validated_update_scales(update_scales)
+        if len(update_scales) > 6 or 1. not in thresholds:
+            raise ValueError('Use at most six update scales and include clipping threshold 1')
     source, checkpoint, output, cfg, prompts, state, bank, plan, frozen = _load_inputs(args)
+    diagnostic_prompt = getattr(args, 'diagnostic_prompt', None)
+    if diagnostic_prompt is None:
+        diagnostic_prompt = plan[0]['prompt_id']
+    if diagnostic_prompt not in {item['prompt_id'] for item in plan}:
+        raise ValueError('Diagnostic prompt must be one of the four saved next-batch prompts')
+    if suffix_steps is not None and (not suffix_steps or len(suffix_steps) > 6
+            or len(set(suffix_steps)) != len(suffix_steps)
+            or any(type(x) is not int or not 1 <= x <= cfg.student_steps for x in suffix_steps)):
+        raise ValueError('Suffix lengths must be distinct integers within the saved sampling schedule')
     output.mkdir(parents=True, exist_ok=False)
     report_path = output / 'report.json'
     started = time.monotonic()
     code_files = ('clipping_diagnostic.py', 'models.py', 'precision.py', 'train.py', 'prepare.py',
                   'transport.py', 'config.py', 'numerics.py', 'probe.py', 'integrity.py',
                   'teacher_bank.py', 'prompt_sampling.py')
+    if update_scales is not None:
+        code_files += ('controlled_diagnostic.py',)
     report = dict(schema_version=1, status='running', source=str(source), checkpoint=str(checkpoint),
                   source_step=state['step'], counterfactual_update=state['step'] + 1,
                   beyond_configured_budget=state['step'] >= cfg.updates,
@@ -331,6 +472,14 @@ def run(args):
                       'Runtime GPU and library versions are recorded; different hardware can differ numerically from the original training job.',
                       'No original training output, checkpoint, configuration or job is changed; diagnostic updates are never promoted to training.',
                       'A smaller same-batch loss or larger reward gain does not establish a better generalization or long-run clipping policy.'])
+    if localize:
+        report['gradient_localization'] = dict(prompts=[], diagnostic_prompt=diagnostic_prompt,
+            derivative_validation='manual_review_required',
+            scope='All four actual prompt banks; traced diagnostics cannot replace the native untraced optimizer gradient',
+            finite_difference_eps=difference_eps, suffix_gradient_steps=suffix_steps,
+            compare_checkpointing=compare_checkpointing)
+    if update_scales is not None:
+        report['update_scales'] = update_scales
     _write_report(report_path, report)
     try:
         os.environ.update(HF_HUB_OFFLINE='1', HF_DATASETS_OFFLINE='1', TRANSFORMERS_OFFLINE='1',
@@ -339,7 +488,8 @@ def run(args):
             from peft import get_peft_model_state_dict, set_peft_model_state_dict
             from .models import StudentSampler, PickScoreFeatures, require_cuda
             from .transport import Transport, preservation
-            from .probe import compare_features, gradient_alignment, gradient_statistics, compare_parameter_gradients
+            from .probe import (compare_features, gradient_alignment, gradient_statistics, compare_parameter_gradients,
+                replay_parameter_gradients, feature_loss_checks, fixed_cotangent_checks)
             require_cuda(cfg)
             torch.manual_seed(cfg.seed)
             torch.cuda.manual_seed_all(cfg.seed)
@@ -366,6 +516,12 @@ def run(args):
                                                       for item in state['optimizer']['state'].values()):
                 raise ValueError('Saved Adam moment step counters differ from checkpoint')
             geometry = {name: bank[name].to('cuda') for name in ('U', 'root')}
+            if localize:
+                u = geometry['U'].detach().double()
+                orthogonality = u.T @ u - torch.eye(u.shape[1], device=u.device, dtype=u.dtype)
+                report['gradient_localization']['subspace_orthogonality'] = dict(
+                    max_abs=float(orthogonality.abs().max()), frobenius=float(orthogonality.norm()),
+                    note='Measured U-transpose-U minus identity; relevant to projector and feature-gradient norm interpretations')
             transport = Transport(cfg.epsilon)
             cache = []
             for item in plan:
@@ -429,8 +585,87 @@ def run(args):
                         cotangents[name] = torch.autograd.grad(loss, x, retain_graph=component_index < len(components) - 1)[0].detach()
                 def replay(seed):
                     return features.encode_images(student.sample(student.noise(seed), conditioning, cfg.gradient_steps))
-                components, replayed = accumulate_native_replay(params, replay, item['student_seeds'], native,
-                    accumulation_steps=cfg.accumulation_steps, component_cotangents=cotangents)
+                if localize:
+                    def traced_replay(seed, trace):
+                        return features.encode_images(student.sample(student.noise(seed), conditioning,
+                            cfg.gradient_steps, trace=trace), trace=trace)
+                    components, replayed, localized, first_reference = localized_replay(params, replay, traced_replay,
+                        item['student_seeds'], native, cotangents, accumulation_steps=cfg.accumulation_steps,
+                        names=names, preservation_weight=cfg.preservation_weight)
+                    localized.update(prompt_id=item['prompt_id'], micro=index,
+                        teacher_images=item['teacher_count'], student_images=item['student_count'])
+                    stage_path = output / f'gradient-stages-micro-{index}-prompt-{item["prompt_id"]:06d}.json'
+                    _write_report(stage_path, dict(prompt_id=item['prompt_id'], stages=localized.pop('stages')))
+                    localized['stage_file'] = stage_path.name
+                    localized['stage_sha256'] = digest(stage_path)
+                    report['gradient_localization']['prompts'].append(localized)
+                    _write_report(report_path, report)
+                    if localized['checks_status'] == 'severe':
+                        raise ValueError('Severe traced/untraced derivative mismatch; native gradient was not replaced')
+                    def prompt_losses(value):
+                        measured = values(value, entry)
+                        return dict(transport=measured['transport'], preservation=measured['preservation'],
+                                    negative_reward=-measured['pickscore'])
+                    localized['feature_loss_checks'] = feature_loss_checks(x.detach(), prompt_losses,
+                        cotangents, [.1, .03, .01])
+                    if item['prompt_id'] == diagnostic_prompt:
+                        first_seed = item['student_seeds'][0]
+                        first_cotangents = {key: value[:1] / cfg.accumulation_steps for key, value in cotangents.items()}
+                        if compare_checkpointing:
+                            def alternate(seed):
+                                other = not cfg.activation_checkpointing
+                                return features.encode_images(student.sample(student.noise(seed), conditioning,
+                                    cfg.gradient_steps, checkpointing=other), checkpointing=other)
+                            try:
+                                other_grads, other_features, _ = replay_parameter_gradients(alternate,
+                                    [first_seed], first_cotangents, params)
+                                localized['checkpointing_comparison'] = dict(status='measured', seed=first_seed,
+                                    scope='First image VJP of this full prompt loss; does not certify all images',
+                                    reference=cfg.activation_checkpointing, compared=not cfg.activation_checkpointing,
+                                    features=compare_features(replayed[:1], other_features),
+                                    gradients=compare_parameter_gradients(first_reference, other_grads))
+                                del other_grads, other_features
+                            except torch.cuda.OutOfMemoryError:
+                                localized['checkpointing_comparison'] = dict(status='unavailable_out_of_memory',
+                                    scope='No checkpoint-off derivative conclusion; settings were not changed')
+                                torch.cuda.empty_cache()
+                        if suffix_steps:
+                            localized['suffix_gradient_comparison'] = []
+                            for steps in suffix_steps:
+                                if steps == cfg.gradient_steps:
+                                    shorter_grads, shorter_features = first_reference, replayed[:1]
+                                else:
+                                    def shorter(seed):
+                                        return features.encode_images(student.sample(student.noise(seed), conditioning, steps))
+                                    shorter_grads, shorter_features, _ = replay_parameter_gradients(shorter,
+                                        [first_seed], first_cotangents, params)
+                                localized['suffix_gradient_comparison'].append(dict(gradient_steps=steps,
+                                    seed=first_seed, features=compare_features(replayed[:1], shorter_features),
+                                    gradients=compare_parameter_gradients(first_reference, shorter_grads),
+                                    interpretation='Same complete forward trajectory, deliberately different truncated derivative; gradient differences are not a correctness failure'))
+                                del shorter_grads, shorter_features
+                        if difference_eps:
+                            base = replayed.to(x.device)
+                            def fixed_features():
+                                result = []
+                                for seed in item['student_seeds']:
+                                    with torch.enable_grad():
+                                        feature = replay(seed)
+                                    result.append(feature.detach())
+                                    del feature
+                                return torch.cat(result)
+                            localized['fixed_cotangent_base_features'] = compare_features(base, fixed_features())
+                            if localized['fixed_cotangent_base_features']['status'] == 'severe':
+                                raise ValueError('Finite-difference base forward differs from native replay')
+                            localized['fixed_cotangent_checks'] = fixed_cotangent_checks(params, fixed_features,
+                                base, {key: value / cfg.accumulation_steps for key, value in cotangents.items()},
+                                components, difference_eps)
+                            localized['fixed_cotangent_scope'] = 'One full ragged prompt contribution (weight 1/4), full ten-step derivative, fixed complete noise/conditioning/target inputs'
+                    del first_reference
+                    _write_report(report_path, report)
+                else:
+                    components, replayed = accumulate_native_replay(params, replay, item['student_seeds'], native,
+                        accumulation_steps=cfg.accumulation_steps, component_cotangents=cotangents)
                 check = compare_features(x.detach().cpu(), replayed)
                 replay_checks.append(dict(micro=index, **check))
                 if check['status'] == 'severe':
@@ -483,7 +718,8 @@ def run(args):
 
             restore_rng(gradient_rng)
             result = run_clipping_branches(params, state['optimizer'], raw, thresholds, measure,
-                component_gradients=component_totals or None, before_metrics=baseline, on_branch=branch_finished)
+                component_gradients=component_totals or None, before_metrics=baseline, on_branch=branch_finished,
+                update_scales=update_scales)
             report.update(result)
             report['runtime']['peak_cuda_gib'] = torch.cuda.max_memory_allocated() / 2**30
             if not result['repeat_check']['passed']:
@@ -514,6 +750,18 @@ def parser():
     result.add_argument('--thresholds', type=float, nargs='+', default=[1., 5., 10.])
     result.add_argument('--skip-component-gradients', action='store_true',
                         help='Omit extra diagnostic VJPs; native gradient and all actual Adam branches are still measured')
+    result.add_argument('--localize-gradients', action='store_true',
+                        help='Profile all four ragged prompt banks with separate traced VJPs; native backward stays untraced')
+    result.add_argument('--update-scales', type=float, nargs='+',
+                        help='Optional fractions of the actual threshold-1 Adam displacement, evaluated on the same four prompts')
+    result.add_argument('--diagnostic-prompt', type=int,
+                        help='One of the saved four prompt IDs for optional deeper checks; defaults to the first')
+    result.add_argument('--compare-checkpointing', action='store_true',
+                        help='Compare checkpointing on/off on the first seed of the diagnostic prompt')
+    result.add_argument('--suffix-gradient-steps', type=int, nargs='+',
+                        help='Compare deliberate truncated derivatives on one fixed seed; preserves the full forward trajectory')
+    result.add_argument('--finite-difference-eps', type=float, nargs='+',
+                        help='Optional bounded fixed-cotangent differences for one complete ragged prompt; up to four epsilons')
     return result
 
 

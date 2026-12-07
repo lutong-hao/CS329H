@@ -59,4 +59,6 @@ identify the cause. The reused development split is not an untouched test set.
 conditional, unconditional, and CFG-combined epsilon changes on the same noisy
 teacher latents. These measurements do not replace a generated-image CFG sweep.
 It is off by default to bound cost. All runs require offline strict FP32 and the
-original matched 256px teacher-image policy.
+source's matched 256px or 512px teacher-image policy. A 512px probe requires a
+512px-trained checkpoint and freshly computed 512px score/geometry banks; it
+cannot silently reinterpret a 256px checkpoint or its cached labels.

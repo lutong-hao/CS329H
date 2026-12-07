@@ -444,17 +444,18 @@ def _padded_bank(values, capacity=None):
     return result
 
 
-def _compact_original_anchor_features(cfg, comparisons, feature_model, spec, original_counts):
-    """Resume from frozen feature/gradient caches without persisting large RGB banks."""
+def _compact_original_anchor_features(cfg, comparisons, feature_model, spec, original_counts, *,
+                                      prompt_indices=None, student=None):
+    """Cache per-prompt features and, when requested, the corresponding RGB images."""
     from .models import StudentSampler
     from .prepare import atomic_save, sample_seed
 
     root = Path(cfg.output) / 'geometry-anchors' / 'original-compact'
     spec_hash = fingerprint(spec)
     count_hash = fingerprint([int(n) for n in original_counts])
-    student = None
     features, scores, gradients = [], [], []
-    for i, (row, count) in enumerate(zip(comparisons, original_counts)):
+    for i in (range(len(comparisons)) if prompt_indices is None else prompt_indices):
+        row, count = comparisons[i], original_counts[i]
         started = time.monotonic()
         generation_seconds = 0.
         newly_generated = 0
@@ -463,16 +464,26 @@ def _compact_original_anchor_features(cfg, comparisons, feature_model, spec, ori
         expected = dict(schema_version=1, protocol_hash=spec_hash, source_counts_sha256=count_hash,
                         prompt_sha256=fingerprint(row['prompt']), prompt_id=i, samples=count, seeds=seeds)
         path = root / f'{i:06d}.pt'
+        image_dir = root.parent / 'original-png' / f'{i:06d}'
         if path.exists():
             cached = torch.load(path, map_location='cpu', weights_only=True)
             if cached.get('identity') != expected:
                 raise ValueError('Compact original-anchor cache identity changed; use a fresh output')
+            if cfg.save_original_anchor_pngs:
+                hashes = cached.get('png_sha256', [])
+                if len(hashes) != count or any(sha(image_dir / f'{j:04d}.png') != h
+                                                for j, h in enumerate(hashes)):
+                    raise ValueError(f'Original PNG cache differs for prompt {i}')
         else:
             if student is None:
                 student = StudentSampler(cfg, trainable=False)
             conditioning = student.conditioning(row['prompt'])
             per_prompt, image_hashes = [], []
-            for seed in seeds:
+            png_hashes = []
+            if cfg.save_original_anchor_pngs:
+                from PIL import Image
+                image_dir.mkdir(parents=True, exist_ok=True)
+            for j, seed in enumerate(seeds):
                 generation_started = time.monotonic()
                 with torch.no_grad():
                     image = student.sample(student.noise(seed), conditioning).detach().float()
@@ -480,6 +491,13 @@ def _compact_original_anchor_features(cfg, comparisons, feature_model, spec, ori
                             or not torch.isfinite(image).all() or image.min() < 0 or image.max() > 1):
                         raise FloatingPointError('Invalid original-student geometry anchor image')
                     image_hashes.append(_tensor_checksum(image))
+                    if cfg.save_original_anchor_pngs:
+                        png = image_dir / f'{j:04d}.png'
+                        temporary = png.with_suffix('.png.tmp')
+                        rgb = (image[0].permute(1, 2, 0) * 255).round().byte().cpu().numpy()
+                        Image.fromarray(rgb).save(temporary, format='PNG', compress_level=1)
+                        temporary.replace(png)
+                        png_hashes.append(sha(png))
                     generation_seconds += time.monotonic() - generation_started
                     newly_generated += 1
                     per_prompt.append(feature_model.encode_images(image.to(feature_model.device)).cpu())
@@ -493,6 +511,8 @@ def _compact_original_anchor_features(cfg, comparisons, feature_model, spec, ori
             cached = dict(identity=expected, features=f.detach().cpu(), scores=score.detach().cpu(),
                           gradients=gradient.detach().cpu(), generated_image_sha256=image_hashes)
             cached['generated_image_sha256_digest'] = fingerprint(image_hashes)
+            if cfg.save_original_anchor_pngs:
+                cached['png_sha256'] = png_hashes
             cached['tensor_sha256'] = {name: _tensor_checksum(cached[name])
                                        for name in ('features', 'scores', 'gradients')}
             atomic_save(cached, path)
@@ -728,7 +748,11 @@ def _build_geometry(cfg):
                 (root/'geometry-anchors/original-compact').glob('*.pt')),
             anchor_weighting='Equal prompt weight; 0.5/teacher_count per SDXL anchor and '
                              '0.5/original_count per frozen SD1.5 anchor',
-            original_anchor_cache='Compact per-prompt features, scores, gradients, seeds and image tensor hashes; RGB images are not persisted')
+            original_anchor_cache='Compact per-prompt features, scores, gradients, seeds and image tensor hashes')
+        if cfg.save_original_anchor_pngs:
+            report['original_anchor_images'] = dict(directory='geometry-anchors/original-png',
+                format='8-bit RGB PNG', images=sum(map(int, original_counts)),
+                layout='{prompt_id:06d}/{sample_index:04d}.png', checksums='original-compact per-prompt png_sha256')
     write_json(root / 'geometry-report.json', report)
     write_json(root / 'geometry-integrity.json', dict(schema_version=1,
         protocol_hash=fingerprint(spec), sha256={name: sha(root / name) for name in

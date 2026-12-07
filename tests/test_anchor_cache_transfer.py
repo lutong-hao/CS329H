@@ -224,6 +224,23 @@ class AnchorCacheTransferTests(unittest.TestCase):
         reused = torch.load(self.destination_path(0), weights_only=True)
         self.assertIn('cache_transfer', reused)
 
+        from PIL import Image
+        self.new_cfg.save_original_anchor_pngs = True
+        self.new_cfg.output = str(self.root / 'with-images')
+        records = records[:1]
+        with patch('distillation.models.StudentSampler', Sampler), contextlib.redirect_stdout(io.StringIO()):
+            _compact_original_anchor_features(self.new_cfg, records, Features(), self.new_spec, [4])
+            calls = Sampler.calls
+            _compact_original_anchor_features(self.new_cfg, records, Features(), self.new_spec, [4])
+            self.assertEqual(Sampler.calls, calls)
+            png = Path(self.new_cfg.output) / 'geometry-anchors/original-png/000000/0000.png'
+            with Image.open(png) as saved:
+                self.assertEqual(saved.size, (self.new_cfg.student_resolution,) * 2)
+                self.assertEqual(saved.mode, 'RGB')
+            png.write_bytes(b'corrupt')
+            with self.assertRaisesRegex(ValueError, 'PNG cache differs'):
+                _compact_original_anchor_features(self.new_cfg, records, Features(), self.new_spec, [4])
+
 
 if __name__ == '__main__':
     unittest.main()

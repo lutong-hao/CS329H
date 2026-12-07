@@ -175,6 +175,14 @@ def conditioning_effects(student, noisy, timesteps, conditioning, guidance):
             conditional_unconditional_change_cosine=float((positive * negative).sum()) / denominator if denominator else None)
 
 
+def validate_probe_config(record, cfg):
+    if (record.get('schema_version') != 3 or record.get('pairing_policy') != 'bank_cover'
+            or cfg.precision != 'fp32' or not cfg.strict_numerics
+            or cfg.teacher_image_policy != 'student_resolution'
+            or cfg.student_resolution not in dpo.MATCHED_RESOLUTIONS):
+        raise ValueError('Probe requires strict FP32 schema3 bank-cover DPO with matched 256px or 512px score policy')
+
+
 def run(args):
     import torch
     from .teacher_bank import counts
@@ -192,10 +200,7 @@ def run(args):
         raise ValueError('Diagnostic output must not overlap DPO run or source')
     if output.exists():
         raise ValueError('Use a fresh diagnostic output directory')
-    if (record.get('schema_version') != 3 or record.get('pairing_policy') != 'bank_cover'
-            or cfg.precision != 'fp32' or not cfg.strict_numerics
-            or cfg.teacher_image_policy != 'student_resolution' or cfg.student_resolution != 256):
-        raise ValueError('Probe requires strict FP32 schema3 bank-cover DPO with matched 256px score policy')
+    validate_probe_config(record, cfg)
     if cfg.output != str(root) or dpo.read_json(root / 'resolved-config.json') != cfg.to_dict():
         raise ValueError('DPO run path or resolved configuration changed')
     steps = args.steps or [cfg.updates]
@@ -203,7 +208,7 @@ def run(args):
         raise ValueError('Choose one to three distinct saved checkpoints')
     for name in ('HF_HUB_OFFLINE', 'HF_DATASETS_OFFLINE', 'TRANSFORMERS_OFFLINE'):
         os.environ[name] = '1'
-    _, rows, hashes = dpo.validate_source(source, 'bank_cover')
+    _, rows, hashes = dpo.validate_source(source, 'bank_cover', expected_config=cfg)
     if hashes != record['source_files'] or dpo.sha(root / 'preferences.jsonl') != record['preferences_sha256']:
         raise ValueError('DPO source or preferences changed')
     bank = torch.load(source / 'comparison-features.pt', map_location='cpu', weights_only=True)

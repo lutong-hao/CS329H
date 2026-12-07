@@ -54,6 +54,19 @@ class Config:
     max_grad_norm: float = 1.0
     checkpoint_every: int = 100
     activation_checkpointing: bool = True
+    # None keeps historical adapters enabled throughout denoising.
+    lora_active_steps: int | None = None
+    save_original_anchor_pngs: bool = False
+
+    def __post_init__(self):
+        if type(self.save_original_anchor_pngs) is not bool or (
+                self.save_original_anchor_pngs and self.geometry_anchors != "balanced_fill"):
+            raise ValueError("Saving original anchor PNGs requires balanced_fill geometry")
+        if self.lora_active_steps is not None and (
+                type(self.lora_active_steps) is not int or
+                not 1 <= self.lora_active_steps <= self.student_steps or
+                self.gradient_steps != self.lora_active_steps):
+            raise ValueError("Gated LoRA requires gradient_steps == lora_active_steps within the denoising schedule")
 
     @classmethod
     def load(cls, path):
@@ -112,7 +125,13 @@ class Config:
         return cfg
 
     def to_dict(self):
-        return asdict(self)
+        values = asdict(self)
+        if self.lora_active_steps is None:
+            # Existing run requests and checkpoint fingerprints use this layout.
+            del values["lora_active_steps"]
+        if not self.save_original_anchor_pngs:
+            del values["save_original_anchor_pngs"]
+        return values
 
 
 def read_prompts(path):

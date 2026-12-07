@@ -491,6 +491,22 @@ class DpoResumeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "immutable prepared"):
                 dpo.restore_training_state(changed, *parts[:5], parts[5])
 
+    def test_checkpoint_cannot_cross_training_resolutions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            parts = self.setup_run(Path(directory))
+            record = parts[5]
+            record["config"]["student_resolution"] = 256
+            state = dpo.capture_training_state(*parts[:5], record, 2)
+            checkpoint = dpo.save_checkpoint(parts[0], Path(directory), record, 2, state)
+            changed = copy.deepcopy(record)
+            changed["config"]["student_resolution"] = 512
+            with self.assertRaisesRegex(ValueError, "prepared settings"):
+                dpo.verify_checkpoint(checkpoint, changed, require_state=True)
+            # A checkpoint config must also agree with its immutable run record.
+            dpo.write_json(checkpoint / "config.json", changed["config"])
+            with self.assertRaisesRegex(ValueError, "config mismatch"):
+                dpo.verify_checkpoint(checkpoint, record, require_state=True)
+
     def test_benchmark_stop_keeps_configured_budget_and_logs_resume_without_duplicates(self):
         cfg = Config(updates=1250)
         self.assertEqual(dpo.execution_stop_step(cfg, 20), 20)

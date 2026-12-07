@@ -59,7 +59,7 @@ def _evaluate(cfg, samples=2, *, inputs=None, checkpoint=None):
     if samples != expected_samples:
         raise ValueError('Evaluation sample count differs from the verified source request')
     for key in ('student_model', 'student_revision', 'student_variant', 'student_resolution',
-                'student_steps', 'student_guidance', 'precision', 'strict_numerics', 'seed', 'epsilon',
+                'student_steps', 'lora_active_steps', 'student_guidance', 'precision', 'strict_numerics', 'seed', 'epsilon',
                 'pickscore_model', 'pickscore_revision', 'pickscore_processor', 'processor_revision'):
         if getattr(source_cfg, key) != getattr(cfg, key):
             raise ValueError(f'Evaluation settings differ from the verified source: {key}')
@@ -135,6 +135,8 @@ def _evaluate(cfg, samples=2, *, inputs=None, checkpoint=None):
             transport_improvement=original_ot-adapted_ot,
             preservation_squared=float(preservation(f, f0, u)),
             projected_drift_squared=float(((f - f0) @ u).square().sum(-1).mean()),
+            full_feature_drift_squared=float((f - f0).square().sum(-1).mean()),
+            paired_pixel_mse=float(np.mean([s['pixel_mse'] for s in sample_rows])),
             diversity=spreads,
             local_metric_reward_check=metric_check,
             adapted_diversity_squared=spreads['adapted']['feature_pairwise_squared_l2'],
@@ -148,6 +150,7 @@ def _evaluate(cfg, samples=2, *, inputs=None, checkpoint=None):
     metrics = ['original_pickscore', 'adapted_pickscore', 'teacher_pickscore', 'pickscore_gain',
                'pickscore_win_fraction', 'original_transport', 'adapted_transport',
                'transport_improvement', 'preservation_squared', 'projected_drift_squared',
+               'full_feature_drift_squared', 'paired_pixel_mse',
                'adapted_diversity_squared', 'original_diversity_squared', 'teacher_diversity_squared',
                'adapted_pixel_diversity', 'original_pixel_diversity']
     report = dict(heldout_prompts=len(values), samples_per_prompt=samples,

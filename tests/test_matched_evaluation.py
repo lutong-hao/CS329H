@@ -39,7 +39,7 @@ class MatchedEvaluationTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 compare_records(new, old)
 
-    def fixture(self, root):
+    def fixture(self, root, **schedule):
         source, adapter = root/'source', root/'adapter'
         (source/'data').mkdir(parents=True)
         adapter.mkdir()
@@ -51,7 +51,7 @@ class MatchedEvaluationTests(unittest.TestCase):
         (source/'train-prompts.jsonl').write_text(''.join(json.dumps({'prompt': p})+'\n' for p in prompts))
         cfg = Config(teacher_source='cached_comparisons', comparison_manifest_sha256=digest(manifest),
                      student_revision='a'*40, pickscore_revision='b'*40, processor_revision='c'*40,
-                     student_resolution=256, student_steps=10)
+                     student_resolution=256, **(schedule or {'student_steps': 10}))
         write_json(source/'train-config.json', cfg.to_dict())
         write_json(source/'request.json', {'eval_samples': 2})
         features = torch.arange(16).reshape(4, 2, 2).float()
@@ -82,6 +82,23 @@ class MatchedEvaluationTests(unittest.TestCase):
             _, samples, contract = validate_inputs(source, adapter)
             self.assertEqual(samples, 4)
             self.assertEqual(contract['samples_per_prompt'], 4)
+
+    def test_checkpoint_selects_adapter_gate_on_shared_twenty_step_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source, adapter = self.fixture(Path(tmp), student_steps=20, gradient_steps=4, lora_active_steps=4)
+            cfg, _, contract = validate_inputs(source, adapter)
+            self.assertEqual(cfg.lora_active_steps, 4)
+            self.assertEqual(contract['adapter_active_step_indices'], [16, 17, 18, 19])
+            saved = cfg.to_dict()
+            write_json(adapter / 'config.json', dict(saved, student_steps=10))
+            with self.assertRaisesRegex(ValueError, 'denoising schedules'):
+                validate_inputs(source, adapter)
+            del saved['lora_active_steps']
+            write_json(adapter / 'config.json', saved)
+            baseline, _, contract = validate_inputs(source, adapter)
+            self.assertEqual(baseline.student_steps, 20)
+            self.assertIsNone(baseline.lora_active_steps)
+            self.assertNotIn('adapter_active_step_indices', contract)
 
     def test_variable_targets_require_manifest_and_geometry_count_agreement(self):
         for change in (None, 'missing', 'train_counts', 'heldout_counts'):

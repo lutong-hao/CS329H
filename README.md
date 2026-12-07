@@ -16,6 +16,37 @@ and read-only diagnostic instructions.
 For the image dataset, geometry caches, checksum verification, and collaborator reuse,
 see the [data-sharing guide](docs/SHARING_EXPERIMENT_DATA.md).
 
+The [512px OT preset](distillation/configs/public1k64-inputs-512-ddim20-last4-dev200.json)
+uses 20 DDIM steps. The SD1.5 base generates steps 1–16 and LoRA is active
+on steps 17–20 in training and inference. Each OT update covers four prompts
+for 250 updates. The [campaign launcher](cluster/public1k512.py) defaults to
+the prepared 5,000-prompt Pick-a-Pic pool under `PICK_OUTPUT_ROOT`.
+Use `cluster/public1k512.sh submit --inputs-only` to generate the frozen SD1.5
+reference bank first. Each image is saved at
+`inputs/geometry-anchors/original-png/{prompt_id:06d}/{sample_index:04d}.png`
+under the campaign directory. The corresponding compact records retain seeds,
+PNG checksums, and features computed from the original floating-point image.
+A later full submission reuses the recorded preparation jobs.
+The shorter 512px run uses `PICK_512_PROFILE=16-images-10-steps` and a separate
+`PICK_512_ROOT`. It keeps 16 images per model per prompt, uses ten DDIM steps,
+and enables LoRA on steps 9 and 10. Up to three GPUs share the frozen reference
+generation. One OT arm with preservation weight 0.01 trains for 250 updates.
+Each 50-update checkpoint is evaluated on 200 held-out prompts with four seeds.
+Preparation keeps the original splits, selects 1,000 training and 200 development
+prompts, and prioritizes prompts with 32 distinct cached SDXL-family images
+whose shorter edge is at least 512 pixels. Ties follow the original prompt-hash
+order. For a selected bank of `m` images, OT uses `m` SD1.5 samples, and the
+64 geometry anchors give half the weight to each model. Development uses four
+paired seeds per prompt. The campaign saves and evaluates checkpoints at updates
+50, 100, 150, 200, and 250. Update 10 is also saved for the benchmark restart.
+Each evaluation can run while the next training segment proceeds. The campaign's
+`inspect` command shows held-out PickScore gain, squared feature drift inside and
+outside the reward subspace, total squared feature drift, and paired pixel MSE
+against the original SD1.5 model. Each metric includes a prompt-bootstrap 95%
+interval. Each training arm's `trajectory.json` updates when its evaluation finishes.
+See `inputs/resolution-preparation.json` in the campaign
+output for the verified image-count histogram.
+
 For compute-cluster setup and reuse of existing SDXL images, see the separate
 [cluster setup guide](docs/CLUSTER_SETUP.md).
 For the fixed-training diagnostic and matched DPO baseline, see
